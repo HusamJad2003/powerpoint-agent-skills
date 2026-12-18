@@ -1,13 +1,13 @@
 # Power Skills Hub — AI Agent Skills for PowerPoint, 3D Motion, Power BI & Reports
 
-**An open-source, pure-English library of 24 standalone AI Agent Skills (`SKILL.md`) across 6 domains:** executive PowerPoint design, Simple 3D Motion Graphics, live Morph transitions, interactive decks and games, AI and `python-pptx`/OOXML automation, Power BI modeling and DAX, executive and academic report writing, and Excel dashboards.
+**An open-source, pure-English library of 25 standalone AI Agent Skills (`1` Master Studio Orchestrator + `24` Granular Specialist Skills) across 6 domains:** executive PowerPoint design, Simple 3D Motion Graphics, live Morph transitions, interactive decks and games, AI and `python-pptx`/OOXML automation, Power BI modeling and DAX, executive and academic report writing, and Excel dashboards.
 
-> **A 24-Skill AI Agent Hub** engineered for **Antigravity, Claude Code, Codex, and any `SKILL.md`-compatible coding or productivity agent** — grounded in official Microsoft PowerPoint, Power BI, DAX, and OOXML documentation plus real native PowerPoint Morph mechanics.
+> **A 25-Skill AI Agent Hub** engineered for **Antigravity, Claude Code, Codex, and any `SKILL.md`-compatible agent** — **works natively in any language worldwide** and **interviews you on exact design, palette, typography, script direction, and motion choreography before building.**
 
-[![Skills](https://img.shields.io/badge/AI%20Agent%20Skills-24%20Standalone-0EA5E9?style=flat-square)](#complete-24-skill-catalog)
-[![Domains](https://img.shields.io/badge/Domains-6-F59E0B?style=flat-square)](#complete-24-skill-catalog)
+[![Skills](https://img.shields.io/badge/AI%20Agent%20Skills-25%20(1%20Orchestrator%20%2B%2024)-0EA5E9?style=flat-square)](#complete-25-skill-catalog)
+[![Domains](https://img.shields.io/badge/Domains-6-F59E0B?style=flat-square)](#complete-25-skill-catalog)
 [![Showcase](https://img.shields.io/badge/Live%20Morph%20Deck-22%20Slides%20%C2%B7%208%20GIFs-D8256A?style=flat-square)](#live-animated-powerpoint-motion-gallery)
-[![Language](https://img.shields.io/badge/Language-English-10B981?style=flat-square)](#)
+[![Works in Any Language](https://img.shields.io/badge/Execution-Works%20in%20Any%20Language-10B981?style=flat-square)](#works-in-any-language--interactive-design--motion-discovery)
 [![License](https://img.shields.io/badge/License-MIT-64748B?style=flat-square)](LICENSE)
 
 ---
@@ -34,13 +34,26 @@ Every looping animation below is rendered **directly from PowerPoint** running o
 
 ---
 
+## Works in Any Language + Interactive Design & Motion Discovery
+
+Every skill in this hub is written in canonical English for universal portability and unambiguous technical syntax — **while executing natively in your language and asking before building:**
+
+- **Universal Script & Locale Execution:** Works seamlessly across **LTR** (English, European, Cyrillic, Greek, Indic, Thai), **RTL** (Arabic, Hebrew, Persian, Urdu — native `rtl="1"`, `algn="r"`, mirrored layouts/arrows, Excel `DisplayRightToLeft`, and safe `byObject`/`byWord` Morph instead of `byChar` on cursive scripts), **CJK** (Chinese, Japanese, Korean — `<a:ea>` font slots and `1.35x–1.55x` line-height), and **BiDi** mixed technical prose, with locale-aware dates, currencies, number separators, and fiscal years.
+- **Interactive Discovery Interview (2-Round Max):** Before generating a deck, dashboard, report, or script, the agent asks **5–6 tailored questions** on visual aesthetic, brand palette, typography, script direction, layout grid, **motion & 3D choreography** (Entry → Move → Rotate/Flip → Return, duration, easing), interactivity, and deliverables — paired with marked recommended defaults and a Pre-Build Confirmation Brief. In a hurry? Just say **"use recommended defaults"** to fast-track.
+- **Start Multi-Skill Projects with Skill #25:** Invoke **[`power-skills-studio-orchestrator`](skills/power-skills-studio-orchestrator/SKILL.md)** once to lock a cohesive Creative & Technical Brief and route the exact specialist skills without duplicate questions.
+- **Anti-AI-Slop Craft Gate:** Explicitly bans generic dark-navy neon-border bullet cards in favor of intentional studio art direction, physical motion mechanics, and verified outputs.
+
+> Full specification: **[Universal Multilingual Execution, Interactive Intake & Craft Protocol](docs/guides/UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md)**.
+
+---
+
 ## Key Highlights
 
+- **25 Skills (`1` Orchestrator + `24` Specialists):** One flagship intake & choreography router plus 24 single-responsibility craft skills with concise `SKILL.md` entry points and deep `references/` guides.
 - **Real Motion, Not Static Slides:** 8 native PowerPoint Morph demos across 22 studio-lit slides show objects moving out, orbiting, filling, flipping, and returning cleanly using `!!` object matching.
-- **24 Single-Responsibility Skills:** Each skill focuses on one craft area with a concise `SKILL.md` entry point and deep progressive-disclosure reference guides under `references/`.
-- **Exact Official Microsoft UI Click Paths:** Every instruction cites verified Microsoft 365 ribbon paths — e.g., `Shape Format > Merge Shapes > Fragment` or `Transitions > Morph` — paired with shortcuts, numeric parameters, hex colors, and expected visual outcomes.
+- **Exact Official Microsoft UI Click Paths:** Every instruction cites verified Microsoft 365 ribbon paths — e.g., `Shape Format > Merge Shapes > Fragment` or `Transitions > Morph` — paired with shortcuts, numeric parameters, hex colors, and localized guidance when needed.
 - **Grounded in Official Microsoft & GitHub Standards:** Cites `support.microsoft.com`, `learn.microsoft.com`, the `[MS-PPTX]` `p159:morph` OOXML schema, Star Schema modeling, and `PBIP/TMDL` workflows.
-- **One-Command Installation:** Cross-platform PowerShell and Bash scripts discover all 24 skills and deploy them into any `SKILL.md`-compatible agent directory.
+- **One-Command Installation:** Cross-platform PowerShell and Bash scripts discover all 25 skills and deploy them into any `SKILL.md`-compatible agent directory.
 
 ---
 
@@ -48,21 +61,28 @@ Every looping animation below is rendered **directly from PowerPoint** running o
 
 | Resource | Description |
 | :--- | :--- |
+| **[Master Studio Orchestrator (`Skill #25`)](skills/power-skills-studio-orchestrator/SKILL.md)** | Flagship Creative Brief, motion choreography & multi-language router coordinating all 24 specialist skills |
+| **[Universal Multilingual & Intake Protocol](docs/guides/UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md)** | Engineering spec for LTR/RTL/CJK/BiDi execution, 2-round discovery interviews, Pre-Build Brief & Anti-AI-Slop Craft Gate |
 | **[22-Slide Animated Showcase Deck (`.pptx`)](templates/Power_Skills_3D_Motion_Showcase.pptx)** | Ready-to-run `16:9` presentation with 8 studio-crafted Morph sequences, 13 genuine `p159:morph` transitions, and `Segoe UI` LTR typography |
 | **[3D Motion Graphics & Visual Results Guide](docs/guides/3D_MOTION_GRAPHICS_AND_RESULTS.md)** | All 8 live GIFs paired with step-by-step mechanical recipes, layer stacks, timing formulas, and expected motion outcomes |
 | **[Complete Ribbon Buttons Reference](docs/guides/COMPLETE_RIBBON_BUTTONS_REFERENCE.md)** | Button-by-button guide for PowerPoint, Power BI, and Power Query with 44+ keyboard shortcuts |
-| **[24-Skill Architecture Matrix](docs/guides/SKILLS_ARCHITECTURE_MATRIX.md)** | End-to-end cross-domain workflows and quick-lookup decision table mapping tasks to all 24 skills |
+| **[25-Skill Architecture Matrix](docs/guides/SKILLS_ARCHITECTURE_MATRIX.md)** | End-to-end cross-domain workflows and quick-lookup decision table mapping tasks to all 25 skills |
 | **[Official Documentation Research (`docs/research/`)](docs/research/)** | [GitHub Skills Ecosystem](docs/research/github-skills-ecosystem.md) · [PowerPoint UI Buttons](docs/research/microsoft-powerpoint-ui-buttons.md) · [3D & Morph](docs/research/microsoft-powerpoint-3d-morph-motion.md) · [Power BI & DAX](docs/research/microsoft-powerbi-ui-dax-reference.md) |
 
 ---
 
-## Complete 24-Skill Catalog
+## Complete 25-Skill Catalog
+
+### Flagship Studio Orchestrator (`1 Skill`)
+| # | Skill | `SKILL.md` | References | Focus |
+| :-: | :--- | :---: | :---: | :--- |
+| **25** | `power-skills-studio-orchestrator` | [SKILL.md](skills/power-skills-studio-orchestrator/SKILL.md) | [Brief Interview](skills/power-skills-studio-orchestrator/references/master-creative-brief-interview.md) · [Language Matrix](skills/power-skills-studio-orchestrator/references/global-language-typography-matrix.md) | Any-language agency intake, visual/palette/typography/motion brief & multi-skill routing across all 24 specialists |
 
 ### Domain 1: PowerPoint Design & UI Mastery (`6 Skills`)
 | # | Skill | `SKILL.md` | Reference | Focus |
 | :-: | :--- | :---: | :---: | :--- |
 | **1** | `ppt-ribbon-buttons-and-shortcuts` | [SKILL.md](skills/ppt-ribbon-buttons-and-shortcuts/SKILL.md) | [Reference](skills/ppt-ribbon-buttons-and-shortcuts/references/ribbon-tabs-and-shortcuts.md) | All Ribbon tabs, contextual panes, layer management, and 42+ keyboard shortcuts |
-| **2** | `ppt-slide-master-and-brand-themes` | [SKILL.md](skills/ppt-slide-master-and-brand-themes/SKILL.md) | [Reference](skills/ppt-slide-master-and-brand-themes/references/master-layouts-and-tokens.md) | Slide Master hierarchy, brand color palettes, theme fonts, and custom placeholders |
+| **2** | `ppt-slide-master-and-brand-themes` | [SKILL.md](skills/ppt-slide-master-and-brand-themes/SKILL.md) | [Reference](skills/ppt-slide-master-and-brand-themes/references/master-layouts-and-tokens.md) | Slide Master hierarchy, brand color palettes, multilingual theme fonts, and custom placeholders |
 | **3** | `ppt-consulting-slides-and-scqa` | [SKILL.md](skills/ppt-consulting-slides-and-scqa/SKILL.md) | [Reference](skills/ppt-consulting-slides-and-scqa/references/scqa-pyramid-action-titles.md) | McKinsey `SCQA`, Pyramid Principle, Action Titles, MECE grouping, and bullet dimming |
 | **4** | `ppt-merge-shapes-and-image-masking` | [SKILL.md](skills/ppt-merge-shapes-and-image-masking/SKILL.md) | [Reference](skills/ppt-merge-shapes-and-image-masking/references/merge-shapes-and-masking-recipes.md) | All 5 `Merge Shapes` boolean ops, text masking cutouts, and custom image masks |
 | **5** | `ppt-glassmorphism-neumorphism-and-lighting` | [SKILL.md](skills/ppt-glassmorphism-neumorphism-and-lighting/SKILL.md) | [Reference](skills/ppt-glassmorphism-neumorphism-and-lighting/references/glass-neumorphism-and-shadows.md) | Dual-shadow `#ECEFF1` Neumorphism (Elevated ↔ Inset), frosted glass, and hanging cards with reflections |
@@ -80,7 +100,7 @@ Every looping animation below is rendered **directly from PowerPoint** running o
 ### Domain 3: Interactive Presentations & Games (`3 Skills`)
 | # | Skill | `SKILL.md` | Reference | Focus |
 | :-: | :--- | :---: | :---: | :--- |
-| **12** | `ppt-slide-zoom-and-website-navigation` | [SKILL.md](skills/ppt-slide-zoom-and-website-navigation/SKILL.md) | [Reference](skills/ppt-slide-zoom-and-website-navigation/references/zoom-and-sidebar-ux.md) | Prezi-style `Zoom` hubs, collapsible sidebar drawers, and `Hover Zoom` cards |
+| **12** | `ppt-slide-zoom-and-website-navigation` | [SKILL.md](skills/ppt-slide-zoom-and-website-navigation/SKILL.md) | [Reference](skills/ppt-slide-zoom-and-website-navigation/references/zoom-and-sidebar-ux.md) | Prezi-style `Zoom` hubs, collapsible sidebar drawers (LTR/RTL mirrored), and `Hover Zoom` cards |
 | **13** | `ppt-interactive-quizzes-and-assessment` | [SKILL.md](skills/ppt-interactive-quizzes-and-assessment/SKILL.md) | [Reference](skills/ppt-interactive-quizzes-and-assessment/references/triggers-and-assessment-systems.md) | Trigger-based quizzes, hidden feedback slides, branching decks, and leaderboards |
 | **14** | `ppt-spinning-wheel-and-3d-games` | [SKILL.md](skills/ppt-spinning-wheel-and-3d-games/SKILL.md) | [Reference](skills/ppt-spinning-wheel-and-3d-games/references/wheel-dice-and-cards.md) | Pie-chart spinning wheels, 8-slice rotating menus, flip cards, and 3D dice games |
 
@@ -88,7 +108,7 @@ Every looping animation below is rendered **directly from PowerPoint** running o
 | # | Skill | `SKILL.md` | Reference | Focus |
 | :-: | :--- | :---: | :---: | :--- |
 | **15** | `ppt-ai-presentation-pipelines` | [SKILL.md](skills/ppt-ai-presentation-pipelines/SKILL.md) | [Reference](skills/ppt-ai-presentation-pipelines/references/ai-deck-workflows.md) | Gamma, Copilot, ChatGPT+ClassPoint, Claude HTML, Canva, and Napkin AI workflows |
-| **16** | `ppt-python-ooxml-and-vba-automation` | [SKILL.md](skills/ppt-python-ooxml-and-vba-automation/SKILL.md) | [Reference](skills/ppt-python-ooxml-and-vba-automation/references/python-pptx-ooxml-vba.md) | `python-pptx`, raw OOXML Morph/3D patching, RTL shaping patterns, and VBA macros |
+| **16** | `ppt-python-ooxml-and-vba-automation` | [SKILL.md](skills/ppt-python-ooxml-and-vba-automation/SKILL.md) | [Reference](skills/ppt-python-ooxml-and-vba-automation/references/python-pptx-ooxml-vba.md) | `python-pptx`, raw OOXML Morph/3D patching, multilingual RTL/CJK/Indic shaping, and VBA macros |
 
 ### Domain 5: Power BI, Power Query & DAX (`4 Skills`)
 | # | Skill | `SKILL.md` | Reference | Focus |

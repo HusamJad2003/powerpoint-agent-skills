@@ -61,3 +61,26 @@ Navigate Microsoft 365 PowerPoint Desktop (Windows) accurately using official En
 - **NEVER** stay trapped in `Lock Drawing Mode`—press `Esc` as soon as placement completes.
 - **NEVER** forget `Alt+F10` hides/shows the Selection Pane instantly on crowded slides.
 - **NEVER** skip checking `Grayscale` view (`View > Grayscale`) when slides will also be printed in black and white.
+
+## Universal Language & Script Execution
+- **Respond in the user's language:** Deliver workflow coaching, SOPs, shortcut cheat sheets, and troubleshooting guidance natively in ANY language the user writes in (LTR Latin/Cyrillic/Greek/Indic/Thai, RTL Arabic/Hebrew/Persian/Urdu, or CJK Chinese/Japanese/Korean).
+- **Dual UI command labeling:** Always anchor click paths with canonical Microsoft English Ribbon names (`Tab > Group > Command`) and pair them with the localized Office display-language equivalent when the user runs a non-English PowerPoint build.
+- **RTL & BiDi handling:** For RTL Office interfaces and slides, note mirrored Ribbon/task-pane placement (`Home > Paragraph > Right-to-Left`, `rtl="1"`, `algn="r"` in OOXML), safe native script fonts (`Segoe UI`, `Dubai`, `Noto Sans` family), and isolate LTR shortcuts/formulas (`Ctrl+Shift+D`, `Alt+F10`) inside inline code so bidirectional text never scrambles key combos.
+- **CJK & script proofing:** Specify script-appropriate fonts (`Microsoft YaHei`, `Yu Gothic`, `Malgun Gothic`, `Noto Sans Devanagari`) and remind users to set exact BCP-47 proofing language tags (`Review > Language > Set Proofing Language`) rather than hardcoding `en-US`.
+- **Locale-aware shortcuts & Motion safety:** Call out regional keyboard layout shifts (e.g., German `Ctrl+M` vs. non-US bracket keys) and note that `Morph: Characters` should never be advised for cursive/connected scripts.
+
+## Mandatory Interactive Discovery Interview (Ask Before Building)
+Before writing a custom SOP, shortcut guide, or UI cleanup checklist, ask these **5 concise questions** in the user's language (always offering recommended defaults):
+1. **Task & friction point:** Are you locating specific commands, untangling crowded layers in `Selection Pane`, setting up bullet dimming, or building a team shortcut SOP? *(Default: layer hygiene + quick shortcut sheet)*
+2. **PowerPoint edition & OS:** Microsoft 365 Desktop (Windows), PowerPoint 2021/2019, macOS (`Cmd` shortcuts), or Web? *(Default: Microsoft 365 Desktop, Windows)*
+3. **Office UI & slide language/script:** What language is your PowerPoint interface, and what script/direction are the slides (LTR, RTL, CJK, or bilingual)? *(Default: user's prompt language; canonical English paths + localized labels)*
+4. **Slide aesthetic & complexity:** Minimal executive deck, heavy layered infographic/Morph deck, or corporate training handout (including B&W print needs)? *(Default: clean modern layered deck)*
+5. **Output format & detail level:** Step-by-step click-path SOP, compact printable table, live coaching walk-through, or accessibility/proofing audit? *(Default: crisp Markdown click-path guide + shortcut table)*
+
+- **Fast-Track Skip Rule:** If the user replies `"use recommended defaults"` (or equivalent in their language), skip waiting and proceed immediately with the defaults above.
+- **Pre-Build Confirmation Brief:** Summarize the chosen OS/edition, UI + content language, exact workflow scope, and output format in 3–5 bullet lines and confirm before generating an extensive SOP or deck audit.
+
+## Anti-AI-Slop Craft & Verification Gate
+- **No generic fluff or fake shortcuts:** Never pad guides with dark-navy neon-border filler templates or invent non-existent Ribbon tabs/shortcuts—every command path must exist verbatim in Microsoft PowerPoint Desktop.
+- **Post-build verification checks:** (1) Verify every `Tab > Group > Command` path matches official PowerPoint Desktop hierarchy; (2) Confirm shortcut keys match the target OS (`Ctrl`/`Alt` vs. `Cmd`/`Option`); (3) Confirm `Selection Pane` naming hints, `Keep Text Only`, `Review > Check Accessibility`, and `View > Grayscale` checks are included when relevant; (4) Check BiDi readability around inline key combos.
+- **Multi-skill handoff:** For end-to-end decks combining templates, charts, Morph, or automation, coordinate through [`../power-skills-studio-orchestrator/SKILL.md`](../power-skills-studio-orchestrator/SKILL.md).

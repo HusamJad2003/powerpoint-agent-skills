@@ -73,3 +73,29 @@ Path: **`Transitions > Morph > Effect Options`**
 - **NEVER** drag the **black crop handles** when shifting a frosted glass lens image — drag the inner picture instead.
 - **NEVER** use **`Characters`** mode on cursive/ligature scripts — prefer `Objects` or `Words`.
 - **NEVER** apply Morph only to the destination slide if you intend to navigate backward live during Q&A.
+
+## Universal Language & Script Execution
+- **Multilingual choreography:** Interview, name `Selection Pane` layers cleanly (ASCII-safe `!!` identifiers recommended for OOXML portability), and write slide content natively in ANY language (LTR Latin/Cyrillic/Greek/Indic/Thai, RTL Arabic/Hebrew/Persian/Urdu, or CJK Chinese/Japanese/Korean).
+- **Script-safe Morph Mode selection:**
+  - **Cursive/connected scripts (Arabic, Urdu, Persian) & Indic conjuncts:** **Never** use `Morph: Characters` (`option="byChar"`)—it fractures ligatures and breaks word shaping! Use **`Objects`** (`byObject`) or **`Words`** (`byWord`).
+  - **CJK (Chinese/Japanese/Korean):** Prefer `Objects` or `Words` (with clean spacing) so ideographs don't swirl awkwardly mid-sentence.
+  - **LTR Latin/Cyrillic/Greek:** `Objects`, `Words`, and `Characters` all work; reserve `Characters` solely for short punchy display anagrams/headlines.
+- **RTL mechanical layout mirroring:** Anchor Liquid-Wave Sidebars on the **right edge**, place Accordion Folder Tab spines flowing right-to-left, slide Interlocking Drawers inward from the right (or reversed left), and spin Rotating Timeline Wheels **counter-clockwise** for natural RTL step order while preserving `rtl="1"` and `algn="r"` inside content cards.
+- **Dual UI paths & BiDi hygiene:** Pair canonical English Ribbon commands (`Transitions > Morph > Effect Options`) with localized Office labels and isolate `!!heroCard` / `<p159:morph>` code tokens inside inline code when responding in RTL prose.
+
+## Mandatory Interactive Discovery Interview (Ask Before Building)
+Before designing a Morph sequence, `!!` object map, or `<p159:morph>` OOXML transition, ask these **6 concise questions** in the user's language (offering recommended defaults):
+1. **Morph pattern & visual aesthetic:** Hero card expand, off-canvas staggered Fly-In ladder, Crop-Expand photo zoom, Liquid-Wave Sidebar, Accordion Folder Tabs, Interlocking Sliding Drawer, Rotating Timeline Wheel, or Object Spotlight? *(Default: clean SaaS/editorial Hero Card expand or Sliding Drawer)*
+2. **Color palette & surface style:** Canvas tone (light crisp, warm neutral, or dark keynote), primary rail/panel HEX values, and 1 focal accent color? *(Default: crisp light canvas + neutral slate + 1 brand accent)*
+3. **Target language, script & Morph mode:** Language(s), LTR/RTL/CJK direction, and headline style (`Objects` vs `Words` vs `Characters`—auto-enforcing `Objects`/`Words` on cursive/CJK scripts)? *(Default: user's prompt language with `Morph: Objects`)*
+4. **Slide count, staging & off-canvas direction:** Number of slides/states, entry/exit direction (left/right/top/bottom/diagonal), and Slide B-first vs. sequential drafting? *(Default: 3-state sequence designed final-state-first)*
+5. **Exact timing, easing feel & return behavior:** Duration (`0.50–0.80 s` snappy UI, `0.80–1.10 s` standard, `1.00–1.50 s` cinematic wheel), auto-advance vs. click-driven, and **bidirectional reverse Morph** for live Q&A? *(Default: `0.85 s`, click-driven, Morph enabled on both directions)*
+6. **Build method & compatibility:** Manual Desktop PowerPoint steps, `!!` layer blueprint, or schema-valid `<mc:AlternateContent><p159:morph/>` OOXML/`python-pptx` snippet with `<p:fade/>` fallback? *(Default: `!!` naming map + exact Desktop workflow)*
+
+- **Fast-Track Skip Rule:** If the user says `"use recommended defaults"`, proceed immediately with `byObject`, `0.85 s`, bidirectional Morph, and clean editorial styling.
+- **Pre-Build Confirmation Brief:** Present the state count, `!!` object-matching table (strictly 1:1 per slide), Morph mode, duration/direction/return behavior, palette, and script direction before building.
+
+## Anti-AI-Slop Craft & Verification Gate
+- **Ban gratuitous AI motion soup:** Never animate every bullet flying from random corners on dark-navy neon-bordered cards, never use `Characters` Morph on long paragraphs or cursive scripts, and never leave mismatched shapes abruptly cross-fading instead of gliding cleanly.
+- **Post-build verification checks:** (1) Strict `1:1` uniqueness for every `!!name` per slide (zero duplicates); (2) Outgoing/incoming elements sit *off-canvas* (not deleted) so they glide physically; (3) Destination slides AND reverse-navigation slides carry `Morph` when Q&A back-stepping matters; (4) Timeline wheels/nodes are grouped (`Ctrl+G`) before rotation, and `!!lens` inner images move without dragging black crop handles; (5) OOXML snippets wrap `<p159:morph>` inside `<mc:AlternateContent>` with `<p:fade/>` fallback and pass real PowerPoint playback (`Shift+F5`).
+- **Multi-skill handoff:** Combine with Glassmorphism lenses, parallax reveals, 3D models, or programmatic `python-pptx` builds via [`../power-skills-studio-orchestrator/SKILL.md`](../power-skills-studio-orchestrator/SKILL.md).

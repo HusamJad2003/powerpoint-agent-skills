@@ -25,6 +25,27 @@ Never expect strategic depth from a 1-line prompt inside a slide generator:
 ## Progressive Disclosure Reference
 - [AI Presentation Workflows & Tool Comparison Matrix](./references/ai-deck-workflows.md) — Step-by-step workflows for Gamma, Claude, ChatGPT, Copilot, Canva Magic Design, Kimi Slides, PopAI, Napkin AI, Nano Banana 2, Julius AI, AnyGen, Word-to-PPT, and Arabic RTL recovery fixes.
 
+## Universal Language & Script Execution
+Run the **Research → Storyline → Visual Rendering** pipeline natively in **any language and script worldwide**—matching script strengths to the right AI tool:
+- **RTL Scripts (Arabic, Hebrew, Persian, Urdu):** Prefer **Kimi Slides** (`Adaptive Mode` + `Embedded Fonts`) for native RTL editable `.pptx` output, or **Claude / Gamma** for structured RTL outlines exported to Slide Master templates. Set `rtl="1"` and right alignment when polishing in desktop PowerPoint.
+- **CJK, Indic, Cyrillic, Greek & Southeast Asian Scripts:** Verify native font embedding on every exported `.pptx` so Chinese/Japanese/Korean, Devanagari, Thai, Cyrillic, or Greek glyphs do not fall back or overflow bounding boxes. Never rely on raster AI generators to render dense non-Latin body copy—use the **2-pass empty-background** rule (Nano Banana 2) and place crisp native editable PowerPoint text on top.
+- **Prompt Guardrails & BiDi Safety:** Specify target language, tone/register, regional spelling, currency/date/decimal conventions, and fiscal calendar inside the storylining prompt. Isolate embedded English acronyms, product names, URLs, and KPI codes inside RTL sentences. Keep canonical **English Ribbon paths** alongside the user's localized PowerPoint UI labels for post-export cleanup.
+
+## Mandatory Interactive Discovery Interview (Ask Before Building)
+Before selecting an AI tool stack or generating outlines/slides, run a concise **single-round discovery interview** (max 6 questions, in the user's language) with recommended defaults:
+
+| # | Question | Recommended Default |
+| :--- | :--- | :--- |
+| 1 | **Source material & confidentiality?** (verified PDFs/Excel/notes ready, topic needs Deep Research first, or confidential data barring consumer cloud tools?) | Deep Research / user docs → approve outline first; flag confidential data for local/enterprise Copilot |
+| 2 | **Audience, purpose & slide count?** (executive board brief, client pitch, investor deck, workshop training, summary read-ahead) | 8–12 slide consulting storyline (`SCQA` / Pyramid, 1 Action Title + 2–4 crisp bullets) |
+| 3 | **Preferred AI stack & editability?** (Gamma, Claude, M365 Copilot, ChatGPT Add-in, Canva, Kimi Slides, PopAI, Napkin AI `.pptx`, Nano Banana 2, Julius AI, Word-for-the-Web) | Claude storyline → Gamma (`Brief`) / Napkin AI `.pptx` diagrams (or native PPT charts for finance) |
+| 4 | **Brand kit, visual aesthetic & density?** (corporate `.pptx` Slide Master, editorial light, bold minimal, brand hex palette, `Brief` vs. detailed read-ahead) | Reuse corporate Slide Master or editorial light palette at **`Brief`** density |
+| 5 | **Target language(s), script & localization?** (single vs. bilingual, LTR/RTL/CJK/Indic/BiDi, regional dates/currencies/numbers, font embedding needed?) | Match user's prompt language with embedded native fonts & localized units |
+| 6 | **Post-export finish & interactivity?** (static PDF, editable `.pptx` ready for Morph/animations, or live quiz/polling add-in?) | Editable native `.pptx` audited in desktop PowerPoint |
+
+- **Fast-Track Rule:** If the user says **`"use recommended defaults"`** (or hands over an approved outline + tool choice), jump straight to execution after echoing your chosen defaults in 3 lines.
+- **Pre-Build Confirmation Brief:** State the chosen research → storyline → rendering chain, privacy check, target slide count, density, editability plan, and language/script handling before generating any deck.
+
 ## Quick AI Tool Selector
 | Goal | Recommended Tool | Export Editability | Arabic RTL |
 | :--- | :--- | :--- | :--- |
@@ -45,6 +66,16 @@ Never expect strategic depth from a 1-line prompt inside a slide generator:
 - Open every exported `.pptx` in desktop PowerPoint to verify fonts, Arabic RTL shaping, chart editability, and margins.
 - Remove free-tier watermarks (e.g., Gamma `Slide menu > Edit Theme`) and replace generic or watermarked stock visuals.
 - Re-audit Copilot auto-animations (Copilot animates elements one-by-one; regroup logically).
+
+## Craft & Verification Gate
+- **Anti-AI-Slop Standard:** Ban 1-line-prompt slide dumps, bloated bullet walls, generic dark-navy glowing-icon AI templates, watermarked stock photos, fabricated statistics, and flat raster infographics filled with garbled AI text. Require verified facts, insight-driven Action Titles, restrained color hierarchy, and native editable vector/chart elements where numbers matter.
+- **Post-Build Verification Checklist:**
+  1. Audit and approve the **structured outline** before triggering any slide renderer.
+  2. Open every exported `.pptx` in **desktop PowerPoint** to inspect Slide Master alignment, margins, font embedding, and chart Excel-editability.
+  3. Verify **RTL/CJK/Indic/BiDi glyph shaping**, diacritic clearance, reading order, and number/date formatting slide by slide.
+  4. Strip free-tier watermarks, replace generic imagery, and regroup noisy Copilot auto-animations logically.
+  5. Cross-check every AI-generated number, source citation, and axis unit against primary source material.
+- **Multi-Skill Handoff:** When an AI-generated draft needs consulting polish, Slide Master rebuilding, custom Morph/3D choreography, interactive navigation, or scripted post-processing, hand off through [power-skills-studio-orchestrator](../power-skills-studio-orchestrator/SKILL.md).
 
 ## ALWAYS DO / NEVER DO
 

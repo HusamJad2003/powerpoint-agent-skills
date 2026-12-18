@@ -55,3 +55,26 @@ For deep step-by-step recipes, exact lighting/bevel tables, `.glb` optimization 
 - **NEVER** Morph two *different* `.glb` model files together; PowerPoint only rotates the *same* 3D object across slides.
 - **NEVER** rely on unoptimized `.fbx` files when `.glb` is available; some Office security updates restrict embedded `.fbx` behavior.
 - **NEVER** stack multiple active heavy 3D models on a single slide transition — convert secondary silhouettes to static Pictures (`Ctrl + V > Picture`).
+
+## Universal Language & Script Execution
+- **Multilingual 3D coaching & copy:** Interview, guide 3D camera/bevel settings, and author 3D card front/back headlines natively in ANY language worldwide (LTR Latin/Cyrillic/Greek/Indic/Thai, RTL Arabic/Hebrew/Persian/Urdu, or CJK Chinese/Japanese/Korean).
+- **RTL & directional 3D staging:** For RTL presentations, mirror editorial card flip layouts, pedestal step numbering (right-to-left progression), callout leader lines, and hero model offset (model on left, headline copy on right with `rtl="1"` and `algn="r"`). Never mirror embedded `.glb` geometry blindly if it carries brand marks or text labels.
+- **Script-safe text on 3D extruded shapes:** Avoid heavy 3D bevels/extrusion on delicate thin-stroke cursive (Arabic/Urdu) or complex CJK glyphs—use crisp flat-faced or subtle shallow-bevel text sitting on a clean front layer so ligatures and strokes remain razor-sharp under Three-Point lighting. Never use `Morph: Characters` on cursive scripts.
+- **Dual UI paths & locale formatting:** Reference canonical English PowerPoint commands (`3D Model Format > 3D Model Views`, `Format Shape > Effects > 3-D Format`) alongside localized Office menu names, and localize units (`pt`/`cm`/`in`) and numeric callouts to the user's region.
+
+## Mandatory Interactive Discovery Interview (Ask Before Building)
+Before inserting 3D models, beveling shapes, or authoring multi-slide 3D camera orbits, ask these **6 concise questions** in the user's language (offering recommended defaults):
+1. **3D object & visual aesthetic:** Lightweight `.glb` product/stock 3D model, beveled isometric 2D shapes/pedestals, 3D flipping editorial photo cards, 3D glowing glass cylinders, or deep-space globe/orbit stage? *(Default: native beveled isometric shapes + clean studio lighting — zero external assets needed)*
+2. **Color palette, material & lighting mood:** Studio light matte/plastic, brushed metallic corporate, warm editorial gallery, or dark stage? Share canvas, primary surface, and 1 focal accent HEX. *(Default: clean light studio canvas, Matte/Plastic material, Three-Point `30°–45°` lighting)*
+3. **Target language, script direction & card text:** Language(s), LTR/RTL/CJK direction, front/back copy for any flipping cards, and font pairing? *(Default: user's prompt language with crisp flat-faced typography)*
+4. **Exact 3D depth & camera specs:** Preset camera views (`Isometric Top Up`, front-right, top-down), bevel/depth (`6×4 pt` / `12–36 pt`), and object Z-order (always `Bring to Front` for `.glb`)? *(Default: `Top Bevel: Circle 6×4 pt`, `Depth: 18 pt`, `3D Model Views` presets)*
+5. **Motion, rotation direction & return behavior:** Static depth, native 3D animation (`Arrive`/`Turntable`/`Swing`/`Jump & Turn`/`Leave`), continuous loop vs. one-shot click, Orbit Morph (`1.0–1.5 s`), clockwise vs. counter-clockwise spin, and **two-way return Morph** for Q&A? *(Default: `1.25 s` Morph between preset views + bidirectional return Morph on flip cards)*
+6. **Hardware & file-size constraints:** Target Office version (365/2021/2019), max `.pptx` budget (`< 5–15 MB` `.glb` limit), and whether secondary models should be flattened to PNG? *(Default: Microsoft 365 Desktop, `< 10 MB` total asset cap)*
+
+- **Fast-Track Skip Rule:** If the user says `"use recommended defaults"`, proceed immediately with native beveled 3D presets above.
+- **Pre-Build Confirmation Brief:** Summarize 3D asset type, camera/bevel specs, material & lighting HEX palette, motion duration/direction/return behavior, and script direction in 4–6 concise lines before building.
+
+## Anti-AI-Slop Craft & Verification Gate
+- **Ban cheap 3D AI clichés:** Never drop dark-navy scenes bathed in garish neon-cyan/magenta wireframes, spinning low-contrast Chrome blobs, random stock `.glb` rockets unrelated to the topic, semi-transparent scrims slapped *over* 3D models (destroying PBR shading), or unreadable extruded text.
+- **Post-build verification checks:** (1) `.glb` assets remain `< 5–15 MB` with crisp textures and zero restricted `.fbx` fallbacks; (2) Identical 3D object instance is Morph-paired across slides (`Bring to Front` on every slide, preset `3D Model Views` aligned); (3) Stacked effects use `Add Animation` (never overwritten); (4) Bidirectional `Morph` applied on both slides of flipping cards; (5) Smooth 60 FPS playback confirmed inside real PowerPoint Slide Show (`Shift+F5`).
+- **Multi-skill handoff:** Combine with Morph choreography, OOXML `<a:scene3d>` automation, Glassmorphism, or the 22-slide showcase generator via [`../power-skills-studio-orchestrator/SKILL.md`](../power-skills-studio-orchestrator/SKILL.md).

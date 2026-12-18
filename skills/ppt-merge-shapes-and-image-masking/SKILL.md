@@ -55,3 +55,29 @@ In **`Shape Format > Merge Shapes`** (Desktop PowerPoint, 2+ objects selected wi
 - **NEVER** select the custom vector shape *before* the `Picture Placeholder` in Slide Master when clicking `Intersect` (loses one-click placeholder behavior!).
 - **NEVER** expect `Merge Shapes` in PowerPoint for the Web—boolean merging is a **Desktop PowerPoint** feature.
 - **NEVER** leave visible outline borders around `Tile picture as texture` seams when building unified multi-panel masks.
+
+## Universal Language & Script Execution
+- **Work in the user's language:** Deliver boolean recipes, cutout plans, and vector naming instructions natively in ANY language (LTR Latin/Cyrillic/Greek/Indic/Thai, RTL Arabic/Hebrew/Persian/Urdu, or CJK Chinese/Japanese/Korean).
+- **Script-aware Text Masking rules:** Choose **ultra-bold geometric display fonts** with wide solid counters before running `Merge Shapes > Combine/Subtract`—and respect script mechanics:
+  - **RTL cursive scripts (Arabic/Urdu/Persian):** Confirm connected ligatures shape correctly and use generous tracking only if unlinked—never break cursive connections with manual spaces or letter-spacing! Keep a hidden editable backup copy (`Eye icon` off) because merging freezes vector paths.
+  - **CJK scripts (Chinese/Japanese/Korean):** Prefer heavy sans/Gothic faces with clean stroke separation so small inner counters don't vanish when punched out over busy photos.
+  - **LTR/Cyrillic/Greek/Indic:** Verify diacritics/tone marks stay inside the overlay rectangle frame before subtracting.
+- **Directional mirroring:** Mirror diagonal slices, wave sweeps, staircase ribbons, and photo-mask focal zones horizontally for RTL compositions so visual momentum moves naturally right-to-left.
+- **Dual UI labeling & Morph note:** Keep canonical English click paths (`Shape Format > Merge Shapes > Intersect`) alongside localized PowerPoint menu labels; note that masked vector text should use `Morph: Objects` (never `Characters`).
+
+## Mandatory Interactive Discovery Interview (Ask Before Building)
+Before slicing vectors, punching text cutouts, or modifying Slide Master placeholders, ask these **6 concise questions** in the user's language (offering recommended defaults):
+1. **Masking effect & visual aesthetic:** Magazine Text Mask cover, unified multi-shape photo mosaic (hexagons/slices/diagonal grid), custom Slide Master Picture Placeholder, curved wave divider, or `Remove Background` layered cutout? *(Default: editorial unified multi-panel mask or bold cover Text Mask)*
+2. **Source assets & photo aspect ratio:** Exact text/title word(s), photo subject/orientation, or logo vector shape? Confirm Desktop PowerPoint availability (since `Merge Shapes` is Desktop-only). *(Default: high-res `16:9` hero photo, bold display headline)*
+3. **Color palette & overlay treatment:** Solid overlay HEX color (or gradient scrim), canvas background color, and stroke rule (`No Outline` vs. hairline accent rim)? *(Default: crisp white or brand-dark solid overlay with `No Outline`)*
+4. **Target language, script & font weight:** Exact copy to mask, LTR/RTL/CJK script direction, and preferred heavy display typeface? *(Default: user's prompt language with heavy script-native sans font)*
+5. **Reusability & downstream animation:** One-off static hero cover, reusable Slide Master one-click Picture Placeholder, or Morph-ready mask moving/expanding across slides? *(Default: clean reusable layout with hidden editable text backup)*
+6. **Output format & constraints:** Step-by-step Desktop UI recipe, custom OOXML/SVG geometry guide, or `python-pptx` asset specification, plus print/file-size limits? *(Default: exact selection-order recipe + layer stack)*
+
+- **Fast-Track Skip Rule:** If the user answers `"use recommended defaults"`, proceed immediately with the defaults above.
+- **Pre-Build Confirmation Brief:** Confirm the exact boolean operator (`Union`/`Combine`/`Fragment`/`Intersect`/`Subtract`), **selection order (`1st` vs `2nd`)**, color/overlay HEX, script font, and backup layer plan before executing.
+
+## Anti-AI-Slop Craft & Verification Gate
+- **Ban tacky AI cutout defaults:** Never use neon-glowing outlines on photo masks, dark-navy generic hexagon matrices with glowing cyan edges, distorted/stretched stock photos, or jagged automatic `Remove Background` hairlines left unrefined.
+- **Post-build verification checks:** (1) Selection order verified (`Shape 1st -> Text 2nd` for cutouts; `Placeholder 1st -> Shape 2nd` for Slide Master masks); (2) Spelling, diacritics, and cursive ligatures verified *before* conversion, with editable backup preserved and hidden via `Selection Pane`; (3) Zero stray outlines, hairline tile seams, or stretched photo aspect ratios; (4) Focal subject sits cleanly inside the mask window with high contrast against surrounding typography; (5) Tested at full-screen Slide Show scale.
+- **Multi-skill handoff:** For combining masked photos with Glassmorphism, parallax reveals, Slide Master templates, or Morph transitions, route via [`../power-skills-studio-orchestrator/SKILL.md`](../power-skills-studio-orchestrator/SKILL.md).

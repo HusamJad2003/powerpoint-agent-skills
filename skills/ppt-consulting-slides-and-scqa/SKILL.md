@@ -51,3 +51,27 @@ Every slide leads with a crisp 2-line conclusion headline paired with calm, bala
 - **NEVER** apply rainbow or diverging gradient palettes to unrelated categories.
 - **NEVER** clutter one slide with unrelated charts competing against the Action Title.
 - **NEVER** skip paper/outline stakeholder alignment before pixel-polishing slides.
+
+## Universal Language & Script Execution
+- **Author in the user's executive register:** Write Action Titles, SCQA/SCR openings, Dot-Dash outlines, MECE labels, and footers natively in ANY language the user uses (LTR Latin/Cyrillic/Greek/Indic/Thai, RTL Arabic/Hebrew/Persian/Urdu, or CJK Chinese/Japanese/Korean)—matching formal boardroom idiom rather than literal word-for-word translation.
+- **RTL reading & logic flow:** For RTL executive decks, reverse **all** directional visual cues: Horizontal reading order runs right-to-left (Column 1 on right, chronological timelines right-to-left, SCQA pillar order right-to-left, and progress arrows pointing left). Set `rtl="1"` and `algn="r"` on titles and proof blocks.
+- **Script-aware density & typography:** Keep Action Titles strictly to **1–2 crisp lines** regardless of script expansion (German/French expand ~20–30%; CJK carries higher info density per character; Arabic/Indic need taller line height). Use clean sans-serif executive pairings (`Segoe UI`/`Dubai`/`Noto Sans`/CJK corporate sans).
+- **Locale-aware numbers, currencies & dates:** Format KPIs, millions/billions abbreviations, decimal separators, fiscal quarters, and source footnote dates in the target audience's locale convention while isolating LTR ticker/model codes inside RTL sentences.
+- **Canonical Ribbon alignment:** Pair canonical English click paths (`Align`, `Distribution`, `Slide Master`) with localized UI names when coaching slide formatting, and never recommend `Morph: Characters` on cursive scripts.
+
+## Mandatory Interactive Discovery Interview (Ask Before Building)
+Before drafting the storyline, Action Titles, or executive slides, ask these **6 concise questions** in the user's language (offering recommended defaults):
+1. **Decision & audience ("So What?"):** Who is reading this deck (board, CEO, investor, client), what single decision must they approve, and what is the context vs. complication? *(Default: executive leadership decision update using SCQA)*
+2. **Evidence & core data:** Share raw metrics, key findings, risks, and source/assumption notes (or confirm if we are structuring a narrative skeleton first). *(Default: Dot-Dash outline with placeholder metric callouts)*
+3. **Target language, locale & script direction:** Deck language(s), LTR/RTL/CJK reading direction, currency/unit/date locale, and formal vs. concise tone? *(Default: user's prompt language and standard business locale)*
+4. **Deck length & storyline cadence:** Target slide count, live presentation vs. dense read-ahead doc, and Pyramid order (answer-first vs. stakeholder-agreed sequence)? *(Default: 8–12 slides, answer-first SCQA + 3 MECE pillars)*
+5. **Visual aesthetic & brand palette:** Clean light consulting grid (`#FFFFFF` / cool light gray canvas), dark executive keynote, or client brand HEX codes for the **1 focal accent**? *(Default: white canvas + light/dark neutral grays + 1 deep brand accent)*
+6. **Output format & handoff:** Dot-Dash outline only, slide-by-slide wireframe blueprint, rewritten Action Titles, or full `.pptx` deck spec? *(Default: Dot-Dash outline + slide-by-slide Action Title & layout blueprint)*
+
+- **Fast-Track Skip Rule:** If the user says `"use recommended defaults"`, proceed immediately with the defaults above and mark assumed data clearly as `[TBD]`.
+- **Pre-Build Confirmation Brief:** Present the governing recommendation (Answer), 3–4 MECE pillars, slide count, language/locale, and Gray+1-Accent palette in 4–6 concise lines before building slides.
+
+## Anti-AI-Slop Craft & Verification Gate
+- **Ban generic AI consulting clutter:** Strictly avoid dark-navy slides crammed with glowing cyan/purple bordered bullet cards, generic "3 Icons in Rounded Boxes" filler, stock handshake photos, passive topic titles (`"Overview"`), or unverified rainbow charts.
+- **Post-build verification checks:** (1) **Horizontal Flow Test:** Read only Slide 1–N Action Titles—confirm an unbroken, persuasive executive narrative; (2) **Vertical Flow Test:** Every visual, KPI, and footnote directly proves its slide's title; (3) **MECE Check:** Supporting pillars have zero overlap and zero blind spots; (4) **Visual Restraint:** Exactly 1 accent color highlights the focal insight against neutral grays, with thin aligned source footers and readable margins on every slide; (5) **Locale Check:** Numbers, units, dates, and RTL/LTR direction are 100% consistent.
+- **Multi-skill handoff:** Combine seamlessly with Excel-linked charts, Slide Masters, or automated `.pptx` builds via [`../power-skills-studio-orchestrator/SKILL.md`](../power-skills-studio-orchestrator/SKILL.md).

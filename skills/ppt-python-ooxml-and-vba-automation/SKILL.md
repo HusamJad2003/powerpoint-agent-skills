@@ -24,6 +24,27 @@ Generate standardized, bilingual (**Arabic RTL + English**), **Morph-enabled**, 
 ## Progressive Disclosure Reference
 - [python-pptx, OOXML Morph/3D, Arabic RTL, VBA & GitHub Skill Patterns](./references/python-pptx-ooxml-vba.md) — Production Python helpers, OOXML XML snippets, VBA batch styling/export macros, `PptxGenJS` gotchas, headless verification loop, and verified GitHub/Microsoft URLs.
 
+## Universal Language & Script Execution
+Generate locale-correct `.pptx` files in **any language and script worldwide** using native OOXML standards—never string reversal or baked glyph hacks:
+- **BCP-47 Language & Tri-Slot Fonts:** Set accurate `lang` attributes on every text run (e.g., `en-US`, `fr-FR`, `de-DE`, `es-ES`, `ru-RU`, `hi-IN`, `ja-JP`, `zh-CN`, `ko-KR`, `ar-SA`, `he-IL`) and populate all three OOXML font slots explicitly: `<a:latin typeface="..."/>` (Latin/Cyrillic/Greek), `<a:ea typeface="..."/>` (CJK East Asian), and `<a:cs typeface="..."/>` (Complex Script RTL/Indic/Thai).
+- **Native RTL & Layout Mirroring:** Apply `<a:pPr rtl="1" algn="r"/>` on RTL paragraphs, drive horizontal placement/column mirroring from one explicit `is_rtl` layout flag, and never manually reverse strings (`text[::-1]`) or run pre-shapers. Use `option="byObject"` or `byWord` (never `byChar`) when injecting `<p159:morph>` on cursive scripts.
+- **UTF-8, Locale Formatting & ASCII IDs:** Force explicit `encoding="utf-8"` on all JSON/CSV/XML I/O, format dates/currencies/decimals with explicit locale rules (e.g., `Babel` / `Intl`—never rely on machine OS defaults), and keep `!!` Morph matching keys and VBA symbol names in pure ASCII (`!!card_01`, `Btn_Next`) so automation runs identically on every OS locale.
+
+## Mandatory Interactive Discovery Interview (Ask Before Building)
+Before writing any generation script, OOXML patcher, or VBA macro, run a concise **single-round discovery interview** (max 6 questions, in the user's language) with recommended defaults:
+
+| # | Question | Recommended Default |
+| :--- | :--- | :--- |
+| 1 | **Automation runtime?** (`python-pptx` + `lxml`, `PptxGenJS` Node/TS, zero-Python PowerPoint VBA macro, raw OOXML patcher, or reusable `SKILL.md` package) | `python-pptx` + `lxml` on widescreen `13.333" × 7.5"` |
+| 2 | **Inputs, template & volume?** (CSV/Excel/JSON/API schema, branded `template.pptx` Slide Master available vs. scratch build, slide count / batch volume) | Branded `template.pptx` if supplied; otherwise clean modular widescreen master |
+| 3 | **Visual aesthetic & brand tokens?** (editorial light studio, corporate grid, bold minimal, exact hex palette, logo/footer lockup, chart/table style) | Editorial light studio palette with 1 brand accent + crisp hierarchy |
+| 4 | **Motion, Morph & 3D OOXML specs?** (static slides, `<mc:AlternateContent><p159:morph option="byObject"/>`, `!!` names, `advTm` timings, `<a:scene3d>` / `<a:sp3d>` depth) | Static unless motion requested; wrap any Morph tag with `<p:fade/>` fallback |
+| 5 | **Target language(s), BCP-47 locale & fonts?** (language(s), `is_rtl` mirroring, `<a:latin>`/`<a:ea>`/`<a:cs>` font stack, date/currency/number formatting) | Match user's prompt locale with explicit UTF-8 + tri-slot OOXML fonts |
+| 6 | **Verification & delivery constraints?** (Windows PowerPoint COM PNG render vs. Linux LibreOffice + `pdftoppm`, macro-stripped `.pptx`, CI automation, max file size) | ZIP/XML check + full PNG visual render (PowerPoint COM preferred for RTL/CJK/3D) |
+
+- **Fast-Track Rule:** If the user says **`"use recommended defaults"`** (or supplies a complete technical spec upfront), begin coding directly after echoing your chosen defaults in 3 lines.
+- **Pre-Build Confirmation Brief:** Summarize the runtime, input/template contract, OOXML Morph/3D features, BCP-47/font configuration, and verification method before generating code or `.pptx` artifacts.
+
 ## Automation Method Selector
 | Need | Best Tool | Key Advantage |
 | :--- | :--- | :--- |
@@ -37,6 +58,15 @@ Generate standardized, bilingual (**Arabic RTL + English**), **Morph-enabled**, 
 1. **Structural ZIP/OOXML Audit:** Verify the output opens cleanly as a ZIP archive, check slide XML count, and confirm expected `<p159:morph>` tags.
 2. **Render to PNG:** Use Windows **PowerPoint COM** inside `try/finally` (exact native fonts, Arabic BiDi, 3D rendering) or **LibreOffice + `pdftoppm`** on Linux/CI.
 3. **Visual Inspection:** Inspect rendered PNGs for text overflow, clipped Arabic diacritics, font fallbacks, low contrast, and overlapping cards. XML validity alone *never* catches layout bugs.
+
+## Craft & Verification Gate
+- **Anti-AI-Slop Standard:** Ban default unstyled `python-pptx` Calibri/blue-bar boxes, generic dark-navy neon-border templates, hardcoded overlapping absolute coordinates without overflow checks, fake raster chart images when native Excel-backed charts belong, and silent XML corruption. Enforce clean modular builders, crisp typographic hierarchy, consistent margins, and real visual polish.
+- **Post-Build Verification Checklist:**
+  1. Confirm valid ZIP archive, expected slide XML count, well-formed `lxml` namespaces, `<mc:AlternateContent>` Morph fallbacks, and `[Content_Types].xml` entries (e.g., `.glb` if 3D embedded).
+  2. Audit UTF-8 integrity, BCP-47 `lang` tags, tri-slot fonts (`a:latin`/`a:ea`/`a:cs`), zero reversed RTL strings, and clean `.pptx` macro stripping (never ship `.pptm` unintentionally).
+  3. Confirm Windows PowerPoint COM automation executes inside `try/finally` with zero orphaned `POWERPNT.EXE` processes.
+  4. Render every slide to PNG and **visually inspect** for clipping, overflowing text, clipped diacritics, font fallbacks, broken BiDi punctuation, contrast issues, and overlapping elements.
+- **Multi-Skill Handoff:** When code-generated decks also need consulting storylining, advanced visual recipes, custom Morph choreography, or multi-discipline orchestration, route through [power-skills-studio-orchestrator](../power-skills-studio-orchestrator/SKILL.md).
 
 ## ALWAYS DO / NEVER DO
 

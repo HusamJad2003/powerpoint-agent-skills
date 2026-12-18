@@ -57,3 +57,27 @@ Replace cluttered bullet lists and overwhelming static graphs with **story-focus
 - **NEVER** animate every individual bar one click at a time on a 20-bar chart—animate **`By Series`** or group into context vs. highlight.
 - **NEVER** leave a visible `Shape Outline` on a baseline-masking rectangle.
 - **NEVER** click a new effect in the main Animations gallery when layering effects—always use **`Add Animation`**.
+
+## Universal Language & Script Execution
+- **Multilingual data & labels:** Conduct discovery, author chart titles, callouts, axis labels, legends, and infographic steps natively in ANY language (LTR Latin/Cyrillic/Greek/Indic/Thai, RTL Arabic/Hebrew/Persian/Urdu, or CJK Chinese/Japanese/Korean).
+- **RTL chart & timeline mirroring:** For RTL decks, reverse horizontal **timelines, process cycles, and bar progression** to flow **right-to-left** (oldest/Step 1 on the right -> newest/final step on the left), mirror category axes where appropriate (`Values in reverse order` for horizontal layouts), keep `rtl="1"` and `algn="r"` on callouts, and isolate LTR formulas/tickers (`YoY +14.2%`, `Q4`) from Arabic/Hebrew prose so punctuation stays anchored.
+- **Locale-aware numbers, currencies & dates:** Apply exact regional thousands/decimal separators (`.` vs `,`), currency placement, percentage spacing, and calendar/fiscal-year labels. Keep consistent numeral systems across chart axes, KPI rings, and Excel source sheets.
+- **Script-safe infographic typography:** Allocate extra label width/padding for expanding European languages and taller boxes for Arabic/Indic diacritics or CJK labels; use crisp sans fonts (`Segoe UI`, `Aptos`, `Dubai`, `Noto Sans`, CJK sans) and never use `Morph: Characters` on cursive labels.
+- **Dual UI paths:** Reference official English PowerPoint/Excel Ribbon commands (`Keep Source Formatting & Link Data`, `Effect Options > By Series`) paired with localized UI terms when relevant.
+
+## Mandatory Interactive Discovery Interview (Ask Before Building)
+Before building charts, KPI donuts, gauges, glass tubes, timelines, or infographics, ask these **6 concise questions** in the user's language (offering recommended defaults):
+1. **Metric & chart goal:** What exact data story are you proving (comparison, target %, capacity fill, trend over time, or 4–8 step process/cycle)? Share real numbers or confirm placeholder structure. *(Default: neutral-gray context + top-insight highlight chart)*
+2. **Visual format & aesthetic:** Live Excel-linked bar/column chart, `360 × %` spinning Donut KPI, segmented Ratio Gauge with counterweight needle, 3D Glass Tube liquid fill, SmartArt-to-shape cycle, 3D staircase pie, or horizontal timeline? *(Default: clean consulting Gray+1-Accent chart + 1 hero KPI ring)*
+3. **Color palette & brand HEX:** Canvas color (light clean vs. dark keynote), neutral baseline gray HEX, and 1 focal accent HEX (plus semantic status colors only if required)? *(Default: clean light canvas, `#CBD5E1`/`#64748B` grays, 1 deep brand accent)*
+4. **Target language, locale & script direction:** Language(s), LTR/RTL/CJK reading direction, currency/unit/decimal format, and fiscal period labels? *(Default: user's prompt language and standard regional format)*
+5. **Motion, direction & timing specs:** Static print-ready visual OR progressive reveal? Specify animation trigger (`On Click` vs `With Previous`), `By Series`/`By Category`, donut/needle target angle, Morph duration (`0.8–1.2 s`), and whether return/backward playback is needed. *(Default: subtle `Fade`/`Wipe`, axes first, `Smooth End` on KPI rings, zero `Bounce`)*
+6. **Data link & output format:** Live linked Excel workbook (`.xlsx`), native editable PowerPoint shapes, `python-pptx` automated build, or print/PDF export? *(Default: native editable PowerPoint shapes + live Excel link instructions)*
+
+- **Fast-Track Skip Rule:** If the user says `"use recommended defaults"`, proceed immediately with clean Gray+1-Accent defaults and label any sample figures clearly as `[SAMPLE]`.
+- **Pre-Build Confirmation Brief:** Confirm chart type, exact data math (e.g., `360 × %` donut angle, `180° × ratio` needle angle, `height ÷ 10` block unit), color palette, locale/direction, and animation choreography before building.
+
+## Anti-AI-Slop Craft & Verification Gate
+- **Ban flashy AI dashboard clichés:** Never wrap generic KPI percentages in dark-navy neon-cyan glowing rings, rainbow 3D pie explosions, bouncy business bar charts, fake unscaled bars that distort ratios, or cluttered 20-slice infographics.
+- **Post-build verification checks:** (1) **Math integrity:** Every bar height, `360 × %` donut spin angle, `180° × ratio` needle angle, and `10%` liquid block matches the underlying numbers exactly; (2) **Baseline & masking hygiene:** Zero visible `Shape Outline` on baseline masks, zero clipped axis labels, grouped icon+slice pairs (`Ctrl+G`); (3) **Live link integrity:** Excel charts remain live-linked (`Keep Source Formatting & Link Data`), not pasted as dead bitmaps; (4) **Restraint check:** Only `Appear`, `Fade`, or `Wipe` on executive charts (`By Series`/`By Category`, axes before data); (5) **Locale & contrast:** Every label passes contrast and matches target numeral/direction rules.
+- **Multi-skill handoff:** Pair with consulting Action Titles, Motion Paths, Glassmorphism, or Excel ETL dashboards through [`../power-skills-studio-orchestrator/SKILL.md`](../power-skills-studio-orchestrator/SKILL.md).

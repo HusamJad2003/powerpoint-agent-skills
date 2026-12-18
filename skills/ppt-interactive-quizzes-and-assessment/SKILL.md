@@ -25,6 +25,27 @@ Create engaging, cheat-proof quizzes, assessment/rating tools, branching scenari
 ## Progressive Disclosure Reference
 - [Triggers, Quizzes, Assessment Apps & Branching Systems](./references/triggers-and-assessment-systems.md) — Step-by-step builds with official English Ribbon paths, exact timings, Selection Pane naming conventions, silhouette masking, ClassPoint setup, and Canva branching recipe.
 
+## Universal Language & Script Execution
+Build quizzes, assessments, feedback loops, and live polls natively in **any language and script worldwide**, adapting layout mechanics as well as copy:
+- **RTL Scripts (Arabic, Hebrew, Persian, Urdu):** Mirror answer-option grids (right-to-left reading sequence), align feedback banners and progress indicators to the trailing edge, place mastery-gated **`Next`** buttons on the **bottom-left** (leading exit for RTL), and isolate embedded LTR formulas, acronyms, numerals, or code snippets cleanly. Set native RTL paragraph direction (`rtl="1"`) and complex-script fonts; avoid `Morph: Characters` on cursive titles.
+- **CJK, Indic, Cyrillic, Greek & Southeast Asian Scripts:** Pair native display/body fonts with generous line height (`1.25–1.35×` for CJK, vertical clearance for Indic/Thai diacritics), verify localized option markers (e.g., `A–D`, `1–4`, or target-script letters), and size option cards for `20–35%` expansion on longer languages (German, French, Russian).
+- **Locale-Safe Trigger Naming & Click Paths:** Keep **`Selection Pane`** object IDs in clean ASCII (`Wrong_A`, `Correct_B`, `Btn_Next`, `Rate_1..5`) so triggers remain portable across localized PowerPoint installs, while localizing all visible labels, rubrics, and `"Try Again"` / `"Continue"` prompts. Show canonical **English Ribbon paths** alongside the user's localized PowerPoint UI labels.
+
+## Mandatory Interactive Discovery Interview (Ask Before Building)
+Before building any quiz, scorecard, or branching assessment, run a concise **single-round discovery interview** (max 6 questions, in the user's language) with clear recommended defaults:
+
+| # | Question | Recommended Default |
+| :--- | :--- | :--- |
+| 1 | **Assessment format?** (self-paced Trigger quiz, PDF-safe Hidden Feedback Slides, 2-slide Game-Show Hexagon reveal, interactive Rating/Scorecard, silhouette click-to-reveal, live ClassPoint poll/leaderboard, or Canva branching deck) | Self-paced Trigger quiz with color-coded feedback + locked `Next` |
+| 2 | **Question count, options & mastery gating?** (number of questions, choices per item, linear vs. scenario branching, lock `Next` until right?) | 5–10 questions, 4 options each, `Next` locked until correct answer |
+| 3 | **Feedback, retries & timing?** (inline Red/Green fill vs. reusable Hidden Feedback Slide + `Last Slide Viewed`, explanation callout, timer, or leaderboard/CSV export) | Inline Emphasis fill + brief explanation + unlimited retries (no timer) |
+| 4 | **Delivery platform & audience?** (Windows desktop PowerPoint, Mac, PowerPoint Online, mobile/Canva link, or projected room) | Desktop PowerPoint (`Shift + F5`); note ClassPoint requires Windows desktop |
+| 5 | **Visual aesthetic & accessible palette?** (bright editorial classroom, executive scorecard, playful game-show, high-contrast WCAG, brand hex codes) | Clean light studio canvas + neutral option cards + accessible Green/Red/Icon feedback |
+| 6 | **Language, script direction & option markers?** (language(s), LTR/RTL/mixed BiDi, marker style `A–D` vs. `1–4`, localized button/feedback strings, font stack) | Match user's prompt language with native font stack and mirrored RTL flow if applicable |
+
+- **Fast-Track Rule:** If the user says **`"use recommended defaults"`** (or provides a complete quiz spec upfront), skip directly to execution after stating your defaults in 3 lines.
+- **Pre-Build Confirmation Brief:** Present the confirmed question count, trigger/feedback architecture, platform constraints, color-blind-safe feedback palette, and language/script direction before generating slides.
+
 ## Quiz & Assessment Architecture Selector
 | Need | Architecture | Key Setting | Expected Visual Result |
 | :--- | :--- | :--- | :--- |
@@ -42,6 +63,16 @@ Create engaging, cheat-proof quizzes, assessment/rating tools, branching scenari
 3. **Separate Choice Hit Zones:** Use individual shapes or text boxes per answer option—never one multi-line text box.
 4. **Stack Companion Animations Cleanly:** Always click **`Animations > Add Animation`** when stacking a second effect, and drag companion reveals (like `Btn_Next`) directly under the winning Trigger with **`Start: With Previous`**.
 5. **Test Failure Paths:** Enter `Shift + F5` and deliberately click empty slide background, wrong choices repeatedly, and `Try Again` loops before delivering.
+
+## Craft & Verification Gate
+- **Anti-AI-Slop Standard:** Ban garish neon-green/electric-red boxes over dark-navy gradients, inconsistent option-card sizes, clipped text labels, color-only right/wrong cues (always pair **color + icon/label** for color-blind accessibility), and tiny bare text links in branching decks. Enforce crisp WCAG `>= 4.5:1` contrast, uniform padding, and clean alignment.
+- **Post-Build Verification Checklist:**
+  1. Run **`Shift + F5`** and deliberately test **empty background clicks** (`Advance Slide > On Mouse Click` disabled), **every wrong choice repeatedly**, and every **`Try Again` / `Last Slide Viewed`** return loop.
+  2. Verify mastery-gated `Next` stays hidden until the correct trigger fires, and confirm stacked animations were added via **`Animations > Add Animation`**.
+  3. Confirm feedback slides are marked **`Hide Slide`** so linear stepping never leaks answers.
+  4. For silhouette guessing games, double-check paired click-to-hide / click-to-reveal toggles and test 2 duplicated items.
+  5. Audit script shaping, RTL/LTR option sequence, diacritic clearance, and platform rules (never assume ClassPoint runs in PowerPoint Online).
+- **Multi-Skill Handoff:** When an assessment needs full Slide Master branding, custom zoom menus, spinning reward wheels, or programmatic slide generation, coordinate via [power-skills-studio-orchestrator](../power-skills-studio-orchestrator/SKILL.md).
 
 ## ALWAYS DO / NEVER DO
 

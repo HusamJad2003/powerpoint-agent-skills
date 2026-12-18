@@ -16,6 +16,26 @@ Standalone runbook for repeatable Extract-Transform-Load (ETL) inside **Power Qu
 ## Core Reference
 - [Power Query ETL, Transformations & Connectivity Guide](./references/power-query-etl-guide.md)
 
+## Universal Language & Locale Execution
+- **Any-Language Interaction:** Interview, explain every Applied Step, and document ETL rules in the user's chosen language (LTR Latin/European/Cyrillic/Greek/Indic/Thai, RTL Arabic/Hebrew/Persian/Urdu, or CJK Chinese/Japanese/Korean).
+- **Locale-Aware Parsing & Encoding:** Always import delimited/CSV files with explicit **`UTF-8` (`65001`)** encoding to preserve non-ASCII scripts without garbled characters. Use **`Change Type with Locale`** (explicit BCP-47 culture such as `en-GB`, `de-DE`, `fr-FR`, `ar-SA`, `ja-JP`) whenever parsing dates (`DD/MM/YYYY` vs. `MM/DD/YYYY`), currency symbols, or comma/dot decimal separators — never trust OS default locale blindly.
+- **Month/Day & Fiscal Safety:** Parse localized month/weekday text using explicit culture parameters rather than hardcoded English names, and confirm the target **fiscal year start month** before deriving period columns.
+- **Canonical Syntax + Localized Labels:** Keep **canonical English M-language functions** (`Table.UnpivotOtherColumns`, `Text.Clean`, `Text.Trim`, `Table.Combine`, `Table.NestedJoin`) and Ribbon references paired with the user's localized Power BI/Excel UI captions and business-friendly column aliases.
+- **RTL & Script Hygiene:** For RTL target workbooks/reports, note sheet mirroring (`DisplayRightToLeft = True`) when loading to Excel tables and isolate embedded LTR codes/SKUs/URLs (BiDi hygiene) so mixed-script text stays readable.
+
+## Mandatory Interactive Discovery Interview (Ask Before Building)
+Before writing M code or finalizing ETL steps, run a concise **1–2 round interview** in the user's language (ask only what is missing):
+1. **Business Goal & Downstream Consumer:** What report, dashboard, or Excel model consumes these tables, and who owns refreshes?
+2. **Language, Locale & Encoding:** What language should we respond/document in, what file encoding (`UTF-8`, `Windows-1252`, `Shift-JIS`), and what source date/decimal/currency locale apply?
+3. **Sources, Structure & Volume:** Which files/folders/databases feed the pipeline (CSV, XLSX, SQL, SharePoint, Web), roughly how many rows/files, and are wide cross-tab sheets present?
+4. **Storage Mode & Refresh SLA:** Is **Import** viable, or do real-time/size limits require **DirectQuery** or a **Composite Model**? How often will it refresh?
+5. **Cleaning & Business Rules:** What are the primary keys for deduplication, blank/null rules, exclusion filters (e.g., `~$` temp files, test rows), and conditional columns needed?
+6. **Destination & Path Portability:** Single workbook, Power BI Desktop `.pbix`/`.pbip`, or Dataflow? Should paths use a **Source Folder Parameter** for easy team/server handoff?
+
+- **Smart Recommended Defaults:** `Import` mode, `UTF-8` encoding, `SourceFolderPath` parameter, early column pruning, explicit `Change Type with Locale`, `Enable Load` OFF on staging queries, `F2`-renamed steps.
+- **Fast-Track Rule:** If the user says *"use recommended defaults"* (or provides complete specs upfront), skip straight to the brief and execute.
+- **Pre-Build Confirmation Brief:** Summarize *(1) storage mode, (2) locale/encoding, (3) source → staging → output tables, (4) key cleaning/unpivot rules, (5) refresh design* in 5 compact bullets and confirm before building.
+
 ## Quick Decision: Storage Mode
 
 | Mode | Where Data Lives | Use When | Avoid When |
@@ -57,3 +77,8 @@ Every refresh replays the exact recorded M-code pipeline cleanly in one click, p
 2. Check **Column Quality** (`View > Column quality`) to confirm `0%` unexpected errors/blanks on key columns.
 3. Click **`Close & Apply`** and verify staging helper queries do **not** appear in the Report View Data pane.
 4. Click **`Home > Refresh`** once to confirm the pipeline executes end-to-end with zero errors.
+
+## Craft & Verification Gate
+- **Anti-Slop Craft Bar:** Reject raw `Load` dumps, unexplained auto-generated `Changed Type1` chains, brittle user-desktop paths, blind OS-locale date parsing, and bloated models containing staging queries. Every delivered query must be **parameterized, self-documenting, locale-safe, strongly typed, and one-click refreshable**.
+- **Pre-Delivery Check:** Confirm explicit UTF-8 / locale tags appear on file/date/number conversions, staging queries have `Enable Load` disabled, `Column quality` shows `0%` unexpected errors, and zero personal/hardcoded local file paths leak into shared templates.
+- **Cross-Skill Handoff:** For end-to-end multi-skill delivery (Power Query → Star Schema → DAX → Executive UX → PowerPoint Deck or Report), coordinate through [`../power-skills-studio-orchestrator/SKILL.md`](../power-skills-studio-orchestrator/SKILL.md).

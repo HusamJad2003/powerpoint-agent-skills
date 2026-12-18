@@ -1,14 +1,17 @@
-# 24-Skill Architecture Matrix
+# 25-Skill Architecture Matrix
 
-Complete map of all **24 standalone AI Agent Skills** organized into **6 domains** — connecting every real-world deliverable directly to the right skill(s) and end-to-end execution workflows.
+Complete map of all **25 standalone AI Agent Skills** — **`1` Master Studio Orchestrator + `24` Granular Specialist Skills** across **6 domains** — connecting every real-world deliverable to the right intake brief, script/locale adaptation, and execution workflow.
+
+> **Universal Protocol:** Every skill follows [`UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md`](UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md): **works natively in any human language** (LTR / RTL / CJK / Indic / BiDi), runs a **mandatory 2-round max interactive discovery interview** before building (with a fast-track *"use recommended defaults"* option), and enforces an **Anti-AI-Slop Craft & Verification Gate**.
 
 ---
 
-## 1. Architecture Overview (6 Domains · 24 Standalone Skills)
+## 1. Architecture Overview (1 Orchestrator + 6 Domains · 25 Standalone Skills)
 
 ```mermaid
 flowchart TB
-    HUB["Power Skills Hub — 24 AI Agent Skills"]
+    ORCH["Skill #25: power-skills-studio-orchestrator<br/>Master Creative Brief · Any-Language Intake · Motion Choreography"]
+    PROTO["Universal Multilingual, Intake & Craft Protocol"]
     D1["Domain 1: PowerPoint Design & UI (6 Skills)"]
     D2["Domain 2: 3D Motion & Animations (5 Skills)"]
     D3["Domain 3: Interactive Decks & Games (3 Skills)"]
@@ -16,23 +19,43 @@ flowchart TB
     D5["Domain 5: Power BI, Power Query & DAX (4 Skills)"]
     D6["Domain 6: Reports, Workshops & Excel (4 Skills)"]
 
-    HUB --> D1
-    HUB --> D2
-    HUB --> D3
-    HUB --> D4
-    HUB --> D5
-    HUB --> D6
+    ORCH --- PROTO
+    ORCH --> D1
+    ORCH --> D2
+    ORCH --> D3
+    ORCH --> D4
+    ORCH --> D5
+    ORCH --> D6
 ```
 
 ---
 
-## 2. Full 24-Skill Directory & Task Mapping
+## 2. Works in Any Language + Interactive Design & Motion Discovery
+
+| Pillar | What Every Skill Guarantees |
+| :--- | :--- |
+| **Any-Language Execution** | Interviews, responds, and builds natively in **any language** (Latin, European, Cyrillic, Greek, Arabic, Hebrew, Persian, Urdu, Chinese, Japanese, Korean, Indic, Thai). Handles native RTL (`rtl="1"`, `algn="r"`, mirrored layouts, `DisplayRightToLeft`), `<a:cs>`/`<a:ea>` font slots, BiDi isolation, locale dates/currencies/fiscal years, and safe Morph modes (never `byChar` on cursive/Indic scripts). |
+| **Interactive Discovery Interview** | Asks **5–6 crisp, domain-tailored questions** (visual aesthetic, color tokens, typography, language/script, layout, exact Entry → Move → Rotate/Flip → Return motion physics, interactivity, deliverables) with smart recommended defaults and a Pre-Build Confirmation Brief. Say **"use recommended defaults"** to fast-track. |
+| **Master Orchestration** | Broad or multi-domain requests enter through **`power-skills-studio-orchestrator`**, which locks **one** Creative & Technical Brief and passes it cleanly downstream so specialist skills never re-ask duplicate questions. |
+| **Anti-AI-Slop Craft Gate** | Bans generic dark-navy neon-border bullet cards; mandates studio art direction, mechanical motion integrity, and artifact verification (OOXML/PNG inspection, GIF frame delta, Star Schema/`DIVIDE()`, Print Area/RTL check, report citations). |
+
+---
+
+## 3. Master Studio Orchestrator (`1 Flagship Skill`)
+
+| # | Skill Name (`skills/<name>/`) | Core Capability | Real-World Tasks / Use When |
+| :-: | :--- | :--- | :--- |
+| **25** | [`power-skills-studio-orchestrator`](../../skills/power-skills-studio-orchestrator/SKILL.md) | 2-round agency Creative Brief interview, global script/typography matrix, Entry → Move → Rotate → Return motion choreography, locked brief handoff across all 24 specialists | Broad requests, multi-skill projects, bespoke brand/motion/language direction from scratch |
+
+---
+
+## 4. Full 24-Skill Specialist Directory & Task Mapping
 
 ### Domain 1 — PowerPoint Design & Visual Craft (`6 Skills`)
 | # | Skill Name (`skills/<name>/`) | Core Capability | Real-World Tasks / Use When |
 | :-: | :--- | :--- | :--- |
 | **1** | [`ppt-ribbon-buttons-and-shortcuts`](../../skills/ppt-ribbon-buttons-and-shortcuts/SKILL.md) | Complete Ribbon button paths, Selection/Format/Animation panes, Eyedropper, Align/Distribute & 42+ shortcuts | Fast navigation, exact click paths, keyboard productivity |
-| **2** | [`ppt-slide-master-and-brand-themes`](../../skills/ppt-slide-master-and-brand-themes/SKILL.md) | Slide Master architecture, 6-accent brand palettes, theme fonts, custom placeholders, dynamic rebranding | Corporate templates, locking logos/headers, rebranding decks in 1 click |
+| **2** | [`ppt-slide-master-and-brand-themes`](../../skills/ppt-slide-master-and-brand-themes/SKILL.md) | Slide Master architecture, 6-accent brand palettes, theme fonts (incl. `latin`/`ea`/`cs` slots), custom placeholders, dynamic rebranding | Corporate templates, locking logos/headers, rebranding decks in 1 click |
 | **3** | [`ppt-consulting-slides-and-scqa`](../../skills/ppt-consulting-slides-and-scqa/SKILL.md) | McKinsey SCQA / Pyramid Principle, MECE, Dot-Dash storylining, Action Titles, Bullet Dimming | Board decks, strategy proposals, executive briefings |
 | **4** | [`ppt-merge-shapes-and-image-masking`](../../skills/ppt-merge-shapes-and-image-masking/SKILL.md) | Merge Shapes (`Union`, `Combine`, `Fragment`, `Intersect`, `Subtract`), Text Masking, custom image placeholders | Cutout titles, geometric hero crops, custom icon masks |
 | **5** | [`ppt-glassmorphism-neumorphism-and-lighting`](../../skills/ppt-glassmorphism-neumorphism-and-lighting/SKILL.md) | Glassmorphism (`Slide background fill` + blur), Frosty Edge, `#ECEFF1` dual-shadow Neumorphism (Elevated ↔ Inset), hanging pendulum cards with reflections | Modern hero slides, tactile soft-UI panels, frosted overlays |
@@ -50,7 +73,7 @@ flowchart TB
 ### Domain 3 — Interactive PowerPoint & Games (`3 Skills`)
 | # | Skill Name (`skills/<name>/`) | Core Capability | Real-World Tasks / Use When |
 | :-: | :--- | :--- | :--- |
-| **12** | [`ppt-slide-zoom-and-website-navigation`](../../skills/ppt-slide-zoom-and-website-navigation/SKILL.md) | Summary/Section/Slide Zoom hubs, collapsible website-style sidebar, invisible action buttons, ScreenTips, hover zoom | Non-linear Q&A dashboards, interactive kiosks, app-like decks |
+| **12** | [`ppt-slide-zoom-and-website-navigation`](../../skills/ppt-slide-zoom-and-website-navigation/SKILL.md) | Summary/Section/Slide Zoom hubs, collapsible website-style sidebar (LTR/RTL mirrored), invisible action buttons, ScreenTips, hover zoom | Non-linear Q&A dashboards, interactive kiosks, app-like decks |
 | **13** | [`ppt-interactive-quizzes-and-assessment`](../../skills/ppt-interactive-quizzes-and-assessment/SKILL.md) | Trigger color feedback, hidden feedback slides (`Last Slide Viewed`), leaderboards, click-to-reveal guessing games | Live training assessments, self-guided branching quizzes |
 | **14** | [`ppt-spinning-wheel-and-3d-games`](../../skills/ppt-spinning-wheel-and-3d-games/SKILL.md) | DIY Pie-Chart Spin Wheel, 8-slice spinning navigation menu, rotating interactive cards, 3D dice, ClassPoint wheel | Classroom/workshop icebreakers, fair random participant pickers |
 
@@ -58,7 +81,7 @@ flowchart TB
 | # | Skill Name (`skills/<name>/`) | Core Capability | Real-World Tasks / Use When |
 | :-: | :--- | :--- | :--- |
 | **15** | [`ppt-ai-presentation-pipelines`](../../skills/ppt-ai-presentation-pipelines/SKILL.md) | Deep Research + LLM + Gamma, Copilot, ChatGPT+ClassPoint/AIPRM, Claude HTML Slides, Canva, Kimi, PopAI, Napkin AI | Drafting structured decks fast, turning prose into editable diagrams |
-| **16** | [`ppt-python-ooxml-and-vba-automation`](../../skills/ppt-python-ooxml-and-vba-automation/SKILL.md) | `python-pptx`, raw OOXML Morph/3D injection, RTL shaping patterns, batch VBA macros, agent-skill patterns | Recurring automated reporting decks, batch export & styling |
+| **16** | [`ppt-python-ooxml-and-vba-automation`](../../skills/ppt-python-ooxml-and-vba-automation/SKILL.md) | `python-pptx`, raw OOXML Morph/3D injection, native RTL/CJK/Indic shaping (`rtl="1"`, `lang`, font slots), batch VBA macros, agent-skill patterns | Recurring automated reporting decks, batch export & styling |
 
 ### Domain 5 — Power BI, Power Query & DAX (`4 Skills`)
 | # | Skill Name (`skills/<name>/`) | Core Capability | Real-World Tasks / Use When |
@@ -78,37 +101,42 @@ flowchart TB
 
 ---
 
-## 3. Top 4 Cross-Domain End-to-End Workflows
+## 5. Top 4 Cross-Domain End-to-End Workflows (Starting from Skill #25)
 
 ### Workflow A — Executive Consulting Presentation
+0. Lock audience, language/script, palette, typography, and brief with **`power-skills-studio-orchestrator`**.
 1. Outline the storyline with **`ppt-consulting-slides-and-scqa`** (SCQA, Pyramid Principle, Action Titles).
 2. Lock brand palette, fonts & placeholders with **`ppt-slide-master-and-brand-themes`**.
 3. Build visual polish & charts with **`ppt-glassmorphism-neumorphism-and-lighting`** + **`ppt-data-charts-and-infographics`**.
 4. Optionally draft initial copy via **`ppt-ai-presentation-pipelines`** or generate programmatically via **`ppt-python-ooxml-and-vba-automation`**.
 
 ### Workflow B — Cinematic Interactive 3D Showcase
+0. Lock motion choreography (Entry → Move → Rotate/Flip → Return, timing, easing, language/script) with **`power-skills-studio-orchestrator`**.
 1. Build hub navigation via **`ppt-slide-zoom-and-website-navigation`**.
 2. Layer hero depth & 3D motion via **`ppt-simple-3d-motion-graphics`**, **`ppt-morph-transition-mastery`**, **`ppt-parallax-and-infinite-zoom`**, and **`ppt-motion-paths-and-looping-animations`**.
 3. Add audience engagement with **`ppt-interactive-quizzes-and-assessment`** or **`ppt-spinning-wheel-and-3d-games`**.
 4. Generate the 22-slide animated showcase deck and inspect the 8 live GIF demos via **`ppt-3d-showcase-deck-generator`** (see [`3D_MOTION_GRAPHICS_AND_RESULTS.md`](3D_MOTION_GRAPHICS_AND_RESULTS.md)).
 
 ### Workflow C — Production Power BI Dashboard
+0. Lock KPIs, audience, locale, fiscal year, and canvas aesthetic with **`power-skills-studio-orchestrator`**.
 1. Connect, clean, and unpivot raw sources using **`pbi-power-query-etl-and-data-prep`**.
 2. Model a `1:*` Star Schema + gap-free `DimDate` + `.pbip`/TMDL with **`pbi-star-schema-and-data-modeling`**.
 3. Author `_Measures`, iterators, `VAR/RETURN`, Time Intelligence & Field Parameters using **`pbi-dax-measures-and-time-intelligence`**.
 4. Design `1280×720` backgrounds, `Card (new)` KPIs, Slicer Drawer Bookmarks, AI visuals & audit speed via **`pbi-modern-ux-bookmarks-and-ai-visuals`**.
 
 ### Workflow D — Data-Backed Report & Alignment Workshop
+0. Lock report format, language/register, tone, and workshop duration with **`power-skills-studio-orchestrator`**.
 1. Build KPIs, trackers, and clean print-ready exhibits via **`excel-dashboards-pivots-and-slicers`** + **`excel-shortcuts-printing-macros-and-megastat`** (and MegaStat if statistical testing is required).
 2. Draft the executive, 5C audit, or academic report using **`executive-and-academic-report-writing`**.
 3. Distill insights into a `Plot -> Twist -> Ending` briefing and run a 15-min micro-workshop or 2-hr OKR session with **`data-storytelling-and-workshop-facilitation`**.
 
 ---
 
-## 4. Quick-Lookup Decision Table
+## 6. Quick-Lookup Decision Table
 
 | User Request | Primary Skill | Companion Skill |
 | :--- | :--- | :--- |
+| "Help me plan a full branded deck/dashboard from scratch in my language" | `power-skills-studio-orchestrator` | Routed specialist chain |
 | "Where do I find Merge Shapes or Selection Pane and what are their exact click paths?" | `ppt-ribbon-buttons-and-shortcuts` | `ppt-merge-shapes-and-image-masking` |
 | "Make a sleek 3D rotating showcase with smooth transitions" | `ppt-simple-3d-motion-graphics` | `ppt-morph-transition-mastery` |
 | "Build a spinning wheel quiz game for my class" | `ppt-spinning-wheel-and-3d-games` | `ppt-interactive-quizzes-and-assessment` |

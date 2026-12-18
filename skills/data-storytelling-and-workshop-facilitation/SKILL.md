@@ -14,6 +14,25 @@ description: >-
 
 Operational runbook for transforming raw analytical findings into decision-driving narratives and facilitating timeboxed workshops, OKR alignment sessions, and structured 7-file training packages.
 
+## Universal Language & Locale Execution
+- **Any-Language Facilitation & Narrative:** Interview, draft action titles, write facilitator scripts, and build participant worksheets natively in **any language worldwide** (LTR, RTL, or CJK).
+- **Cultural Facilitation Norms:** Adapt workshop mechanics to audience culture — balancing silent written capture (protects quieter voices in high-context or hierarchical rooms), turn-taking etiquette, direct vs. diplomatic critique prompts, and local working-week scheduling.
+- **RTL Storyboard & Visual Mirroring:** For RTL languages (Arabic, Hebrew, Persian, Urdu), mirror the `Plot → Twist → Ending` storyboard sequence (**Right → Left**), align action titles right, anchor key callouts on the right, mirror **Miro / FigJam** board flows, and check **Flourish / Canva** embeds for native RTL text wrapping.
+- **Script-Safe Typography & Locale Formats:** Select clean fonts for Latin, Cyrillic, Greek, Indic, Thai, CJK, and RTL glyphs with generous breathing room inside `4×4` training slides; localize currencies, date formats, decimal separators, and KPI deltas while keeping canonical English tool labels (`PowerPoint`, `Flourish`, `Canva`, `Miro`, `FigJam`).
+
+## Mandatory Interactive Discovery Interview (Ask Before Building)
+Before storyboarding slides, scripting a workshop, or assembling a training package, run a crisp **1–2 round interview** in the user's language:
+1. **Format & Primary Outcome:** Which mode fits best — 3-Step Data Story, Live Dashboard Walkthrough, Animated Flourish/Canva Web Story, `15-min` Micro-Workshop, `2-hr` OKR Workshop, or full `7-File` Training Package — and what single concrete artifact/decision is due at the end?
+2. **Audience & Group Size:** Who attends (executive board, cross-functional squad, trainees), how many participants (`3–10` cap for OKRs), and what prior analytical familiarity do they have?
+3. **Language, Script & Cultural Norms:** Which language(s), reading direction (`LTR`/`RTL`), locale formatting (currency/dates/separators), and communication etiquette (anonymous silent capture vs. open debate) apply?
+4. **Evidence & "Big Idea":** What raw insights, metrics, or dashboard pages exist today, and what is the **one twist/insight** the audience must act on?
+5. **Visual Theme, Palette & Tool Stack:** Which brand hex palette (**muted grays + 1 focal accent**), slide/board platform (`PowerPoint`, `Canva`, `Flourish`, `Miro`, `FigJam`), and interactivity level (QR/mobile, live polling, dot-voting)?
+6. **Timebox & Delivery Logistics:** Exact duration, remote/hybrid/in-person logistics, buffer time, and hard-stop alarm/closing cadence?
+
+- **Smart Recommended Defaults:** `Plot → Twist → Ending` arc, **muted gray + 1 accent color**, insight-driven action titles, silent capture + dot-voting, audible closing alarm, `4×4` slide rule for training decks, complete 7-file package for formal programs.
+- **Fast-Track Rule:** If the user says *"use recommended defaults"* (or provides complete inputs), skip straight to the brief and execute.
+- **Pre-Build Confirmation Brief:** Summarize *(1) selected format & end-artifact, (2) language/script/facilitation style, (3) Big Idea & 3-step outline, (4) timeboxed agenda/visual kit, (5) deliverable list* in 5 concise bullets before building.
+
 ## When to Use Which Workflow
 
 | Goal | Recommended Workflow | Reference |
@@ -87,3 +106,8 @@ Follow the 10-step design sequence in [storytelling-and-workshops.md](./referenc
 
 ## References
 - [3-Step Data Storytelling, Exploratory vs. Explanatory, Workshops, OKRs & 7-File Training Packages](./references/storytelling-and-workshops.md)
+
+## Craft & Verification Gate
+- **Anti-Slop Craft Bar:** Reject raw Excel dumps on story slides, descriptive label titles (*"Q3 Metrics"*), rainbow palettes, multi-pie comparisons, talk-heavy facilitator monologues, vague task-based OKRs, and slide-deck-only "training packages." Every deliverable must pass the **3-second pre-attentive glance test** and end in **one actionable decision or artifact**.
+- **Pre-Delivery Check:** Read slide/board titles alone to verify a complete `Plot → Twist → Ending` arc; confirm RTL/CJK/LTR visual flow, crisp font legibility, timebox math summing exactly to session length, measurable OKRs (`0–100%` or `Yes/No`), and all 7 files present for training programs.
+- **Cross-Skill Handoff:** For end-to-end multi-skill delivery (BI Analytics → Storytelling Narrative → PowerPoint Design/Morph Deck → Executive Report), coordinate through [`../power-skills-studio-orchestrator/SKILL.md`](../power-skills-studio-orchestrator/SKILL.md).

@@ -17,6 +17,26 @@ Standalone runbook for building fast, unambiguous, VertiPaq-friendly semantic mo
 ## Core Reference
 - [Star Schema, Date Tables, PBIP & TMDL Modeling Guide](./references/star-schema-and-tmdl-guide.md)
 
+## Universal Language & Locale Execution
+- **Any-Language Interaction:** Interview, document grain statements, and deliver modeling guides natively in the user's language (LTR, RTL, or CJK scripts).
+- **Multilingual Semantic Models:** Keep internal technical key names clean ASCII where tooling benefits, while providing **localized table/column/folder display names** (or **TMDL Translation layers** in `cultures/*.tmdl` for multi-language organizations).
+- **Locale-Aware Date & Fiscal Calendars:** Parameterize `DimDate` for the user's **fiscal year start month** (`Fiscal Year`, `Fiscal Quarter`, `Fiscal Period`), regional **weekend/workweek** definition (e.g., Sunday–Thursday vs. Monday–Friday), and localized month/day labels via `FORMAT( 'DimDate'[Date], "MMMM", "<bcp-47>" )` sorted strictly by numeric `Month Number` / `Day of Week Number`.
+- **Script, Sorting & BiDi Discipline:** Verify collation/sorting for Cyrillic, Greek, Indic, CJK, and RTL text dimensions (explicit sort-by columns where alphabetical ordering is undesirable), and keep surrogate keys numeric/ASCII to avoid mixed-script BiDi ambiguity in joins.
+- **Canonical Syntax + Localized UI Labels:** Always write **canonical English DAX/TMDL syntax** (`CALENDAR`, `USERELATIONSHIP`, `Mark as date table`) paired with the user's localized Power BI Desktop menu captions.
+
+## Mandatory Interactive Discovery Interview (Ask Before Building)
+Before designing tables or editing TMDL, run a short **1–2 round interview** in the user's language:
+1. **Analytical Decisions & Business Processes:** Which core questions or departments (Sales, Finance, Operations, HR) must this model answer?
+2. **Language, Calendar & Regional Rules:** What language(s) do consumers use? Single-language or multi-language translations? What **fiscal year-end**, **week start day**, and **holiday/weekend** rules apply?
+3. **Fact Grain & Role-Playing Dates:** What does **one row** represent in each Fact table, and which multiple date columns exist (e.g., `OrderDate`, `ShipDate`, `DueDate`)?
+4. **Data Volume & Growth Horizon:** Approximate row counts per Fact table today, 3-year growth expectation, and whether multiple Facts require a **Galaxy Schema** with conformed dimensions?
+5. **Dimensions, Hierarchies & Flags:** Which analytical slicers/drill-down hierarchies (`Region → Country → Store`, `Category → Product`) and low-cardinality flags (good candidates for a **Junk Dimension**) are required?
+6. **Governance & Workflow:** Solo `.pbix` file or team **`.pbip` + Git + TMDL view** project? Any existing naming standards or Row-Level Security (RLS) roles?
+
+- **Smart Recommended Defaults:** Pure Star Schema (`1:*` Single direction), gap-free `DimDate` (`Mark as date table`), `Auto date/time` OFF, `_Measures` table with display folders, hidden surrogate keys (`Don't summarize`), `.pbip` + TMDL view recommended for team models.
+- **Fast-Track Rule:** If the user says *"use recommended defaults"* (or hands over an unambiguous schema spec), skip straight to the brief and proceed.
+- **Pre-Build Confirmation Brief:** Present *(1) Fact table grain(s), (2) Dimension list + keys, (3) active vs. inactive role-playing relationships, (4) `DimDate` fiscal/locale settings, (5) governance/folder plan* and confirm before modifying the model.
+
 ## Target Architecture (Star Schema)
 
 ```mermaid
@@ -63,3 +83,8 @@ A compact semantic model where every slicer filters predictably downward (`Dimen
 2. Check **Separate Layouts** (`Add related tables`) if the model has 2+ Fact tables to confirm zero ambiguous paths.
 3. Confirm **`Auto date/time`** is unchecked and zero `LocalDateTable_*` bloat appears in DAX Studio / VertiPaq Analyzer.
 4. Confirm **`_Measures`** shows the calculator icon at the top of the Data pane and `DimDate[Month Name]` sorts `January → December` (not alphabetically).
+
+## Craft & Verification Gate
+- **Anti-Slop Craft Bar:** Reject wide flat "one-giant-table" models, global bi-directional cross-filters, unaddressed date gaps, hidden `LocalDateTable_*` bloat, accidentally summed numeric IDs, and scattered measures hidden inside Fact tables. Every delivered schema must be **grain-declared, star-clean, fiscal/locale-aligned, and VertiPaq-lean**.
+- **Pre-Delivery Check:** Confirm `1:*` **Single** relationships across Model View, zero Fact-to-Fact joins, `DimDate` marked as date table with localized sort-by columns, `Auto date/time` disabled, `_Measures` cleanly organized, and `.pbip`/TMDL artifacts cleanly saved when team versioning applies.
+- **Cross-Skill Handoff:** For end-to-end multi-skill delivery (ETL → Star Schema → DAX → UX → Slides or Formal Report), coordinate through [`../power-skills-studio-orchestrator/SKILL.md`](../power-skills-studio-orchestrator/SKILL.md).

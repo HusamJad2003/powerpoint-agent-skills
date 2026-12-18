@@ -58,3 +58,26 @@ Read [timing-physics-and-chart-animations.md](./references/timing-physics-and-ch
 - **NEVER** leave a thin `Shape Outline` on a masking rectangle hiding text or chart bars.
 - **NEVER** paste Excel charts as static pictures if you need `By Series` animation or live updates.
 - **NEVER** animate charts with `Bounce` or `Fly In` — stick strictly to `Appear`, `Fade`, or `Wipe`.
+
+## Universal Language & Script Execution
+- **Multilingual motion design:** Interview, write waterfall card headlines, timeline milestones, chart narration cues, and Audio Bookmark notes natively in ANY language (LTR Latin/Cyrillic/Greek/Indic/Thai, RTL Arabic/Hebrew/Persian/Urdu, or CJK Chinese/Japanese/Korean).
+- **RTL motion vector & reading order:** Mirror **horizontal Motion Paths, waterfall cascade delays (`i × 0.08–0.12 s`), rolling-wheel road scroll direction, masked line-split entrances, and chart `By Category` wipe directions** so motion moves **right-to-left** matching the viewer's eye! Orbiting 3D agenda ellipses should advance clockwise or counter-clockwise consistently with reading direction.
+- **Locale-aware math & typography:** Format donut KPI figures, timeline dates, and axis labels in the target regional locale. Ensure masked line-split text boxes give extra vertical padding for Arabic/Indic diacritics and CJK line heights so masks never clip strokes during reveal. Never use `Morph: Characters` on cursive scripts.
+- **Dual UI paths & BiDi clarity:** Pair canonical English Animation Pane terms (`Smooth start`, `Smooth end`, `Bounce end`, `Auto-reverse`, `Trigger > On Bookmark`) with localized Office display labels, and keep math expressions (`360 × %`, `v = π·D / T`) in inline code.
+
+## Mandatory Interactive Discovery Interview (Ask Before Building)
+Before scripting waterfall cascades, bouncy Motion Paths, Audio Bookmark loops, 3D ellipses, or chart reveals, ask these **6 concise questions** in the user's language (offering recommended defaults):
+1. **Motion objective & aesthetic:** Executive crisp waterfall reveal, bouncy card entrance, continuous floating loop, `360 × %` spinning Donut KPI, multi-step Audio Bookmark loop, 3D orbiting circular agenda, rolling-wheel journey rig, or progressive Excel chart story? *(Default: calm executive waterfall cascade OR exact-angle KPI ring)*
+2. **Color palette & surface style:** Canvas HEX, card/track neutral tones, and 1 focal accent HEX (no rainbow animation trails)? *(Default: crisp light canvas, calm neutral cards, 1 brand accent)*
+3. **Target language, script direction & object count:** Language(s), LTR/RTL/CJK motion flow, number of cards/items (`i`), and exact headline/KPI values? *(Default: user's prompt language, 4–5 cards)*
+4. **Exact motion physics, direction & easing:** Travel path (`Up`/`Down`/`Left`/`Right`/ellipse `a,b`), `Duration`, waterfall stagger (`0.08 s` rapid vs `0.12 s` smooth), and easing choice (`Smooth End: 0.25–0.50 s` executive vs `Bounce End: 0.25–0.40 s` playful)? *(Default: `0.65 s`, `Delay = i × 0.12 s`, `Smooth End: 0.45 s`)*
+5. **Looping, triggers & return behavior:** One-shot `On Click`, auto-start `With Previous`, single-object `Auto-reverse` loop, or multi-step **Audio Bookmark Hack** loop (`Loop until Stopped`)? Include pause/reset trigger if presenting live? *(Default: `With Previous` auto-cascade, no infinite distraction on data slides)*
+6. **Chart links & compatibility:** Live Excel-linked chart vs. native shapes, target Office Desktop version, and whether print/static fallback keyframes are needed? *(Default: Desktop PowerPoint 365, live editable shapes/charts)*
+
+- **Fast-Track Skip Rule:** If the user says `"use recommended defaults"`, proceed immediately with calibrated executive waterfall/easing defaults.
+- **Pre-Build Confirmation Brief:** Present the animation table (Object, Effect, Direction, Duration, Delay, Easing, Trigger, Loop rule) plus palette and script direction in 4–6 concise lines before building.
+
+## Anti-AI-Slop Craft & Verification Gate
+- **Ban robotic & distracting AI animation clichés:** Never bounce executive financial bars, never stagger 12 bullets one agonizing click at a time, never dump dark-navy neon-border floating boxes with unsynced `Repeat: Until End of Slide` loops, and never use jarring `Swivel`/`Boomerang`/`Grow & Turn` on serious business copy.
+- **Post-build verification checks:** (1) **Easing math constraint:** `Smooth start + Smooth end` (or `Smooth start + Bounce end`) `<= Duration`, and **never** combine `Smooth end` with `Bounce end`; (2) Stacked effects added via **`Add Animation`** with `Appear (With Previous)` hiding bouncy entrants prior to launch; (3) Reversed Motion Path origins adjusted by dragging **only the red endpoint dot**; (4) Multi-step loops strictly use the **Audio Bookmark Hack** (never unsynced `Repeat`); (5) Road/sign rigs use `Smooth Start/End = 0` matching `v = π·D / T`; (6) Played end-to-end in real Slide Show (`Shift+F5`) to verify rhythm, sync, and zero outline leaks on masks.
+- **Multi-skill handoff:** Combine with Excel-linked charts, Morph transitions, 3D motion graphics, or Slide Master templates via [`../power-skills-studio-orchestrator/SKILL.md`](../power-skills-studio-orchestrator/SKILL.md).

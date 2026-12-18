@@ -91,3 +91,26 @@ ffmpeg -ss <start> -t <len> -i temp.mp4 -i pal.png -lavfi "fps=12,scale=800:-1:f
 - **NEVER** pass negative values to `shape.adjustments` on `MSO_SHAPE.BLOCK_ARC` — write exact OOXML `<a:gd>` formulas in 60,000ths of a degree.
 - **NEVER** commit temporary `.mp4` exports into the repository — keep only lightweight `< 2.5 MB` GIFs and crisp PNGs.
 - **NEVER** hardcode personal filesystem paths inside scripts or documentation.
+
+## Universal Language & Script Execution
+- **Multilingual showcase customization:** While the bundled reference script outputs crisp English LTR (`Segoe UI`), customize slides, demo titles, sidebar labels, callouts, and export documentation natively in ANY language the user requests (LTR Latin/Cyrillic/Greek/Indic/Thai, RTL Arabic/Hebrew/Persian/Urdu, or CJK Chinese/Japanese/Korean).
+- **Script-safe OOXML text formatting:** When localizing `generate_showcase_deck.py` for non-English decks, set exact BCP-47 `lang` tags on `<a:rPr>`, bind `a:cs` complex-script fonts (e.g., `Dubai`/`Noto Sans Arabic`/`Noto Sans Devanagari`) for RTL/Indic and `a:ea` fonts (e.g., `Microsoft YaHei`/`Yu Gothic`/`Malgun Gothic`) for CJK, and widen pill/medallion widths for expanding scripts.
+- **True RTL showcase mirroring:** Mirror Liquid-Wave Sidebar Bezier curves onto the **right edge**, flip Accordion Folder Tab expansion direction, reverse Interlocking Drawer slides, counter-rotate the 3D Orbiting Agenda ellipse, orient Ratio Gauge needles right-to-left if requested, and set `rtl="1"` + `algn="r"` on paragraph properties (`<a:pPr>`). Keep `option="byObject"` across all Morph transitions (never `byChar` on cursive scripts).
+- **Locale-safe COM exports & numerals:** Always rename PowerPoint COM exported PNGs by matching the trailing slide integer `(\d+)$` (never hardcoding English `"Slide"` prefix) and format demo KPI/percentage callouts in the target locale.
+
+## Mandatory Interactive Discovery Interview (Ask Before Building)
+Before running, customizing, or extending the 22-slide generator and its GIF/PNG export pipeline, ask these **6 concise questions** in the user's language (offering recommended defaults):
+1. **Deck scope & demo selection:** Generate all **8 demos (22 slides)** as-is, OR customize specific demos (Liquid-Wave Sidebar, Accordion Tabs, Sliding Drawers, Orbiting Agenda, Neumorphic UI, Pendulum Cards, Ratio Gauges, Glass Tubes / 3D Card Flip)? *(Default: all 8 demos / 22 slides)*
+2. **Color palette & aesthetic skin:** Keep the vibrant editorial showcase palette (`#D8256A` / `#FAD05A` / `#0F766E` + `#ECEFF1` soft UI) OR re-skin using custom brand HEX tokens (canvas, primary, neutral, accent)? *(Default: built-in calibrated showcase palette)*
+3. **Target language, script direction & copy:** English LTR (stock script), localized RTL/CJK/other language with real content, or bilingual labels? Share font preference if overriding `Segoe UI`. *(Default: English LTR, `Segoe UI`)*
+4. **3D depth, motion timing & return behavior:** Standard `1.0–1.5 s` `byObject` Morph timing and clockwise orbits, OR custom slide durations, eased camera angles (`<a:scene3d>`), reversed direction, or added return-to-origin slides? *(Default: 13 schema-valid `byObject` Morph transitions)*
+5. **Output artifacts & export pipeline:** `.pptx` file only, `.pptx` + `1920×1080` hero PNGs (PowerPoint COM), OR full `.pptx` + PNGs + two-pass `800px` `12 fps` looping GIFs (`ffmpeg`)? *(Default: `.pptx` + automated OOXML integrity verification)*
+6. **File-size, path & platform constraints:** Custom `--output` path, target GIF cap (`< 2.5 MB` each), and confirmation of Windows + Desktop PowerPoint + `ffmpeg` availability for COM/GIF export? *(Default: relative repo paths, `< 2.5 MB` GIF cap)*
+
+- **Fast-Track Skip Rule:** If the user says `"use recommended defaults"`, proceed immediately to build the 22-slide `.pptx` and verify OOXML/ZIP integrity.
+- **Pre-Build Confirmation Brief:** Summarize selected demos/slide count, palette HEX tokens, language/script direction & font slots, output artifacts (`.pptx`/PNG/GIF), and Morph/OOXML specs in 4–6 concise lines before executing.
+
+## Anti-AI-Slop Craft & Verification Gate
+- **Ban lazy AI slide-deck output:** Never replace these engineered Bezier/OOXML/3D mechanics with flat dark-navy slides stuffed with neon-bordered bullet cards, generic placeholder clipart, unverified negative `BLOCK_ARC` adjustments, or bloated >10 MB GIF exports.
+- **Post-build verification checks:** (1) ZIP integrity (`z.testzip() is None`), exact `Slides: 22` and `Morph transitions: 13` (on slides `2, 3, 5, 6, 8, 9, 11, 12, 14, 16, 17, 19, 21`); (2) Every OOXML angle normalized to `[0 .. 21600000)` and `<mc:AlternateContent><p159:morph>` placed right after `<p:clrMapOvr>`; (3) Strict `1:1` `!!` names per slide verified; (4) COM wrapped cleanly in `try/finally` with `Close()`, `Quit()`, and `ReleaseComObject()`, and exported PNGs renamed via `(\d+)$`; (5) Visual inspection confirms zero clipping, crisp text in target script, measurable GIF frame deltas, and every GIF `< 2.5 MB`.
+- **Multi-skill handoff:** For custom decks combining this generator with Slide Masters, consulting storylines, interactive quizzes, or advanced Python/VBA automation, route through [`../power-skills-studio-orchestrator/SKILL.md`](../power-skills-studio-orchestrator/SKILL.md).

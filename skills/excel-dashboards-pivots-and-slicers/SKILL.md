@@ -13,6 +13,26 @@ description: >-
 
 Operational runbook for transforming raw spreadsheets and recurring CSV folders into clean, interactive, one-click refreshable Excel dashboards and trackers.
 
+## Universal Language & Locale Execution
+- **Any-Language Workbooks:** Interview, label KPIs/slicers/navigation sidebars, and document sheet logic natively in **any language worldwide** (LTR, RTL, or CJK).
+- **RTL Excel Sheet Mirroring:** For RTL languages (Arabic, Hebrew, Persian, Urdu), enable **`Page Layout > Sheet Right-to-Left`** (`DisplayRightToLeft = True`), place the **dark navigation sidebar on the right**, and mirror KPI card rows, slicer docks, and chart progression (**Top-Right → Bottom-Left**).
+- **Locale-Aware Number, Currency & Date Formats:** Use explicit Excel custom formats (with `[$-<lcid>]` locale codes when sharing across regions) for currencies, thousand/decimal separators, percentage signs, and **fiscal year groupings** — avoid hardcoded `$` signs on non-USD workbooks.
+- **Script-Safe Fonts & Overflow Protection:** Pick clean system-available fonts for Latin, Cyrillic, Greek, Indic, Thai, CJK, and RTL text with generous column widths and row heights so localized labels never wrap awkwardly or trigger `###` truncation.
+- **Canonical Formula Syntax + Localized UI Labels:** Author formulas in **canonical English Excel/M syntax** (`COUNTIF`, `IF`, `SUMIFS`, `Table.Combine`), noting that Excel auto-translates function names in localized Desktop UIs and may swap `,` for `;` list separators based on OS Regional Settings.
+
+## Mandatory Interactive Discovery Interview (Ask Before Building)
+Before building Power Query connections, PivotTables, or dashboard layouts, run a crisp **1–2 round interview** in the user's language:
+1. **Dashboard Purpose & Users:** Is this an executive KPI dashboard, monthly folder report, activity tracker, or stock-control sheet, and who refreshes/consumes it?
+2. **Language, Script & Locale:** What display language, sheet direction (`LTR` or `Sheet Right-to-Left`), currency/decimal/date format, and fiscal year rules apply?
+3. **Data Sources, Volume & Cadence:** Single sheet or recurring CSV/XLSX folder? Approximate row count (**`<1M` worksheet** vs. **`>1,048,576` Data Model**)? How often does `Refresh All` run?
+4. **KPIs, Visuals & Thresholds:** Which KPI cards, PivotTables/Calculated Items, Slicers, specialty charts (**100% Stacked Bar**, **McKinsey Radial Bar**), or conditional alert thresholds (e.g., `Available <= 20`) are needed?
+5. **Visual Aesthetic & Layout:** Light studio minimal, warm corporate, or dark executive theme? Exact brand hex color (`1 base accent + neutral grays`), navigation sidebar placement (left/right), and icon preferences?
+6. **Platform & Sharing Constraints:** Desktop Windows/Mac vs. Excel for the Web, no-macro policy, protection needs, and 1-page PDF/print targets?
+
+- **Smart Recommended Defaults:** Official Excel Table (`Ctrl + T`), separate `Data` / `KPIs` / `Dashboard` tabs, `Generate GetPivotData` OFF, borderless transparent Slicers wired to all Pivots, `Autofit column widths` OFF, gridlines OFF, 1 base brand color + neutral grays.
+- **Fast-Track Rule:** If the user says *"use recommended defaults"* (or provides complete workbook specs), skip straight to the brief and execute.
+- **Pre-Build Confirmation Brief:** Summarize *(1) tab architecture, (2) LTR/RTL + locale format settings, (3) source → Power Query / Data Model flow, (4) KPI/chart/slicer roster, (5) theme & refresh workflow* in 5 concise bullets before building.
+
 ## Component Decision Table
 
 | Dashboard / Tracker Need | Best Technique | Reference |
@@ -76,3 +96,8 @@ Operational runbook for transforming raw spreadsheets and recurring CSV folders 
 
 ## References
 - [Power Query ETL, PivotTables, Slicers, Activity Trackers, McKinsey Radial Charts, Sidebars, Split Screen & Stock Control](./references/excel-dashboards-and-charts.md)
+
+## Craft & Verification Gate
+- **Anti-Slop Craft Bar:** Reject default garish Office blue charts, visible gridlines, cluttered slicer headers/borders, gray PivotChart field buttons, mixed formulas on the `Dashboard` tab, hardcoded `"Reorder"` labels, `GetPivotData` spaghetti, and `>1M`-row worksheet pastes. Every workbook must feel like a **consulting-grade analytical app with one-click refresh**.
+- **Pre-Delivery Check:** Test `Data > Refresh All` with one new record, click every Slicer to verify cross-chart filtering, confirm `###`-free column widths across localized labels, check `DisplayRightToLeft` mirroring (if RTL), and verify clean `Data` / `KPIs` / `Dashboard` tab separation.
+- **Cross-Skill Handoff:** For end-to-end multi-skill delivery (Excel Dashboards → 1-Page Print/Macros → Power BI Upgrade → PowerPoint Executive Deck), coordinate through [`../power-skills-studio-orchestrator/SKILL.md`](../power-skills-studio-orchestrator/SKILL.md).

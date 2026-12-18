@@ -17,6 +17,26 @@ Standalone runbook for writing clean, filter-context-aware DAX formulas inside P
 ## Core Reference
 - [Complete DAX Cookbook, Time Intelligence, Field Parameters & Visual Calcs](./references/dax-cookbook-and-patterns.md)
 
+## Universal Language & Locale Execution
+- **Any-Language Interaction:** Interview, annotate formula logic, and summarize business definitions in the user's preferred language (LTR, RTL, or CJK scripts).
+- **Canonical English DAX + Localized Separators:** Always author **canonical English DAX function names** (`CALCULATE`, `SUMX`, `DIVIDE`, `SWITCH`, `SAMEPERIODLASTYEAR`). Flag clearly when a user's regional Power BI Desktop setting expects **semicolon (`;`)** list separators and comma decimal separators instead of English US commas (`,`).
+- **Locale-Aware Currencies & Formats:** Apply explicit **currency symbols**, decimal precision, negative-number formatting, and **Dynamic Format Strings** for multi-currency or unit-switching (`K / M / B`) scenarios — never hardcode `$` when the user reports in `EUR`, `GBP`, `SAR`, `AED`, `JPY`, `INR`, or local units.
+- **Fiscal & Cultural Time Intelligence:** Match `TOTALYTD` / `TOTALQTD` year-end parameters (e.g., `"6-30"`, `"3-31"`, `"12-31"`) and rolling-window definitions to the organization's actual fiscal calendar, weekend days, and week-numbering convention.
+- **Localized Status & Display Captions:** Write measure **display names, descriptions, display folders, and `SWITCH(TRUE())` status labels** in the user's language (avoiding overly long strings or fragile truncation on RTL/CJK/Indic visuals) while keeping `fx` hex sentiment colors consistent.
+
+## Mandatory Interactive Discovery Interview (Ask Before Building)
+Before authoring measures or calculation groups, run a focused **1–2 round interview** in the user's language:
+1. **Business KPIs & Decisions:** Which metrics are mission-critical (revenue, margin, churn, SLA, variance) and how will stakeholders act on them?
+2. **Language, Currency & Calendar:** What display language, Desktop separator locale (`,` vs. `;`), currency/unit format, decimal precision, and **fiscal year-end date** apply?
+3. **Model Schema Verification:** What are the exact **Fact/Dimension table names**, column names, key types, and active vs. inactive relationships (or share a TMDL/Model View snippet)?
+4. **Time & Comparison Logic:** Which comparisons are needed — `MTD / QTD / YTD`, `MoM / YoY`, `Rolling 3/6/12M`, `Actual vs. Budget`, `% of Parent`, or `Rank`?
+5. **Dynamic UX Requirements:** Should we build **Field Parameters** (metric switching), **Calculation Groups** (eliminating duplicate period measures), **Visual Calculations**, or **`fx` color/icon measures**?
+6. **Edge Cases & Blank Policy:** Should divide-by-zero and missing periods return **`BLANK()`** (recommended for sparse charts) or **`0`** (for executive KPI cards)?
+
+- **Smart Recommended Defaults:** Explicit measures inside `_Measures` with Display Folders, `VAR ... RETURN` structure, `DIVIDE()` safety, `BLANK()` on trend charts (`0` only where requested for cards), Calculation Group whenever 4+ base metrics share identical period logic.
+- **Fast-Track Rule:** If the user says *"use recommended defaults"* (or provides complete schema + KPI definitions), skip directly to the brief and execute.
+- **Pre-Build Confirmation Brief:** Confirm *(1) exact target table/column names, (2) measure catalog & formulas scope, (3) currency/locale/fiscal year-end, (4) `BLANK` vs. `0` policy, (5) Display Folder layout* before outputting final DAX.
+
 ## Measures vs. Calculated Columns vs. Visual Calculations
 
 | Type | Evaluation Timing | RAM Footprint | Use For |
@@ -68,3 +88,8 @@ Standalone runbook for writing clean, filter-context-aware DAX formulas inside P
 1. Open **`DAX query view`** and run `EVALUATE` over a test slice to confirm zero syntax or circular-dependency errors.
 2. Right-click a matrix/card visual → **`Show as a table`** and verify totals match raw granularity (especially for `SUMX` and `AVERAGEX`).
 3. Toggle a slicer to confirm `CALCULATE` / `ALL` / `YoY %` react dynamically and `DIVIDE` returns `BLANK()` or `0` (never `Infinity` / `NaN`).
+
+## Craft & Verification Gate
+- **Anti-Slop Craft Bar:** Reject unformatted one-line DAX walls, implicit raw-column aggregations, calculated columns masquerading as KPI measures, hardcoded `$` symbols on non-USD reports, copy-pasted 30-measure time-intelligence bloat (use Calculation Groups), and unverified AI-guessed column names. Every measure must be **readable, locale-formatted, filter-context accurate, and edge-case safe**.
+- **Pre-Delivery Check:** Confirm every formula uses exact verified `'Table'[Column]` / `[Measure]` names, `DIVIDE()` protects denominators, `VAR/RETURN` avoids repeated scans, fiscal year-end matches business policy, and `DAX query view` executes cleanly with zero circular dependencies.
+- **Cross-Skill Handoff:** For end-to-end multi-skill delivery (Model → DAX → Modern UX → Data Story Deck or Executive Report), coordinate through [`../power-skills-studio-orchestrator/SKILL.md`](../power-skills-studio-orchestrator/SKILL.md).

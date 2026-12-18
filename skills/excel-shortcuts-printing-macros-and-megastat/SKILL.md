@@ -12,6 +12,26 @@ description: >-
 
 Operational runbook for accelerating daily spreadsheet work with pro shortcuts, delivering crisp 1-page PDF/paper printouts, automating data entry forms without writing code, modernizing workflows with Office Scripts, and running university-grade statistical analysis via MegaStat.
 
+## Universal Language & Locale Execution
+- **Any-Language Coaching & Forms:** Coach shortcuts, build data-entry forms, annotate Office Scripts, and interpret MegaStat statistical outputs natively in **any language worldwide** (LTR, RTL, or CJK).
+- **Localized Shortcuts & Formula Separators:** Flag differences between **English US Excel** and regional installations — Ribbon key-tips (`Alt + ...`) vary by UI language, macOS uses `Cmd`/`Option` instead of `Ctrl`/`Alt`, and regional settings swap comma (`,`) for semicolon (`;`) separators in formulas.
+- **RTL Forms, Printing & Regional Paper Size:** Enable **`Page Layout > Sheet Right-to-Left`** (`DisplayRightToLeft = True`) for RTL input forms and print sheets, keep dropdown validation lists right-aligned, and match paper size to region (**`A4`** globally vs. **`Letter`** in North America).
+- **Unicode & Font Safety:** Handle non-ASCII CJK, Cyrillic, Indic, and RTL user entries cleanly using **Office Scripts (TypeScript, native UTF-8)** or Unicode-safe VBA `String` handling (never hardcode ASCII-only character assumptions or legacy codepage conversions), and select script-safe fonts so exported PDFs never show blank tofu boxes.
+- **Localized Stats & Canonical Syntax:** Keep canonical English VBA/TypeScript/Excel syntax and MegaStat menu names paired with localized UI captions and plain-language insight interpretations tailored to the user's language.
+
+## Mandatory Interactive Discovery Interview (Ask Before Building)
+Before configuring print areas, recording macros, scripting Office Scripts, or running MegaStat tests, run a concise **1–2 round interview** in the user's language:
+1. **Primary Goal:** Shortcut coaching, 1-page PDF/print layout, no-code `.xlsm` data-entry form, cross-platform **Office Script** (TypeScript), or **MegaStat** statistical analysis?
+2. **Language, OS & Excel Locale:** UI language, **Windows vs. Mac** keyboard, script direction (`LTR` or `Sheet Right-to-Left`), and regional decimal/list separator (`.`/`,`, `,`/`;`)?
+3. **Workbook & Input Schema:** Existing sheet names, exact form fields, dropdown validation lists, option buttons, expected record count, and required formulas?
+4. **Print & PDF Specs:** Paper size (`A4`/`Letter`), orientation (`Landscape`/`Portrait`), `1-page` fit vs. multi-page repeated headers, specific tabs to print, and margin/header needs?
+5. **Automation Environment & Security:** Is Desktop **`.xlsm` VBA** allowed by IT policy, or do **Excel on the Web / Power Automate** require **Office Scripts** (`Automate` tab)? Are Trusted Locations/Sheet Protection needed?
+6. **Statistical Test Scope (if MegaStat):** Variable types, sample size, hypothesis (`H0` / `H1`), confidence level (default `95%` / `α = 0.05`), and specific procedure (Descriptive, *t*-test, Chi-Square, ANOVA, Correlation/Regression)?
+
+- **Smart Recommended Defaults:** `Landscape` + `Set Print Area` + `A4` (or `Letter` in US/CA), **Paste Values** in transfer macros, **`.xlsm`** for Desktop macros / **Office Scripts** for cloud teams, unlocked inputs only + Sheet Protection, `α = 0.05` for MegaStat tests.
+- **Fast-Track Rule:** If the user says *"use recommended defaults"* (or gives complete specs upfront), skip straight to the brief and execute.
+- **Pre-Build Confirmation Brief:** Summarize *(1) chosen workflow (`.xlsm` vs. Office Script vs. Print vs. MegaStat), (2) OS/UI locale + LTR/RTL settings, (3) exact fields/ranges/tests, (4) security & protection plan, (5) output format* in 5 concise bullets before building.
+
 ## Quick Workflow Matrix
 
 | Goal | Workflow | Reference |
@@ -74,3 +94,8 @@ Operational runbook for accelerating daily spreadsheet work with pro shortcuts, 
 
 ## References
 - [20+ Pro Shortcuts, Print Mastery, No-Code Macro Forms, Office Scripts & MegaStat Guide](./references/shortcuts-print-macros-megastat.md)
+
+## Craft & Verification Gate
+- **Anti-Slop Craft Bar:** Reject broken multi-page Portrait printouts, lingering `[Group]` tabs, formula-pasting transfer macros, `.xlsx` saves that strip macros, blind "enable all macros" security shortcuts, and uncontextualized raw statistical dumps. Every workflow must be **repeatable, Unicode-safe, print-crisp, and security-sound**.
+- **Pre-Delivery Check:** Inspect `Ctrl + P` Print Preview (confirm zero cut-off columns, clean `A4`/`Letter` fit, and no `[Group]` title), verify 2+ macro test records append as static values with `.xlsm` extension intact, re-run Office Scripts cleanly on a copy, and confirm plain-language `p-value`/effect interpretation alongside any MegaStat output.
+- **Cross-Skill Handoff:** For end-to-end multi-skill delivery (Excel Forms/Stats → Dashboards → Formal Research/Executive Report → Slide Deck), coordinate through [`../power-skills-studio-orchestrator/SKILL.md`](../power-skills-studio-orchestrator/SKILL.md).

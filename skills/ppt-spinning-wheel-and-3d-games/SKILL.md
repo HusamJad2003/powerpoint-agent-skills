@@ -23,6 +23,27 @@ Gamify workshops, trainings, classrooms, and interactive portfolios with **zero-
 ## Progressive Disclosure Reference
 - [Spinning Wheels, 8-Slice Menus, 3D Cards & Rotating Dice Recipes](./references/wheel-dice-and-cards.md) — Step-by-step builds with official English Ribbon paths, exact timings/angles, wobble-fix instructions, custom shapes method, and ClassPoint/web alternatives.
 
+## Universal Language & Script Execution
+Design spinning wheels, gamified menus, flipping cards, and 3D dice natively in **any language and script worldwide**:
+- **RTL Scripts (Arabic, Hebrew, Persian, Urdu):** Mirror the 8-slice spinning menu pointer/reading order (so active slices rotate naturally into the RTL reading position), right-align flip-card back descriptions and bios (`rtl="1"`), use complex-script fonts, and avoid **`Morph: Characters`** on cursive RTL card headings (use **`Objects`** or **`Words`**).
+- **CJK, Indic, Cyrillic, Greek & Southeast Asian Scripts:** Check radial legibility of every slice label *before* flattening Excel Pie Charts (`Ctrl + X` → `Paste as Picture`)—use concise labels, clean sans fonts, and slightly smaller radial font sizes to prevent clipping of tall diacritics (Arabic/Devanagari/Thai) or dense CJK characters.
+- **BiDi & Cross-Locale Consistency:** Keep internal **`Selection Pane`** trigger IDs in clean ASCII (`Btn_Spin`, `Wheel_Pic`, `Anchor`, `Btn_Roll`, `dice 1..6`) so animations remain intact across localized PowerPoint versions, while localizing all visible labels (`SPIN`/`STOP`, `ROLL`, slice entries, dice challenges, card specs, numerals). Show canonical **English Ribbon paths** alongside the user's localized UI labels.
+
+## Mandatory Interactive Discovery Interview (Ask Before Building)
+Before constructing any wheel, rotating menu, flip card, or 3D dice deck, run a concise **single-round discovery interview** (max 6 questions, in the user's language) with recommended defaults:
+
+| # | Question | Recommended Default |
+| :--- | :--- | :--- |
+| 1 | **Gamification mechanic?** (offline Pie-Chart spin wheel, custom-shape vector wheel, 8-slice spinning Morph menu, 3D flipping photo/bio cards, 6-layer 3D rotating dice, ClassPoint Name Picker, or web AhaSlides/Wheel of Names) | Pie-Chart Wheel of Fortune (flattened as Picture) for offline raffles |
+| 2 | **Entries, slices, or card count?** (exact participant names/topics, 8 menu labels, dice challenge prompts, or card front/back fields; equal vs. weighted odds) | 8–12 equal-value slices (`1` in Column B for exact symmetry) |
+| 3 | **Motion physics & controls?** (fast anti-gaming `0.50 s` spin + manual click brake, `1.00 s` Morph menu rotation, `2.00 s` 180° flip, backward/forward Q&A Morph) | `0.50 s` continuous `Spin` (`Until Next Click`) + same-trigger `Appear` brake |
+| 4 | **Delivery environment & crowd size?** (offline laptop presenter, Windows desktop ClassPoint + Stars, or 30+ live phone participants) | Offline desktop PowerPoint (`Shift + F5`); suggest web wheel for 30+ live entries |
+| 5 | **Visual aesthetic, 3D depth & palette?** (editorial light studio cards, bold matte-pastel game wheel, monochrome + 1 accent, brand hex codes, shadow/bevel preference) | Studio light canvas + harmonious 3–4 tone alternating palette + crisp top pointer |
+| 6 | **Language, script direction & fonts?** (language(s), LTR/RTL/CJK/BiDi, localized `SPIN`/`ROLL`/`FLIP` labels, numeral format, display/body font stack) | Match user's prompt language with native legible fonts sized inside each slice |
+
+- **Fast-Track Rule:** If the user says **`"use recommended defaults"`** (or supplies exact slices/mechanic upfront), proceed directly after echoing your chosen defaults in 3 lines.
+- **Pre-Build Confirmation Brief:** Confirm the exact mechanic, slice/card count, timing & brake stack, palette, delivery environment, and language/script formatting before assembling the slide.
+
 ## Quick Gamification Selector
 | Deliverable | Best Technique | Critical Setting | Expected Visual Result |
 | :--- | :--- | :--- | :--- |
@@ -40,6 +61,16 @@ Gamify workshops, trainings, classrooms, and interactive portfolios with **zero-
 3. **Wire Dual Start/Brake Stacks Safely:** Apply `Emphasis > Spin` (`0.50 s`, `Repeat: Until Next Click`), then click **`Animations > Add Animation`** (never the main gallery!) to add **`Entrance > Appear`** as the brake under the **exact same Trigger**.
 4. **Lock Slide Advance:** Disable `Transitions > Timing > Advance Slide > On Mouse Click` on wheel/dice slides so missed clicks never skip ahead.
 5. **Test Rotation & Centering (`Shift + F5`):** Run at least 5 consecutive start/stop clicks to verify zero wobble, unpredictable stops, and clean alignment with the top pointer triangle.
+
+## Craft & Verification Gate
+- **Anti-AI-Slop Standard:** Ban raw rainbow Excel default pie charts, off-center wobbling spins, generic dark-navy neon-ring wheels, muddy 3D bevels, unreadable upside-down micro-labels, and jarring mismatched clip art. Maintain cohesive palette harmony, crisp pointer-to-slice contrast, clean studio shadows, and legible radial typography.
+- **Post-Build Verification Checklist:**
+  1. Confirm live Pie Charts were **Cut & Pasted as Picture** and run **5+ consecutive `Shift + F5` start/stop clicks** checking zero wobble, unpredictable stopping angles, and clean top-pointer alignment.
+  2. Verify the brake effect (`Entrance > Appear`) coexists with `Emphasis > Spin` under the **exact same Trigger** (stacked via **`Animations > Add Animation`**).
+  3. Confirm **`Advance Slide > On Mouse Click`** is disabled on wheel/dice slides so missed clicks never advance the deck.
+  4. For 3D flipping cards, verify **`Transitions > Morph`** is applied to **both** slides so forward and backward Q&A navigation reverses cleanly.
+  5. Inspect dice face cycling (`dice 1..6`), shadow overlap, and radial text legibility/script shaping at full-screen projection resolution.
+- **Multi-Skill Handoff:** When gamified slides sit inside a broader branded deck with custom Slide Masters, zoom hubs, quiz scoring, or Python-generated slides, coordinate via [power-skills-studio-orchestrator](../power-skills-studio-orchestrator/SKILL.md).
 
 ## ALWAYS DO / NEVER DO
 

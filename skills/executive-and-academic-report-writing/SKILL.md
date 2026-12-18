@@ -14,6 +14,25 @@ description: >-
 
 Operational runbook for clear, evidence-backed executive memos, internal audit observations, formal petitions, workshop summaries, scientific university reports, and impactful written content.
 
+## Universal Language & Locale Execution
+- **Any-Language Authoring & Register:** Interview, outline, draft, and edit natively in **any language worldwide** — matching local institutional tone, formal honorifics, and third-person academic/executive objectivity conventions.
+- **Script-Aware Layout & Typography:** Configure **RTL paragraph direction**, right-aligned headings, mirrored margins/headers/tables/bullet indentation for RTL scripts (Arabic, Hebrew, Persian, Urdu); **full-width punctuation, clean CJK font pairings & generous line spacing** for Chinese/Japanese/Korean; and glyph-safe fonts for Cyrillic, Greek, Indic, and Thai.
+- **BiDi Isolation:** Wrap embedded English acronyms, DOIs, statistical formulas, URLs, and code references cleanly inside RTL prose so parentheses, dashes, and citation brackets never flip direction.
+- **Locale-Aware Formats & Citations:** Localize **dates, currencies, decimal/thousands separators, page size** (`A4` globally vs. `Letter` North America), numbering style, and **citation standards** (`APA 7`, `IEEE`, `Chicago`, `Harvard`, or local university guidelines), while keeping formatting click paths mapped to canonical English Word/Docs menu labels.
+
+## Mandatory Interactive Discovery Interview (Ask Before Building)
+Before outlining or drafting any formal document, run a focused **1–2 round interview** in the user's language:
+1. **Report Type & Core Decision:** Which framework applies (Executive Report, Problem Memo, Formal Petition, Audit 5C, Workshop Report, or Scientific/Academic Paper), and what single action or approval must it trigger?
+2. **Audience & Register:** Who reads and signs off on this document (Board, Audit Committee, Ministry, Faculty Advisor), and what formal tone/honorific level is required?
+3. **Language, Script & Locale:** What output language(s), script direction (`LTR`/`RTL`), citation style (`APA 7`/`IEEE`/other), date/currency locale, and page size (`A4`/`Letter`) apply?
+4. **Verified Evidence & Sources:** What primary data, audit sample sizes, internal documents, or `10+` peer-reviewed full-text PDFs are available so every claim stays grounded?
+5. **Length, Structure & Visual Theme:** Target page/word count, brand colors/logo rules for cover page, required tables/charts, and mandatory institutional sections/appendices?
+6. **Delivery & Governance Constraints:** Output format (`.docx` / Google Docs / PDF Print), deadline, confidentiality classification, signature blocks, and revision history requirements?
+
+- **Smart Recommended Defaults:** Matching framework template, formal third-person voice, Executive Summary written last, `1.15–1.5` business spacing (`1.5–2.0` academic), auto `Heading 1/2` TOC, numbered figures/tables, `A4` Print-ready PDF export.
+- **Fast-Track Rule:** If the user says *"use recommended defaults"* (or provides complete brief + sources), skip straight to the brief and execute.
+- **Pre-Build Confirmation Brief:** Summarize *(1) report type & thesis, (2) language/script/citation rules, (3) exact section outline, (4) evidence inputs & gaps, (5) format & deadline* in 5 crisp lines before drafting.
+
 ## Report Type Decision Table
 
 | Report Need | Recommended Framework | Reference |
@@ -80,3 +99,8 @@ Before finalizing any report narrative or executive brief, verify all 11 element
 
 ## References
 - [Report Frameworks, Templates, Audit 5C, Academic Workflow & 11 Content Steps](./references/report-frameworks-and-templates.md)
+
+## Craft & Verification Gate
+- **Anti-Slop Craft Bar:** Reject generic filler introductions, fabricated citations or dead URLs, first-person drift in formal documents, unformatted walls of text, vague audit actions (*"improve controls"*), and new data hidden inside the Conclusion. Every deliverable must be **evidence-traceable, crisp, visually structured, and publication-ready**.
+- **Pre-Delivery Check:** Confirm zero invented references, sequential figure/table numbering, updated automatic TOC with body page numbering starting after TOC, clean RTL/CJK/BiDi rendering (if non-Latin), and PDF export with zero orphaned headings or clipped tables.
+- **Cross-Skill Handoff:** For end-to-end multi-skill delivery (BI Analytics / Excel Charts → Executive Report → Board Slide Deck), coordinate through [`../power-skills-studio-orchestrator/SKILL.md`](../power-skills-studio-orchestrator/SKILL.md).
