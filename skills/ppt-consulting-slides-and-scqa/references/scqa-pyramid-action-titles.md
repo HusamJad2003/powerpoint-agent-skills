@@ -88,5 +88,5 @@ Divide every `16:9` content slide into two zones:
 ## 5. Pre-Design Storyboard & Peer Review Ritual
 1. Sketch a rectangular grid of all planned slides on paper (title bar + rough chart box + callout box).
 2. Review with your stakeholder *before* building polished slides.
-3. For specialized consulting charts (waterfall bridges, Marimekko, Gantt timelines), strategy teams often pair Excel with the **`think-cell`** PowerPoint Ribbon add-in.
+3. For specialized consulting charts (waterfall bridges, Marimekko, Gantt timelines), strategy teams often pair structured data tables with the **`think-cell`** PowerPoint Ribbon add-in.
 4. Close with a peer review checking **only** Horizontal Flow, Vertical Flow, and `"So What?"` clarity.

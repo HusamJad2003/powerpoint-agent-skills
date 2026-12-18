@@ -18,7 +18,7 @@ Combine **grounded research & consulting storylining** with the right **AI visua
 
 ## Golden Rule: Research ≠ Visualization
 Never expect strategic depth from a 1-line prompt inside a slide generator:
-1. **Deep Research & Facts:** Run **Deep Research** (Gemini / ChatGPT) or upload verified PDFs/Excel files.
+1. **Deep Research & Facts:** Run **Deep Research** (Gemini / ChatGPT) or upload verified PDFs/CSV datasets.
 2. **Structured Storyline:** Prompt **Claude / ChatGPT** using *Outline + Context + Guardrails* (SCQA / Pyramid, 1 Action Title + 2–4 concise bullets per slide).
 3. **Visual Rendering:** Send the approved outline to **Gamma**, **Microsoft Copilot**, **Napkin AI** (`.pptx`), **Kimi Slides** (Arabic RTL), **Canva Magic Design**, **PopAI**, or **Nano Banana 2**.
 
@@ -36,7 +36,7 @@ Before selecting an AI tool stack or generating outlines/slides, run a concise *
 
 | # | Question | Recommended Default |
 | :--- | :--- | :--- |
-| 1 | **Source material & confidentiality?** (verified PDFs/Excel/notes ready, topic needs Deep Research first, or confidential data barring consumer cloud tools?) | Deep Research / user docs → approve outline first; flag confidential data for local/enterprise Copilot |
+| 1 | **Source material & confidentiality?** (verified PDFs/CSVs/notes ready, topic needs Deep Research first, or confidential data barring consumer cloud tools?) | Deep Research / user docs → approve outline first; flag confidential data for local/enterprise Copilot |
 | 2 | **Audience, purpose & slide count?** (executive board brief, client pitch, investor deck, workshop training, summary read-ahead) | 8–12 slide consulting storyline (`SCQA` / Pyramid, 1 Action Title + 2–4 crisp bullets) |
 | 3 | **Preferred AI stack & editability?** (Gamma, Claude, M365 Copilot, ChatGPT Add-in, Canva, Kimi Slides, PopAI, Napkin AI `.pptx`, Nano Banana 2, Julius AI, Word-for-the-Web) | Claude storyline → Gamma (`Brief`) / Napkin AI `.pptx` diagrams (or native PPT charts for finance) |
 | 4 | **Brand kit, visual aesthetic & density?** (corporate `.pptx` Slide Master, editorial light, bold minimal, brand hex palette, `Brief` vs. detailed read-ahead) | Reuse corporate Slide Master or editorial light palette at **`Brief`** density |
@@ -51,7 +51,7 @@ Before selecting an AI tool stack or generating outlines/slides, run a concise *
 | :--- | :--- | :--- | :--- |
 | Fastest styled pitch / card deck | **Gamma.app** (`Brief` density) | `.pptx` / `.pdf` (charts often static) | Excellent |
 | Consulting storyline + Connectors / HTML | **Claude** (`Outline + Context + Guardrails`) | `.pptx` (template-aware) or `.html` | Excellent |
-| Native M365 Excel/Word → Slides | **Microsoft Copilot** (`@PowerPoint` + `/file`) | Native `.pptx` (preserves Slide Master) | Good |
+| Native M365 Docs/Data → Slides | **Microsoft Copilot** (`@PowerPoint` + `/file`) | Native `.pptx` (preserves Slide Master) | Good |
 | In-app build/polish + live classroom quiz | **ChatGPT Add-in + AIPRM + ClassPoint** | Native editable `.pptx` shapes/text | Strong |
 | Branded visual drafts & social decks | **Canva Magic Design** (`Magic Write`) | Canva / `.pptx` (verify fonts) | Strong |
 | Free Arabic RTL editable deck | **Kimi Slides** (`Adaptive Mode` + `Embedded Fonts`) | Editable `.pptx` + transitions | **Native RTL** |
@@ -59,7 +59,7 @@ Before selecting an AI tool stack or generating outlines/slides, run a concise *
 | Plain text → editable animated diagrams | **Napkin AI** (Spark icon → export **`.pptx`**) | **Editable native vector shapes** | Supported |
 | Rough sketch → 2K isometric infographic | **Nano Banana 2** (2-pass empty-BG trick) | `16:9` `2K` PNG + native PPTX overlay | Visual check |
 | Word document → deck in 1 click | **Word for the Web** (`Export to PowerPoint`) | Native `.pptx` | Good |
-| Data-heavy research deck w/ live charts | **Julius AI** / **AnyGen** | Editable `.pptx` (+ Excel source list) | Good |
+| Data-heavy research deck w/ live charts | **Julius AI** / **AnyGen** | Editable `.pptx` (+ source table export) | Good |
 
 ## Core Verification Checklist
 - Review and edit the AI-generated **outline** *before* clicking Generate.
@@ -71,11 +71,11 @@ Before selecting an AI tool stack or generating outlines/slides, run a concise *
 - **Anti-AI-Slop Standard:** Ban 1-line-prompt slide dumps, bloated bullet walls, generic dark-navy glowing-icon AI templates, watermarked stock photos, fabricated statistics, and flat raster infographics filled with garbled AI text. Require verified facts, insight-driven Action Titles, restrained color hierarchy, and native editable vector/chart elements where numbers matter.
 - **Post-Build Verification Checklist:**
   1. Audit and approve the **structured outline** before triggering any slide renderer.
-  2. Open every exported `.pptx` in **desktop PowerPoint** to inspect Slide Master alignment, margins, font embedding, and chart Excel-editability.
+  2. Open every exported `.pptx` in **desktop PowerPoint** to inspect Slide Master alignment, margins, font embedding, and native chart datasheet editability.
   3. Verify **RTL/CJK/Indic/BiDi glyph shaping**, diacritic clearance, reading order, and number/date formatting slide by slide.
   4. Strip free-tier watermarks, replace generic imagery, and regroup noisy Copilot auto-animations logically.
   5. Cross-check every AI-generated number, source citation, and axis unit against primary source material.
-- **Multi-Skill Handoff:** When an AI-generated draft needs consulting polish, Slide Master rebuilding, custom Morph/3D choreography, interactive navigation, or scripted post-processing, hand off through [power-skills-studio-orchestrator](../power-skills-studio-orchestrator/SKILL.md).
+- **Multi-Skill Handoff:** When an AI-generated draft needs consulting polish, Slide Master rebuilding, custom Morph/3D choreography, interactive navigation, or scripted post-processing, hand off through [powerpoint-studio-orchestrator](../powerpoint-studio-orchestrator/SKILL.md).
 
 ## ALWAYS DO / NEVER DO
 
@@ -89,7 +89,7 @@ Before selecting an AI tool stack or generating outlines/slides, run a concise *
 
 ### NEVER DO
 - **NEVER** try running Word's **`Export to PowerPoint`** feature in Desktop Word—it lives exclusively in **Word for the Web** (`office.com`).
-- **NEVER** assume Gamma or Canva exported charts are natively Excel-editable inside `.pptx`—use Julius AI, AnyGen, or native PowerPoint charts for finance decks.
+- **NEVER** assume Gamma or Canva exported charts are natively editable inside PowerPoint's Chart Data Editor—use Julius AI, AnyGen, or native PowerPoint charts for finance decks.
 - **NEVER** try animating a flat AI-generated infographic PNG directly without running the **2-pass empty background** removal step first.
 - **NEVER** upload confidential enterprise or client records to consumer cloud AI tools without explicit data-governance approval.
 - **NEVER** leave `Google Gemini Canvas` HTML outputs expected to act as native `.pptx` files—Canvas exports HTML only.

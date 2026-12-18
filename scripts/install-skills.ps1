@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Install all AI Agent Skills from Power Skills Hub into a local skills directory.
+    Install all 17 PowerPoint AI Agent Skills from powerpoint-agent-skills into a local skills directory.
 
 .DESCRIPTION
     Dynamically discovers every skill folder under ./skills/ (containing SKILL.md)
@@ -48,7 +48,7 @@ if ($DiscoveredDirs.Count -eq 0) {
 
 $ResolvedTarget = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($TargetDir)
 
-Write-Host "Power Skills Hub Installer" -ForegroundColor Cyan
+Write-Host "powerpoint-agent-skills Installer" -ForegroundColor Cyan
 Write-Host "  Source     : $SkillsSource"
 Write-Host "  Target     : $ResolvedTarget"
 Write-Host "  Discovered : $($DiscoveredDirs.Count) skill folders"

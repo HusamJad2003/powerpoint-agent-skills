@@ -9,7 +9,7 @@
 ```text
 [1. Deep Research & Sources]     [2. Structured Storyline]        [3. Visualization Layer]
  Gemini / ChatGPT Deep Research   Claude / ChatGPT using           Gamma.app / Copilot / Kimi /
- or verified PDFs & Excel data -> SCQA / Pyramid + Guardrails   -> Napkin AI (.pptx) / Corporate
+ or verified PDFs & CSV data -> SCQA / Pyramid + Guardrails   -> Napkin AI (.pptx) / Corporate
  (Zero fabricated stats)          (1 Action Title + 2-4 bullets)   Slide Master Template
 ```
 
@@ -35,11 +35,11 @@
 1. **Dock Copilot & Designer:**
    - Open **`Home > Copilot`** (top-right) → right-click → **`Dock`** (or `Move to Top`).
    - Pair with **`Design > Designer (Design Ideas)`** for instant layout variations on any content slide.
-2. **Excel/Word-to-Deck (`@PowerPoint` Agent):**
-   - Open `microsoft365.com` Copilot → type **`@PowerPoint`** + **`/`** to attach a **cloud-saved** Excel or Word file *(un-synced local files fail!)*.
+2. **Document/Data-to-Deck (`@PowerPoint` Agent):**
+   - Open `microsoft365.com` Copilot → type **`@PowerPoint`** + **`/`** to attach a **cloud-saved** Word or tabular data file *(un-synced local files fail!)*.
    - Answer clarifying prompts (audience, tone, slide count) and choose a theme (e.g., `Horizon`).
 3. **Interactive Filterable Slides:**
-   - Type **`@`** → pick **`Create interactive slide`** → attach an Excel financial sheet (`+`) → select **`Clean and minimal`** → click **`Confirm`** to generate filterable charts with hover tooltips.
+   - Type **`@`** → pick **`Create interactive slide`** → attach a financial data table (`+`) → select **`Clean and minimal`** → click **`Confirm`** to generate filterable charts with hover tooltips.
 4. **Custom `.md` Skills Inside Copilot:**
    - Open **`Manage Skills > Custom Skills > Add Skill > Create Manually`**.
    - Provide a **Name** (e.g., `Office icon replacer`), **Description**, and plain-English instructions (stored as `.md` in OneDrive). Toggle **On** and call anytime via **`@SkillName`**.
@@ -133,6 +133,6 @@
 | :--- | :--- | :--- |
 | **Kimi Slides (Free Native Arabic RTL)** | Enter Arabic/EN prompt → pick **`Adaptive Mode`** → **`Download > PPT`** → toggle **ON** **`Slide Transitions`** + **`Embedded Fonts`** | Never pick `Preset Mode` when rich layouts are needed; always embed fonts so Arabic renders cleanly across PCs. |
 | **SlidesGo Free Arabic Workaround** | Set Language: **`Auto`** → download **PDF** (free tier) → convert via **iLovePDF (`PDF to PPTX`)** → open in PowerPoint | If Arabic letters scramble after conversion, select all text boxes and change font to **`Dubai`**, **`Arial`**, or **`Tajawal`**. |
-| **Julius AI (1.2 Max)** | Upload academic papers or Excel sheets → specify slide count & visual tone → export **`.pptx`** | Strong choice for **fully editable native charts** and zero watermarks. |
-| **AnyGen** | Prompt research topic → auto-searches live web stats + generates visuals → exports **`.pptx` + Excel source list** | Always spot-check cited source URLs in the bundled Excel sheet before publishing. |
+| **Julius AI (1.2 Max)** | Upload academic papers or CSV data tables → specify slide count & visual tone → export **`.pptx`** | Strong choice for **fully editable native charts** and zero watermarks. |
+| **AnyGen** | Prompt research topic → auto-searches live web stats + generates visuals → exports **`.pptx` + source citation sheet** | Always spot-check cited source URLs in the bundled citation sheet before publishing. |
 | **Google Gemini Canvas** | Draft outline → enable **Canvas** → preview interactive browser slides | Exports **HTML only** (use for live web demos, not native `.pptx` delivery). |

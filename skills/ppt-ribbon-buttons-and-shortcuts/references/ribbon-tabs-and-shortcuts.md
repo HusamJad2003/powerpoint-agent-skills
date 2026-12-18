@@ -21,9 +21,9 @@
 | Group | Command Path | Expected Visual Result & Use |
 | :--- | :--- | :--- |
 | Slides | `New Slide / Reuse Slides` | Pulls slides from external `.pptx` decks with destination-theme matching |
-| Tables | `Table` | Inserts editable styled tables or embedded Excel ranges |
+| Tables | `Table` | Inserts editable styled tables or embedded worksheet ranges |
 | Images | `Pictures (This Device / Stock / Online) / Screenshot / Photo Album` | High-resolution imagery and instant photo decks |
-| Illustrations | `Shapes / Icons / 3D Models / SmartArt / Chart` | Editable SVG icons, rotatable `.glb/.glTF` 3D objects, native Excel-backed charts |
+| Illustrations | `Shapes / Icons / 3D Models / SmartArt / Chart` | Editable SVG icons, rotatable `.glb/.glTF` 3D objects, native editable charts |
 | Links | **`Zoom`** (`Summary Zoom`, `Section Zoom`, `Slide Zoom`) | Live clickable thumbnail hubs for non-linear Prezi-style zooms |
 | Links | **`Link (Hyperlink)`** / **`Action`** | Jumps to slides/URLs, runs sounds/macros on `Mouse Click` or `Mouse Over` |
 | Comments | `Comment` | Threaded review pins anchored to shapes or slides |

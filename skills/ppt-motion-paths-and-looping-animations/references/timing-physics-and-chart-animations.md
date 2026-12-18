@@ -198,8 +198,8 @@ $$v_{\text{road}} = \frac{\pi \cdot D_{\text{wheel}}}{T_{\text{spin}}}$$
    - **`By Element in Series / Category`**: Individual bar-by-bar (use sparingly).
 3. Expand chart in **Animation Pane**: set **background/axes = `With Previous`**, each **series = `On Click`**.
 
-### Method B: Excel Helper "Top-3 Highlight" Series
-1. Style base Excel series in neutral **Gray**.
+### Method B: Helper "Top-3 Highlight" Series
+1. Style base chart series in neutral **Gray** inside PowerPoint's built-in Chart Data Editor.
 2. Add helper series: `=IF(val>=LARGE(range,3), val, NA())` in brand **Accent** color, `Series Overlap = 100%`.
 3. Copy -> Paste into PowerPoint using **`Keep Source Formatting & Link Data`**.
 4. Animate **`By Series`**: neutral baseline loads first, Top-3 bars highlight on presenter click!

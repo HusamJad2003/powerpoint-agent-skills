@@ -90,7 +90,7 @@ Before designing any Zoom hub, sidebar, or navigation deck, run a concise **sing
   3. Test Hover Zoom reset behavior (desktop only) and confirm zero `Mouse Over` reliance if targeting touch/tablet devices.
   4. Verify exported PDF internal hyperlinks if delivering a read-ahead copy.
   5. Confirm RTL/CJK/BiDi mirroring, arrow orientation, zero truncated labels, and clean `Selection Pane` naming.
-- **Multi-Skill Handoff:** When a navigation hub also requires slide-master theming, custom 3D motion graphics, quizzes, or scripted generation, coordinate via the master studio agent at [power-skills-studio-orchestrator](../power-skills-studio-orchestrator/SKILL.md).
+- **Multi-Skill Handoff:** When a navigation hub also requires slide-master theming, custom 3D motion graphics, quizzes, or scripted generation, coordinate via the master studio agent at [powerpoint-studio-orchestrator](../powerpoint-studio-orchestrator/SKILL.md).
 
 ## Official References
 - Microsoft Support — Use Zoom for PowerPoint: https://support.microsoft.com/en-us/office/use-zoom-for-powerpoint-to-bring-your-presentation-to-life-9d6c12ad-f7ea-47cf-a1fb-b1b792978935

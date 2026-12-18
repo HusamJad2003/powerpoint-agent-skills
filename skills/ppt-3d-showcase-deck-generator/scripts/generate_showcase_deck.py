@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generate the 22-slide 16:9 human-crafted animated PowerPoint showcase deck:
-    templates/Power_Skills_3D_Motion_Showcase.pptx
+    templates/PowerPoint_3D_Motion_Showcase.pptx
 
 8 Live Multi-Slide Morph & 3D Motion Demos (100% pure English, LTR Segoe UI):
   1. Slides  1- 3: Liquid-Wave Vertical Navigation Sidebar (Magenta -> Gold -> Teal)
@@ -2006,7 +2006,7 @@ def build_demo8_tubes_and_flip(prs: Presentation) -> None:
 
     add_shape(sl22, 0.72, 6.84, 11.89, 0.012, MSO_SHAPE.RECTANGLE, fill=RGBColor(0xD6, 0xD3, 0xD1))
     add_text(sl22, 0.72, 6.96, 11.89, 0.28,
-             "POWER SKILLS HUB  ·  22-SLIDE LIVE MORPH & 3D MOTION SHOWCASE  ·  PURE ENGLISH LTR",
+             "POWERPOINT AGENT SKILLS  ·  22-SLIDE LIVE MORPH & 3D MOTION SHOWCASE  ·  PURE ENGLISH LTR",
              size=8.2, color=stone, bold=True, font_name=FONT_MONO,
              align=PP_ALIGN.CENTER, char_spacing=2)
 
@@ -2039,7 +2039,7 @@ def main() -> None:
     default_out = (
         Path(__file__).resolve().parents[3]
         / "templates"
-        / "Power_Skills_3D_Motion_Showcase.pptx"
+        / "PowerPoint_3D_Motion_Showcase.pptx"
     )
     parser = argparse.ArgumentParser(description="Build the 22-slide human-crafted animated PPTX showcase.")
     parser.add_argument("--output", type=Path, default=default_out, help="Destination .pptx path")

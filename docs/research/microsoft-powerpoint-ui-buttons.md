@@ -23,7 +23,7 @@
 | Group | Button | Function & Expected Visual Result |
 |---|---|---|
 | Slides | New Slide / Reuse Slides | Imports slides from another `.pptx` deck with optional `Keep source formatting` |
-| Tables | Table | Inserts a styled table or embedded Excel sheet |
+| Tables | Table | Inserts a styled table or embedded worksheet object |
 | Images | Pictures (This Device / Stock / Online) / Screenshot / Photo Album | Places high-resolution images or generates automated photo album slides |
 | Illustrations | Shapes / Icons / 3D Models / SmartArt / Chart | Adds vector shapes, recolorable SVG icons, or `.glb/.glTF` 3D models |
 | Links | **Zoom** (`Summary Zoom`, `Section Zoom`, `Slide Zoom`) | Builds non-linear Prezi-style navigation hubs with live thumbnail previews |

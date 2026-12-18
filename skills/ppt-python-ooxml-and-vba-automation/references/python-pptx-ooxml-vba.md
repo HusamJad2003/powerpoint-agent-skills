@@ -43,7 +43,7 @@ card.line.color.rgb = RGBColor(0x38, 0xBD, 0xF8)
 card.line.width = Pt(1.25)
 card.name = "!!hero_card"  # Shown in PowerPoint Selection Pane (Alt+F10)
 
-# Native Excel-backed editable chart
+# Native editable embedded chart
 chart_data = CategoryChartData()
 chart_data.categories = ["Q1", "Q2", "Q3", "Q4"]
 chart_data.add_series("Revenue ($M)", (12.4, 15.1, 18.6, 22.0))
@@ -103,7 +103,7 @@ def add_arabic_paragraph(text_frame, text, font_name="Dubai", size_pt=20,
         el.set("typeface", font_name)
     return p
 ```
-- **Expected Visual Result:** Crisp Arabic ligatures, right-aligned bullets, punctuation properly placed on the left, and clean inline mixed English tokens (`Morph`, `DAX`, `KPI`).
+- **Expected Visual Result:** Crisp Arabic ligatures, right-aligned bullets, punctuation properly placed on the left, and clean inline mixed English tokens (`Morph`, `OOXML`, `KPI`).
 
 ---
 
@@ -283,7 +283,7 @@ Canonical layout distilled from leading open-source presentation skills:
 ```text
 <skill-name>/
 ├── SKILL.md       # YAML frontmatter (kebab-case name + trigger description), concise router (<250 lines)
-├── references/    # Deep playbooks, OOXML/DAX recipes, ribbon catalogs
+├── references/    # Deep playbooks, OOXML recipes, ribbon catalogs
 ├── scripts/       # Generators, XML validators, thumbnail/PNG exporters
 └── templates/     # Branded .pptx / .potx masters or brand.tokens.json
 ```

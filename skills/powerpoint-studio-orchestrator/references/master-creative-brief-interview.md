@@ -1,6 +1,6 @@
 # Master Creative Brief & Motion Choreography Interview
 
-Reference guide for **`power-skills-studio-orchestrator`**. Conduct this structured intake **in the user's own language** before invoking specialist skills.
+Reference guide for **`powerpoint-studio-orchestrator`**. Conduct this structured intake **in the user's own language** before invoking specialist PowerPoint skills.
 
 ---
 
@@ -11,8 +11,8 @@ Send all 6 questions together in **one clean, scannable message**. Keep each que
 ```markdown
 Before I start building, let's lock the creative and technical direction (reply with short choices, or say **"use recommended defaults"** to fast-track):
 
-1. **Goal & Audience:** What are we building, who is it for, and what is the desired outcome?
-   - Options: Board/Executive Deck · Client Proposal · 3D Motion Showcase · Interactive Hub/Quiz/Game · Power BI Dashboard · Excel Workbook · Formal Report/Workshop
+1. **Goal & Audience:** What PowerPoint deck are we building, who is it for, and what is the desired outcome?
+   - Options: Board/Executive Deck · Client Pitch · 3D Motion Showcase · Interactive Zoom Hub · Quiz or Spinning Wheel Game · Automated `.pptx` Pipeline
    - *(Recommended: state best guess from the user's request)*
 
 2. **Language, Script & Locale:** Which output language, script direction (LTR / RTL / CJK / Indic / BiDi), numeral style, date/currency format, and fiscal year start should I use?
@@ -26,17 +26,17 @@ Before I start building, let's lock the creative and technical direction (reply 
    - **E.** Frosted Glassmorphism (`Slide background fill` + blur + subtle specular edge)
    - **F.** Architectural Warm-Minimal (stone/sand/charcoal refined palette)
    - **G.** Intentional Dark Obsidian (rich dark surface, warm/metallic accent — never neon borders)
-   - *(Recommended: B for executive/BI, C for showcases, A for reports/academic)*
+   - *(Recommended: B for executive/board decks, C for showcases, A for editorial storytelling)*
 
 4. **Color Palette & Typography:** Do you have exact brand hex codes and font families to lock?
    - *(Recommended: curated accessible WCAG AA `>= 4.5:1` palette + script-safe font pairing for your chosen language)*
 
-5. **Layout, Motion & 3D Choreography:** Aspect ratio / page size (`16:9`, `16:10`, `4:3`, `1280×720`, `A4`) and motion preference?
+5. **Layout, Motion & 3D Choreography:** Slide aspect ratio (`16:9`, `16:10`, `4:3`, `A4`) and motion preference?
    - Static / Print-ready · Subtle Editorial Morph · Full 3D Motion Showcase (orbit, gauges, flip cards, glass tubes) · Parallax / Infinite Zoom · Click-triggered Drawers
    - *(If animated, specify any preferred **Entry → Move → Rotate/Flip → Return** behavior, duration, and easing — Recommended: `byObject` Morph, `1.0–1.4s`, Smooth Start/End)*
 
-6. **Interactivity, Data & Deliverables:** Source files/data available, interactive features needed (Zoom hubs, quizzes, spinning wheels, Power BI bookmarks/RLS, Excel macros), and final output format(s)?
-   - Formats: `.pptx` · Looping `.gif` · Keyframe `.png` · `.pbip`/`.pbix` plan · `.xlsx`/`.xlsm` · `.md` report
+6. **Interactivity, Charts & Deliverables:** Source files/data available, interactive features needed (Slide Zoom hubs, triggers, quizzes, spinning wheels, native charts, VBA/Python automation), and final output format(s)?
+   - Formats: `.pptx` · `.potx` template · Looping `.gif` · Keyframe `.png` · `.pdf` handout
 ```
 
 ---
@@ -54,19 +54,19 @@ Trigger **only** the single block that matches unresolved details from Round 1:
 2. **Timing & Playback:** Auto-advance (`advTm="1200..1800"` for kiosks/GIFs) or click-to-advance for live presenting? Waterfall stagger delay (`0.1–0.2s`)?
 3. **Export Specs:** Need automated PowerPoint COM export to hero PNGs (`1920×1080`) or two-pass palette looping GIFs (`800px`, `12 fps`, `< 2.5 MB`)?
 
-### B. Power BI / Data Engineering Spec Sheet
-1. **Source & Storage Mode:** CSV/Excel folder, SQL, API, or Fabric? Import, DirectQuery, or Composite?
-2. **Grain & Key Measures:** Exact fact table grain (one row per what?), core KPIs, Time Intelligence (`YTD`/`YoY`/`MoM`/rolling), and role-playing date columns?
-3. **UX & Governance:** Need `1280×720` custom background, collapsible Bookmark slicer drawer, Field Parameters, Row-Level Security (RLS), or `PBIP/TMDL` Git-ready structure?
+### B. Storyline, Charts & Slide Master Spec Sheet
+1. **Narrative Framework:** McKinsey `SCQA`, Minto Pyramid Action Titles, or visual product keynote?
+2. **Chart Strategy:** Native embedded PowerPoint charts (via the built-in Chart Data Editor), highlighted neutral-gray-plus-accent helper series, or animated shape-based KPI donuts and ratio gauges?
+3. **Master Inheritance:** Existing corporate `.pptx`/`.potx` template supplied, or build a fresh Slide Master with custom child layouts and picture placeholders?
 
-### C. Executive Report, Audit & Workshop Spec Sheet
-1. **Framework:** McKinsey `SCQA`, `5C` Internal Audit (`IIA 2400`), Scientific/Academic (`IMRaD` + APA/IEEE), or Post-Workshop Summary?
-2. **Tone & Citations:** Formal boardroom, regulatory neutral, academic rigorous, or persuasive narrative (`Plot → Twist → Ending`)? Citation style required?
-3. **Facilitation Constraints:** If workshop — total duration (`15 min` micro / `2 hr` OKR / full day), attendee count, remote/hybrid/in-person, and required handout package?
+### C. Interactive Deck & Automation Spec Sheet
+1. **Interaction Model:** Summary/Section/Slide Zoom hub, website-style sliding sidebar, native Trigger quiz, or flattened Pie Chart wheel + 3D dice?
+2. **Code / Pipeline Target:** Manual desktop guide (Ribbon click paths), `python-pptx` + `lxml` OOXML script, `PptxGenJS`, or PowerPoint VBA macro?
+3. **Audience & Pacing:** Self-paced click-through, kiosk auto-loop, or live presenter-led session?
 
 ### D. Multilingual / Dual-Language Spec Sheet
 1. **Single vs. Bilingual Deck:** Monolingual output, side-by-side bilingual layout, or separate mirrored LTR/RTL files?
-2. **Localized UI Hints:** Does the user's PowerPoint / Power BI / Excel interface run in a non-English language (so we should show localized menu names alongside canonical English paths)?
+2. **Localized UI Hints:** Does the user's PowerPoint Desktop interface run in a non-English language (so we should show localized menu names alongside canonical English paths)?
 3. **Regional Conventions:** Eastern vs. Western numerals, dual calendar requirement, and localized currency formatting?
 
 ---
@@ -75,8 +75,8 @@ Trigger **only** the single block that matches unresolved details from Round 1:
 
 | Preset | Canvas | Surface | Primary | Focal Accent | Text | Best For |
 | --- | --- | --- | --- | --- | --- | --- |
-| **Editorial Swiss Print** | `#FAF9F6` | `#FFFFFF` | `#18181B` | `#C2410C` | `#18181B` | Research decks, executive narratives, academic reviews |
-| **Consulting Gray + Accent** | `#FFFFFF` | `#F4F5F7` | `#1E293B` | `#0F766E` | `#0F172A` | Boardroom SCQA decks, Power BI executive pages, Excel dashboards |
+| **Editorial Swiss Print** | `#FAF9F6` | `#FFFFFF` | `#18181B` | `#C2410C` | `#18181B` | Research decks, executive narratives, keynote reviews |
+| **Consulting Gray + Accent** | `#FFFFFF` | `#F4F5F7` | `#1E293B` | `#0F766E` | `#0F172A` | Boardroom SCQA decks, KPI slides, strategy reviews |
 | **Studio Color-Wash** | `#D8256A` → `#FAD05A` → `#0F766E` | `#FFFFFF` | `#111827` | `#FAD05A` | `#FFFFFF` / `#111827` | Live Morph showcases, liquid sidebars, accordion tabs |
 | **Soft-UI Neumorphism** | `#ECEFF1` | `#ECEFF1` | `#37474F` | `#0284C7` | `#1E293B` | Product feature cards, tactile toggles, modern KPI panels |
 | **Architectural Warm Minimal** | `#F5F2EB` | `#EAE4D7` | `#2C2A29` | `#9A5B32` | `#2C2A29` | Real estate, luxury, strategy, keynote storytelling |
@@ -86,22 +86,22 @@ Trigger **only** the single block that matches unresolved details from Round 1:
 
 ## 4. Locked Pre-Build Confirmation Brief Template
 
-Fill every line before calling specialist skills. When Fast-Track is invoked, emit this filled block once and immediately proceed.
+Fill every line before calling specialist PowerPoint skills. When Fast-Track is invoked, emit this filled block once and immediately proceed.
 
 ```markdown
 ### Confirmed Creative & Technical Brief
-- **Deliverable & Audience:** [artifact type, target audience, primary goal]
+- **Deliverable & Audience:** [deck type, target audience, primary goal]
 - **Language / Script / Locale:** [language · LTR/RTL/CJK/Indic · numerals · date/currency · FY start]
 - **Visual Aesthetic:** [named preset or custom direction]
 - **Color Tokens:** Canvas `#______` · Surface `#______` · Primary `#______` · Accent `#______` · Text `#______` (WCAG AA checked)
 - **Typography:** Display `[font]` · Body `[font]` · OOXML Slots: `latin`=`[font]`, `ea`=`[font]`, `cs`=`[font]`
-- **Layout & Density:** [aspect ratio/canvas · column grid · sidebar edge · max words/KPIs]
+- **Layout & Density:** [aspect ratio · column grid · sidebar edge · max words/KPIs per slide]
 - **Motion / 3D Choreography:** [technique · entry → move → rotate/flip → return · duration · easing · advTm/click]
-- **Interactivity / Data / Constraints:** [triggers · bookmarks · data grain · print/macro rules]
+- **Interactivity / Charts / Automation:** [triggers · zoom hubs · native chart type · python-pptx/VBA/manual]
 - **Outputs & Verification:** [files to generate + exact verification checks]
 - **Routed Skill Sequence:**
-  1. `[skill-name-1]` — [scope, inherits locked brief]
-  2. `[skill-name-2]` — [scope, inherits locked brief]
+  1. `[ppt-skill-1]` — [scope, inherits locked brief]
+  2. `[ppt-skill-2]` — [scope, inherits locked brief]
 ```
 
 ---

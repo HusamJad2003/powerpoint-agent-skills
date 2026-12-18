@@ -1,7 +1,7 @@
 # Simple 3D Motion Graphics, Live Morph Demos & Construction Guide
 
 > **Zero Blender. Zero After Effects. Zero dark generic boxes.**
-> Every animation below is built strictly from native PowerPoint shapes, valid OOXML Morph transitions (`<p159:morph option="byObject"/>`), and layered vector geometry inside [`templates/Power_Skills_3D_Motion_Showcase.pptx`](../../templates/Power_Skills_3D_Motion_Showcase.pptx) (**22 slides · 16:9 · 100% pure English LTR**).
+> Every animation below is built strictly from native PowerPoint shapes, valid OOXML Morph transitions (`<p159:morph option="byObject"/>`), and layered vector geometry inside [`templates/PowerPoint_3D_Motion_Showcase.pptx`](../../templates/PowerPoint_3D_Motion_Showcase.pptx) (**22 slides · 16:9 · 100% pure English LTR**).
 
 - **Programmatic Generator:** [`skills/ppt-3d-showcase-deck-generator/scripts/generate_showcase_deck.py`](../../skills/ppt-3d-showcase-deck-generator/scripts/generate_showcase_deck.py)
 - **Skill Reference:** [`skills/ppt-3d-showcase-deck-generator/SKILL.md`](../../skills/ppt-3d-showcase-deck-generator/SKILL.md)

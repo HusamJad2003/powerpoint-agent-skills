@@ -72,7 +72,7 @@ Before building any quiz, scorecard, or branching assessment, run a concise **si
   3. Confirm feedback slides are marked **`Hide Slide`** so linear stepping never leaks answers.
   4. For silhouette guessing games, double-check paired click-to-hide / click-to-reveal toggles and test 2 duplicated items.
   5. Audit script shaping, RTL/LTR option sequence, diacritic clearance, and platform rules (never assume ClassPoint runs in PowerPoint Online).
-- **Multi-Skill Handoff:** When an assessment needs full Slide Master branding, custom zoom menus, spinning reward wheels, or programmatic slide generation, coordinate via [power-skills-studio-orchestrator](../power-skills-studio-orchestrator/SKILL.md).
+- **Multi-Skill Handoff:** When an assessment needs full Slide Master branding, custom zoom menus, spinning reward wheels, or programmatic slide generation, coordinate via [powerpoint-studio-orchestrator](../powerpoint-studio-orchestrator/SKILL.md).
 
 ## ALWAYS DO / NEVER DO
 

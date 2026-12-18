@@ -1,6 +1,6 @@
 # Visual Results Explained — 8 Live Morph & 3D Motion Demos
 
-Every sequence below is rendered directly from **`templates/Power_Skills_3D_Motion_Showcase.pptx`** (22 slides, 16:9 widescreen, pure English `Segoe UI` LTR, 13 genuine `<p159:morph option="byObject"/>` transitions, `advTm="1400"` auto-advance).
+Every sequence below is rendered directly from **`templates/PowerPoint_3D_Motion_Showcase.pptx`** (22 slides, 16:9 widescreen, pure English `Segoe UI` LTR, 13 genuine `<p159:morph option="byObject"/>` transitions, `advTm="1400"` auto-advance).
 
 ---
 

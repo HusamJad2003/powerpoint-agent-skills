@@ -4,16 +4,15 @@
 
 ---
 
-## 1. Highlighted Excel-to-PowerPoint Chart (Live Data + `By Series`)
+## 1. Highlighted Native PowerPoint Chart (Helper Series + `By Series`)
 
-Isolates key performers (e.g., Top 3 bars) so you can talk through context *first* and spotlight winners *next*—while keeping live Excel refresh links intact.
+Isolates key performers (e.g., Top 3 bars) so you can talk through context *first* and spotlight winners *next*—while keeping the embedded chart datasheet fully editable inside PowerPoint.
 
-1. **In Excel:**
+1. **In PowerPoint's built-in Chart Data Editor (`Chart Design > Edit Data`):**
    - Format the base chart series in **neutral Gray**.
    - Add a **2nd helper series** using a formula (e.g., `IF` / `LARGE`) isolating only the top 3 values in your **Brand Accent color**, and overlap the series (`100%` overlap).
-2. **Paste Linked into PowerPoint:**
-   - Copy chart (`Ctrl+C`) → in PowerPoint choose **`Paste > Keep Source Formatting & Link Data`**.
-   - *(Never paste as a static Picture—that breaks both live updates and `By Series` animations!)*
+2. **Keep Native Chart Editability:**
+   - Avoid flattening the chart into a static Picture (`Ctrl+X` → `Paste as Picture`)—that breaks both datasheet updates and `By Series` animations!
 3. **Animate Selectively:**
    - Apply `Animations > Wipe` or `Fade` (`Appear` for ultra-clean consulting decks).
    - Open `Animations > Animation Pane`.

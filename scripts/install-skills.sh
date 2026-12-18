@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Power Skills Hub Installer (Bash)
+# powerpoint-agent-skills Installer (Bash)
 # Dynamically discovers and installs all skill folders under ./skills/ into a target directory.
 
 TARGET_DIR="${HOME}/.gemini/config/skills"
@@ -86,7 +86,7 @@ if [[ "${DRY_RUN}" -eq 1 ]]; then
   MODE="DRY-RUN"
 fi
 
-echo "Power Skills Hub Installer"
+echo "powerpoint-agent-skills Installer"
 echo "  Source     : ${SKILLS_SOURCE}"
 echo "  Target     : ${TARGET_DIR}"
 echo "  Discovered : ${#DISCOVERED_SKILLS[@]} skill folders"

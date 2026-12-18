@@ -26,7 +26,7 @@ Gamify workshops, trainings, classrooms, and interactive portfolios with **zero-
 ## Universal Language & Script Execution
 Design spinning wheels, gamified menus, flipping cards, and 3D dice natively in **any language and script worldwide**:
 - **RTL Scripts (Arabic, Hebrew, Persian, Urdu):** Mirror the 8-slice spinning menu pointer/reading order (so active slices rotate naturally into the RTL reading position), right-align flip-card back descriptions and bios (`rtl="1"`), use complex-script fonts, and avoid **`Morph: Characters`** on cursive RTL card headings (use **`Objects`** or **`Words`**).
-- **CJK, Indic, Cyrillic, Greek & Southeast Asian Scripts:** Check radial legibility of every slice label *before* flattening Excel Pie Charts (`Ctrl + X` → `Paste as Picture`)—use concise labels, clean sans fonts, and slightly smaller radial font sizes to prevent clipping of tall diacritics (Arabic/Devanagari/Thai) or dense CJK characters.
+- **CJK, Indic, Cyrillic, Greek & Southeast Asian Scripts:** Check radial legibility of every slice label *before* flattening native Pie Charts (`Ctrl + X` → `Paste as Picture`)—use concise labels, clean sans fonts, and slightly smaller radial font sizes to prevent clipping of tall diacritics (Arabic/Devanagari/Thai) or dense CJK characters.
 - **BiDi & Cross-Locale Consistency:** Keep internal **`Selection Pane`** trigger IDs in clean ASCII (`Btn_Spin`, `Wheel_Pic`, `Anchor`, `Btn_Roll`, `dice 1..6`) so animations remain intact across localized PowerPoint versions, while localizing all visible labels (`SPIN`/`STOP`, `ROLL`, slice entries, dice challenges, card specs, numerals). Show canonical **English Ribbon paths** alongside the user's localized UI labels.
 
 ## Mandatory Interactive Discovery Interview (Ask Before Building)
@@ -56,26 +56,26 @@ Before constructing any wheel, rotating menu, flip card, or 3D dice deck, run a 
 | Board game / icebreaker roll | 3D Rotating Dice | 6 stacked `dice 1..6` + `0.50 s` `ROLL` trigger | Snappy tumbling cycle landing cleanly on faces 1–6 |
 
 ## Core Build Workflow
-1. **Center & Flatten Before Spinning:** Always convert live Excel Pie Charts to a static **Picture** (`Ctrl + X` → `Paste as Picture`) so text label widths never shift the rotation center.
+1. **Center & Flatten Before Spinning:** Always convert live native Pie Charts to a static **Picture** (`Ctrl + X` → `Paste as Picture`) so text label widths never shift the rotation center.
 2. **Rename Trigger Elements First:** Open `Selection Pane` (`Alt + F10`) and name `Btn_Spin`, `Anchor`, `Wheel_Pic`, `Btn_Roll`, `dice 1..6` before adding animations.
 3. **Wire Dual Start/Brake Stacks Safely:** Apply `Emphasis > Spin` (`0.50 s`, `Repeat: Until Next Click`), then click **`Animations > Add Animation`** (never the main gallery!) to add **`Entrance > Appear`** as the brake under the **exact same Trigger**.
 4. **Lock Slide Advance:** Disable `Transitions > Timing > Advance Slide > On Mouse Click` on wheel/dice slides so missed clicks never skip ahead.
 5. **Test Rotation & Centering (`Shift + F5`):** Run at least 5 consecutive start/stop clicks to verify zero wobble, unpredictable stops, and clean alignment with the top pointer triangle.
 
 ## Craft & Verification Gate
-- **Anti-AI-Slop Standard:** Ban raw rainbow Excel default pie charts, off-center wobbling spins, generic dark-navy neon-ring wheels, muddy 3D bevels, unreadable upside-down micro-labels, and jarring mismatched clip art. Maintain cohesive palette harmony, crisp pointer-to-slice contrast, clean studio shadows, and legible radial typography.
+- **Anti-AI-Slop Standard:** Ban raw rainbow default pie charts, off-center wobbling spins, generic dark-navy neon-ring wheels, muddy 3D bevels, unreadable upside-down micro-labels, and jarring mismatched clip art. Maintain cohesive palette harmony, crisp pointer-to-slice contrast, clean studio shadows, and legible radial typography.
 - **Post-Build Verification Checklist:**
   1. Confirm live Pie Charts were **Cut & Pasted as Picture** and run **5+ consecutive `Shift + F5` start/stop clicks** checking zero wobble, unpredictable stopping angles, and clean top-pointer alignment.
   2. Verify the brake effect (`Entrance > Appear`) coexists with `Emphasis > Spin` under the **exact same Trigger** (stacked via **`Animations > Add Animation`**).
   3. Confirm **`Advance Slide > On Mouse Click`** is disabled on wheel/dice slides so missed clicks never advance the deck.
   4. For 3D flipping cards, verify **`Transitions > Morph`** is applied to **both** slides so forward and backward Q&A navigation reverses cleanly.
   5. Inspect dice face cycling (`dice 1..6`), shadow overlap, and radial text legibility/script shaping at full-screen projection resolution.
-- **Multi-Skill Handoff:** When gamified slides sit inside a broader branded deck with custom Slide Masters, zoom hubs, quiz scoring, or Python-generated slides, coordinate via [power-skills-studio-orchestrator](../power-skills-studio-orchestrator/SKILL.md).
+- **Multi-Skill Handoff:** When gamified slides sit inside a broader branded deck with custom Slide Masters, zoom hubs, quiz scoring, or Python-generated slides, coordinate via [powerpoint-studio-orchestrator](../powerpoint-studio-orchestrator/SKILL.md).
 
 ## ALWAYS DO / NEVER DO
 
 ### ALWAYS DO
-- **ALWAYS** enter **identical numeric values** (e.g., `1`, `15`, or `20`) in Column B of the Pie Chart Excel sheet so every slice has equal win probability.
+- **ALWAYS** enter **identical numeric values** (e.g., `1`, `15`, or `20`) in Column B of PowerPoint's built-in Chart Data Editor so every slice has equal win probability.
 - **ALWAYS** **Cut & Paste as Picture** when spinning a Pie Chart—eliminates bounding-box wobble completely.
 - **ALWAYS** set spinning wheel duration to **`0.50 s` (Very Fast)** with **`Repeat: Until Next Click`** so participants cannot time their stop click.
 - **ALWAYS** use **`Animations > Add Animation`** when stacking the **`Appear`** brake under `Spin`.
@@ -83,7 +83,7 @@ Before constructing any wheel, rotating menu, flip card, or 3D dice deck, run a 
 - **ALWAYS** link icons/slices on Slide 1 *before* duplicating across all 8 slides of an 8-slice spinning menu.
 
 ### NEVER DO
-- **NEVER** apply a `Spin` animation directly to a live Excel Pie Chart (causes off-center wobble and ignores label bounding fixes).
+- **NEVER** apply a `Spin` animation directly to a live native Pie Chart (causes off-center wobble and ignores label bounding fixes).
 - **NEVER** set wheel spin duration to `2.0 s`–`3.0 s` (participants can visibly track and game the stop slice).
 - **NEVER** forget `Repeat: Until Next Click`—without it, the wheel stops rigidly after a single 360° turn.
 - **NEVER** use the main Animations gallery to add `Appear` on top of `Spin`—it overwrites and deletes the `Spin` animation.

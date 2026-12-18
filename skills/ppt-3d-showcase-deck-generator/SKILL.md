@@ -47,7 +47,7 @@ python skills/ppt-3d-showcase-deck-generator/scripts/generate_showcase_deck.py -
 python -c "
 import zipfile, re
 from lxml import etree
-p = 'templates/Power_Skills_3D_Motion_Showcase.pptx'
+p = 'templates/PowerPoint_3D_Motion_Showcase.pptx'
 with zipfile.ZipFile(p) as z:
     assert z.testzip() is None
     slides = [n for n in z.namelist() if re.match(r'^ppt/slides/slide\d+\.xml$', n)]
@@ -62,7 +62,7 @@ Expected output: `Slides: 22 | Morph transitions: 13` (on slides `2, 3, 5, 6, 8,
 $ppt = $null; $pres = $null
 try {
     $ppt = New-Object -ComObject PowerPoint.Application
-    $pres = $ppt.Presentations.Open((Resolve-Path "templates/Power_Skills_3D_Motion_Showcase.pptx").Path, -1, 0, 0)
+    $pres = $ppt.Presentations.Open((Resolve-Path "templates/PowerPoint_3D_Motion_Showcase.pptx").Path, -1, 0, 0)
     $pres.Export("./scratch_pngs", "PNG", 1920, 1080)
 } finally {
     if ($pres) { $pres.Close(); [void][Runtime.InteropServices.Marshal]::ReleaseComObject($pres) }
@@ -113,4 +113,4 @@ Before running, customizing, or extending the 22-slide generator and its GIF/PNG
 ## Anti-AI-Slop Craft & Verification Gate
 - **Ban lazy AI slide-deck output:** Never replace these engineered Bezier/OOXML/3D mechanics with flat dark-navy slides stuffed with neon-bordered bullet cards, generic placeholder clipart, unverified negative `BLOCK_ARC` adjustments, or bloated >10 MB GIF exports.
 - **Post-build verification checks:** (1) ZIP integrity (`z.testzip() is None`), exact `Slides: 22` and `Morph transitions: 13` (on slides `2, 3, 5, 6, 8, 9, 11, 12, 14, 16, 17, 19, 21`); (2) Every OOXML angle normalized to `[0 .. 21600000)` and `<mc:AlternateContent><p159:morph>` placed right after `<p:clrMapOvr>`; (3) Strict `1:1` `!!` names per slide verified; (4) COM wrapped cleanly in `try/finally` with `Close()`, `Quit()`, and `ReleaseComObject()`, and exported PNGs renamed via `(\d+)$`; (5) Visual inspection confirms zero clipping, crisp text in target script, measurable GIF frame deltas, and every GIF `< 2.5 MB`.
-- **Multi-skill handoff:** For custom decks combining this generator with Slide Masters, consulting storylines, interactive quizzes, or advanced Python/VBA automation, route through [`../power-skills-studio-orchestrator/SKILL.md`](../power-skills-studio-orchestrator/SKILL.md).
+- **Multi-skill handoff:** For custom decks combining this generator with Slide Masters, consulting storylines, interactive quizzes, or advanced Python/VBA automation, route through [`../powerpoint-studio-orchestrator/SKILL.md`](../powerpoint-studio-orchestrator/SKILL.md).

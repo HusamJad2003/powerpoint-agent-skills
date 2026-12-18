@@ -8,7 +8,7 @@
 
 ### Method A: Pie Chart Method (Zero Wobble, Perfectly Centered)
 1. **Insert Equal Pie Chart:** `Insert > Chart > Pie` (2D Pie Chart).
-   - In the embedded Excel sheet, put participant names or numbers (`1–12+`) in **Column A** and **identical values** (e.g., `1`, `15`, or `20`) in **Column B** for every slice. Close Excel.
+   - In the embedded chart datasheet (`Chart Design > Edit Data`), put participant names or numbers (`1–12+`) in **Column A** and **identical values** (e.g., `1`, `15`, or `20`) in **Column B** for every slice. Close the Chart Data Editor.
 2. **Style & Label Cleanly:**
    - Choose a clean chart style (e.g., Style 12 under `Chart Design`) and delete both **Chart Title** and **Legend**.
    - Go to `Chart Design > Add Chart Element > Data Labels > More Data Label Options`:
@@ -16,7 +16,7 @@
      - **Check** **`Category Name`** (or **`Value From Cells`** pointing to Column A).
 3. **CRITICAL — Eliminate Wobble:**
    - Select the finished Pie Chart → **Cut (`Ctrl + X`)** → Right-click slide → **`Paste as Picture`**.
-   - *Why:* Live Excel Pie Charts rotate around an unstable label-adjusted bounding box and wobble off-center. Converting to a Picture locks a true circular center.
+   - *Why:* Live native Pie Charts rotate around an unstable label-adjusted bounding box and wobble off-center. Converting to a Picture locks a true circular center.
 4. **Add Pointer, `SPIN` Button & Optional `Anchor`:**
    - Place a static **Triangle** pointer arrow centered at the top rim of the wheel (`Shape Format > Align > Align Center`).
    - Draw an oval **`SPIN / STOP`** button (optional: add an identical oval named `Anchor` directly behind it for tactile click pulse feedback).

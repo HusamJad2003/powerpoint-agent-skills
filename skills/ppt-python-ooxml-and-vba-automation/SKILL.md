@@ -15,7 +15,7 @@ description: >-
 Generate standardized, bilingual (**Arabic RTL + English**), **Morph-enabled**, and **3D-styled** `.pptx` presentations reliably—using **VBA macros** for zero-Python office workflows or **`python-pptx` + `lxml` OOXML patching** for production automation pipelines.
 
 ## When to Use This Skill
-- Generating high-volume, data-driven decks programmatically from CSV, Excel, JSON, or APIs via **`python-pptx`**.
+- Generating high-volume, data-driven decks programmatically from CSV, JSON, or APIs via **`python-pptx`**.
 - Injecting native **`<p159:morph>`** transitions, **`!!` object-matching names**, or **3D camera/bevel XML** (`<a:scene3d>`, `<a:sp3d>`) that high-level libraries lack.
 - Formatting crisp **Arabic RTL** text in code (`rtl="1"`, `algn="r"`, `lang="ar-SA"`, `<a:cs typeface="Dubai"/>`) without corrupting Unicode order.
 - Running zero-Python **VBA macros** (`Alt + F11`) for automated slide creation, batch brand styling, or batch PNG/PDF export.
@@ -36,7 +36,7 @@ Before writing any generation script, OOXML patcher, or VBA macro, run a concise
 | # | Question | Recommended Default |
 | :--- | :--- | :--- |
 | 1 | **Automation runtime?** (`python-pptx` + `lxml`, `PptxGenJS` Node/TS, zero-Python PowerPoint VBA macro, raw OOXML patcher, or reusable `SKILL.md` package) | `python-pptx` + `lxml` on widescreen `13.333" × 7.5"` |
-| 2 | **Inputs, template & volume?** (CSV/Excel/JSON/API schema, branded `template.pptx` Slide Master available vs. scratch build, slide count / batch volume) | Branded `template.pptx` if supplied; otherwise clean modular widescreen master |
+| 2 | **Inputs, template & volume?** (CSV/JSON/API schema, branded `template.pptx` Slide Master available vs. scratch build, slide count / batch volume) | Branded `template.pptx` if supplied; otherwise clean modular widescreen master |
 | 3 | **Visual aesthetic & brand tokens?** (editorial light studio, corporate grid, bold minimal, exact hex palette, logo/footer lockup, chart/table style) | Editorial light studio palette with 1 brand accent + crisp hierarchy |
 | 4 | **Motion, Morph & 3D OOXML specs?** (static slides, `<mc:AlternateContent><p159:morph option="byObject"/>`, `!!` names, `advTm` timings, `<a:scene3d>` / `<a:sp3d>` depth) | Static unless motion requested; wrap any Morph tag with `<p:fade/>` fallback |
 | 5 | **Target language(s), BCP-47 locale & fonts?** (language(s), `is_rtl` mirroring, `<a:latin>`/`<a:ea>`/`<a:cs>` font stack, date/currency/number formatting) | Match user's prompt locale with explicit UTF-8 + tri-slot OOXML fonts |
@@ -49,7 +49,7 @@ Before writing any generation script, OOXML patcher, or VBA macro, run a concise
 | Need | Best Tool | Key Advantage |
 | :--- | :--- | :--- |
 | Zero-Python office automation / batch export | **PowerPoint VBA** (`Alt + F11`) | Runs natively inside desktop PowerPoint; full access to live shapes & exports |
-| Data-driven backend / CI deck generation | **`python-pptx` + `lxml`** | Template-first Slide Master inheritance, native Excel-backed charts, OOXML patching |
+| Data-driven backend / CI deck generation | **`python-pptx` + `lxml`** | Template-first Slide Master inheritance, native editable charts, OOXML patching |
 | Serverless / Node / React web `.pptx` export | **`PptxGenJS`** (`LAYOUT_WIDE`) | Runs directly in browser or Node.js/TypeScript |
 | Custom Morph / 3D / Complex Script XML | **`lxml` OOXML Patching** | Unlocks `<p159:morph>`, `<a:scene3d>`, `<a:sp3d>`, and `<a:cs>` tags |
 | Reusable agent automation playbook | **GitHub `SKILL.md` Pattern** | Progressive disclosure (`SKILL.md` + `references/` + `scripts/` + `templates/`) |
@@ -60,13 +60,13 @@ Before writing any generation script, OOXML patcher, or VBA macro, run a concise
 3. **Visual Inspection:** Inspect rendered PNGs for text overflow, clipped Arabic diacritics, font fallbacks, low contrast, and overlapping cards. XML validity alone *never* catches layout bugs.
 
 ## Craft & Verification Gate
-- **Anti-AI-Slop Standard:** Ban default unstyled `python-pptx` Calibri/blue-bar boxes, generic dark-navy neon-border templates, hardcoded overlapping absolute coordinates without overflow checks, fake raster chart images when native Excel-backed charts belong, and silent XML corruption. Enforce clean modular builders, crisp typographic hierarchy, consistent margins, and real visual polish.
+- **Anti-AI-Slop Standard:** Ban default unstyled `python-pptx` Calibri/blue-bar boxes, generic dark-navy neon-border templates, hardcoded overlapping absolute coordinates without overflow checks, fake raster chart images when native editable charts belong, and silent XML corruption. Enforce clean modular builders, crisp typographic hierarchy, consistent margins, and real visual polish.
 - **Post-Build Verification Checklist:**
   1. Confirm valid ZIP archive, expected slide XML count, well-formed `lxml` namespaces, `<mc:AlternateContent>` Morph fallbacks, and `[Content_Types].xml` entries (e.g., `.glb` if 3D embedded).
   2. Audit UTF-8 integrity, BCP-47 `lang` tags, tri-slot fonts (`a:latin`/`a:ea`/`a:cs`), zero reversed RTL strings, and clean `.pptx` macro stripping (never ship `.pptm` unintentionally).
   3. Confirm Windows PowerPoint COM automation executes inside `try/finally` with zero orphaned `POWERPNT.EXE` processes.
   4. Render every slide to PNG and **visually inspect** for clipping, overflowing text, clipped diacritics, font fallbacks, broken BiDi punctuation, contrast issues, and overlapping elements.
-- **Multi-Skill Handoff:** When code-generated decks also need consulting storylining, advanced visual recipes, custom Morph choreography, or multi-discipline orchestration, route through [power-skills-studio-orchestrator](../power-skills-studio-orchestrator/SKILL.md).
+- **Multi-Skill Handoff:** When code-generated decks also need consulting storylining, advanced visual recipes, custom Morph choreography, or multi-discipline orchestration, route through [powerpoint-studio-orchestrator](../powerpoint-studio-orchestrator/SKILL.md).
 
 ## ALWAYS DO / NEVER DO
 

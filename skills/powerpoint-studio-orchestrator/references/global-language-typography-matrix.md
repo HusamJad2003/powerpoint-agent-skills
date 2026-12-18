@@ -1,6 +1,6 @@
 # Global Language, Script & Typography Matrix
 
-Technical reference for executing **Power Skills Hub** natively across world languages inside PowerPoint, `python-pptx`/OOXML, Power BI, Excel, and written reports.
+Technical reference for executing **PowerPoint Agent Skills** (`powerpoint-agent-skills`) natively across world languages inside Microsoft PowerPoint, `python-pptx`, `PptxGenJS`, and OOXML.
 
 ---
 
@@ -19,7 +19,7 @@ Technical reference for executing **Power Skills Hub** natively across world lan
 | **Indic Abugidas** | `hi-IN`, `bn-BD`, `ta-IN`, `te-IN`, `mr-IN` | LTR (`rtl="0"`) | `Segoe UI` | — | `Nirmala UI` / `Noto Sans Devanagari` / `Noto Sans Tamil` | `1.35–1.55x` | **`byObject` ONLY** (preserve conjuncts) |
 | **Thai & SE Asian Scripts** | `th-TH`, `lo-LA`, `km-KH`, `my-MM` | LTR (`rtl="0"`) | `Segoe UI` | — | `Leelawadee UI` / `Noto Sans Thai` | `1.40–1.60x` | **`byObject` ONLY** (protect tone marks) |
 
-> **Cross-Platform Tip:** If the deliverable will be opened on both Windows and macOS/Linux (e.g., LibreOffice headless preview or cloud web viewers), prefer open-licensed Google Fonts (`Noto Sans`, `Noto Sans Arabic`, `Noto Sans SC/TC/JP/KR`, `IBM Plex Sans`) or explicitly test font embedding (`Save > Options > Embed fonts in the file` inside PowerPoint Desktop).
+> **Cross-Platform Tip:** If the deck will be opened on both Windows and macOS/Linux (e.g., LibreOffice headless preview or cloud web viewers), prefer open-licensed Google Fonts (`Noto Sans`, `Noto Sans Arabic`, `Noto Sans SC/TC/JP/KR`, `IBM Plex Sans`) or explicitly enable font embedding (`File > Options > Save > Embed fonts in the file` inside PowerPoint Desktop).
 
 ---
 
@@ -53,13 +53,13 @@ Set `rtl="1"` and `algn="r"` on `<a:pPr>`, plus explicit `lang` and `<a:cs>` fon
 ```
 
 ### 2.3 Explicit LTR Reset for Mixed Technical Snippets
-When placing English code, DAX, URLs, or model identifiers inside an RTL slide, wrap them in a dedicated LTR paragraph (`rtl="0" algn="l"`) or isolate inline runs with Unicode directional isolates:
+When placing English code, OOXML tags, URLs, or model identifiers inside an RTL slide, wrap them in a dedicated LTR paragraph (`rtl="0" algn="l"`) or isolate inline runs with Unicode directional isolates:
 
 - **LRI (Left-to-Right Isolate):** `\u2066`
 - **RLI (Right-to-Left Isolate):** `\u2067`
 - **PDI (Pop Directional Isolate):** `\u2069`
 
-Example pattern for inline mixed text: `\u2066DIVIDE(SUM(Sales[Revenue]), Sales[Target])\u2069`.
+Example pattern for inline mixed text: `\u2066<p159:morph option="byObject"/>\u2069`.
 
 ### 2.4 ASCII-Safe Morph Object Naming
 Always assign pure-ASCII `!!` shape names for Morph matching even when visible slide copy is non-Latin:
@@ -74,9 +74,9 @@ Always assign pure-ASCII `!!` shape names for Morph matching even when visible s
 
 ---
 
-## 3. Mirroring Checklist for RTL Decks, Dashboards & Workbooks
+## 3. Mirroring Checklist for RTL Presentations
 
-| UI / Layout Element | LTR Placement | RTL Mirrored Placement |
+| Slide / Layout Element | LTR Placement | RTL Mirrored Placement |
 | :--- | :--- | :--- |
 | **Vertical Navigation / Sidebar** | Left edge (`x = 0`) | Right edge (`x = slide_w - nav_w`) |
 | **Accordion Folder Spines** | Anchor left → expand right | Anchor right → expand left |
@@ -85,8 +85,7 @@ Always assign pure-ASCII `!!` shape names for Morph matching even when visible s
 | **Sequential Process / Timeline** | Step `1` left → Step `N` right | Step `1` right → Step `N` left |
 | **Directional Icons (Arrows / Chevrons)** | Forward `→` / Back `←` | Forward `←` / Back `→` (do **not** mirror clocks, checkmarks, or playback media glyphs) |
 | **KPI Card Icon & Number Pair** | Icon left, number/label right-adjacent | Icon right, number/label left-adjacent |
-| **Excel Worksheet Anchor** | Column `A` on left (`DisplayRightToLeft = False`) | Column `A` on right (`DisplayRightToLeft = True`) |
-| **Power BI Slicer Drawer** | Slide-out from left or top-right button | Slide-out from right with right-aligned filter headers |
+| **Chart Category Axis Direction** | Categories progress left → right | Set `Categories in reverse order` for natural RTL timeline reading |
 
 ---
 
@@ -117,8 +116,8 @@ Always confirm ambiguous formats (especially `DD/MM` vs. `MM/DD`, numeral system
 
 ---
 
-## 6. Microsoft UI Label Policy
+## 6. Microsoft PowerPoint UI Label Policy
 
-- **Always cite the canonical English Ribbon / menu path** inside code spans (e.g., ``Transitions > Morph``, ``Shape Format > Selection Pane``, ``Transform data > Unpivot Columns``).
-- **Never guess localized UI labels.** Only show a translated menu name beside the English path when the user confirms the display language of their local Microsoft 365 / Power BI Desktop installation.
-- **Keep code, formulas, and identifiers English:** DAX functions, Power Query M steps, Excel worksheet functions (unless localized formula translation is requested), Python variables, and `!!` Morph IDs remain canonical English for portability and debugging.
+- **Always cite the canonical English Ribbon / menu path** inside code spans (e.g., ``Transitions > Morph``, ``Shape Format > Selection Pane``, ``Insert > Chart``).
+- **Never guess localized UI labels.** Only show a translated menu name beside the English path when the user confirms the display language of their local PowerPoint Desktop installation.
+- **Keep code, XML tags, and identifiers English:** OOXML attributes, `python-pptx` variables, VBA procedures, and `!!` Morph IDs remain canonical English for portability and debugging.
