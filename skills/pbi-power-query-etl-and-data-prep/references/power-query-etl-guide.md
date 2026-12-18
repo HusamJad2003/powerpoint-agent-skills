@@ -1,6 +1,6 @@
-# Power Query ETL, Transformations & Connectivity Reference (EN + AR)
+# Power Query ETL, Transformations & Connectivity Reference
 
-Detailed bilingual reference for **Power Query Editor** in Microsoft Power BI Desktop (`Home > Transform data` | `الشريط الرئيسي > تحويل البيانات`) and Excel (`Alt + F12`).
+Detailed reference for **Power Query Editor** in Microsoft Power BI Desktop (`Home > Transform data`) and Excel (`Alt + F12`).
 
 ---
 
@@ -14,30 +14,30 @@ Detailed bilingual reference for **Power Query Editor** in Microsoft Power BI De
 
 ---
 
-## 2. Core Power Query Ribbon Actions (EN + AR)
+## 2. Core Power Query Ribbon Actions
 
-| Transformation (EN) | الأداة (AR) | Exact Ribbon Path | What It Does & Expected Output |
-| :--- | :--- | :--- | :--- |
-| **Use First Row as Headers** | استخدام الصف الأول كرؤوس | `Home > Transform` | Promotes row 1 into typed column names |
-| **Remove Other Columns** | إزالة الأعمدة الأخرى | `Right-click selected columns` | Drops unselected columns in one step (preserves only keepers) |
-| **Remove Blank Rows / Duplicates** | إزالة الصفوف الفارغة / التكرارات | `Home > Reduce Rows > Remove Rows` | Cleans empty separator rows and repeated keys |
-| **Data Type** | نوع البيانات | `Transform > Data Type` / header icon | Enforces `Whole Number`, `Fixed Decimal`, `Date`, `Date/Time`, `Text`, `True/False` |
-| **Clean** | تنظيف | `Transform > Format > Clean` | Strips hidden/non-printable characters & line breaks |
-| **Trim** | اقتطاع | `Transform > Format > Trim` | Removes leading and trailing whitespace causing failed joins |
-| **Unpivot Columns / Unpivot Other Columns** | إلغاء تبديل الأعمدة / الأخرى | `Transform > Any Column` | Converts wide cross-tab columns (`Jan`, `Feb`, `Mar`) into normalized `(Attribute, Value)` rows |
-| **Split Column** | تقسيم العمود | `Home/Transform > Split Column > By Delimiter` | Breaks combined strings (e.g., `Jan Sales` or `Year-Code`) by delimiter, length, or case |
-| **Group By** | تجميع حسب | `Home/Transform > Group By` | Aggregates rows upstream (`Sum`, `Count`, `Min`, `Max`, `All Rows`) before loading |
-| **Conditional Column** | عمود شرطي | `Add Column > General` | Creates rule-based `IF / ELSE IF / ELSE` columns without writing M code |
-| **Custom Column** | عمود مخصص | `Add Column > General` | Evaluates custom M expressions (e.g., `[Quantity] * [Price] * (1 - [Discount])`) |
-| **Merge Queries (as New)** | دمج الاستعلامات (كجديد) | `Home > Combine > Merge Queries` | `SQL JOIN` (`Left Outer`, `Right`, `Inner`, `Full`, `Left/Right Anti`) joining columns horizontally |
-| **Append Queries (as New)** | إلحاق الاستعلامات (كجديد) | `Home > Combine > Append Queries` | `SQL UNION` stacking tables with matching column names vertically |
-| **Close & Apply** | إغلاق وتطبيق | `Home > Close` | Executes steps, loads enabled tables to VertiPaq, and exits editor |
+| Transformation | Exact Ribbon Path | What It Does & Expected Output |
+| :--- | :--- | :--- |
+| **Use First Row as Headers** | `Home > Transform` | Promotes row 1 into typed column names |
+| **Remove Other Columns** | `Right-click selected columns` | Drops unselected columns in one step (preserves only keepers) |
+| **Remove Blank Rows / Duplicates** | `Home > Reduce Rows > Remove Rows` | Cleans empty separator rows and repeated keys |
+| **Data Type** | `Transform > Data Type` / header icon | Enforces `Whole Number`, `Fixed Decimal`, `Date`, `Date/Time`, `Text`, `True/False` |
+| **Clean** | `Transform > Format > Clean` | Strips hidden/non-printable characters & line breaks |
+| **Trim** | `Transform > Format > Trim` | Removes leading and trailing whitespace causing failed joins |
+| **Unpivot Columns / Unpivot Other Columns** | `Transform > Any Column` | Converts wide cross-tab columns (`Jan`, `Feb`, `Mar`) into normalized `(Attribute, Value)` rows |
+| **Split Column** | `Home/Transform > Split Column > By Delimiter` | Breaks combined strings (e.g., `Jan Sales` or `Year-Code`) by delimiter, length, or case |
+| **Group By** | `Home/Transform > Group By` | Aggregates rows upstream (`Sum`, `Count`, `Min`, `Max`, `All Rows`) before loading |
+| **Conditional Column** | `Add Column > General` | Creates rule-based `IF / ELSE IF / ELSE` columns without writing M code |
+| **Custom Column** | `Add Column > General` | Evaluates custom M expressions (e.g., `[Quantity] * [Price] * (1 - [Discount])`) |
+| **Merge Queries (as New)** | `Home > Combine > Merge Queries` | `SQL JOIN` (`Left Outer`, `Right`, `Inner`, `Full`, `Left/Right Anti`) joining columns horizontally |
+| **Append Queries (as New)** | `Home > Combine > Append Queries` | `SQL UNION` stacking tables with matching column names vertically |
+| **Close & Apply** | `Home > Close` | Executes steps, loads enabled tables to VertiPaq, and exits editor |
 
 ---
 
 ## 3. Folder Combine Recipe (Automated Monthly CSV/Excel Ingestion)
 
-1. `Home > Get data > More... > Folder` (`الحصول على البيانات > مجلد`) → select target folder → click **`Transform Data`**.
+1. `Home > Get data > More... > Folder` → select target folder → click **`Transform Data`**.
 2. Filter **`Extension`** column to keep only `.csv` (or `.xlsx`), excluding `.txt` or lock files (`~$`).
 3. Extract metadata from filenames **before** combining (e.g., `Split Column > By Delimiter` on `.` or `-` to capture `Year`/`Region`).
 4. Click the **Combine Files** (double downward arrows) icon on the `Content` column.

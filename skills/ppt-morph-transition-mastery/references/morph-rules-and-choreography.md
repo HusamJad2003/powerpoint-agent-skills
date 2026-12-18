@@ -34,7 +34,7 @@ Because Morph moves every element during the **same** transition duration, dista
 
 ## 3. Crop-Expand Photo Zoom (`Picture Format > Crop`)
 
-- **EN:** `Picture Format > Crop` (`تنسيق الصورة > اقتصاص`)
+- **Path:** `Picture Format > Crop`
 - **Two distinct handle colors:**
   - **Black Handles (Crop Frame):** Control the visible mask window — expand to full 16:9 (`13.333" × 7.5"`) on Slide B.
   - **White Handles (Source Image):** Control zoom/pan of the underlying photograph *inside* the frame.

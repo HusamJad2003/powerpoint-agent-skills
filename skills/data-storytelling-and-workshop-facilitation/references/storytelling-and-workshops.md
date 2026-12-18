@@ -1,12 +1,12 @@
-# Data Storytelling, Workshops, OKRs & Training Packages — سرد القصص بالبيانات وتيسير ورش العمل
+# Data Storytelling, Workshops, OKRs & Training Packages
 
 Comprehensive operational guide covering the 3-step data storytelling framework, exploratory vs. explanatory communication, interactive web stories, end-to-end workshop facilitation, 15-minute micro-workshops, 2-hour OKR alignment workshops, and complete 7-file training packages.
 
 ---
 
-## 1. Exploratory vs. Explanatory Presentations (الاستكشاف مقابل التوضيح)
+## 1. Exploratory vs. Explanatory Presentations
 
-| Dimension | Exploratory Analysis (التحليل الاستكشافي) | Explanatory Presentation (العرض التوضيحي) |
+| Dimension | Exploratory Analysis | Explanatory Presentation |
 | :--- | :--- | :--- |
 | **Audience** | Yourself / analytics team | Executives, clients, stakeholders |
 | **Goal** | Find patterns, test hypotheses, check anomalies | Communicate *one* clear insight that drives action |
@@ -18,7 +18,7 @@ Comprehensive operational guide covering the 3-step data storytelling framework,
 
 ---
 
-## 2. The 3-Step Data Storytelling Framework (سرد القصص بالبيانات في 3 خطوات)
+## 2. The 3-Step Data Storytelling Framework
 
 ```text
 Step 1: PLOT / PURPOSE    ──►  Step 2: TWIST / DATA      ──►  Step 3: ENDING / DECISION
@@ -61,14 +61,14 @@ Step 1: PLOT / PURPOSE    ──►  Step 2: TWIST / DATA      ──►  Step 3
 For PR briefs, annual summaries, and marketing reports:
 1. Build animated **Number Tickers**, **Racing Bar Charts**, or filterable **Projection Maps** in **Flourish**.
 2. Enable **`Auto-Play`** and restrict colors to your brand palette.
-3. Import into **Canva** (`Apps > Flourish` \| `التطبيقات > Flourish`) styled with your **Brand Kit**.
+3. Import into **Canva** (`Apps > Flourish`) styled with your **Brand Kit**.
 4. Publish as an interactive shareable link or **QR Code** for mobile/browser viewing.
 
 ---
 
 ## 3. Workshop vs. Course & Core Facilitation Design
 
-| Dimension | Course (دورة تدريبية) | Workshop (ورشة عمل) |
+| Dimension | Course | Workshop |
 | :--- | :--- | :--- |
 | **Primary Outcome** | Knowledge transfer & individual skill growth | Concrete team artifact, decision, or roadmap |
 | **Duration** | Half-day to multi-week (`2–2.5 hr` blocks) | `15 min` (micro) to `3–4 hrs` (max `3 days`) |
@@ -87,7 +87,7 @@ For PR briefs, annual summaries, and marketing reports:
 
 ---
 
-## 4. The 15-Minute Micro-Workshop (ورشة عمل مصغّرة لمدة 15 دقيقة)
+## 4. The 15-Minute Micro-Workshop
 
 Drop this modular exercise straight into an existing team meeting whenever discussion stalls or a quick decision is needed:
 
@@ -103,7 +103,7 @@ Drop this modular exercise straight into an existing team meeting whenever discu
 
 ---
 
-## 5. The 2-Hour OKR Alignment Workshop (ورشة عمل OKR)
+## 5. The 2-Hour OKR Alignment Workshop
 
 - **Preparation (`10–15 min`):** Create one shared OKR template doc; invite **3–10 cross-functional participants** (groups >10 break timeboxing).
 - **Minute 0–20 — Silent Context & Challenges:** Capture quarterly strategic goals, blockers, and customer signals silently on a shared board.
@@ -122,18 +122,18 @@ Drop this modular exercise straight into an existing team meeting whenever discu
 
 ---
 
-## 6. Complete 7-File Training Package (`الحقيبة التدريبية`)
+## 6. Complete 7-File Training Package
 
 ### 10-Step Design Sequence
-1. Title (`العنوان`) → 2. Target Audience (`الفئة المستهدفة`) → 3. General Objectives (`الأهداف العامة`) → 4. Detailed Objectives (`الأهداف التفصيلية`) → 5. Technical Axes (`المحاور الفنية`) → 6. Scientific Material *(written + peer-reviewed)* → 7. Activities *(>=1 per axis)* → 8. Icebreakers → 9. Evaluation Guide → 10. Final Visual Polish.
+1. Title → 2. Target Audience → 3. General Objectives → 4. Detailed Objectives → 5. Technical Axes → 6. Scientific Material *(written + peer-reviewed)* → 7. Activities *(>=1 per axis)* → 8. Icebreakers → 9. Evaluation Guide → 10. Final Visual Polish.
 
 ### Mandatory 7 Deliverable Files
-| # | File | Bilingual Name | Quality Standard |
-| :--- | :--- | :--- | :--- |
-| **1** | Scientific Material | المادة العلمية | Accurate, verified reference text with citations |
-| **2** | Trainer Guide | دليل المدرب | Minute-by-minute schedule in **`2–2.5 hr` session blocks** + facilitator cues |
-| **3** | Trainee Guide | دليل المتدرب | Summary tables, worksheets, post-session action checklist |
-| **4** | Slide Deck | العرض التقديمي | **`4×4` Rule:** max **4 words per line**, max **4 lines per slide** |
-| **5** | Training Activities | الأنشطة والتطبيقات | Hands-on practical exercise mapped to every technical axis |
-| **6** | Icebreakers | كاسرات الجليد | Short energizers adapted to audience seniority and group size |
-| **7** | Supporting Case-Study Media | الوسائط التطبيقية الداعمة | Brief animated demos or scenario handouts with debrief questions |
+| # | File | Quality Standard |
+| :--- | :--- | :--- |
+| **1** | Scientific Material | Accurate, verified reference text with citations |
+| **2** | Trainer Guide | Minute-by-minute schedule in **`2–2.5 hr` session blocks** + facilitator cues |
+| **3** | Trainee Guide | Summary tables, worksheets, post-session action checklist |
+| **4** | Slide Deck | **`4×4` Rule:** max **4 words per line**, max **4 lines per slide** |
+| **5** | Training Activities | Hands-on practical exercise mapped to every technical axis |
+| **6** | Icebreakers | Short energizers adapted to audience seniority and group size |
+| **7** | Supporting Case-Study Media | Brief animated demos or scenario handouts with debrief questions |

@@ -27,12 +27,12 @@ Convert sprawling data dumps into sharp, decision-ready executive decks where a 
 1. **Storyboard Before Opening PowerPoint:** Sketch each slide's grid on paper and align on the sequence with stakeholders first (5 minutes on paper prevents days of slide rework).
 2. **Draft the SCQA Opening & Pyramid Logic:**
    - **S**ituation (agreed baseline) → **C**omplication (what changed/urgency) → **Q**uestion (decision needed) → **A**nswer (**lead with the recommendation immediately!**).
-   - Group **3–4 MECE** supporting arguments (*Mutually Exclusive, Collectively Exhaustive | مستقلة وشاملة بلا تداخل أو فجوات*).
+   - Group **3–4 MECE** supporting arguments (*Mutually Exclusive, Collectively Exhaustive*—no overlap, no gaps).
 3. **Apply Dot-Dash Storylining:** Write every **Dot (`•`)** as a conclusion statement (becomes the **Action Title**) and every **Dash (`–`)** underneath as the supporting data/chart (becomes the **Slide Body**).
 4. **Enforce 1 Message per Slide + Color Discipline:** Limit each content slide to **1 governing takeaway** on a clean grid (`Ctrl+Shift+Drag` to lock alignment). Color past data **Light Gray**, prior period **Dark Gray**, and the focal insight **1 Brand Accent Color**.
 5. **Run the Two-Flow Audit:**
-   - **Horizontal Flow (التدفق الأفقي):** Read *only* Slide 1–N Action Titles—does it tell a complete, unbroken story?
-   - **Vertical Flow (التدفق العمودي):** Does every chart, KPI, and bullet directly prove that slide's Action Title? Cut anything that doesn't.
+   - **Horizontal Flow:** Read *only* Slide 1–N Action Titles—does it tell a complete, unbroken story?
+   - **Vertical Flow:** Does every chart, KPI, and bullet directly prove that slide's Action Title? Cut anything that doesn't.
 
 ## Expected Visual Result
 Every slide leads with a crisp 2-line conclusion headline paired with calm, balanced proof blocks and one unmistakable accent highlight—executives grasp the *"so what?"* in under **5 seconds**.

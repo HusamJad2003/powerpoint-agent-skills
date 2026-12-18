@@ -9,9 +9,9 @@ description: >-
   or Excel files, optimize Applied Steps, or fix moved source file paths.
 ---
 
-# Power BI Power Query ETL & Data Prep — تنظيف وتجهيز البيانات بـ Power Query
+# Power BI Power Query ETL & Data Prep
 
-Standalone bilingual (EN + AR) runbook for repeatable Extract-Transform-Load (ETL) inside **Power Query Editor** before building a data model or writing DAX.
+Standalone runbook for repeatable Extract-Transform-Load (ETL) inside **Power Query Editor** before building a data model or writing DAX.
 
 ## Core Reference
 - [Power Query ETL, Transformations & Connectivity Guide](./references/power-query-etl-guide.md)
@@ -24,16 +24,16 @@ Standalone bilingual (EN + AR) runbook for repeatable Extract-Transform-Load (ET
 | **DirectQuery** | Source database (live queries) | Huge datasets exceeding Import limits or real-time monitoring | Operational OLTP sources (causes slow 10–20 s visual loads) |
 | **Composite Model** | Hybrid (Import + DirectQuery) | Import aggregated summary table + DirectQuery granular detail | Simple single-source reports |
 
-## Standard 8-Step Power Query Pipeline (EN + AR)
+## Standard 8-Step Power Query Pipeline
 
-1. **Open the Editor:** `Home > Transform data` (`الشريط الرئيسي > تحويل البيانات`) — *never click raw `Load` on uncleaned files*.
-2. **Reduce Early (Performance):** Select only needed columns (`Ctrl + Click`) → right-click → **`Remove Other Columns` (`إزالة الأعمدة الأخرى`)**. Drop blank rows and duplicates via `Home > Remove Rows` (`إزالة الصفوف`).
-3. **Promote Headers & Lock Types:** `Home > Use First Row as Headers` (`استخدام الصف الأول كرؤوس`). Explicitly verify every column's data type (`Whole Number`, `Fixed Decimal`, `Date`, `Text`) — auto-detection scans only the **first 200 rows**.
-4. **Sanitize Text:** Select text columns → `Transform > Format > Clean` (`تنظيف` — non-printable breaks) → `Trim` (`اقتطاع` — leading/trailing spaces).
-5. **Reshape Cross-Tabs (`Unpivot`):** Select non-period ID columns → `Transform > Unpivot Columns > Unpivot Other Columns` (`تحويل > إلغاء تبديل الأعمدة > إلغاء تبديل الأعمدة الأخرى`) to turn wide month columns (`Jan, Feb, Mar`) into filterable rows (`Attribute`, `Value`).
-6. **Split, Group & Derive:** Use `Split Column > By Delimiter` (`تقسيم العمود > حسب محدد`), `Transform > Group By` (`تجميع حسب`), or `Add Column > Conditional Column` (`إضافة عمود > عمود شرطي`) for no-code `IF/ELSE` rules.
-7. **Combine Tables:** Use **`Append Queries` (`إلحاق الاستعلامات`)** to stack matching schemas vertically (`SQL UNION`), or **`Merge Queries` (`دمج الاستعلامات`)** to join lookup columns horizontally (`SQL JOIN`).
-8. **Hygiene & Load:** Rename `Applied Steps` with **`F2`**, uncheck **`Enable Load`** on staging/helper queries, use **`Reference`** instead of `Duplicate` when branching, then click **`Home > Close & Apply` (`إغلاق وتطبيق`)**.
+1. **Open the Editor:** `Home > Transform data` — *never click raw `Load` on uncleaned files*.
+2. **Reduce Early (Performance):** Select only needed columns (`Ctrl + Click`) → right-click → **`Remove Other Columns`**. Drop blank rows and duplicates via `Home > Remove Rows`.
+3. **Promote Headers & Lock Types:** `Home > Use First Row as Headers`. Explicitly verify every column's data type (`Whole Number`, `Fixed Decimal`, `Date`, `Text`) — auto-detection scans only the **first 200 rows**.
+4. **Sanitize Text:** Select text columns → `Transform > Format > Clean` (removes non-printable line breaks) → `Trim` (removes leading/trailing spaces).
+5. **Reshape Cross-Tabs (`Unpivot`):** Select non-period ID columns → `Transform > Unpivot Columns > Unpivot Other Columns` to turn wide month columns (`Jan, Feb, Mar`) into filterable rows (`Attribute`, `Value`).
+6. **Split, Group & Derive:** Use `Split Column > By Delimiter`, `Transform > Group By`, or `Add Column > Conditional Column` for no-code `IF/ELSE` rules.
+7. **Combine Tables:** Use **`Append Queries`** to stack matching schemas vertically (`SQL UNION`), or **`Merge Queries`** to join lookup columns horizontally (`SQL JOIN`).
+8. **Hygiene & Load:** Rename `Applied Steps` with **`F2`**, uncheck **`Enable Load`** on staging/helper queries, use **`Reference`** instead of `Duplicate` when branching, then click **`Home > Close & Apply`**.
 
 ## Expected Result
 Every refresh replays the exact recorded M-code pipeline cleanly in one click, producing narrow, strongly typed, duplicate-free tables ready for a Star Schema — zero manual copy-pasting or broken spreadsheet formulas.
@@ -54,6 +54,6 @@ Every refresh replays the exact recorded M-code pipeline cleanly in one click, p
 
 ## Verification Steps
 1. Inspect every column header icon (`ABC`, `123`, `1.2`, Calendar) in Power Query Preview to confirm zero misclassified types.
-2. Check **Column Quality** (`View > Column quality` \| `عرض > جودة العمود`) to confirm `0%` unexpected errors/blanks on key columns.
+2. Check **Column Quality** (`View > Column quality`) to confirm `0%` unexpected errors/blanks on key columns.
 3. Click **`Close & Apply`** and verify staging helper queries do **not** appear in the Report View Data pane.
-4. Click **`Home > Refresh`** (`تحديث`) once to confirm the pipeline executes end-to-end with zero errors.
+4. Click **`Home > Refresh`** once to confirm the pipeline executes end-to-end with zero errors.

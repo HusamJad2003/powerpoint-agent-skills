@@ -1,225 +1,224 @@
-# مرجع أزرار وواجهة Microsoft PowerPoint الرسمية (عربي + إنجليزي)
-# Microsoft PowerPoint Official UI Ribbon, Panes & Shortcuts Reference (EN + AR)
+# Microsoft PowerPoint Official UI Ribbon, Panes & Shortcuts Reference
 
-> **نوع المستند / Document Type:** موسوعة أزرار واختصارات موثّقة | Verified Bilingual UI Reference  
-> **النطاق / Scope:** Microsoft 365 PowerPoint Desktop (Windows) — جميع علامات التبويب الأساسية والسياقية، الأجزاء الجانبية (Panes)، ميزات الدمج والتكبير والقطارة، و40+ اختصار لوحة مفاتيح.  
-> **قاعدة التنسيق / Format:** كل زر ومسار يُعرض بصيغة `English UI > Sub-command | الواجهة العربية > الأمر الفرعي`.
-
----
-
-## 1. علامات التبويب الأساسية على الشريط / Main Ribbon Tabs
-
-### 1.1 Home | الشريط الرئيسي
-| المجموعة / Group | الزر / Button (EN) | الزر / Button (AR) | الوظيفة المختصرة والنتيجة المتوقعة / Function & Visual Result |
-|---|---|---|---|
-| Clipboard | Cut / Copy / Paste / Format Painter | قص / نسخ / لصق / نسخ التنسيق | نسخ ونقل الكائنات؛ نقرتان على `Format Painter` لتطبيق التنسيق على عدة عناصر متتالية |
-| Slides | New Slide | شريحة جديدة | إضافة شريحة وفق تخطيط من `Slide Master` (`Ctrl+M`) |
-| Slides | Layout / Reset / Section | تخطيط / إعادة تعيين / مقطع | تغيير تخطيط الشريحة، إعادة العناصر لمواضع المخطط الرئيسي، وتنظيم العرض إلى مقاطع (Sections) قابلة للطيّ والربط مع `Section Zoom` |
-| Font | Font / Size / B / I / U / S / Text Shadow / Character Spacing | نوع الخط / الحجم / غامق / مائل / تسطير / يتوسطه خط / ظل النص / تباعد الأحرف | التحكم الكامل في الطباعة والتباعد (`AV`) وتكبير/تصغير الحجم (`Ctrl+]` / `Ctrl+[`) |
-| Paragraph | Bullets / Numbering / Text Direction / Align / Columns / Line Spacing / Convert to SmartArt | تعداد نقطي / ترقيم / اتجاه النص / محاذاة / أعمدة / تباعد الأسطر / تحويل إلى SmartArt | ضبط اتجاه الكتابة `RTL/LTR` للعربية، ومحاذاة النص أعلى/وسط/أسفل |
-| Drawing | Shapes / Arrange / Quick Styles / Shape Fill / Shape Outline / Shape Effects | أشكال / ترتيب / أنماط سريعة / تعبئة الشكل / مخطط تفصيلي للشكل / تأثيرات الأشكال | أدوات سريعة للرسم والترتيب والوصول إلى `Eyedropper` (قطارة) |
-| Editing | Find / Replace / Select (`Selection Pane`) | بحث / استبدال / تحديد (`جزء التحديد`) | فتح `Selection Pane` لإعادة تسمية الكائنات (مثل `!!object` للمورف) وإظهار/إخفاء الطبقات |
-
-### 1.2 Insert | إدراج
-| المجموعة / Group | الزر / Button (EN) | الزر / Button (AR) | الوظيفة والنتيجة المتوقعة / Function & Visual Result |
-|---|---|---|---|
-| Slides | New Slide / Reuse Slides | شريحة جديدة / إعادة استخدام الشرائح | استيراد شرائح من ملف `.pptx` آخر مع خيار الاحتفاظ بالتنسيق المصدر |
-| Tables | Table | جدول | إدراج جدول منسق أو جدول بيانات Excel مضمّن |
-| Images | Pictures (This Device / Stock / Online) / Screenshot / Photo Album | صور / لقطة شاشة / ألبوم صور | إضافة صور عالية الدقة أو إنشاء ألبوم صور تلقائي |
-| Illustrations | Shapes / Icons / 3D Models / SmartArt / Chart | أشكال / أيقونات / نماذج ثلاثية الأبعاد / SmartArt / مخطط | إدراج أشكال متجهة، أيقونات SVG قابلة لتغيير اللون، أو نماذج `.glb/.glTF` ثلاثية الأبعاد |
-| Links | **Zoom** (`Summary Zoom`, `Section Zoom`, `Slide Zoom`) | **تكبير/تصغير** (`تكبير/تصغير الملخص`، `تكبير/تصغير المقطع`، `تكبير/تصغير الشريحة`) | إنشاء تنقّل غير خطي سينمائي على غرار Prezi مع معاينات مصغرة حيّة للشرائح والمقاطع |
-| Links | **Link (Hyperlink)** / **Action** | **ارتباط** / **إجراء** | ربط أي شكل أو نص بشريحة أخرى أو رابط خارجي أو تشغيل صوت/برنامج/ماكرو عند النقر (`Mouse Click`) أو التمرير (`Mouse Over`) |
-| Comments | Comment | تعليق | إضافة ملاحظات تعاونية مرتبطة بالعناصر أو الشريحة |
-| Text | Text Box / Header & Footer / WordArt / Date & Time / Slide Number / Object | مربع نص / الرأس والتذييل / WordArt / التاريخ والوقت / رقم الشريحة / كائن | إدراج نصوص حرة، أرقام شرائح ديناميكية، أو كائنات مضمّنة |
-| Symbols | Equation / Symbol | معادلة / رمز | كتابة معادلات رياضية منسّقة أو رموز خاصة |
-| Media | Video / Audio / Screen Recording | فيديو / صوت / تسجيل الشاشة | تضمين فيديو/صوت أو تسجيل منطقة من الشاشة مباشرة داخل الشريحة |
-
-### 1.3 Design | تصميم
-| المجموعة / Group | الزر / Button (EN) | الزر / Button (AR) | الوظيفة والنتيجة المتوقعة / Function & Visual Result |
-|---|---|---|---|
-| Themes | Themes | نسق | تطبيق لوحة ألوان وخطوط وتأثيرات موحّدة (`.thmx`) على كامل العرض |
-| Variants | Variants (Colors / Fonts / Effects / Background Styles) | أشكال مختلفة (الألوان / الخطوط / التأثيرات / أنماط الخلفية) | تعديل الألوان والخطوط العالمية فوراً دون إعادة بناء الشرائح |
-| Customize | Slide Size (`Standard 4:3` / `Widescreen 16:9` / `Custom`) | حجم الشريحة | ضبط أبعاد الشريحة (`13.333" × 7.5"` للشاشة العريضة `16:9`) |
-| Customize | **Format Background** | **تنسيق الخلفية** | فتح جزء تنسيق الخلفية (تعبئة خالصة، متدرجة، صورة/مادة، نقش، إخفاء رسومات الخلفية) |
-| Designer | Designer (Design Ideas) | المصمم | اقتراحات تخطيط بصرية ذكية في Microsoft 365 |
-
-### 1.4 Transitions | انتقالات
-| المجموعة / Group | الزر / Button (EN) | الزر / Button (AR) | الوظيفة والنتيجة المتوقعة / Function & Visual Result |
-|---|---|---|---|
-| Transition to This Slide | Gallery (`None`, `Morph`, `Fade`, `Push`, `Wipe`, `Split`, `Reveal`…) | انتقال إلى هذه الشريحة (بلا، **تحويل تدريجي Morph**، تلاشي، دفع، مسح…) | تحديد تأثير الانتقال من الشريحة السابقة إلى الحالية |
-| Transition to This Slide | **Effect Options** | **خيارات التأثير** | في **Morph**: اختيار `Objects` (كائنات) أو `Words` (كلمات) أو `Characters` (أحرف) |
-| Timing | Sound / **Duration** / Apply To All | الصوت / **المدة** / تطبيق على الكل | ضبط سرعة الانتقال (عادة `0.60–1.20` ثانية للمورف السينمائي) |
-| Timing | Advance Slide (`On Mouse Click` / `After`) | التقدم بالشريحة (`عند النقر بالماوس` / `بعد`) | أتمتة الانتقال بعد زمن محدد للعروض الذاتية التشغيل أو الحلقات (Loops) |
-
-### 1.5 Animations | حركات
-| المجموعة / Group | الزر / Button (EN) | الزر / Button (AR) | الوظيفة والنتيجة المتوقعة / Function & Visual Result |
-|---|---|---|---|
-| Animation | Entrance / Emphasis / Exit / Motion Paths / **3D** | دخول / توكيد / خروج / مسارات الحركة / **ثلاثي الأبعاد** | حركات العناصر؛ قسم **3D** يظهر عند تحديد نموذج ثلاثي الأبعاد (`Arrive`, `Turntable`, `Swing`, `Jump & Turn`, `Leave`) |
-| Animation | **Effect Options** | **خيارات التأثير** | تخصيص الاتجاه، التسلسل، المحور، الشدة، أو فتح مربع الحوار لـ `Smooth Start` / `Smooth End` / `Bounce End` |
-| Advanced Animation | **Add Animation** | **إضافة حركة** | إضافة حركة ثانية/ثالثة للعنصر نفسه دون استبدال الحركة الأولى (ضروري لسلاسل التفاعل) |
-| Advanced Animation | **Animation Pane** | **جزء الحركة** | لوحة الخط الزمني لتنسيق الترتيب والتداخل والتأخير والتشغيل |
-| Advanced Animation | **Trigger** (`On Click of` / `On Bookmark`) | **مشغّل** (`عند النقر فوق` / `عند الإشارة المرجعية`) | تشغيل الحركة عند نقر عنصر محدد (للاختبارات والألعاب والقوائم) أو عند علامة صوت/فيديو |
-| Advanced Animation | Animation Painter | ناسخ الحركة | نسخ حركات عنصر وتوقيتها بالكامل إلى عنصر آخر |
-| Timing | Start (`On Click` / `With Previous` / `After Previous`) / **Duration** / **Delay** / Reorder Animation | البدء / **المدة** / **التأخير** / إعادة ترتيب الحركة | بناء تصميم الشلال الزمني (Waterfall Choreography) بضبط التأخير بدقة `0.05–0.15s` |
-
-### 1.6 Slide Show | عرض الشرائح
-| المجموعة / Group | الزر / Button (EN) | الزر / Button (AR) | الوظيفة والنتيجة المتوقعة |
-|---|---|---|---|
-| Start Slide Show | From Beginning (`F5`) / From Current Slide (`Shift+F5`) / Custom Slide Show | من البداية / من الشريحة الحالية / عرض شرائح مخصص | تشغيل العرض بالكامل أو إنشاء نسخة فرعية مخصصة لجمهور محدد |
-| Set Up | Set Up Slide Show (Kiosk / Loop continuously) | إعداد عرض الشرائح | قفل التنقل ليعمل فقط عبر الأزرار (`Browsed at a kiosk`) أو التكرار اللانهائي |
-| Set Up | Hide Slide / Rehearse Timings / Record | إخفاء شريحة / أوقات التمرين / تسجيل | إخفاء شرائح احتياطية دون حذفها، أو تسجيل توقيت الإلقاء |
-| Monitors | Use Presenter View | استخدام طريقة عرض مقدم العرض | إظهار ملاحظات المتحدث والمؤقت والشريحة القادمة على شاشة العرض الخاصة فقط |
-
-### 1.7 Record | تسجيل
-| المجموعة / Group | الزر / Button (EN) | الزر / Button (AR) | الوظيفة والنتيجة المتوقعة |
-|---|---|---|---|
-| Record | From Current Slide / From Beginning | من الشريحة الحالية / من البداية | تسجيل الصوت والكاميرا وأقلام التأشير على الشرائح |
-| Record | Cameo / Screenshot / Screen Recording | ظهور الكاميرا (Cameo) / لقطة شاشة / تسجيل الشاشة | دمج البث الحي لكاميرا المتحدث كشكل قابل للتحريك مع Morph |
-| Save | Save as Show (`.ppsx`) / Export to Video (`.mp4`) | حفظ كعرض / تصدير إلى فيديو | تصدير العرض بدقة 1080p/4K مع حفظ التوقيت والحركات والتعليق الصوتي |
-
-### 1.8 Review | مراجعة
-| المجموعة / Group | الزر / Button (EN) | الزر / Button (AR) | الوظيفة والنتيجة المتوقعة |
-|---|---|---|---|
-| Proofing | Spelling / Thesaurus | تدقيق إملائي / قاموس المرادفات | فحص لغوي سريع للنصوص |
-| Accessibility | Check Accessibility | التحقق من إمكانية الوصول | كشف غياب النص البديل (`Alt Text`) وضعف التباين ومشاكل ترتيب القراءة |
-| Language | Translate / Language | ترجمة / اللغة | ضبط لغة التدقيق (ضروري لضبط `ar-SA` مقابل `en-US`) |
-| Comments | New Comment / Show Comments | تعليق جديد / إظهار التعليقات | إدارة مراجعات الفريق |
-| Compare | Compare / Accept / Reject | مقارنة / قبول / رفض | دمج نسختين من العرض التقديمي ومراجعة الفروقات |
-
-### 1.9 View | عرض
-| المجموعة / Group | الزر / Button (EN) | الزر / Button (AR) | الوظيفة والنتيجة المتوقعة |
-|---|---|---|---|
-| Presentation Views | Normal / Outline View / Slide Sorter / Notes Page / Reading View | عادي / عرض المخطط التفصيلي / فرز الشرائح / صفحة الملاحظات / عرض القراءة | التبديل بين أوضاع التحرير والمراجعة وإعادة الترتيب |
-| Master Views | **Slide Master** / Handout Master / Notes Master | **الشكل الرئيسي للشرائح** / النشرة الرئيسية / الملاحظات الرئيسية | تحرير الهياكل والعناصر المتكررة والخطوط والألوان لكل العرض دفعة واحدة |
-| Show | Ruler / Gridlines / Guides / Notes | المسطرة / خطوط الشبكة / خطوط الإرشاد / الملاحظات | تفعيل الشبكة والخطوط الإرشادية لمحاذاة دقيقة بالبكسل |
-| Zoom | Zoom / Fit to Window | تكبير/تصغير / احتواء ضمن النافذة | ضبط تكبير مساحة العمل |
-| Color/Grayscale | Color / Grayscale / Black and White | ألوان / تدرج الرمادي / أبيض وأسود | فحص وضوح الشرائح عند الطباعة غير الملونة |
-| Window / Macros | New Window / Arrange All / Macros (`Alt+F8`) | نافذة جديدة / ترتيب الكل / وحدات الماكرو | فتح نافذتين لنفس العرض أو تشغيل أتمتة VBA |
+> **Document Type:** Verified Official UI Reference  
+> **Scope:** Microsoft 365 PowerPoint Desktop (Windows) — all 9 core Ribbon tabs, contextual tabs, critical task panes, Merge Shapes, Zoom, Eyedropper, and 42+ keyboard shortcuts.  
+> **Format:** Every button and workflow uses exact Microsoft English UI syntax (`Tab > Group > Sub-command`).
 
 ---
 
-## 2. علامات التبويب السياقية المتقدمة / Contextual Tabs
+## 1. Core Ribbon Tabs
 
-### 2.1 Slide Master | الشكل الرئيسي للشرائح
-*(المسار: `View > Slide Master` | `عرض > الشكل الرئيسي للشرائح`)*
-- **Edit Master:** Insert Slide Master (`إدراج شكل رئيسي للشرائح`), Insert Layout (`إدراج تخطيط`), Delete, Rename, Preserve.
-- **Master Layout:** Title, Footers, Master Layout (`تخطيط رئيسي`) — تفعيل/إخفاء العناصر النائبة القياسية.
-- **Insert Placeholder:** `إدراج عنصر نائب` (Content, Text, Picture, Chart, Table, SmartArt, Media, Online Image) — أساس بناء القوالب المؤسسية والأشكال المخصصة للصور.
-- **Edit Theme:** Colors (`الألوان`), Fonts (`الخطوط`), Effects (`التأثيرات`), Background Styles (`أنماط الخلفية`).
-- **Close:** Close Master View (`إغلاق طريقة عرض الشكل الرئيسي`).
-
-### 2.2 Shape Format | تنسيق الشكل
-*(يظهر عند تحديد شكل أو مربع نص)*
-- **Insert Shapes:** Edit Shape (`تحرير الشكل` / `Edit Points` لتعديل العقد والمنحنيات).
-- **Merge Shapes | دمج الأشكال** *(ميزة سطح المكتب فقط — يتطلب تحديد شكلين أو أكثر بـ `Ctrl`)*:
-
-| الأمر (EN) | الأمر (AR) | النتيجة البصرية الدقيقة / Exact Visual Result | ملاحظة ترتيب التحديد / Selection Order Note |
-|---|---|---|---|
-| **Union** | **اتحاد** | دمج الشكلين في مسار خارجي واحد متصل بلا حدود داخلية | الترتيب يحدد التنسيق النهائي (تعبئة/حدود الأول) |
-| **Combine** | **ضم** | دمج الشكلين مع تفريغ منطقة التداخل (فتحة شفافة) | ممتاز لإنشاء أقنعة أو نوافذ كاشفة |
-| **Fragment** | **تجزئة** | تقطيع جميع الأشكال عند خطوط التقاطع إلى قطع مستقلة قابلة للتلوين والتحريك | الأقوى للرسوم البيانية المخصصة وتقطيع النصوص (`Text Masking`) |
-| **Intersect** | **تقاطع** | الإبقاء فقط على المساحة المشتركة المتداخلة وحذف الباقي | يُستخدم لقص الصور/النصوص بأشكال هندسية معقدة |
-| **Subtract** | **طرح** | اقتطاع الشكل الثاني (العلوي) من الشكل الأول (المحدد أولاً) | **ترتيب التحديد حاسم!** الشكل المحدد أولاً هو القالب الأساسي |
-
-- **Shape Styles:** Shape Fill (يضم **Eyedropper | قطارة** لالتقاط أي لون من داخل أو خارج الشاشة)، Shape Outline، Shape Effects (Shadow, Reflection, Glow, Soft Edges, Bevel, 3-D Rotation).
-- **WordArt Styles:** Text Fill, Text Outline, Text Effects (Transform).
-- **Arrange:** Bring Forward / Send Backward / **Selection Pane (`جزء التحديد`)** / **Align & Distribute (`محاذاة وتوزيع`)** / Group / Rotate.
-  - أوامر **Align | محاذاة**: Left, Center, Right, Top, Middle, Bottom, **Distribute Horizontally (`توزيع أفقي`)**, **Distribute Vertically (`توزيع عمودي`)**, Align to Slide / Align Selected Objects.
-- **Size:** Height / Width بدقة السنتيمتر أو البوصة.
-
-### 2.3 Picture Format | تنسيق الصورة
-*(يظهر عند تحديد صورة)*
-- **Remove Background | إزالة الخلفية:** يعزل الخلفية باللون البنفسجي تلقائياً؛ استعمل `Mark Areas to Keep` (وضع علامة على المناطق الواجب الاحتفاظ بها) و`Mark Areas to Remove` (وضع علامة على المناطق الواجب إزالتها) ثم `Keep Changes`.
-- **Corrections / Color / Artistic Effects / Transparency | تصحيحات / اللون / تأثيرات فنية / الشفافية:** خيار **Transparency (`الشفافية`)** يتيح ضبط شفافية الصورة مباشرة من `0%` إلى `95%` لصنع تأثيرات الزجاج والخلفيات الناعمة دون تحويل الصورة إلى شكل!
-- **Picture Styles:** Picture Border / Picture Effects / Picture Layout (Convert to SmartArt).
-- **Size > Crop | قص:**
-  - **Crop to Shape | قص إلى شكل:** قص الصورة داخل دائرة أو سداسي أو سهم أو أي شكل.
-  - **Aspect Ratio (`نسبة العرض إلى الارتفاع`) / Fill / Fit:** تعبئة الإطار أو احتواء كامل الصورة دون تشويه.
-- **Compress Pictures | ضغط الصور:** تقليص حجم `.pptx` مع اختيار دقة الطباعة أو الويب أو HD.
-
-### 2.4 3D Model Format | تنسيق النموذج ثلاثي الأبعاد
-*(المسار السياقي: `3D Model Tools > Format` | `تنسيق النموذج ثلاثي الأبعاد` — يظهر عند تحديد ملف `.glb/.glTF/.fbx/.obj`)*
-- **3D Model Views | طرق عرض النموذج ثلاثي الأبعاد:** معرض زوايا جاهزة (أمامي، علوي، متساوي القياسات Isometric، خلفي…) للضبط السريع بين شريحتي Morph.
-- **Pan & Zoom | التحريك والتكبير/التصغير:** ضبط موضع النموذج وحجمه **داخل إطاره المحدِّد** (Bounding Box) لإبراز تفصيل دقيق دون تحريك الإطار.
-- **Reset 3D Model | إعادة تعيين النموذج ثلاثي الأبعاد:** إرجاع زاوية النموذج للوضع الافتراضي (أو إرجاع الزاوية والحجم معاً من القائمة المنسدلة).
-- **Scenes | المشاهد** *(يظهر فقط للنماذج المتحركة المدمج بها Clips)*: التبديل بين مشاهد الحركة المخبوزة داخل الملف (`Ctrl+Tab` للتنقل، `Spacebar` للتشغيل/الإيقاف).
-
----
-
-## 3. الأجزاء الجانبية الحرجة / Critical Task Panes
-
-1. **Selection Pane | جزء التحديد** (`Home > Select > Selection Pane` أو `Alt+F10`):
-   - إدارة ترتيب الطبقات (`Z-order`) بالسحب والإفلات.
-   - إخفاء/إظهار العناصر مؤقتاً بأيقونة العين أثناء التصميم.
-   - إعادة تسمية العناصر (نقر مزدوج بطيء أو `Enter`) لتطبيق قاعدة **`!!name`** لانتقال Morph وتنظيم المشغّلات (Triggers).
-2. **Animation Pane | جزء الحركة** (`Animations > Animation Pane`):
-   - خط زمني بصري يوضح بداية كل حركة، مدتها، تأخيرها، والمشغّلات.
-   - نقر مزدوج على أي شريط لفتح نافذة `Effect Options` (Smooth Start/End, Bounce End, Repeat, Rewind) و`Timing`.
-3. **Format Shape / Background Pane | جزء تنسيق الشكل / الخلفية** (نقر يمين → `Format Shape...`):
-   - التحكم الدقيق في التدرجات، الشفافية، الظلال الخارجية/الداخلية، التوهج، الحواف الناعمة (`Soft Edges` لتأثير Frosty Edge)، **3-D Format** (`Bevel`, `Depth`, `Material`, `Lighting`)، و**3-D Rotation** (`X/Y/Z`, `Perspective`).
-
----
-
-## 4. اختصارات لوحة المفاتيح الأساسية (42 اختصاراً) / Essential Keyboard Shortcuts (Windows)
-
-### أ) إنشاء الشرائح والتنقل أثناء التحرير / Authoring & Navigation
-| الاختصار / Shortcut | الوظيفة (EN) | الوظيفة (AR) |
+### 1.1 Home
+| Group | Button | Function & Expected Visual Result |
 |---|---|---|
-| `Ctrl+N` | New presentation | عرض تقديمي جديد |
-| `Ctrl+O` | Open presentation | فتح عرض |
-| `Ctrl+S` | Save presentation | حفظ |
-| `Ctrl+M` | Insert new slide | إدراج شريحة جديدة |
-| `Ctrl+Shift+D` | Duplicate selected slide | تكرار الشريحة المحددة |
-| `Ctrl+D` | Duplicate selected object | تكرار الكائن المحدد (ويحفظ الإزاحة!) |
-| `Ctrl+Z` / `Ctrl+Y` | Undo / Redo | تراجع / إعادة |
-| `Ctrl+C` / `Ctrl+X` / `Ctrl+V` | Copy / Cut / Paste | نسخ / قص / لصق |
-| `Ctrl+Shift+C` / `Ctrl+Shift+V` | Copy / Paste formatting | نسخ / لصق التنسيق فقط |
-| `Ctrl+A` | Select all on slide / text | تحديد الكل |
-| `Ctrl+K` | Insert hyperlink | إدراج ارتباط تشعبي |
-| `Ctrl+G` | Group selected objects | تجميع العناصر |
-| `Ctrl+Shift+G` | Ungroup | فك التجميع |
-| `Ctrl+Shift+]` | Bring to front | إحضار إلى المقدمة |
-| `Ctrl+Shift+[` | Send to back | إرسال إلى الخلفية |
-| `Ctrl+]` / `Ctrl+[` | Bring forward / Send backward | تقديم خطوة / إرجاع خطوة |
-| `Alt+F10` | Toggle Selection Pane | إظهار/إخفاء جزء التحديد |
-| `Shift+F9` | Toggle Gridlines | إظهار/إخفاء خطوط الشبكة |
-| `Alt+F9` | Toggle Guides | إظهار/إخفاء خطوط الإرشاد |
-| `Shift+Arrow` | Resize shape slightly | تغيير حجم الشكل بمقدار طفيف |
-| `Ctrl+Arrow` | Nudge shape pixel-by-pixel | تحريك الشكل بدقة متناهية |
-| `Ctrl+Drag` | Duplicate while dragging | نسخ الشكل أثناء السحب |
-| `Shift+Drag` | Constrain to straight axis / ratio | تقييد السحب أفقياً/عمودياً أو حفظ النسبة |
-| `Ctrl+Shift+Drag` | Copy along straight axis | نسخ الكائن على استقامة واحدة |
-| `Alt+F8` | Open Macros dialog | فتح نافذة الماكرو (VBA) |
+| Clipboard | Cut / Copy / Paste / Format Painter | Moves or copies objects; double-click `Format Painter` to lock and stamp formatting across multiple shapes |
+| Slides | New Slide | Inserts a slide inheriting layouts from `Slide Master` (`Ctrl+M`) |
+| Slides | Layout / Reset / Section | Changes slide layout, snaps items back to master coordinates, and organizes collapsible sections linked to `Section Zoom` |
+| Font | Font / Size / B / I / U / S / Text Shadow / Character Spacing | Controls typography, letter spacing (`AV`), and quick sizing |
+| Paragraph | Bullets / Numbering / Text Direction / Align / Columns / Line Spacing / Convert to SmartArt | Sets reading direction (`LTR`/`RTL`), vertical text anchoring, and instant diagram conversion |
+| Drawing | Shapes / Arrange / Quick Styles / Shape Fill / Shape Outline / Shape Effects | Fast drawing, layering, alignment, and direct access to `Eyedropper` |
+| Editing | Find / Replace / Select (`Selection Pane`) | Opens `Selection Pane` to rename objects (e.g., `!!object` for Morph) and toggle layer visibility |
 
-### ب) تنسيق النصوص / Text Formatting
-| الاختصار / Shortcut | الوظيفة (EN) | الوظيفة (AR) |
+### 1.2 Insert
+| Group | Button | Function & Expected Visual Result |
 |---|---|---|
-| `Ctrl+B` / `Ctrl+I` / `Ctrl+U` | Bold / Italic / Underline | غامق / مائل / تسطير |
-| `Ctrl+T` | Open Font dialog | فتح مربع حوار الخط |
-| `Ctrl+Shift+>` / `Ctrl+Shift+<` | Increase / Decrease font size | تكبير / تصغير حجم الخط |
-| `Ctrl+L` / `Ctrl+E` / `Ctrl+R` | Align Left / Center / Right | محاذاة يسار / توسيط / يمين |
-| `Ctrl+J` | Justify | ضبط |
-| `Shift+F3` | Cycle letter case | تبديل حالة الأحرف الإنجليزية |
+| Slides | New Slide / Reuse Slides | Imports slides from another `.pptx` deck with optional `Keep source formatting` |
+| Tables | Table | Inserts a styled table or embedded Excel sheet |
+| Images | Pictures (This Device / Stock / Online) / Screenshot / Photo Album | Places high-resolution images or generates automated photo album slides |
+| Illustrations | Shapes / Icons / 3D Models / SmartArt / Chart | Adds vector shapes, recolorable SVG icons, or `.glb/.glTF` 3D models |
+| Links | **Zoom** (`Summary Zoom`, `Section Zoom`, `Slide Zoom`) | Builds non-linear Prezi-style navigation hubs with live thumbnail previews |
+| Links | **Link (Hyperlink)** / **Action** | Connects shapes or text to slides, URLs, audio, programs, or macros on `Mouse Click` or `Mouse Over` |
+| Comments | Comment | Adds collaborative review threads pinned to slide elements |
+| Text | Text Box / Header & Footer / WordArt / Date & Time / Slide Number / Object | Inserts freeform text boxes, dynamic numbering, or embedded objects |
+| Symbols | Equation / Symbol | Formats mathematical equations or inserts technical symbols |
+| Media | Video / Audio / Screen Recording | Embeds media or records screen regions directly onto a slide |
 
-### ج) تشغيل العرض التقديمي / Slide Show Delivery
-| الاختصار / Shortcut | الوظيفة (EN) | الوظيفة (AR) |
+### 1.3 Design
+| Group | Button | Function & Expected Visual Result |
 |---|---|---|
-| `F5` | Start slide show from beginning | بدء العرض من البداية |
-| `Shift+F5` | Start from current slide | بدء العرض من الشريحة الحالية |
-| `Page Down` / `Space` / `Enter` | Next animation / slide | الحركة أو الشريحة التالية |
-| `Page Up` / `Backspace` | Previous animation / slide | الحركة أو الشريحة السابقة |
-| `<number> + Enter` | Jump directly to slide N | القفز مباشرة إلى الشريحة رقم N |
-| `B` / `.` | Toggle black screen | شاشة سوداء مؤقتة |
-| `W` / `,` | Toggle white screen | شاشة بيضاء مؤقتة |
-| `Ctrl+P` | Switch cursor to Pen | تحويل المؤشر إلى قلم |
-| `Ctrl+L` | Switch cursor to Laser Pointer | مؤشر ليزر |
-| `Ctrl+A` | Return to Arrow cursor | العودة لمؤشر السهم |
-| `E` | Erase on-screen ink | مسح الكتابة على الشاشة |
-| `Esc` | End slide show | إنهاء العرض |
+| Themes | Themes | Applies a cohesive `.thmx` palette, font pairing, and effect suite across the entire deck |
+| Variants | Variants (Colors / Fonts / Effects / Background Styles) | Refreshes global colors and typography instantly without rebuilding slides |
+| Customize | Slide Size (`Standard 4:3` / `Widescreen 16:9` / `Custom`) | Configures canvas dimensions (`13.333" × 7.5"` for modern widescreen `16:9`) |
+| Customize | **Format Background** | Opens background styling (solid, gradient, picture/texture, pattern, hide background graphics) |
+| Designer | Designer (Design Ideas) | Suggests AI-assisted visual layouts in Microsoft 365 |
+
+### 1.4 Transitions
+| Group | Button | Function & Expected Visual Result |
+|---|---|---|
+| Transition to This Slide | Gallery (`None`, `Morph`, `Fade`, `Push`, `Wipe`, `Split`, `Reveal`, ...) | Selects the transition entering the current slide from the previous slide |
+| Transition to This Slide | **Effect Options** | In **Morph**, selects `Objects`, `Words`, or `Characters` matching |
+| Timing | Sound / **Duration** / Apply To All | Controls transition pacing (typically `0.60–1.20s` for cinematic Morph) |
+| Timing | Advance Slide (`On Mouse Click` / `After`) | Automates slide progression for kiosks, title sequences, and ambient loops |
+
+### 1.5 Animations
+| Group | Button | Function & Expected Visual Result |
+|---|---|---|
+| Animation | Entrance / Emphasis / Exit / Motion Paths / **3D** | Core element animations; the **3D** group appears when a 3D model is selected (`Arrive`, `Turntable`, `Swing`, `Jump & Turn`, `Leave`) |
+| Animation | **Effect Options** | Tunes direction, sequence, axis, intensity, or dialog options (`Smooth Start`, `Smooth End`, `Bounce End`) |
+| Advanced Animation | **Add Animation** | Stacks a second/third effect onto the same object without replacing the first |
+| Advanced Animation | **Animation Pane** | Timeline panel for ordering, overlaps, delays, and triggers |
+| Advanced Animation | **Trigger** (`On Click of` / `On Bookmark`) | Fires animations when a specific shape is clicked (quizzes, games, drawers) or at an audio/media bookmark |
+| Advanced Animation | Animation Painter | Copies all animations and timings from one object to another |
+| Timing | Start (`On Click` / `With Previous` / `After Previous`) / **Duration** / **Delay** / Reorder Animation | Builds waterfall choreography with staggered delays (`0.05–0.15s`) |
+
+### 1.6 Slide Show
+| Group | Button | Function & Expected Visual Result |
+|---|---|---|
+| Start Slide Show | From Beginning (`F5`) / From Current Slide (`Shift+F5`) / Custom Slide Show | Starts full-screen playback or launches tailored audience subsets |
+| Set Up | Set Up Slide Show (Kiosk / Loop continuously) | Locks navigation to interactive buttons only (`Browsed at a kiosk`) or enables continuous looping |
+| Set Up | Hide Slide / Rehearse Timings / Record | Stores backup slides silently or captures rehearsal timings |
+| Monitors | Use Presenter View | Shows speaker notes, timer, and next-slide preview privately on the presenter screen |
+
+### 1.7 Record
+| Group | Button | Function & Expected Visual Result |
+|---|---|---|
+| Record | From Current Slide / From Beginning | Records narration, camera, and ink annotations synced to slides |
+| Record | Cameo / Screenshot / Screen Recording | Embeds a live speaker camera frame that can animate smoothly with Morph |
+| Save | Save as Show (`.ppsx`) / Export to Video (`.mp4`) | Renders `1080p/4K` MP4 output preserving timings, narration, and animations |
+
+### 1.8 Review
+| Group | Button | Function & Expected Visual Result |
+|---|---|---|
+| Proofing | Spelling / Thesaurus | Performs fast linguistic checks |
+| Accessibility | Check Accessibility | Identifies missing `Alt Text`, low color contrast, and reading-order issues |
+| Language | Translate / Language | Locks proofing language per text box or run |
+| Comments | New Comment / Show Comments | Manages team review threads |
+| Compare | Compare / Accept / Reject | Compares two deck versions and merges revisions safely |
+
+### 1.9 View
+| Group | Button | Function & Expected Visual Result |
+|---|---|---|
+| Presentation Views | Normal / Outline View / Slide Sorter / Notes Page / Reading View | Switches between authoring, sorting, and review views |
+| Master Views | **Slide Master** / Handout Master / Notes Master | Updates recurring headers, logos, fonts, and brand colors centrally |
+| Show | Ruler / Gridlines / Guides / Notes | Displays gridlines and alignment guides for pixel-precise layouts |
+| Zoom | Zoom / Fit to Window | Adjusts workspace magnification |
+| Color/Grayscale | Color / Grayscale / Black and White | Audits legibility for monochrome printing |
+| Window / Macros | New Window / Arrange All / Macros (`Alt+F8`) | Opens parallel views of the same deck or runs VBA macros |
 
 ---
 
-## 5. المراجع الرسمية / Official Microsoft Support References
+## 2. Contextual Tabs
+
+### 2.1 Slide Master
+*(Path: `View > Slide Master`)*
+- **Edit Master:** `Insert Slide Master`, `Insert Layout`, `Delete`, `Rename`, `Preserve`.
+- **Master Layout:** Toggles standard Title, Footer, and Slide Number placeholders.
+- **Insert Placeholder:** `Content`, `Text`, `Picture`, `Chart`, `Table`, `SmartArt`, `Media`, `Online Image` — foundation for corporate templates and custom-shaped picture placeholders.
+- **Edit Theme:** `Colors`, `Fonts`, `Effects`, `Background Styles`.
+- **Close:** `Close Master View`.
+
+### 2.2 Shape Format
+*(Visible when a shape or text box is selected)*
+- **Insert Shapes:** `Edit Shape` (`Edit Points` exposes Bezier node handles for custom curves).
+- **Merge Shapes** *(desktop only — select 2+ shapes with `Ctrl`)*:
+
+| Command | Exact Visual Result | Selection Order Note |
+|---|---|---|
+| **Union** | Combines shapes into one continuous outer path with no interior lines | First selected shape defines final fill/outline |
+| **Combine** | Joins shapes while carving out the overlapping region (transparent hole) | Ideal for masks and reveal windows |
+| **Fragment** | Cuts every intersecting region into separate movable, colorable pieces | Most powerful tool for custom charts and `Text Masking` |
+| **Intersect** | Keeps only the overlapping area and deletes everything outside | Best for cropping photos/text inside complex geometry |
+| **Subtract** | Cuts the second (overlapping) shape out of the first shape | **Selection order is critical!** The first clicked shape survives |
+
+- **Shape Styles:** `Shape Fill` (includes **Eyedropper** to pick any color on or off the slide), `Shape Outline`, `Shape Effects` (`Shadow`, `Reflection`, `Glow`, `Soft Edges`, `Bevel`, `3-D Rotation`).
+- **WordArt Styles:** `Text Fill`, `Text Outline`, `Text Effects` (`Transform`).
+- **Arrange:** `Bring Forward` / `Send Backward` / **`Selection Pane`** / **`Align & Distribute`** / `Group` / `Rotate`.
+  - **Align commands:** `Left`, `Center`, `Right`, `Top`, `Middle`, `Bottom`, **`Distribute Horizontally`**, **`Distribute Vertically`**, `Align to Slide` / `Align Selected Objects`.
+- **Size:** Exact `Height` / `Width` in inches or centimeters.
+
+### 2.3 Picture Format
+*(Visible when an image is selected)*
+- **Remove Background:** Masks the background in magenta; refine with `Mark Areas to Keep` and `Mark Areas to Remove`, then click `Keep Changes`.
+- **Corrections / Color / Artistic Effects / Transparency:** Direct **`Transparency`** (`0%` to `95%`) builds soft backdrops and glass overlays without wrapping images inside shapes.
+- **Picture Styles:** `Picture Border` / `Picture Effects` / `Picture Layout` (`Convert to SmartArt`).
+- **Size > Crop:**
+  - **Crop to Shape:** Masks photography inside circles, hexagons, arrows, or any AutoShape.
+  - **Aspect Ratio / Fill / Fit:** Fills containers or fits the full image without distortion.
+- **Compress Pictures:** Reduces `.pptx` file weight to Print, Web, or HD resolutions.
+
+### 2.4 3D Model Format
+*(Contextual path: `3D Model Tools > Format` — visible when a `.glb/.glTF/.fbx/.obj` model is selected)*
+- **3D Model Views:** Preset camera angles (`Front`, `Top`, `Isometric`, `Back`, etc.) for exact Morph keyframe staging.
+- **Pan & Zoom:** Adjusts model framing and zoom **inside its bounding box** to spotlight details without resizing the box.
+- **Reset 3D Model:** Resets rotation angle (or angle and size via dropdown).
+- **Scenes** *(animated models with embedded clips only)*: Switches baked animation clips (`Ctrl+Tab` to cycle, `Spacebar` to play/pause).
+
+---
+
+## 3. Critical Task Panes
+
+1. **Selection Pane** (`Home > Select > Selection Pane` or `Alt+F10`):
+   - Drag-and-drop layer Z-order management.
+   - Temporary hide/show eye toggles during design.
+   - Inline renaming (slow double-click or `Enter`) for the **`!!name`** Morph rule and clean Trigger naming.
+2. **Animation Pane** (`Animations > Animation Pane`):
+   - Visual timeline showing start mode, duration, delay, and triggers.
+   - Double-click any bar for `Effect Options` (`Smooth Start/End`, `Bounce End`, `Repeat`, `Rewind`) and `Timing`.
+3. **Format Shape / Background Pane** (right-click -> `Format Shape...`):
+   - Fine control over gradients, opacity, outer/inner shadows, glow, `Soft Edges` (Frosty Edge), **3-D Format** (`Bevel`, `Depth`, `Material`, `Lighting`), and **3-D Rotation** (`X/Y/Z`, `Perspective`).
+
+---
+
+## 4. Essential Keyboard Shortcuts (42 Shortcuts — Windows)
+
+### A) Authoring & Navigation
+| Shortcut | Function |
+|---|---|
+| `Ctrl+N` | New presentation |
+| `Ctrl+O` | Open presentation |
+| `Ctrl+S` | Save presentation |
+| `Ctrl+M` | Insert new slide |
+| `Ctrl+Shift+D` | Duplicate selected slide |
+| `Ctrl+D` | Duplicate selected object (keeps spacing offset!) |
+| `Ctrl+Z` / `Ctrl+Y` | Undo / Redo |
+| `Ctrl+C` / `Ctrl+X` / `Ctrl+V` | Copy / Cut / Paste |
+| `Ctrl+Shift+C` / `Ctrl+Shift+V` | Copy / Paste formatting only |
+| `Ctrl+A` | Select all on slide / text |
+| `Ctrl+K` | Insert hyperlink |
+| `Ctrl+G` | Group selected objects |
+| `Ctrl+Shift+G` | Ungroup |
+| `Ctrl+Shift+]` | Bring to front |
+| `Ctrl+Shift+[` | Send to back |
+| `Ctrl+]` / `Ctrl+[` | Bring forward / Send backward |
+| `Alt+F10` | Toggle Selection Pane |
+| `Shift+F9` | Toggle Gridlines |
+| `Alt+F9` | Toggle Guides |
+| `Shift+Arrow` | Resize shape slightly |
+| `Ctrl+Arrow` | Nudge shape pixel-by-pixel |
+| `Ctrl+Drag` | Duplicate while dragging |
+| `Shift+Drag` | Constrain to straight axis / ratio |
+| `Ctrl+Shift+Drag` | Copy along straight axis |
+| `Alt+F8` | Open Macros dialog (VBA) |
+
+### B) Text Formatting
+| Shortcut | Function |
+|---|---|
+| `Ctrl+B` / `Ctrl+I` / `Ctrl+U` | Bold / Italic / Underline |
+| `Ctrl+T` | Open Font dialog |
+| `Ctrl+Shift+>` / `Ctrl+Shift+<` | Increase / Decrease font size |
+| `Ctrl+L` / `Ctrl+E` / `Ctrl+R` | Align Left / Center / Right |
+| `Ctrl+J` | Justify |
+| `Shift+F3` | Cycle letter case |
+
+### C) Slide Show Delivery
+| Shortcut | Function |
+|---|---|
+| `F5` | Start slide show from beginning |
+| `Shift+F5` | Start from current slide |
+| `Page Down` / `Space` / `Enter` | Next animation / slide |
+| `Page Up` / `Backspace` | Previous animation / slide |
+| `<number> + Enter` | Jump directly to slide `N` |
+| `B` / `.` | Toggle black screen |
+| `W` / `,` | Toggle white screen |
+| `Ctrl+P` | Switch cursor to Pen |
+| `Ctrl+L` | Switch cursor to Laser Pointer |
+| `Ctrl+A` | Return to Arrow cursor |
+| `E` | Erase on-screen ink |
+| `Esc` | End slide show |
+
+---
+
+## 5. Official Microsoft Support References
 
 - Morph transition: Tips and tricks: https://support.microsoft.com/en-us/office/morph-transition-tips-and-tricks-bc7f48ff-f152-4ee8-9081-d3121788024f
 - Use Zoom for PowerPoint to bring your presentation to life: https://support.microsoft.com/en-us/office/use-zoom-for-powerpoint-to-bring-your-presentation-to-life-9d6c12ad-f7ea-47cf-a1fb-b1b792978935

@@ -1,104 +1,104 @@
-# بيئة مهارات وكلاء الذكاء الاصطناعي لـ PowerPoint و Power BI على GitHub
 # GitHub AI Agent Skills Ecosystem — PowerPoint, PPTX, Office & Power BI
 
-> **نوع المستند / Document Type:** مرجع بحثي موثّق (عربي + إنجليزي) | Bilingual Verified Research Reference  
-> **تاريخ التحقق / Verified:** December 2026 (live GitHub API metadata & HTTP 200 URL checks)  
-> **الهدف / Purpose:** توثيق أفضل مستودعات مهارات الذكاء الاصطناعي (`SKILL.md`) لإنشاء وتحليل وتصميم عروض PowerPoint وملفات Office ونماذج Power BI/DAX/TMDL، مع أنماط المعمارية ونصائح OOXML للمورف والثري دي.
+> **Document Type:** Verified Research Reference  
+> **Verified:** December 2026 (live GitHub API metadata & HTTP 200 URL checks)  
+> **Purpose:** Catalog the top open-source AI Agent Skill (`SKILL.md`) repositories for building, auditing, and automating PowerPoint decks, Office files, and Power BI / DAX / TMDL semantic models — along with canonical architecture patterns and OOXML tips for Morph and 3D models.
 
 ---
 
-## 1. جدول أهم المستودعات الموثّقة / Top Verified Repositories
+## 1. Top Verified Repositories
 
-| # | المستودع / Repository | النجوم / Stars | اللغة / Lang | التخصص / Focus | الرابط الرسمي / Verified URL |
+| # | Repository | Stars | Lang | Focus | Verified URL |
 |---|---|---:|---|---|---|
-| 1 | `anthropics/skills` (`skills/pptx`) | 209,372 | Python | المرجع الرسمي الأول لمهارات الوكلاء؛ يتضمن مهارة `pptx` كاملة للقراءة والإنشاء والتحرير والتحقق من XML | https://github.com/anthropics/skills/tree/main/skills/pptx |
-| 2 | `hugohe3/ppt-master` | 85,499 | Python | تحويل المستندات والمواضيع إلى عروض PowerPoint أصلية بأشكال وانتقالات وحركات ومخططات وتعليق صوتي ودعم القوالب | https://github.com/hugohe3/ppt-master |
-| 3 | `K-Dense-AI/scientific-agent-skills` | 60,925 | Python | مكتبة ضخمة من المهارات العلمية (177 مهارة) تشمل `pptx-posters` للعروض والملصقات العلمية | https://github.com/K-Dense-AI/scientific-agent-skills |
-| 4 | `github/awesome-copilot` | 42,252 | JavaScript | المستودع الرسمي لإرشادات ومهارات GitHub Copilot، ويضم مهارات `powerbi-modeling` و`power-bi-dax-optimization` و`power-bi-report-design-consultation` | https://github.com/github/awesome-copilot |
-| 5 | `gitbrent/PptxGenJS` | 6,485 | TypeScript | المحرك الأشهر لإنشاء ملفات `.pptx` برمجياً عبر JavaScript / Node / React / المتصفح | https://github.com/gitbrent/PptxGenJS |
-| 6 | `scanny/python-pptx` | 3,618 | Python | المكتبة القياسية في Python لإنشاء وتعديل مستندات Open XML PowerPoint (`.pptx`) | https://github.com/scanny/python-pptx |
-| 7 | `data-goblin/power-bi-agentic-development` | 1,136 | C# | سوق إضافات ومهارات متخصصة لـ Power BI و Microsoft Fabric: النماذج الدلالية، DAX، TMDL، التقارير، Tabular Editor، و`pbip` | https://github.com/data-goblin/power-bi-agentic-development |
-| 8 | `siril9/presentation-skill` | — | — | مهارة توليد عروض استشارية وعلمية واستثمارية متنوعة البنية مع فحص جودة حتمي | https://github.com/siril9/presentation-skill |
-| 9 | `Gabberflast/academic-pptx-skill` | — | — | مهارة متخصصة للعروض الأكاديمية والمؤتمرات ومناقشات الرسائل مع فرض العناوين التنفيذية (Action Titles) ومعايير التوثيق | https://github.com/Gabberflast/academic-pptx-skill |
-| 10 | `proyecto26/slides-ai-plugin` | — | — | تحويل الأفكار إلى عروض HTML متحركة أو ملفات PowerPoint (`.pptx`) قابلة للتحرير | https://github.com/proyecto26/slides-ai-plugin |
-| 11 | `zarazhangrui/frontend-slides` | — | — | إنشاء عروض HTML غنية بالحركات أو تحويل PowerPoint إلى عروض ويب تفاعلية | https://github.com/zarazhangrui/frontend-slides |
-| 12 | `claude-office-skills/skills` | — | — | مجموعة مهارات Office تشمل `dev-slides` لعروض المطورين عبر Slidev | https://github.com/claude-office-skills/skills |
-| 13 | `iOfficeAI/OfficeCLI` | — | — | أداة CLI صديقة للذكاء الاصطناعي لإنشاء وتحليل وتعديل ملفات `.docx` و`.xlsx` و`.pptx` | https://github.com/iOfficeAI/OfficeCLI |
-| 14 | `zl190/md-slides` | — | — | تحويل ملفات Markdown إلى عروض PDF وPPTX وHTML باستخدام قوالب وأنماط بصرية | https://github.com/zl190/md-slides |
-| 15 | `npogeant/claude-pptx-skills` | 1 | Python | نموذج تجربة لفصل الهوية البصرية عبر `design/brand.tokens.json` عن كود `python-pptx` | https://github.com/npogeant/claude-pptx-skills |
-| 16 | `Keemboll/keemboll-bi` | 1 | Python | حزمة مهارات ووكلاء فرعيين لـ Power BI وMicrosoft Fabric (النمذجة، DAX، TMDL، الحوكمة، وALM) | https://github.com/Keemboll/keemboll-bi |
+| 1 | `anthropics/skills` (`skills/pptx`) | 209,372 | Python | Flagship agent-skills reference containing the complete `pptx` skill for reading, creating, editing, and XML validation | https://github.com/anthropics/skills/tree/main/skills/pptx |
+| 2 | `hugohe3/ppt-master` | 85,499 | Python | Converts documents and outlines into native PowerPoint decks with shapes, transitions, animations, charts, narration, and template support | https://github.com/hugohe3/ppt-master |
+| 3 | `K-Dense-AI/scientific-agent-skills` | 60,925 | Python | Large library of scientific skills (177 skills), including `pptx-posters` for academic slides and conference posters | https://github.com/K-Dense-AI/scientific-agent-skills |
+| 4 | `github/awesome-copilot` | 42,252 | JavaScript | Official GitHub Copilot guidance and skills repository, including `powerbi-modeling`, `power-bi-dax-optimization`, and `power-bi-report-design-consultation` | https://github.com/github/awesome-copilot |
+| 5 | `gitbrent/PptxGenJS` | 6,485 | TypeScript | Leading programmatic `.pptx` generation library for JavaScript, Node.js, React, and the browser | https://github.com/gitbrent/PptxGenJS |
+| 6 | `scanny/python-pptx` | 3,618 | Python | Standard Python library for creating and modifying Open XML PowerPoint (`.pptx`) documents | https://github.com/scanny/python-pptx |
+| 7 | `data-goblin/power-bi-agentic-development` | 1,136 | C# | Plugin and skill marketplace for Power BI and Microsoft Fabric: semantic models, DAX, TMDL, reports, Tabular Editor, and `pbip` | https://github.com/data-goblin/power-bi-agentic-development |
+| 8 | `siril9/presentation-skill` | — | — | Generates consulting, scientific, and investor presentations with diverse layouts and deterministic quality checks | https://github.com/siril9/presentation-skill |
+| 9 | `Gabberflast/academic-pptx-skill` | — | — | Tailored for academic talks, conferences, and thesis defenses with enforced Action Titles and citation hygiene | https://github.com/Gabberflast/academic-pptx-skill |
+| 10 | `proyecto26/slides-ai-plugin` | — | — | Turns ideas into animated HTML decks or editable PowerPoint (`.pptx`) files | https://github.com/proyecto26/slides-ai-plugin |
+| 11 | `zarazhangrui/frontend-slides` | — | — | Builds motion-rich HTML presentations or converts PowerPoint files into interactive web decks | https://github.com/zarazhangrui/frontend-slides |
+| 12 | `claude-office-skills/skills` | — | — | Office skills collection including `dev-slides` for developer presentations powered by Slidev | https://github.com/claude-office-skills/skills |
+| 13 | `iOfficeAI/OfficeCLI` | — | — | AI-friendly CLI for creating, inspecting, and editing `.docx`, `.xlsx`, and `.pptx` files | https://github.com/iOfficeAI/OfficeCLI |
+| 14 | `zl190/md-slides` | — | — | Converts Markdown files into styled PDF, PPTX, and HTML presentations | https://github.com/zl190/md-slides |
+| 15 | `npogeant/claude-pptx-skills` | 1 | Python | Prototype separating brand identity into `design/brand.tokens.json` outside `python-pptx` code | https://github.com/npogeant/claude-pptx-skills |
+| 16 | `Keemboll/keemboll-bi` | 1 | Python | Skill and subagent suite for Power BI and Microsoft Fabric (modeling, DAX, TMDL, governance, and ALM) | https://github.com/Keemboll/keemboll-bi |
 
-### روابط ملفات `SKILL.md` مباشرة لـ Power BI داخل `github/awesome-copilot`
+### Direct Power BI `SKILL.md` Links in `github/awesome-copilot`
 - **Power BI Semantic Modeling:** https://github.com/github/awesome-copilot/blob/main/skills/powerbi-modeling/SKILL.md
 - **Power BI DAX Optimization:** https://github.com/github/awesome-copilot/blob/main/skills/power-bi-dax-optimization/SKILL.md
 - **Power BI Report Design Consultation:** https://github.com/github/awesome-copilot/blob/main/skills/power-bi-report-design-consultation/SKILL.md
 - **Data-Goblin Semantic Models Plugin:** https://github.com/data-goblin/power-bi-agentic-development/tree/main/plugins/semantic-models
 
-> **ملاحظة / Note:** تم التحقق من وجود واستجابة كل رابط أعلاه بحالة `HTTP 200` وأعداد النجوم مأخوذة مباشرة من GitHub REST API.
+> **Note:** Every URL listed above returned `HTTP 200` during verification, and star counts were pulled directly from the GitHub REST API.
 
 ---
 
-## 2. أنماط معمارية `SKILL.md` القياسية / Canonical `SKILL.md` Architecture Patterns
+## 2. Canonical `SKILL.md` Architecture Patterns
 
-بناءً على تحليل `anthropics/skills/skills/pptx/SKILL.md` و`data-goblin/power-bi-agentic-development` و`hugohe3/ppt-master`، تعتمد مهارات الوكلاء الاحترافية على أربع ركائز رئيسية:
+Synthesizing `anthropics/skills/skills/pptx/SKILL.md`, `data-goblin/power-bi-agentic-development`, and `hugohe3/ppt-master`, production-grade agent skills share four architectural pillars:
 
-### أ) هيكل المجلدات المعياري (Progressive Disclosure Layout)
+### A) Progressive Disclosure Folder Layout
 ```text
 <skill-name>/
-├── SKILL.md              # نقطة الدخول: YAML frontmatter + خريطة مهام سريعة + قواعد حرجة (< 250 سطر قدر الإمكان)
-├── references/           # أدلة تفصيلية، قواميس أزرار، وصفات تصميم، وقواعد DAX/OOXML
-├── scripts/              # أدوات أتمتة مساعدة (توليد PPTX، التحقق من XML، تصدير صور المصغّرات)
-└── templates/            # قوالب .pptx / .potx أو ملفات رموز التصميم JSON (design tokens)
+├── SKILL.md              # Entry point: YAML frontmatter + task routing + critical rules (< 250 lines)
+├── references/           # Deep guides, ribbon button encyclopedias, design recipes, DAX/OOXML specs
+├── scripts/              # Helper automation (PPTX generation, XML validation, thumbnail rendering)
+└── templates/            # Starter .pptx / .potx files or JSON design token definitions
 ```
 
-### ب) واجهة البيانات الوصفية (YAML Frontmatter)
-- **`name`:** يطابق اسم المجلد تماماً بصيغة `kebab-case`.
-- **`description`:** مكتوب بضمير الغائب وبعبارات تفعيل واضحة (Trigger phrases) تشمل امتدادات الملفات (`.pptx`, `.potx`, `.pbix`, `.pbip`, `.tmdl`) والمهام (create, read, edit, audit, optimize).
-- **`license`:** مرجع الترخيص (مثل MIT أو Apache-2.0) لتسهيل إعادة الاستخدام.
+### B) YAML Frontmatter Design
+- **`name`:** Matches the exact folder name in `kebab-case`.
+- **`description`:** Written in third person with explicit trigger phrases covering file extensions (`.pptx`, `.potx`, `.pbix`, `.pbip`, `.tmdl`) and action verbs (`create`, `read`, `edit`, `audit`, `optimize`).
+- **`license`:** Explicit license identifier (e.g., `MIT` or `Apache-2.0`) for safe reuse.
 
-### ج) مصفوفة اختيار الأسلوب حسب المهمة (Task-to-Approach Routing)
-كما في `anthropics/skills/skills/pptx/SKILL.md`:
-| المهمة / Task | الأسلوب الموصى به / Recommended Approach |
+### C) Task-to-Approach Routing
+Following the pattern in `anthropics/skills/skills/pptx/SKILL.md`:
+
+| Task | Recommended Approach |
 |---|---|
-| إنشاء عرض جديد / **Create** | كتابة سكريبت `PptxGenJS` أو `python-pptx` مع ضبط النسق (Theme) والأبعاد (`13.333" × 7.5"` للشاشات العريضة) |
-| تحرير قالب موجود / **Edit template** | فك الضغط (Unpack) → تعديل `ppt/slides/slideN.xml` → إعادة الضغط (Repack) → فحص المخطط (`validate.py`) |
-| قراءة وتحليل / **Read / Audit** | استخراج النصوص والملاحظات والجداول (`slide_text.py`) + توليد شبكة مصغّرات (`thumbnail.py`) لفحص التخطيط بصرياً |
+| **Create** | Author a `PptxGenJS` or `python-pptx` script with explicit theme tokens and canvas size (`13.333" × 7.5"` widescreen) |
+| **Edit template** | Unpack ZIP -> patch `ppt/slides/slideN.xml` -> repack -> validate schema (`validate.py`) |
+| **Read / Audit** | Extract text, notes, and tables (`slide_text.py`) + render thumbnail contact sheets (`thumbnail.py`) for visual QA |
 
-### د) فصل طبقة الهوية البصرية (Design Token Decoupling)
-يُظهر كلٌّ من `npogeant/claude-pptx-skills` و`anthropics/skills` (`apply_theme.js`) أهمية فصل الألوان والخطوط في ملف JSON أو كائن `THEME` يُحقَن لاحقاً في `ppt/theme/theme1.xml` بدلاً من تبعثر القيم السداسية داخل الشيفرة.
+### D) Design Token Decoupling
+Both `npogeant/claude-pptx-skills` and `anthropics/skills` (`apply_theme.js`) isolate brand colors and fonts inside a JSON token file or `THEME` object injected into `ppt/theme/theme1.xml` instead of scattering hard-coded hex values throughout slide code.
 
-### هـ) هيكلة حزم Power BI المتعددة الوكلاء
-يقسم مستودع `data-goblin/power-bi-agentic-development` المجلد `plugins/` إلى مجالات منفصلة:
+### E) Modular Multi-Agent Power BI Packaging
+`data-goblin/power-bi-agentic-development` splits `plugins/` into focused capability domains:
 `semantic-models`, `reports`, `dashboards`, `etl`, `pbip`, `pbi-desktop`, `tabular-editor`, `paginated-reports`, `custom-visuals`, `fabric-cli`, `fabric-admin`, `fabric-data-app`.  
-هذا يتيح تحميل المهارة المطلوبة فقط لتقليل استهلاك السياق (Context Window).
+This keeps context-window usage tight by loading only the domain required for the active task.
 
 ---
 
-## 3. الدروس والأخطاء الشائعة المستخلصة من `anthropics/skills/skills/pptx`
-## Real-World Gotchas (PptxGenJS & python-pptx)
+## 3. Real-World Gotchas (PptxGenJS & python-pptx)
 
-1. **مقاس الشريحة الافتراضي / Default Canvas Size:** في `PptxGenJS` يساوي `LAYOUT_16x9` القياس **`10" × 5.625"`** وليس `13.3" × 7.5"`. للحصول على عرض عريض حديث (`16:9` القياسي في PowerPoint 365) استخدم `LAYOUT_WIDE` (`13.333" × 7.5"`).
-2. **الألوان الست عشرية / Hex Colors:** لا تضع `#` ولا قناة شفافية ثمانية الخانات في `PptxGenJS` (مثل `"#FF0000"` أو `"00000020"` — تُفسد الملف). استخدم `transparency: 0-100` للتعبئة والصور، و`opacity: 0.0-1.0` للظلال.
-3. **إعادة استخدام كائنات الخيارات / Mutated Option Objects:** تقوم `PptxGenJS` بتحويل القيم إلى وحدات EMU داخل الكائن نفسه عند أول استخدام؛ أنشئ كائن ظل/خيارات جديداً لكل عنصر.
-4. **حدود الظل / Shadow Offset:** يجب أن تكون قيمة `offset ≥ 0`؛ لإسقاط الظل للأعلى استخدم `angle: 270` مع `offset` موجب.
-5. **تباعد الأحرف / Letter Spacing:** الخيار `letterSpacing` يُتجاهَل بصمت؛ الخيار الصحيح في `PptxGenJS` هو `charSpacing`.
-6. **القوائم النقطية / Bullets:** استخدم `bullet: true` ولا تكتب الرمز `•` يدوياً (يُنتج نقطتين مزدوجتين).
-7. **حدود `python-pptx` الثلاثة الشهيرة:**
-   - لا توجد دالة أصلية لنسخ شريحة كاملة (Duplicate Slide) — الواجهة الوحيدة هي `add_slide(layout)`، لذا يُنسخ XML أو يُستخدَم أداة مثل `add_slide.py`.
-   - تعيين `text_frame.text = "..."` يمسح التنسيق ويحوله إلى Run واحد غير منسق؛ عيّن `run.text` بدلاً منه للحفاظ على الخط واللون واتجاه RTL.
-   - `add_picture()` لا يقرأ صور `SVG` أو `EMF` (يرفع `UnidentifiedImageError`)؛ حوّلها إلى `PNG` عالي الدقة أو عالجها عبر OOXML.
-8. **التحقق من البنية / Validation:** يجب تنفيذ فحص علاقات الملفات و`[Content_Types].xml` و`<p:sldIdLst>` بعد أي تعديل XML يدوي قبل التسليم، وإزالة الوسائط اليتيمة (`clean.py`).
-9. **اللغة العربية وRTL في `python-pptx`:** لا تعكس الحروف العربية برمجياً أبداً! اضبط `<a:pPr rtl="1" algn="r"/>` مع `lang="ar-SA"` وخط عربي مدعوم مثل `Dubai` أو `Segoe UI` أو `Calibri` حتى يُعرض النص العربي سليماً داخل PowerPoint.
+Lessons distilled from `anthropics/skills/skills/pptx`:
+
+1. **Default Canvas Size:** In `PptxGenJS`, `LAYOUT_16x9` equals **`10" × 5.625"`** — not `13.333" × 7.5"`. Use `LAYOUT_WIDE` (`13.333" × 7.5"`) to match modern PowerPoint 365 widescreen slides.
+2. **Hex Colors:** Never include `#` or an 8-digit alpha channel in `PptxGenJS` (e.g., `"#FF0000"` or `"00000020"` corrupts XML). Use `transparency: 0-100` for fills/images and `opacity: 0.0-1.0` for shadows.
+3. **Mutated Option Objects:** `PptxGenJS` converts option values into EMU in place on first use. Always construct a fresh shadow/style object for each shape.
+4. **Shadow Offset Bounds:** `offset` must be `>= 0`. To cast a shadow upward, set `angle: 270` with a positive `offset`.
+5. **Letter Spacing Property:** `letterSpacing` is silently ignored in `PptxGenJS`; use `charSpacing`.
+6. **Bullets:** Set `bullet: true` rather than prepending a literal `•` character (which renders duplicate bullets).
+7. **Three Classic `python-pptx` Limitations:**
+   - There is no native `duplicate_slide()` API — only `add_slide(layout)`. Duplicate slides by cloning XML or using a helper script such as `add_slide.py`.
+   - Assigning `text_frame.text = "..."` wipes formatting and collapses content into a single unstyled run. Assign `run.text` instead to preserve font, color, size, and language attributes.
+   - `add_picture()` rejects `SVG` and `EMF` (`UnidentifiedImageError`). Rasterize to high-DPI `PNG` or embed via raw OOXML.
+8. **Structural Validation:** Always validate relationships, `[Content_Types].xml`, and `<p:sldIdLst>` after any manual XML edit, and prune orphaned media (`clean.py`).
+9. **Complex-Script / RTL Shaping in `python-pptx`:** Never reverse strings manually in Python. Set `<a:pPr rtl="1" algn="r"/>` with proper `lang` and complex-script font definitions (`<a:cs>`) so PowerPoint handles bidirectional text shaping natively.
 
 ---
 
-## 4. نصائح OOXML لانتقالات Morph والنماذج ثلاثية الأبعاد
-## OOXML Tips for Morph Transitions & 3D Models
+## 4. OOXML Tips for Morph Transitions & 3D Models
 
-### أ) بنية XML الرسمية لانتقال Morph (`p159:morph`)
-يُعرَّف انتقال Morph ضمن امتدادات `[MS-PPTX]` باستخدام مساحة الاسم:
+### A) Official Morph Transition XML (`p159:morph`)
+Morph is defined in the `[MS-PPTX]` extension namespace:
 `http://schemas.microsoft.com/office/powerpoint/2015/09/main`  
-وداخل كتلة توافق الإصدارات `<mc:AlternateContent>` لضمان تراجع أنيق إلى تلاشي (`<p:fade/>`) في القارئات الأقدم:
+Wrap it inside `<mc:AlternateContent>` so older viewers fall back gracefully to `<p:fade/>`:
 
 ```xml
 <mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">
@@ -116,24 +116,24 @@
 </mc:AlternateContent>
 ```
 
-### ب) قيم `option` المعتمدة في `ST_TransitionMorphOption`
-| القيمة / XML Value | المقابل في الواجهة / UI Label | الاستخدام / Use Case |
+### B) Valid `ST_TransitionMorphOption` Values
+| XML Value | UI Label | Use Case |
 |---|---|---|
-| `byObject` | Objects / كائنات | الأشكال، الصور، البطاقات، النماذج ثلاثية الأبعاد (الافتراضي) |
-| `byWord` | Words / كلمات | إعادة ترتيب الكلمات أو انتقال العناوين بين الشرائح |
-| `byChar` | Characters / أحرف | تحولات الجناس اللغوي (Anagrams) وتأثيرات الكشف الحرفي |
+| `byObject` | Objects | Shapes, photos, cards, and 3D models (default) |
+| `byWord` | Words | Repositioning shared words or sliding headlines between slides |
+| `byChar` | Characters | Anagrams and kinetic character-by-character reveals |
 
-### ج) قواعد المطابقة البرمجية (`!!` Naming Rule) في OOXML
-عند حقن Morph برمجياً عبر `python-pptx`، اجعل اسم الشكل (`shape.name` الذي يُخزَّن في سمة `name` لعنصر `<p:cNvPr id="..." name="!!heroCard"/>`) مطابقاً تماماً بين الشريحتين المتتاليتين مع البادئة **`!!`**، مع ضمان تفرد الاسم داخل كل شريحة (علاقة `1:1`).
+### C) Programmatic `!!` Matching Rule in OOXML
+When injecting Morph via `python-pptx`, ensure the shape's `name` attribute (`<p:cNvPr id="..." name="!!heroCard"/>`) matches **identically** across consecutive slides with the **`!!`** prefix, and keep each `!!name` unique inside its slide (`1:1` mapping).
 
-### د) نصائح النماذج ثلاثية الأبعاد (`.glb` / `.glTF`)
-- يُفضَّل إدراج النماذج بصيغة **`.glb`** (الملف الثنائي المدمج مع الخامات والحركات) داخل PowerPoint مباشرة أو عبر قالب مرجعي.
-- لا تنشئ علاقات `rId` يدوية للنماذج ثلاثية الأبعاد بدون تحديث `[Content_Types].xml` (إضافة امتداد `glb` بنوع `model/gltf-binary` أو الاعتماد على النسخ من شريحة قالب أصلية أنشأها PowerPoint)، لأن PowerPoint يولد صورة معاينة بديلة (`fallback PNG`) تلقائياً لعارضات المكتب غير الداعمة لـ WebGL/Direct3D.
-- لضمان سلاسة التشغيل وتجنّب تضخم الحجم، حافظ على عدد مضلعات منخفض وخامات مضغوطة (راجع ملف `microsoft-powerpoint-3d-morph-motion.md`).
+### D) 3D Model Tips (`.glb` / `.glTF`)
+- Prefer **`.glb`** (single binary glTF 2.0 bundling geometry, textures, and animation clips) inserted via PowerPoint or cloned from a starter template.
+- Never fabricate manual `rId` relationships for 3D models without updating `[Content_Types].xml` (mapping `glb` to `model/gltf-binary` or cloning from a PowerPoint-authored slide), because PowerPoint automatically generates a fallback preview PNG for viewers without WebGL/Direct3D.
+- Keep polygon counts modest and textures compressed for smooth 60fps playback (see `microsoft-powerpoint-3d-morph-motion.md`).
 
 ---
 
-## 5. المراجع الرسمية / Official References
+## 5. Official References
 
 - Anthropic Agent Skills Repository: https://github.com/anthropics/skills
 - Anthropic PPTX Skill (`SKILL.md`): https://github.com/anthropics/skills/tree/main/skills/pptx

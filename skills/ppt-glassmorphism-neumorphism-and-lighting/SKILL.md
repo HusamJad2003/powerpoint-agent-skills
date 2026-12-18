@@ -35,11 +35,11 @@ Elevate flat slides into modern translucent, tactile UI surfaces using native **
 | **Elevated Modern Card** | Soft diffused Outer Shadow (never harsh default!) | Blur **`10–22 pt`**, Dist **`5–20 pt`**, Transp. **`50–80%`** | Crisp floating elevation, zero muddy black halos |
 
 ## Core Dynamic Glass Workflow (6 Fast Steps)
-1. Crop hero photo to `16:9` (`Picture Format > Crop > Aspect Ratio > 16:9 | تنسيق الصورة > قص`).
-2. Duplicate photo (`Ctrl+D`) → apply `Picture Format > Artistic Effects > Blur | تأثيرات فنية > تمويه` (**Radius `40`**; up to `100` for ultra-soft frost).
-3. Cut blurred twin (`Ctrl+X`) → right-click canvas → **`Format Background > Fill > Picture or texture fill > Clipboard | تعبئة صورة أو مادة > الحافظة`**.
+1. Crop hero photo to `16:9` (`Picture Format > Crop > Aspect Ratio > 16:9`).
+2. Duplicate photo (`Ctrl+D`) → apply `Picture Format > Artistic Effects > Blur` (**Radius `40`**; up to `100` for ultra-soft frost).
+3. Cut blurred twin (`Ctrl+X`) → right-click canvas → **`Format Background > Fill > Picture or texture fill > Clipboard`**.
 4. Center the original sharp photo on top.
-5. Draw a Rounded Rectangle (`No Outline`) → set **`Format Shape > Fill > Slide background fill | تعبئة خلفية الشريحة`**.
+5. Draw a Rounded Rectangle (`No Outline`) → set **`Format Shape > Fill > Slide background fill`**.
 6. Add white **`Inside`** shadow (`0%` transparency, `20 pt` blur) + optional duplicate `45°` white gradient sheen (`White 1 pt, 50% transparency` outline).
 
 ## ALWAYS DO / NEVER DO

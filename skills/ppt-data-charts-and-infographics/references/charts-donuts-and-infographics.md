@@ -1,6 +1,6 @@
 # Animated Data Charts, 270° Donut Counters & Infographic Recipes
 
-> Every recipe specifies **exact EN + AR Ribbon click paths**, **math formulas**, **timings**, and the **Expected Visual Result | النتيجة البصرية المتوقعة**.
+> Every recipe specifies **exact official English Ribbon click paths**, **math formulas**, **timings**, and the **Expected Visual Result**.
 
 ---
 
@@ -12,12 +12,12 @@ Isolates key performers (e.g., Top 3 bars) so you can talk through context *firs
    - Format the base chart series in **neutral Gray**.
    - Add a **2nd helper series** using a formula (e.g., `IF` / `LARGE`) isolating only the top 3 values in your **Brand Accent color**, and overlap the series (`100%` overlap).
 2. **Paste Linked into PowerPoint:**
-   - Copy chart (`Ctrl+C`) → in PowerPoint choose **`Paste > Keep Source Formatting & Link Data | لصق > الاحتفاظ بتنسيق المصدر وربط البيانات`**.
+   - Copy chart (`Ctrl+C`) → in PowerPoint choose **`Paste > Keep Source Formatting & Link Data`**.
    - *(Never paste as a static Picture—that breaks both live updates and `By Series` animations!)*
 3. **Animate Selectively:**
-   - Apply `Animations > Wipe | حركات > مسح` or `Fade | تلاشي` (`Appear` for ultra-clean consulting decks).
-   - Open `Animations > Animation Pane | جزء الحركة`.
-   - Click `Animations > Effect Options | خيارات التأثير` → switch from `As One Object` to **`By Series | حسب السلسلة`** (or **`By Category`**, **`By Element in Series`**, **`By Element in Category`**).
+   - Apply `Animations > Wipe` or `Fade` (`Appear` for ultra-clean consulting decks).
+   - Open `Animations > Animation Pane`.
+   - Click `Animations > Effect Options` → switch from `As One Object` to **`By Series`** (or **`By Category`**, **`By Element in Series`**, **`By Element in Category`**).
    - Expand the chart group inside `Animation Pane`: set **Chart Background / Axes** to **`With Previous`**, baseline Gray series to **`After Previous`**, and Highlight Accent series to **`On Click`**.
 - **Expected Visual Result:** Empty axes appear automatically so the room understands the metric; gray baseline bars enter for context; on your cue, the 3 winning accent bars sweep up to prove your Action Title.
 
@@ -29,10 +29,10 @@ Isolates key performers (e.g., Top 3 bars) so you can talk through context *firs
 
 ## 2. Exact-Angle Animated `270°` Donut KPI Ring
 
-1. Insert a Donut Chart (`Insert > Chart > Doughnut | إدراج > مخطط > دائري مجوّف`) or draw a **`Partial Circle`** shape (`9 cm × 9 cm`) serving as an animated cover/arc.
+1. Insert a Donut Chart (`Insert > Chart > Doughnut`) or draw a **`Partial Circle`** shape (`9 cm × 9 cm`) serving as an animated cover/arc.
 2. **Exact Spin Math:** `Spin Angle = 360 × Percentage`
    - Examples: `25% = 90°`, `50% = 180°`, **`75% = 270°`**, `85% = 306°`.
-3. Apply `Animations > Emphasis > Spin | تأكيد > تدوير`.
+3. Apply `Animations > Emphasis > Spin`.
 4. Open `Animation Pane > Effect Options`: enter the exact degree value (e.g., **`270`**) in **Custom**, and set **`Duration: 1.00 s`**.
 5. Pair with a crisp centered bold KPI figure (`75%`) animating via `Fade` (`With Previous`, `0.50 s` delay).
 - **Expected Visual Result:** The donut ring sweeps smoothly from 12 o'clock around to the exact percentage angle in 1 second, reinforcing the big KPI number.
@@ -46,7 +46,7 @@ Isolates key performers (e.g., Top 3 bars) so you can talk through context *firs
 2. **Slide 1 (Zero State):** Align all bar rectangles flat at `0%`. Place a **background-matching masking rectangle** (`No Outline`) directly below the baseline. Match percentage label font colors to the background (invisible).
 3. **Duplicate Slide (`Ctrl+D`) → Slide 2 (Final State):** Hold `Shift` and drag each bar upward to snap against its exact `%` block (e.g., `90%`, `40%`, `55%`). Restore visible label colors.
 4. Keep the `10%` guide stack off-canvas (Smart Guides still snap without rendering in Slide Show!).
-5. Apply **`Transitions > Morph | تحويل تدريجي`** (`Duration: 1.25 s`).
+5. Apply **`Transitions > Morph`** (`Duration: 1.25 s`).
 
 ### Method B: Masked `Fly In` Baseline Bars
 1. Place a **background-matching rectangle** (`No Outline`) flush below the X-axis baseline to hide bars before entrance.
@@ -60,9 +60,9 @@ Isolates key performers (e.g., Top 3 bars) so you can talk through context *firs
 ## 4. Multi-Step Infographics: SmartArt Cycles, 3D Ribbons & Staircase Pies
 
 ### Recipe A: SmartArt Cycle → Ungrouped Rotating Ring Morph
-1. Type step labels separated by `Enter` inside a text box → right-click → `Convert to SmartArt | تحويل إلى SmartArt` (or `Insert > SmartArt > Cycle > Basic Pie`).
+1. Type step labels separated by `Enter` inside a text box → right-click → `Convert to SmartArt` (or `Insert > SmartArt > Cycle > Basic Pie`).
 2. Select SmartArt → `SmartArt Design > Convert > Convert to Shapes` → press **`Ctrl+Shift+G`** to Ungroup. Remove all outlines; align `Center` & `Middle`.
-3. Draw a center cutout circle, duplicate once per slice, and use **`Shape Format > Merge Shapes > Subtract | طرح`** to carve separated ring segments.
+3. Draw a center cutout circle, duplicate once per slice, and use **`Shape Format > Merge Shapes > Subtract`** to carve separated ring segments.
 4. Insert crisp white icons, **`Ctrl+G` group each slice with its own icon**, duplicate slides per step, rotate/enlarge the active slice, add off-canvas callout text, and apply **`Transitions > Morph` (`1.00 s`)**.
 
 ### Recipe B: 3D Staircase Extruded Pie Infographic

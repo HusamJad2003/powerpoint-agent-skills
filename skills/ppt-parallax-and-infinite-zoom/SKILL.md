@@ -9,7 +9,7 @@ description: >-
   or continuous infinite zoom slides.
 ---
 
-# Parallax Reveals, Split-Crop Titles & Infinite Zoom (`بارالاكس والقصّ المنقسم والزووم اللانهائي`)
+# Parallax Reveals, Split-Crop Titles & Infinite Zoom
 
 Create broadcast-grade camera depth illusions — where titles glide behind mountain peaks, clouds part across the frame, headlines slice out of a laser line, and slides zoom endlessly into each other — purely inside PowerPoint.
 

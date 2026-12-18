@@ -10,25 +10,25 @@ description: >-
   or inject Morph XML programmatically.
 ---
 
-# PowerPoint Morph Transition Mastery (`إتقان انتقال التحول التدريجي Morph`)
+# PowerPoint Morph Transition Mastery
 
-Replace jarring slide cuts with effortless cinematic motion using **Morph** (`Transitions > Morph` | `انتقالات > تحويل تدريجي`) in PowerPoint 2019 / 2021 / Microsoft 365.
+Replace jarring slide cuts with effortless cinematic motion using **Morph** (`Transitions > Morph`) in PowerPoint 2019 / 2021 / Microsoft 365.
 
 Read [morph-rules-and-choreography.md](./references/morph-rules-and-choreography.md) for full step-by-step builds, Crop-Expand handle rules, rotating wheel geometry, and the schema-valid OOXML `<mc:AlternateContent>` snippet.
 
 ## The 3 Official Morph Modes (`ST_TransitionMorphOption`)
 
-Path: **`Transitions > Morph > Effect Options`** | **`انتقالات > تحويل تدريجي > خيارات التأثير`**
+Path: **`Transitions > Morph > Effect Options`**
 
-| Mode (EN / AR) | OOXML Value | Audience Sees | Arabic RTL Tip |
+| Mode | OOXML Value | Audience Sees | Typography Tip |
 | --- | --- | --- | --- |
-| **Objects** (`كائنات`) | `option="byObject"` | Smooth interpolation of position, size, rotation, crop, color & 3D angles | Always safe — default choice |
-| **Words** (`كلمات`) | `option="byWord"` | Matching words glide cleanly into new headline layouts | Safe for connected Arabic script |
-| **Characters** (`أحرف`) | `option="byChar"` | Individual letters reassemble into anagrams/new titles | Use for English/Latin only — splits connected Arabic ligatures |
+| **Objects** | `option="byObject"` | Smooth interpolation of position, size, rotation, crop, color & 3D angles | Always safe — default choice |
+| **Words** | `option="byWord"` | Matching words glide cleanly into new headline layouts | Great for headline restructuring |
+| **Characters** | `option="byChar"` | Individual letters reassemble into anagrams/new titles | Best for Latin/non-cursive display titles |
 
-## The Golden `!!` Object-Matching Rule (`قاعدة التطابق !!`)
+## The Golden `!!` Object-Matching Rule
 
-1. Open **`Home > Select > Selection Pane`** (`Alt + F10`) | **`الشريط الرئيسي > تحديد > جزء التحديد`**.
+1. Open **`Home > Select > Selection Pane`** (`Alt + F10`).
 2. Rename the source object on **Slide A** starting with `!!` (e.g., `!!heroCard`).
 3. Rename the *different* target object on **Slide B** with the **exact same literal string** (`!!heroCard`).
 4. Enforce **strict `1:1` uniqueness** — never put two objects with the same `!!name` on the same slide.
@@ -61,5 +61,5 @@ Path: **`Transitions > Morph > Effect Options`** | **`انتقالات > تحو�
 - **NEVER** delete an element on Slide A instead of dragging it off-canvas — deleted objects merely fade instead of gliding.
 - **NEVER** duplicate the same `!!name` twice on a single slide — breaks `1:1` matching.
 - **NEVER** drag the **black crop handles** when shifting a frosted glass lens image — drag the inner picture instead.
-- **NEVER** use **`Characters`** mode on Arabic cursive headlines — prefer `Objects` or `Words`.
+- **NEVER** use **`Characters`** mode on cursive/ligature scripts — prefer `Objects` or `Words`.
 - **NEVER** apply Morph only to the destination slide if you intend to navigate backward live during Q&A.

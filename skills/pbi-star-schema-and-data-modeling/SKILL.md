@@ -10,9 +10,9 @@ description: >-
   organization, PBIP Git projects, or TMDL View bulk editing.
 ---
 
-# Power BI Star Schema & Data Modeling — مخطط النجمة ونمذجة البيانات
+# Power BI Star Schema & Data Modeling
 
-Standalone bilingual (EN + AR) runbook for building fast, unambiguous, VertiPaq-friendly semantic models in **Power BI Desktop**.
+Standalone runbook for building fast, unambiguous, VertiPaq-friendly semantic models in **Power BI Desktop**.
 
 ## Core Reference
 - [Star Schema, Date Tables, PBIP & TMDL Modeling Guide](./references/star-schema-and-tmdl-guide.md)
@@ -27,18 +27,18 @@ flowchart TB
     M["_Measures (Empty calculator container)"] -.->|"Home Table for DAX"| F
 ```
 
-## 7-Step Modeling Procedure (EN + AR)
+## 7-Step Modeling Procedure
 
 1. **Declare the Grain:** Write one sentence stating what a single row represents in each **Fact table** (e.g., *"one order line"*). Split descriptive attributes out into **Dimension tables** (`Dim_Product`, `Dim_Customer`, `Dim_Store`, `Dim_Date`).
-2. **Wire Clean `1:*` Relationships:** Open **Model view (`عرض النموذج`)** → drag each Dimension's primary key (`1`) onto the Fact table's foreign key (`*`). Set **Cross-filter direction (`اتجاه التصفية المتقاطعة`)** to **`Single` (أحادي الاتجاه: `Dimension → Fact`)**. Use `Modeling > Manage relationships` (`النمذجة > إدارة العلاقات`) to audit all links.
+2. **Wire Clean `1:*` Relationships:** Open **Model view** → drag each Dimension's primary key (`1`) onto the Fact table's foreign key (`*`). Set **Cross-filter direction** to **`Single`** (`Dimension → Fact`). Use `Modeling > Manage relationships` to audit all links.
 3. **Handle Multiple Dates & Flags Cleanly:**
    - **Role-Playing Dates** (e.g., `OrderDate` active, `ShipDate` inactive): activate secondary paths per measure with `USERELATIONSHIP()`.
    - **Junk Dimension:** bundle unrelated low-cardinality flags (`Promo`, `Channel`, `Status`) into one small table.
    - **Multiple Facts (Galaxy Schema):** share common Dimensions — *never* join Fact-to-Fact directly.
-4. **Build a Gap-Free Date Table:** `Modeling > New Table` (`النمذجة > جدول جديد`) using `CALENDAR(DATE(YEAR(MIN(...)),1,1), DATE(YEAR(MAX(...)),12,31))`, add `Year`, `Quarter`, `Month Number`, `Month Name` (set **`Sort by column` → `Month Number`**), then click **`Table Tools > Mark as date table` (`تعيين كجدول تاريخ`)**.
+4. **Build a Gap-Free Date Table:** `Modeling > New Table` using `CALENDAR(DATE(YEAR(MIN(...)),1,1), DATE(YEAR(MAX(...)),12,31))`, add `Year`, `Quarter`, `Month Number`, `Month Name` (set **`Sort by column` → `Month Number`**), then click **`Table Tools > Mark as date table`**.
 5. **Kill Hidden Bloat:** Go to `File > Options and settings > Options > Current File > Data Load` → **uncheck `Auto date/time`** and **`Autodetect new relationships`**.
-6. **Hide Technical Keys & Stop Summing IDs:** Select FK/PK numeric ID columns → set **`Summarization > Don't summarize` (`عدم التلخيص`)** and hide technical keys from Report View.
-7. **Create `_Measures` & Enable Code Workflow:** Add an empty **`_Measures`** table (leading underscore pins it to the top; `Measures` alone is reserved), hide its dummy column, and use **`TMDL view` (`عرض TMDL`)** + **`.pbip`** projects for backups, bulk edits, and Git version control.
+6. **Hide Technical Keys & Stop Summing IDs:** Select FK/PK numeric ID columns → set **`Summarization > Don't summarize`** and hide technical keys from Report View.
+7. **Create `_Measures` & Enable Code Workflow:** Add an empty **`_Measures`** table (leading underscore pins it to the top; `Measures` alone is reserved), hide its dummy column, and use **`TMDL view`** + **`.pbip`** projects for backups, bulk edits, and Git version control.
 
 ## Expected Result
 A compact semantic model where every slicer filters predictably downward (`Dimension → Fact`), Time Intelligence works with zero gaps, visuals load quickly, and measures live in one organized `_Measures` container.

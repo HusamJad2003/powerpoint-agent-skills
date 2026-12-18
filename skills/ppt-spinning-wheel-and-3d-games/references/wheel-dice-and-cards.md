@@ -1,13 +1,13 @@
 # Spinning Wheels, 8-Slice Menus, Rotating 3D Cards & Dice Recipes
 
-> Complete step-by-step builds with `English UI | العربية` click paths, exact numeric parameters, wobble fixes, and **expected visual results**.
+> Complete step-by-step builds with official Microsoft PowerPoint **English UI** click paths, exact numeric parameters, wobble fixes, and **expected visual results**.
 
 ---
 
-## 1. DIY Pie-Chart Spinning Wheel / Wheel of Fortune (العجلة الدوارة العشوائية)
+## 1. DIY Pie-Chart Spinning Wheel / Wheel of Fortune
 
 ### Method A: Pie Chart Method (Zero Wobble, Perfectly Centered)
-1. **Insert Equal Pie Chart:** `Insert > Chart > Pie | إدراج > مخطط > دائري` (2D Pie Chart).
+1. **Insert Equal Pie Chart:** `Insert > Chart > Pie` (2D Pie Chart).
    - In the embedded Excel sheet, put participant names or numbers (`1–12+`) in **Column A** and **identical values** (e.g., `1`, `15`, or `20`) in **Column B** for every slice. Close Excel.
 2. **Style & Label Cleanly:**
    - Choose a clean chart style (e.g., Style 12 under `Chart Design`) and delete both **Chart Title** and **Legend**.
@@ -15,19 +15,19 @@
      - **Uncheck** `Value`
      - **Check** **`Category Name`** (or **`Value From Cells`** pointing to Column A).
 3. **CRITICAL — Eliminate Wobble:**
-   - Select the finished Pie Chart → **Cut (`Ctrl + X`)** → Right-click slide → **`Paste as Picture | لصق كصورة`**.
+   - Select the finished Pie Chart → **Cut (`Ctrl + X`)** → Right-click slide → **`Paste as Picture`**.
    - *Why:* Live Excel Pie Charts rotate around an unstable label-adjusted bounding box and wobble off-center. Converting to a Picture locks a true circular center.
 4. **Add Pointer, `SPIN` Button & Optional `Anchor`:**
    - Place a static **Triangle** pointer arrow centered at the top rim of the wheel (`Shape Format > Align > Align Center`).
    - Draw an oval **`SPIN / STOP`** button (optional: add an identical oval named `Anchor` directly behind it for tactile click pulse feedback).
    - Rename objects in `Selection Pane` (`Alt + F10`): `Wheel_Pic`, `Btn_Spin`, `Anchor`.
 5. **Wire Start + Manual Brake Trigger Stack:**
-   - Select `Wheel_Pic` → `Animations > Add Animation > Emphasis > Spin | تأكيد > تدوير`.
-   - Open `Animation Pane | جزء الحركة` → double-click `Spin` → **`Timing` tab**:
+   - Select `Wheel_Pic` → `Animations > Add Animation > Emphasis > Spin`.
+   - Open `Animation Pane` → double-click `Spin` → **`Timing` tab**:
      - **Duration:** **`0.50 s` (Very Fast)** *(prevents participants from timing their click—avoid `2.0 s`–`3.0 s`!)*
-     - **Repeat:** **`Until Next Click | حتى النقر التالي`**
+     - **Repeat:** **`Until Next Click`**
      - **Triggers:** **`Start effect on click of: Btn_Spin`**
-   - **Manual Brake (Crucial!):** With `Wheel_Pic` selected, click **`Animations > Add Animation > Entrance > Appear | دخول > ظهور`** *(do NOT click the main gallery!)*. Drag `Appear` directly below `Spin` under the **same `Btn_Spin` Trigger** inside `Animation Pane`.
+   - **Manual Brake (Crucial!):** With `Wheel_Pic` selected, click **`Animations > Add Animation > Entrance > Appear`** *(do NOT click the main gallery!)*. Drag `Appear` directly below `Spin` under the **same `Btn_Spin` Trigger** inside `Animation Pane`.
    - *(Optional `Anchor` Pulse)*: Select `Anchor` → `Fade` (`0.10 s`), set under the same `Btn_Spin` Trigger so the button pulses cleanly on press.
 - **Expected Visual Result:** First click on `SPIN` whips the wheel smoothly around its exact center (`0.50 s`/rev); second click fires `Appear` and instantly brakes the wheel on an unpredictable winning slice under the pointer.
 - **Common Mistake:** Forgetting `Repeat: Until Next Click` (wheel stops after 1 revolution) or skipping `Paste as Picture` (wheel wobbles sideways).
@@ -55,7 +55,7 @@ Best when presenters need live random selection on *any* slide without building 
 
 ---
 
-## 3. 8-Slice Spinning Wheel Navigation Menu (قائمة التنقل الدوارة من 8 شرائح)
+## 3. 8-Slice Spinning Wheel Navigation Menu
 
 An eye-catching radial menu for workshops, training modules, or interactive kiosks with 5–8 chapters.
 
@@ -65,7 +65,7 @@ An eye-catching radial menu for workshops, training modules, or interactive kios
 4. **LINK BEFORE DUPLICATING:** On Slide 1, select each slice/icon (or invisible 100% transparent overlay) → **`Ctrl + K`** → `Place in This Document` → target section slide. *(Linking once avoids `8 × 8 = 64` manual links!)*
 5. **Duplicate & Rotate Across 8 Slides:** Duplicate Slide 1 (`Ctrl + Shift + D`) for each chapter. On Slide *N*, rotate the wheel so slice *N* aligns with the active pointer; set active slice to `0%` transparency and **inactive slices to `Solid Fill` at `80%` transparency**.
    - *More than 8 slides?* Link each slice to its section's *first* slide and flow sub-slides linearly right after it.
-6. **Apply Morph:** Select all 8 menu slides → **`Transitions > Morph | تحويل تدريجي`** (`Duration: 1.00 s`).
+6. **Apply Morph:** Select all 8 menu slides → **`Transitions > Morph`** (`Duration: 1.00 s`).
 - **Expected Visual Result:** Clicking any slice gracefully spins the entire wheel `1.0 s` to bring that section to the pointer while dimming inactive slices and animating the center hamburger icon.
 
 ---
@@ -78,7 +78,7 @@ Ideal for team bios, product front/back specs, or before/after comparisons.
 2. Prepare the reverse text/info card matching exact dimensions and apply subtle **3-D Format** depth (`Depth: 4–6 pt`) and **3-D Rotation** so one side displays the photo and the reverse displays details (or place two grouped faces back-to-back).
 3. Duplicate the slide (`Ctrl + Shift + D`).
 4. On **Slide 1**, keep the card compact in resting position; on **Slide 2**, **enlarge the card** and rotate it **`180°`** (`Format Shape > Effects > 3-D Rotation > X Rotation: 180°`) to reveal the back side.
-5. Apply **`Transitions > Morph | تحويل تدريجي`** (`Duration: 2.00 s` — or `1.00 s` for snappier decks) to **both** Slide 1 and Slide 2 so forward and backward navigation both flip smoothly!
+5. Apply **`Transitions > Morph`** (`Duration: 2.00 s` — or `1.00 s` for snappier decks) to **both** Slide 1 and Slide 2 so forward and backward navigation both flip smoothly!
 - **Expected Visual Result:** Navigating from Slide 1 to Slide 2 lifts the card forward in size while smoothly executing a dramatic `180°` 3D flip to show the rear specs.
 
 ### Method B: Click/Hover Rotating Card Hub
@@ -86,12 +86,12 @@ Ideal for team bios, product front/back specs, or before/after comparisons.
 
 ---
 
-## 5. Interactive 3D Rotating Dice (نرد ثلاثي الأبعاد دوّار)
+## 5. Interactive 3D Rotating Dice
 
 Two proven approaches—choose **Stacked Trigger Roll** for an instant single-slide click game, or **Morph 3D Roll** for smooth physical tumbling across clicks.
 
 ### Method A: Single-Slide 6-Layer Trigger Roll (`ROLL` Button)
-1. **Insert Stock 3D Die:** `Insert > 3D Models > Stock 3D Models | إدراج > نماذج ثلاثية الأبعاد > نماذج ثلاثية الأبعاد مخزنة` → search **`dice`**.
+1. **Insert Stock 3D Die:** `Insert > 3D Models > Stock 3D Models` → search **`dice`**.
 2. **Duplicate 6 Times:** Press `Ctrl + D` to create 6 copies. Open `Selection Pane` (`Alt + F10`) and rename them **`dice 1`**, **`dice 2`**, **`dice 3`**, **`dice 4`**, **`dice 5`**, **`dice 6`**.
 3. **Orient All 6 Faces:** Drag each die's central 3D orbit handle so `dice 1` faces straight forward showing **1**, `dice 2` shows **2**, up to `dice 6` showing **6**.
 4. **Stack Centered:** Select all 6 dice → `Shape Format > Align > Align Center` + `Align Middle`.

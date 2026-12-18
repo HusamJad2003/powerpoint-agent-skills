@@ -1,40 +1,40 @@
-# Power BI UX/UI, EN+AR Ribbon, Bookmarks, AI Visuals & Performance Guide
+# Power BI UX/UI, Ribbon Tabs, Bookmarks, AI Visuals & Performance Guide
 
-Comprehensive bilingual reference aligned with verified Microsoft Learn docs (`learn.microsoft.com`, HTTP 200).
+Comprehensive reference aligned with verified Microsoft Learn docs (`learn.microsoft.com`, HTTP 200).
 
 ---
 
-## 1. Main Power BI Desktop Ribbon Tabs (EN + AR)
+## 1. Main Power BI Desktop Ribbon Tabs
 
-### 1.1 `Home` | `الشريط الرئيسي`
-| Button (EN) | الزر (AR) | Function |
-| :--- | :--- | :--- |
-| **Get data** | الحصول على البيانات | Connect to Excel, CSV, Folder, SQL Server, Web, cloud sources |
-| **Transform data** | تحويل البيانات | Opens Power Query Editor |
-| **Refresh** | تحديث | Reloads data & replays ETL |
-| **New visual / Text box** | عنصر مرئي جديد / مربع نص | Adds charts, KPIs, or AppSource visuals |
-| **New measure / Quick measure** | مقياس جديد / مقياس سريع | Creates DAX measures (target `_Measures`) |
-| **Publish** | نشر | Uploads report & semantic model to Power BI Service |
+### 1.1 `Home`
+| Button | Function |
+| :--- | :--- |
+| **Get data** | Connect to Excel, CSV, Folder, SQL Server, Web, cloud sources |
+| **Transform data** | Opens Power Query Editor |
+| **Refresh** | Reloads data & replays ETL |
+| **New visual / Text box** | Adds charts, KPIs, or AppSource visuals |
+| **New measure / Quick measure** | Creates DAX measures (target `_Measures`) |
+| **Publish** | Uploads report & semantic model to Power BI Service |
 
-### 1.2 `Insert` | `إدراج`
-- **New page (`صفحة جديدة`)** (Blank / Duplicate)
-- **AI Visuals:** **Key influencers (`العوامل المؤثرة الرئيسية`)**, **Decomposition tree (`شجرة التحليل`)**, Q&A (`الأسئلة والأجوبة`), Narrative (`السرد الذكي`)
-- **Elements:** Text box (`مربع نص`), **Buttons (`أزرار` — Back, Blank, Bookmark Navigator, Page Navigator, Apply all slicers, Clear all slicers)**, Shapes (`أشكال`), Image (`صورة`)
+### 1.2 `Insert`
+- **New page** (Blank / Duplicate)
+- **AI Visuals:** **Key influencers**, **Decomposition tree**, Q&A, Narrative
+- **Elements:** Text box, **Buttons** (Back, Blank, Bookmark Navigator, Page Navigator, Apply all slicers, Clear all slicers), Shapes, Image
 
-### 1.3 `Modeling` | `النمذجة`
-- `Manage relationships` (`إدارة العلاقات`) · `New measure` / `New column` / `New table` · **`New parameter > Fields` (`معلمات الحقول`)** / Numeric range · `Manage roles` / `View as` (RLS)
+### 1.3 `Modeling`
+- `Manage relationships` · `New measure` / `New column` / `New table` · **`New parameter > Fields`** / Numeric range · `Manage roles` / `View as` (RLS)
 
-### 1.4 `View` | `عرض`
-- `Themes` (`النسق`) · `Page view` (`Fit to page` / `Fit to width` / `Actual size`) · `Mobile layout` (`تخطيط الهاتف المحمول`) · **Show panes:** `Filters` (`عوامل التصفية`), **`Bookmarks` (`الإشارات المرجعية`)**, **`Selection` (`التحديد`)**, **`Performance analyzer` (`محلل الأداء`)**, `Sync slicers` (`مزامنة مقسمات طرق العرض`)
+### 1.4 `View`
+- `Themes` · `Page view` (`Fit to page` / `Fit to width` / `Actual size`) · `Mobile layout` · **Show panes:** `Filters`, **`Bookmarks`**, **`Selection`**, **`Performance analyzer`**, `Sync slicers`
 
-### 1.5 `Optimize` | `تحسين` *(Crucial for Large Models & DirectQuery)*
-| Button (EN) | الزر (AR) | Expected Result |
-| :--- | :--- | :--- |
-| **Pause visuals** | إيقاف العناصر المرئية مؤقتاً | Halts query sends while rearranging multiple visuals |
-| **Refresh visuals** | تحديث العناصر المرئية | Runs one refresh without unpausing |
-| **Optimization presets** | إعدادات التحسين المسبقة | Toggles `Interactivity` vs. `Query reduction` |
-| **Apply all slicers / Clear all slicers** | تطبيق / مسح كافة مقسمات طرق العرض | Batch-execute or reset multiple slicers in one query |
-| **Performance analyzer** | محلل الأداء | Measures DAX & visual render timings (ms) |
+### 1.5 `Optimize` *(Crucial for Large Models & DirectQuery)*
+| Button | Expected Result |
+| :--- | :--- |
+| **Pause visuals** | Halts query sends while rearranging multiple visuals |
+| **Refresh visuals** | Runs one refresh without unpausing |
+| **Optimization presets** | Toggles `Interactivity` vs. `Query reduction` |
+| **Apply all slicers / Clear all slicers** | Batch-execute or reset multiple slicers in one query |
+| **Performance analyzer** | Measures DAX & visual render timings (ms) |
 
 ---
 
@@ -89,8 +89,8 @@ Combining layout cards into **one flat background image** eliminates dozens of n
 
 | Visual | `Analyze` Field | `Explain by` Fields | Key Tips & Hard Limits |
 | :--- | :--- | :--- | :--- |
-| **Key Influencers** (`العوامل المؤثرة الرئيسية`) | **Categorical column** (e.g., `Rating: High/Low`, `Churn: Yes/No`) | Related dimension columns (`Country`, `Role`, `Tenure`) | Enable **`Only show values that are influencers`**; inspect **`Top segments`**. Low-count segments are hidden automatically (statistical weight filter). |
-| **Decomposition Tree** (`شجرة التحليل`) | **Measure** (e.g., `[Net Sales]`, `[Profit]`) | Dimensions (`Category`, `Subcategory`, `Region`, `City`) | Click **`+`** for manual split or AI **`High value / Low value`**. Add 1 `Explain by` column to a Details page's **Drill-through** well. **Limits:** max `50` levels, `5,000` points. **AI splits unsupported** on Report Server, Azure AS, or Publish to Web. |
+| **Key Influencers** | **Categorical column** (e.g., `Rating: High/Low`, `Churn: Yes/No`) | Related dimension columns (`Country`, `Role`, `Tenure`) | Enable **`Only show values that are influencers`**; inspect **`Top segments`**. Low-count segments are hidden automatically (statistical weight filter). |
+| **Decomposition Tree** | **Measure** (e.g., `[Net Sales]`, `[Profit]`) | Dimensions (`Category`, `Subcategory`, `Region`, `City`) | Click **`+`** for manual split or AI **`High value / Low value`**. Add 1 `Explain by` column to a Details page's **Drill-through** well. **Limits:** max `50` levels, `5,000` points. **AI splits unsupported** on Report Server, Azure AS, or Publish to Web. |
 
 *(AI-assisted DAX tip: when pairing an AI assistant side-by-side to draft measures, always verify every column name, Filter Context, and Time Intelligence formula before publishing.)*
 

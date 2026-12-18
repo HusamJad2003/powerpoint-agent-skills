@@ -16,9 +16,9 @@ Step-by-step builds with exact Z-order stacks, scale factors, and timing math.
 
 ### Step-by-Step Build
 1. Insert a high-res photo with a crisp foreground subject (mountain ridge, skyline, person). Duplicate slide (`Ctrl + D`).
-2. Select the foreground copy -> **`Picture Format > Remove Background`** (`تنسيق الصورة > إزالة الخلفية`) -> mark areas to keep/remove -> click **`Keep Changes`** (`الاحتفاظ بالتغييرات`).
+2. Select the foreground copy -> **`Picture Format > Remove Background`** -> mark areas to keep/remove -> click **`Keep Changes`**.
 3. Copy (`Ctrl + C`) the cutout and paste (`Ctrl + V`) directly over the full original photo (perfect alignment!).
-4. Insert your bold headline box, add subtle shadow, and send it **between** Layer 1 and Layer 3 (`Arrange > Send Backward` | `ترتيب > نقل للخلف`).
+4. Insert your bold headline box, add subtle shadow, and send it **between** Layer 1 and Layer 3 (`Arrange > Send Backward`).
 5. Scatter 4 transparent PNG clouds at corners (`35%–75%` opacity).
 6. Duplicate slide (`Ctrl + D`):
    - **Slide A:** Drag all 4 clouds off-canvas along **4 diagonal angles**; drag the Title *down behind* the cutout ridge.
@@ -58,7 +58,7 @@ Broadcast-style intro where headline and subtitle slice cleanly out of a central
 1. Place bold **Title** above and wide-tracked **Subtitle** below.
    *(Wide letter spacing hack: `Format Shape > Text Options > Text Box > Columns = letter count`, press Enter per letter, resize box width.)*
 2. Draw a crisp horizontal divider line (`Weight: 3.5–4.5 pt`) between Title and Subtitle.
-3. **Copy both text boxes -> Paste as Picture (`لصق كصورة`)** directly in place. **Hide** (don't delete!) original editable text boxes inside `Selection Pane`.
+3. **Copy both text boxes -> Paste as Picture** directly in place. **Hide** (don't delete!) original editable text boxes inside `Selection Pane`.
 4. **`Picture Format > Crop`:** Align Title picture's **bottom** crop handle precisely on the line; align Subtitle picture's **top** crop handle on the exact same line.
 5. Duplicate Slide (`Ctrl + D`):
    - **Slide 1 (Hidden):** Shift-drag Title picture *down* past the line until invisible; Shift-drag Subtitle picture *up* until invisible. Give the line **`Fly In`** (`From Left`, `1.00 s`, `With Previous`, **`Bounce End`** ON). In `Transitions > Advance Slide`, uncheck **`On Mouse Click`** and check **`After: 00:00.00`**.
@@ -71,11 +71,11 @@ Broadcast-style intro where headline and subtitle slice cleanly out of a central
 
 ### Newspaper / Document Zoom (Quick Method)
 1. Prepare the detailed close-up slide (Slide B).
-2. On the overview slide (Slide A), go to **`Insert > Zoom > Slide Zoom`** (`إدراج > تكبير > تكبير شريحة`).
+2. On the overview slide (Slide A), go to **`Insert > Zoom > Slide Zoom`**.
 3. Resize the thumbnail to sit cleanly inside your newspaper/tablet/frame area.
 4. Remove default border & reflection; add **`Zoom > Zoom Effects > Inner Shadow`** for realistic inset depth.
 
-### Chained Infinite Zoom (`الزووم اللانهائي`)
+### Chained Infinite Zoom
 1. Stack zoomed-out overview (Slide 1) -> mid zoom (Slide 2) -> deep detail (Slide 3).
 2. Apply **`Transitions > Morph`** (`1.00–1.50 s`) on Slides 2 and 3.
 3. On the intermediate transition slide, uncheck **`On Mouse Click`** under `Transitions > Advance Slide`, check **`After`**, and set **`00:01.00`**.

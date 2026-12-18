@@ -1,138 +1,135 @@
-# مرجع الموشن جرافيكس ثلاثي الأبعاد والانتقال التدريجي (Morph) في PowerPoint
-# Microsoft PowerPoint 3D Motion Graphics, Morph & Choreography Reference (EN + AR)
+# Microsoft PowerPoint 3D Motion Graphics, Morph & Choreography Reference
 
-> **نوع المستند / Document Type:** مرجع تقني موثّق (عربي + إنجليزي) | Official 3D & Morph Technical Reference  
-> **النطاق / Scope:** Microsoft 365 PowerPoint — جميع الحركات ثلاثية الأبعاد الخمس الأصلية، خيارات التأثير، تدوير الكاميرا عبر Morph، قاعدة `!!` للمطابقة، مسارات الحركة والـ Easing، المشغّلات، معادلات الشلال الزمني، وإرشادات ملفات `.glb/.fbx`.
-
----
-
-## 1. الحركات ثلاثية الأبعاد الخمس الأصلية / The 5 Native 3D Animations
-
-تظهر هذه الحركات تلقائياً في تبويب **`Animations > 3D`** (`حركات > ثلاثي الأبعاد`) عند تحديد أي نموذج ثلاثي الأبعاد مُدرَج (`.glb`, `.glTF`, `.fbx`, `.obj`):
-
-| # | الحركة (EN) | الحركة (AR) | الفئة / Category | السلوك البصري / Visual Behavior | الاستخدام المثالي / Best Use Case |
-|---|---|---|---|---|---|
-| 1 | **Arrive** | **وصول** | Entrance (دخول) | يدخل النموذج إلى المشهد بدوران ثلاثي الأبعاد سلس من خارج المنظور أو بتدريج زاوي | كشف المنتج أو الشخصية في أول شريحة افتتاحية |
-| 2 | **Turntable** | **قرص دوار** | Emphasis (توكيد) | يدور النموذج حول محوره (أو باستمرار `Continuous`) لعرض جميع جوانبه 360° | عرض منتجات، أجهزة، مجسمات معمارية، أو شعارات ثلاثية الأبعاد |
-| 3 | **Swing** | **أرجحة** | Emphasis (توكيد) | يتأرجح النموذج يميناً ويساراً (أو للأمام والخلف) مثل البندول حول محوره | جذب انتباه بصري هادئ لشخصيات، كرات أرضية، أو أيقونات حية |
-| 4 | **Jump & Turn** | **قفز والتفاف** | Emphasis (توكيد) | يقفز النموذج للأعلى ويدور في الهواء دورة كاملة ثم يهبط بمكانه | لحظات الاحتفال، إبراز نقطة محورية، أو تفاعل الألعاب التعليمية |
-| 5 | **Leave** | **مغادرة** | Exit (خروج) | يدور النموذج ويختفي تدريجياً من المنظور ثلاثي الأبعاد | إخلاء المسرح لعنصر جديد دون قطع مفاجئ |
+> **Document Type:** Official 3D & Morph Technical Reference  
+> **Scope:** Microsoft 365 PowerPoint — all 5 native 3D animations, Effect Options, Morph camera orbits, the `!!` object-matching rule, motion-path easing, triggers, waterfall timing formulas, and `.glb/.fbx` asset guidelines.
 
 ---
 
-## 2. خيارات التأثير ثلاثية الأبعاد / 3D Animation Effect Options
+## 1. The 5 Native 3D Animations
 
-بعد تطبيق أي حركة ثلاثية الأبعاد، اضغط **`Animations > Effect Options` | `حركات > خيارات التأثير`** لضبط:
+These animations appear automatically under **`Animations > 3D`** whenever a 3D model (`.glb`, `.glTF`, `.fbx`, `.obj`) is selected:
 
-- **Direction / Axis | الاتجاه والمحور:**
-  - دوران حول المحور **Y (عمودي — أفقي الدوران)** للاستعراض الدوار `Turntable`.
-  - دوران حول المحور **X (أفقي — إمالة أمامية/خلفية)** لإظهار السقف/القاعدة.
-  - دوران حول المحور **Z (العمق)** للتأرجح الدائري.
-  - خيارات **In Place / Up / Down / Left / Right** في `Arrive` و`Leave` و`Jump & Turn`.
-- **Rotation Amount / Intensity | مقدار الدوران والشدة:**
-  - **`Small` / `Strong` (`خفيف` / `قوي`)** في `Swing` و`Jump & Turn`.
-  - **`Half Spin` / `Full Spin` / `Continuous` (`نصف دورة` / `دورة كاملة` / `مستمر`)** في `Turntable` (تُضبَط السرعة عبر `Duration` من `2.0s` إلى `12.0s` لحركة سينمائية هادئة).
-- **Combined Sequence | الدمج مع Morph:**
-  1. الشريحة 1: النموذج في المنتصف بحجم كبير + حركة `Turntable` مستمرة.
-  2. الشريحة 2 (مكررة بـ `Ctrl+Shift+D`): النموذج مُصغَّر ومزاح لليسار ومدار بزاوية مختلفة + انتقال **`Transitions > Morph`**.
-  3. عند الانتقال، ينزلق النموذج ويتحول حجمه وزاويته ثلاثية الأبعاد تلقائياً (`0.8s–1.2s`)، ويمكن تشغيل `Jump & Turn` بعد اكتمال المورف.
+| # | Animation | Category | Visual Behavior | Best Use Case |
+|---|---|---|---|---|
+| 1 | **Arrive** | Entrance | Smoothly rotates the model into the scene from off-axis perspective | Revealing a product or hero object on an opening slide |
+| 2 | **Turntable** | Emphasis | Spins the model around its axis (optionally `Continuous`) for a full 360° showcase | Products, hardware, architectural models, or 3D logos |
+| 3 | **Swing** | Emphasis | Rocks the model gently left/right (or forward/back) like a pendulum | Subtle ambient motion for globes, icons, or focal mascots |
+| 4 | **Jump & Turn** | Emphasis | Lifts the model upward, completes a mid-air spin, and lands back in place | Celebratory moments, key callouts, or interactive game feedback |
+| 5 | **Leave** | Exit | Rotates and fades the model gracefully out of the 3D scene | Clearing the stage without a jarring hard cut |
 
 ---
 
-## 3. انتقال التحويل التدريجي (Morph) وقاعدة المطابقة `!!`
-## Morph Transition, Camera Orbit & The `!!` Naming Rule
+## 2. 3D Animation Effect Options
 
-### أ) أوضاع Morph الثلاثة / Three Morph Modes (`ST_TransitionMorphOption`)
-المسار: **`Transitions > Morph > Effect Options` | `انتقالات > تحويل تدريجي > خيارات التأثير`**
+After applying any 3D animation, open **`Animations > Effect Options`** to configure:
 
-| الوضع (UI EN) | الوضع (UI AR) | قيمة OOXML (`p159:morph`) | النتيجة البصرية / Audience Sees |
-|---|---|---|---|
-| **Objects** | **كائنات** | `option="byObject"` | تحريك وتكبير وتدوير الأشكال والصور والنماذج ثلاثية الأبعاد بسلاسة (الافتراضي) |
-| **Words** | **كلمات** | `option="byWord"` | تحريك الكلمات المشتركة بين شريحتين إلى مواقعها الجديدة وإظهار/إخفاء الكلمات الأخرى |
-| **Characters** | **أحرف** | `option="byChar"` | تفكيك النص إلى حروف فردية تتحرك لتكوين كلمة جديدة (ممتاز لـ Anagrams والعناوين الديناميكية) |
+- **Direction / Axis:**
+  - Rotate around the **Y-axis (vertical axis — horizontal spin)** for classic `Turntable` showcases.
+  - Rotate around the **X-axis (horizontal axis — forward/back tilt)** to reveal top or bottom details.
+  - Rotate around the **Z-axis (depth axis)** for radial tilting.
+  - Directional presets **In Place / Up / Down / Left / Right** on `Arrive`, `Leave`, and `Jump & Turn`.
+- **Rotation Amount / Intensity:**
+  - **`Small` / `Strong`** on `Swing` and `Jump & Turn`.
+  - **`Half Spin` / `Full Spin` / `Continuous`** on `Turntable` (tune `Duration` between `2.0s` and `12.0s` for calm cinematic pacing).
+- **Combining 3D Animations with Morph:**
+  1. Slide 1: Large centered model with continuous `Turntable`.
+  2. Slide 2 (duplicated with `Ctrl+Shift+D`): Model scaled down, repositioned left, rotated to a new angle, plus **`Transitions > Morph`**.
+  3. On advance, the model glides, scales, and orbits smoothly (`0.8s–1.2s`), and a `Jump & Turn` emphasis can fire after Morph completes.
 
-### ب) قاعدة علامتَي التعجب `!!` (Custom Object Matching Rule)
-بحسب توثيق Microsoft الرسمي (*Morph transition: Tips and tricks*):
-- يقوم PowerPoint تلقائياً بمطابقة الكائنات المتشابهة المنسوخة بين شريحتين.
-- **متى نحتاج `!!`؟** عند الرغبة في **إجبار كائنين مختلفين شكلاً** على التحول أحدهما إلى الآخر (مثل: دائرة في الشريحة 1 ← بطاقة مستطيلة أو مضلع في الشريحة 2، أو صورتين مختلفتين داخل نفس القالب).
-- **القواعد الرسمية الإلزامية:**
-  1. افتح **`Home > Select > Selection Pane`** (`Alt+F10`) | `الشريط الرئيسي > تحديد > جزء التحديد`.
-  2. أعد تسمية الكائن في الشريحة **A** ليبدأ بـ `!!` متبوعاً بمعرّف فريد (مثال: `!!heroCard`).
-  3. أعد تسمية الكائن المقابل في الشريحة **B** بـ **نفس الاسم حرفياً** (`!!heroCard` — مع حساسية التطابق النصي).
-  4. **مطابقة `1:1` فريدة:** لا تكرر نفس الاسم `!!name` على شريحتين داخل نفس الشريحة الواحدة.
-  5. **مطابقة النوع:** يجب أن يكون الكائنان من النوع ذاته غالباً (شكل مع شكل، صورة مع صورة) لتنجح عملية التشويه/الانتقال.
-  6. طبّق **`Transitions > Morph`** على الشريحة **B** (وليس A!).
+---
 
-### ج) محاكاة دوران الكاميرا ثلاثي الأبعاد عبر Morph (3D Camera Orbit)
+## 3. Morph Transition, Camera Orbit & The `!!` Naming Rule
+
+### A) Three Morph Modes (`ST_TransitionMorphOption`)
+Path: **`Transitions > Morph > Effect Options`**
+
+| UI Mode | OOXML Value (`p159:morph`) | Audience Sees |
+|---|---|---|
+| **Objects** | `option="byObject"` | Shapes, photos, cards, and 3D models smoothly glide, scale, and rotate (default) |
+| **Words** | `option="byWord"` | Shared words travel to their new locations while unique words fade in/out |
+| **Characters** | `option="byChar"` | Individual letters detach and rearrange into new words (ideal for anagrams and kinetic headlines) |
+
+### B) The `!!` Custom Object-Matching Rule
+Per Microsoft's official documentation (*Morph transition: Tips and tricks*):
+- PowerPoint automatically matches identical objects copied between consecutive slides.
+- **When do you need `!!`?** Whenever you want to **force two visually different shapes** to morph into one another (e.g., a circle on Slide 1 morphing into a rounded card or polygon on Slide 2, or swapping two images inside the same frame).
+- **Mandatory Rules:**
+  1. Open **`Home > Select > Selection Pane`** (`Alt+F10`).
+  2. Rename the object on Slide **A** with a `!!` prefix and unique ID (e.g., `!!heroCard`).
+  3. Rename the target object on Slide **B** to the **exact same string** (`!!heroCard` — matching is case-sensitive).
+  4. **Unique `1:1` pairing:** Never assign the same `!!name` to two different shapes on the same slide.
+  5. **Compatible object types:** Keep pairs within the same class (shape-to-shape, picture-to-picture) for reliable interpolation.
+  6. Apply **`Transitions > Morph`** to Slide **B** (never Slide A).
+
+### C) Simulating a 3D Camera Orbit via Morph
 ```mermaid
 flowchart LR
   A["Slide A — Keyframe 1<br/>Model: Scale 100%, Y=0°, X=10°<br/>BG: Slight zoom 100%"] -->|"Transitions > Morph<br/>Duration: 1.00s | byObject"| B["Slide B — Keyframe 2<br/>Model: Scale 135%, Y=45°, X=22°<br/>BG: Zoom 112% + Shift Left"]
   B -->|"Transitions > Morph<br/>Duration: 0.90s | byObject"| C["Slide C — Keyframe 3<br/>Model: Scale 65% (Left), Y=-30°<br/>Content Card Enters from Right"]
 ```
-- **سر الإحساس السينمائي (Parallax + Camera Feel):** لا تحرك النموذج ثلاثي الأبعاد فقط! كبّر الخلفية بنسبة `108%–115%` أو أزح طبقات العمق الثلاث (`BG` بسرعة `1x`, `Mid` بسرعة `1.6x`, `FG` بسرعة `2.2x`) في الشريحة B لتخلق عمق كاميرا حقيقي (Dolly Zoom / Orbit).
+- **Cinematic depth secret (Parallax + Dolly Zoom):** Never animate only the foreground object. Scale the backdrop to `108%–115%` or shift three depth layers at staggered ratios (`BG` at `1x`, `Mid` at `1.6x`, `FG` at `2.2x`) on Slide B to create genuine camera parallax.
 
 ---
 
-## 4. مخطط OOXML الرسمي لانتقال Morph (`[MS-PPTX]`)
-وفق مواصفات **`[MS-PPTX]`** الصادرة عن Microsoft:
-- **Namespace:** `http://schemas.microsoft.com/office/powerpoint/2015/09/main` (البادئة `p159`)
-- **Complex Type:** `CT_MorphTransition` يحتوي على سمة إلزامية `option` من النوع `ST_TransitionMorphOption` (`byObject` | `byWord` | `byChar`).
-- يُغلّف دائماً داخل `<mc:AlternateContent>` مع `<mc:Fallback><p:transition><p:fade/></p:transition></mc:Fallback>` للتوافق مع الإصدارات القديمة.
+## 4. Official OOXML Schema for Morph (`[MS-PPTX]`)
+Per Microsoft's **`[MS-PPTX]`** Open Specification:
+- **Namespace:** `http://schemas.microsoft.com/office/powerpoint/2015/09/main` (prefix `p159`)
+- **Complex Type:** `CT_MorphTransition` with required attribute `option` of type `ST_TransitionMorphOption` (`byObject` | `byWord` | `byChar`).
+- Always wrap inside `<mc:AlternateContent>` with `<mc:Fallback><p:transition><p:fade/></p:transition></mc:Fallback>` for backwards compatibility with older viewers.
 
 ---
 
-## 5. مسارات الحركة والـ Easing والجاذبية الفيزيائية
-## Motion Paths, Smooth Start/End, Bounce End & Triggers
+## 5. Motion Paths, Smooth Start/End, Bounce End & Triggers
 
-تُضبَط عبر: **`Animation Pane > Double-Click Effect > Effect Tab` | `جزء الحركة > نقر مزدوج > تبويب التأثير`**
+Configure via: **`Animation Pane > Double-Click Effect > Effect Tab`**
 
-| الإعداد (EN) | الإعداد (AR) | الدور الفيزيائي / Physics Behavior | القيم الموصى بها / Recommended Values |
-|---|---|---|---|
-| **Smooth start** | **بدء سلس** | تسارع تدريجي ناعم (Ease-In) يكسر الحركة الآلية الجافة | `0.10s – 0.25s` (15–25% من المدة) |
-| **Smooth end** | **إنهاء سلس** | تباطؤ تدريجي أنيق قبل التوقف (Ease-Out) — الأكثر احترافية للعروض التنفيذية | `0.25s – 0.50s` (50–70% من المدة) |
-| **Bounce end** | **إنهاء بالارتداد** | ارتداد فيزيائي مرن عند الوصول للنقطة النهائية | `0.20s – 0.40s` (مناسب للبطاقات والألعاب لا للتقارير الرسمية جداً) |
-
-> **قاعدة تقنية مهمة:** مجموع `Smooth start + Smooth end` (أو `Smooth start + Bounce end`) **يجب ألا يتجاوز `Duration` الكلي للحركة**؛ ولا يُجمَع بين `Smooth end` و`Bounce end` معاً في نفس الحركة لأن لكل منهما سلوك توقف مختلفاً.
-
-### المشغّلات (Triggers | مشغّلات)
-المسار: **`Animations > Trigger > On Click of` | `حركات > مشغّل > عند النقر فوق`**
-- تسمح بتشغيل حركة كائن `B` عند النقر على كائن `A` (دون التقدم للشريحة التالية).
-- أساسية لبناء: القوائم الجانبية القابلة للطي، البطاقات المنبثقة (Modals)، أسئلة الاختبار التفاعلية مع تغذية راجعة مخفية، و`Bookmark Triggers` لتزامن الحركة مع علامات الصوت والفيديو.
-
----
-
-## 6. معادلات توقيت الشلال الزمني (Waterfall Delay Choreography)
-
-لإنتاج دخول متدرج متناسق لعناصر الشريحة (بطاقات KPI، أيقونات، أو صفوف بيانات) بدلاً من ظهورها دفعة واحدة:
-
-| النمط / Pattern | المدة / `Duration` | التأخير التراكمي / `Delay` لكل عنصر `i` (`i = 0,1,2…`) | نوع البدء / `Start` | التأثير على المشاهد / Feeling |
-|---|---:|---|---|---|
-| **Rapid Executive Reveal** | `0.45s` | `i × 0.08s` (مثلاً `0.00, 0.08, 0.16, 0.24s`) | `With Previous` | حاد وسريع ومهني (McKinsey / Apple Keynote) |
-| **Smooth Cascade Cards** | `0.65s` | `i × 0.12s` (`0.00, 0.12, 0.24, 0.36s`) | `With Previous` | سلس وأنيق مع `Smooth end: 0.45s` |
-| **Hero Focus Sequence** | `0.80s` | العنوان `0.00s` → البطاقة الرئيسية `0.20s` → التفاصيل `0.45s` | `With Previous` | يوجّه عين الجمهور بالتسلسل الهرمي المطلوب |
-| **Morph Transition** | `0.80s – 1.10s` | — (انتقال شريحة) | `On Click` أو `After 0.0s` | يتحول المشهد بسلاسة بدون إرباك أو بطء ممل |
-
-> **نصيحة الأداء:** تجنّب أي مدة انتقال أو حركة تزيد عن `1.5s` في العروض التنفيذية (إلا في دوران `Turntable` الخلفي المستمر).
-
----
-
-## 7. إرشادات النماذج ثلاثية الأبعاد الخفيفة (`.glb` / `.glTF` / `.fbx`)
-
-| المعيار / Criterion | التوصية الرسمية / Official Guideline | السبب / Why |
+| Setting | Physics Behavior | Recommended Values |
 |---|---|---|
-| **أفضل صيغة ملف** | **`.glb`** (Binary glTF 2.0) | موصى بها من Microsoft؛ تدمج الهندسة والخامات (`Textures`) والحركات في ملف واحد مضغوط |
-| **حالة `.fbx`** | استخدمها بحذر أو حوّلها إلى `.glb` | تدعم الحركات الهيكلية لكن بعض تحديثات أمان Office تقيّدها افتراضياً |
-| **الصيغ الثابتة الأخرى** | `.obj`, `.3mf`, `.stl`, `.ply` | مدعومة للأشكال الثابتة؛ `.stl` و`.ply` لا يحملان ألواناً أو خامات |
-| **حد الحجم** | لا يوجد حد رقمي ثابت رسمياً، لكن استهدف **`< 5–15 MB`** للنموذج الواحد | النماذج تُضمَّن بالكامل داخل ملف `.pptx`؛ تضخمها يسبب تباطؤ Morph وتقطّع العرض |
-| **المضاعفات/الحركات المدمجة** | حتى **~18 مشهد حركة (Animation Clips)** داخل الملف الواحد | التشغيل/الإيقاف عبر **`Spacebar`**، والتنقل بين المشاهد عبر **`Ctrl+Tab`** أو قائمة `Scenes` |
-| **تحسين المضلعات والخامات** | خفّض المضلعات (Low-Poly / Decimate) وقلّص الخامات إلى `1024×1024` أو `512×512` | يضمن عرض 60fps داخل PowerPoint على أجهزة الحاسوب العادية |
+| **Smooth start** | Gradual acceleration (ease-in) that removes robotic snapping | `0.10s – 0.25s` (15–25% of duration) |
+| **Smooth end** | Elegant deceleration before landing (ease-out) — gold standard for executive decks | `0.25s – 0.50s` (50–70% of duration) |
+| **Bounce end** | Elastic spring bounce upon reaching the destination | `0.20s – 0.40s` (great for UI cards and games; avoid in rigid board memos) |
+
+> **Technical Constraint:** `Smooth start + Smooth end` (or `Smooth start + Bounce end`) **must not exceed total `Duration`**. Do not combine `Smooth end` and `Bounce end` on the same animation because they govern mutually exclusive landing curves.
+
+### Triggers
+Path: **`Animations > Trigger > On Click of`**
+- Fires object `B`'s animation when the user clicks object `A` without advancing the slide.
+- Essential for collapsible navigation drawers, popup modal cards, self-paced quizzes with hidden feedback, and `Bookmark Triggers` synced to audio/media cues.
 
 ---
 
-## 8. المراجع الرسمية / Official References
+## 6. Waterfall Delay Choreography Formulas
+
+Use staggered delays instead of simultaneous entrances for KPI cards, icons, and process steps:
+
+| Pattern | `Duration` | Cumulative `Delay` for item `i` (`i = 0,1,2, ...`) | `Start` Mode | Audience Feel |
+|---|---:|---|---|---|
+| **Rapid Executive Reveal** | `0.45s` | `i × 0.08s` (`0.00, 0.08, 0.16, 0.24s`) | `With Previous` | Crisp, modern, and confident (McKinsey / keynote pacing) |
+| **Smooth Cascade Cards** | `0.65s` | `i × 0.12s` (`0.00, 0.12, 0.24, 0.36s`) | `With Previous` | Fluid and refined when paired with `Smooth end: 0.45s` |
+| **Hero Focus Sequence** | `0.80s` | Headline `0.00s` -> Hero Card `0.20s` -> Details `0.45s` | `With Previous` | Guides visual hierarchy intentionally across the slide |
+| **Morph Transition** | `0.80s – 1.10s` | — (slide transition) | `On Click` or `After 0.0s` | Seamless state shift without sluggish waiting |
+
+> **Pacing Tip:** Avoid transitions or motion paths longer than `1.5s` in executive presentations (except continuous ambient `Turntable` loops).
+
+---
+
+## 7. Lightweight 3D Asset Guidelines (`.glb` / `.glTF` / `.fbx`)
+
+| Criterion | Official Guideline | Why |
+|---|---|---|
+| **Best File Format** | **`.glb`** (Binary glTF 2.0) | Recommended by Microsoft; bundles geometry, textures, and animations in one compact file |
+| **`.fbx` Status** | Use cautiously or convert to `.glb` | Supports skeletal animation, but modern Office security policies may restrict embedded `.fbx` content |
+| **Static Formats** | `.obj`, `.3mf`, `.stl`, `.ply` | Supported for static geometry; `.stl` and `.ply` do not carry colors or textures |
+| **File Size Target** | No hard official limit, but target **`< 5–15 MB`** per model | Models embed directly inside the `.pptx`; oversized assets cause sluggish Morph frames |
+| **Embedded Animations** | Up to **~18 animation clips** per file | Play/pause via **`Spacebar`**; cycle clips via **`Ctrl+Tab`** or the `Scenes` menu |
+| **Polycount & Textures** | Decimate to low-poly and size textures to `1024×1024` or `512×512` | Keeps playback fluid at 60fps on standard business laptops |
+
+---
+
+## 8. Official References
 
 - Morph transition: Tips and tricks: https://support.microsoft.com/en-us/office/morph-transition-tips-and-tricks-bc7f48ff-f152-4ee8-9081-d3121788024f
 - Use the Morph transition in PowerPoint: https://support.microsoft.com/office/use-the-morph-transition-in-powerpoint-8dd9c7bada-b74bc-4ff4-95a9-f5bf529f795e
 - Get creative with 3D models: https://support.microsoft.com/office/get-creative-with-3d-models-b4923a10-f0ae-4ab6-b258-ba5e13d2a45d
 - 3D animation effects in PowerPoint: https://support.microsoft.com/office/3d-animation-effects-in-powerpoint-744319d6-5cfa-4ebf-8461-8d070bdaff96
-- Microsoft OpenSpecs `[MS-PPTX]` Reference (accessed via Microsoft Learn search for `CT_MorphTransition` & `ST_TransitionMorphOption` in namespace `http://schemas.microsoft.com/office/powerpoint/2015/09/main`).
+- Microsoft OpenSpecs `[MS-PPTX]` Reference (via Microsoft Learn documentation for `CT_MorphTransition` & `ST_TransitionMorphOption` in namespace `http://schemas.microsoft.com/office/powerpoint/2015/09/main`).

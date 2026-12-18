@@ -4,7 +4,7 @@ Complete practical reference covering 20+ pro Excel shortcuts, 1-page printing a
 
 ---
 
-## 1. 22 Essential Pro Excel Shortcuts (اختصارات إكسل الاحترافية)
+## 1. 22 Essential Pro Excel Shortcuts
 
 ### Data, Tables & Power Query
 | Shortcut | Action | Expected Outcome |
@@ -46,20 +46,20 @@ Complete practical reference covering 20+ pro Excel shortcuts, 1-page printing a
 
 ---
 
-## 2. 1-Page Pro Printing Mastery & Print Area Setup (مهارات الطباعة الاحترافية)
+## 2. 1-Page Pro Printing Mastery & Print Area Setup
 
 Stop wide tables and dashboards from spilling awkwardly across 6 disjointed pages:
 
-| Printing Goal | English UI Path / Shortcut | Arabic UI Path / Shortcut | Expected Printed / PDF Outcome |
-| :--- | :--- | :--- | :--- |
-| **Inspect before printing** | `Ctrl + P` (`File > Print`) | `Ctrl + P` (`ملف > طباعة`) | Shows exact page count, margins & cut-off risk |
-| **Lock exact print region** | Select cells → `Page Layout > Print Area > Set Print Area` | `تخطيط الصفحة > ناحية الطباعة > تعيين ناحية الطباعة` | Excludes scratch notes, staging rows & helper columns |
-| **1-page executive dashboard PDF** | `Orientation: Landscape` + Scaling: **`Fit Sheet on One Page`** | `الاتجاه: أفقي` + `تغيير الحجم: احتواء الورقة على صفحة واحدة` | Single crisp full-width executive PDF |
-| **Wide multi-row table** | `Orientation: Landscape` + Scaling: **`Fit All Columns on One Page`** | `الاتجاه: أفقي` + `احتواء كافة الأعمدة على صفحة واحدة` | All columns stay locked horizontally; rows paginate vertically |
-| **Repeat header rows on every page** | `Page Layout > Print Titles > Rows to repeat at top` | `تخطيط الصفحة > عناوين الطباعة > الصفوف المكررة في الأعلى` | Column headers repeat automatically at the top of pages 2..N |
-| **Manual page breaks** | `View > Page Break Preview` (drag blue lines) | `عرض > معاينة فواصل الصفحات` | Breaks occur logically between groups/sections |
-| **Print entire workbook** | `Ctrl + P` → Settings → **`Print Entire Workbook`** | `طباعة المصنف بأكمله` | Combined multi-tab PDF packet |
-| **Print specific chosen tabs** | `Ctrl + Click` tab names → **`Print Active Sheets`** → **Right-click > `Ungroup Sheets`!** | `تحديد الأوراق` → `طباعة الأوراق النشطة` → **`فك تجميع الأوراق`** | Exports only selected tabs *(ungrouping prevents silent overwrites!)* |
+| Printing Goal | UI Path / Shortcut | Expected Printed / PDF Outcome |
+| :--- | :--- | :--- |
+| **Inspect before printing** | `Ctrl + P` (`File > Print`) | Shows exact page count, margins & cut-off risk |
+| **Lock exact print region** | Select cells → `Page Layout > Print Area > Set Print Area` | Excludes scratch notes, staging rows & helper columns |
+| **1-page executive dashboard PDF** | `Orientation: Landscape` + Scaling: **`Fit Sheet on One Page`** | Single crisp full-width executive PDF |
+| **Wide multi-row table** | `Orientation: Landscape` + Scaling: **`Fit All Columns on One Page`** | All columns stay locked horizontally; rows paginate vertically |
+| **Repeat header rows on every page** | `Page Layout > Print Titles > Rows to repeat at top` | Column headers repeat automatically at the top of pages 2..N |
+| **Manual page breaks** | `View > Page Break Preview` (drag blue lines) | Breaks occur logically between groups/sections |
+| **Print entire workbook** | `Ctrl + P` → Settings → **`Print Entire Workbook`** | Combined multi-tab PDF packet |
+| **Print specific chosen tabs** | `Ctrl + Click` tab names → **`Print Active Sheets`** → **Right-click > `Ungroup Sheets`!** | Exports only selected tabs *(ungrouping prevents silent overwrites!)* |
 
 > **Warning Check:** Always verify **`[Group]`** is **no longer visible** in Excel's top title bar after printing selected tabs. Editing *any* cell while tabs remain grouped overwrites the exact same cell on every grouped tab silently.
 
@@ -69,23 +69,23 @@ Stop wide tables and dashboards from spilling awkwardly across 6 disjointed page
 
 Creates a locked, app-like data entry screen that transfers new records to a separate Database sheet — zero VBA coding required:
 
-1. **Enable `Developer` Tab:** Right-click Ribbon → `Customize the Ribbon` (`تخصيص الشريط`) → tick **`Developer`** (`المطور`) → `OK`.
+1. **Enable `Developer` Tab:** Right-click Ribbon → `Customize the Ribbon` → tick **`Developer`** → `OK`.
 2. **Design `Form` Sheet:**
    - Hide gridlines (**`Alt + W + V + G`**).
    - Add dark-blue banner header (`18 pt` white bold text), logo, and bordered light-gray input cells (`12 pt`).
-   - Add **Dropdown Lists** (`Data > Data Validation > Allow: List` \| `البيانات > التحقق من صحة البيانات`).
+   - Add **Dropdown Lists** (`Data > Data Validation > Allow: List`).
    - Add **Option Buttons** (`Developer > Insert > Form Controls > Option Button`) for binary choices (e.g., Yes/No, Department).
 3. **Prepare `Database` Sheet:**
    - Row 1: exact headers matching every form field.
    - Row 2 (Staging Row): live links back to the form inputs (e.g., `=Form!B5`, `=Form!B7`).
    - Row 3+: submitted historical records (append stack).
 4. **Record Transfer Macro (No Code):**
-   - Go to `View > Macros > Record Macro` (`عرض > وحدات الماكرو > تسجيل ماكرو`) → name it `SubmitRecord` → Store in `This Workbook`.
+   - Go to `View > Macros > Record Macro` → name it `SubmitRecord` → Store in `This Workbook`.
    - Switch to `Database` → copy Staging Row (`Row 2`) → right-click `Row 3` → **`Insert Copied Cells`** or insert a blank row then **`Paste Special > Values`** *(mandatory! Never paste formulas!)*.
    - Format date cells explicitly (`Short Date`).
-   - Return to `Form`, clear **only** the input cells, select the first input cell, and click **`Stop Recording`** (`إيقاف التسجيل`).
+   - Return to `Form`, clear **only** the input cells, select the first input cell, and click **`Stop Recording`**.
 5. **Attach Button & Protect:**
-   - Insert button: `Developer > Insert > Form Controls > Button` (`زر`) → assign `SubmitRecord` → label **`Submit / ترحيل`**.
+   - Insert button: `Developer > Insert > Form Controls > Button` → assign `SubmitRecord` → label **`Submit`**.
    - Select **only** the Form input cells → press **`Ctrl + 1 > Protection`** → uncheck **`Locked`**.
    - Enable `Review > Protect Sheet` (stops staff from clicking formulas) & `Review > Protect Workbook` with a password.
    - Optional kiosk polish: `View >` uncheck **`Formula Bar`** & **`Headings`**.
@@ -105,8 +105,8 @@ Creates a locked, app-like data entry screen that transfers new records to a sep
 | **Language** | VBA | **TypeScript** (`ExcelScript.Workbook`) |
 
 ### Recording & Running Your First Office Script
-1. Open Excel (Microsoft 365 Web or Desktop) → click **`Automate`** (`أتمتة`) tab.
-2. Click **`Record Actions`** (`تسجيل الإجراءات`) — a side pane tracks every formatting, filter, or formula step.
+1. Open Excel (Microsoft 365 Web or Desktop) → click **`Automate`** tab.
+2. Click **`Record Actions`** — a side pane tracks every formatting, filter, or formula step.
 3. Clean headers, apply brand colors, auto-fit columns, or add summary formulas → click **`Stop`**.
 4. Rename and click **`Save script`**. Review the clean generated TypeScript (`function main(workbook: ExcelScript.Workbook)`):
    ```typescript
@@ -121,17 +121,17 @@ Creates a locked, app-like data entry screen that transfers new records to a sep
 
 ---
 
-## 5. MegaStat Statistical Add-in Setup & Usage (إضافة الميقاستات — إحصاء 110)
+## 5. MegaStat Statistical Add-in Setup & Usage
 
-Widely used in university statistics (*STAT 110 / إحصاء 110*) and business analytics to compute descriptive stats, distributions, and hypothesis tests directly inside Excel.
+Widely used in university statistics (*STAT 110*) and business analytics to compute descriptive stats, distributions, and hypothesis tests directly inside Excel.
 
-### Installation & Activation (EN + AR UI Paths)
+### Installation & Activation
 1. Download the official **`MegaStat.xlam`** add-in file (from your authorized textbook/university portal) into a **permanent folder** (e.g., `Documents\ExcelAddIns\`). Do **not** launch it straight from a ZIP archive or temporary Downloads folder.
-2. **Unblock Windows Security Flag:** Right-click `MegaStat.xlam` → **`Properties`** (`خصائص`) → check **`Unblock`** (`إلغاء الحظر`) → click **`OK`**.
-3. Open Excel → **`File > Options > Add-ins`** (`ملف > خيارات > الوظائف الإضافية`).
-4. At bottom: **`Manage: Excel Add-ins`** (`إدارة: وظائف Excel الإضافية`) → click **`Go...`** (`انتقال...`).
-5. Click **`Browse...`** (`استعراض...`) → select `MegaStat.xlam` → confirm its checkbox is **ticked** → click **`OK`**.
-6. **Verify:** Open the **`Add-ins`** (`الوظائف الإضافية`) tab on the Ribbon — **`MegaStat`** appears in the toolbar.
+2. **Unblock Windows Security Flag:** Right-click `MegaStat.xlam` → **`Properties`** → check **`Unblock`** → click **`OK`**.
+3. Open Excel → **`File > Options > Add-ins`**.
+4. At bottom: **`Manage: Excel Add-ins`** → click **`Go...`**.
+5. Click **`Browse...`** → select `MegaStat.xlam` → confirm its checkbox is **ticked** → click **`OK`**.
+6. **Verify:** Open the **`Add-ins`** tab on the Ribbon — **`MegaStat`** appears in the toolbar.
 
 ### Core Statistical Modules
 | Module Path | Outputs Generated |

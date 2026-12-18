@@ -5,13 +5,13 @@ description: >-
   ETL pipelines, Pivot Tables with Calculated Items and borderless Slicers,
   no-macro Activity Trackers with 100% stacked progress bars, McKinsey radial
   bar charts, custom hyperlinked navigation sidebars, split-screen comparisons,
-  and automated stock control sheets with conditional formatting in Arabic and
-  English Excel interfaces.
+  and automated stock control sheets with conditional formatting in Microsoft
+  Excel.
 ---
 
-# Excel Dashboards, Pivot Tables & Slicers — لوحات إكسل الاحترافية
+# Excel Dashboards, Pivot Tables & Slicers
 
-Operational runbook for transforming raw spreadsheets and recurring CSV folders into clean, interactive, one-click refreshable Excel dashboards and trackers with bilingual English/Arabic Excel UI click paths.
+Operational runbook for transforming raw spreadsheets and recurring CSV folders into clean, interactive, one-click refreshable Excel dashboards and trackers.
 
 ## Component Decision Table
 
@@ -29,26 +29,26 @@ Operational runbook for transforming raw spreadsheets and recurring CSV folders 
 ## Core Procedures
 
 ### 1. Power Query ETL Foundation (`Alt + F12`)
-1. Open `Data > Get Data > From File > From Folder` (`البيانات > إحضار البيانات > من ملف > من مجلد`) → click **Transform Data** (`تحويل البيانات`).
+1. Open `Data > Get Data > From File > From Folder` → click **Transform Data**.
 2. Filter `Extension` column to keep `.csv` / `.xlsx` only (exclude `~$` temp files).
-3. Extract filename metadata via `Home > Split Column > By Delimiter` (`الشريط الرئيسي > تقسيم العمود > حسب المحدد`) → click **Combine Files** → run `Clean`, `Trim`, verify data types, and add formulas via `Add Column > Custom Column`.
+3. Extract filename metadata via `Home > Split Column > By Delimiter` → click **Combine Files** → run `Clean`, `Trim`, verify data types, and add formulas via `Add Column > Custom Column`.
 4. **Load cleanly:** Standard reports load to **PivotTable Report**; datasets `> 1,048,576` rows MUST load as **`Only Create Connection` + `Add this data to the Data Model`**.
-5. Refresh monthly with **one click**: `Data > Refresh All` (`البيانات > تحديث الكل`).
+5. Refresh monthly with **one click**: `Data > Refresh All`.
 
 ### 2. PivotTable + Slicer Dashboard Architecture
 1. Convert raw ranges to official Excel Tables (**`Ctrl + T`**) so PivotTables auto-expand on refresh.
-2. Insert PivotTables (**`Alt + N + V + T`** | `إدراج > PivotTable`) on a dedicated **`KPIs`** calculation sheet.
-3. Combine sub-categories via `PivotTable Analyze > Fields, Items, & Sets > Calculated Item` (`تحليل PivotTable > الحقول والعناصر والمجموعات > عنصر محسوب`), then hide raw ungrouped items.
-4. **Disable `GetPivotData` before linking KPI cards:** `PivotTable Analyze > PivotTable > Options dropdown > uncheck Generate GetPivotData` (`إلغاء تحديد إنشاء GetPivotData`) so card links (`=KPIs!B4`) stay draggable and clean.
+2. Insert PivotTables (**`Alt + N + V + T`** | `Insert > PivotTable`) on a dedicated **`KPIs`** calculation sheet.
+3. Combine sub-categories via `PivotTable Analyze > Fields, Items, & Sets > Calculated Item`, then hide raw ungrouped items.
+4. **Disable `GetPivotData` before linking KPI cards:** `PivotTable Analyze > PivotTable > Options dropdown > uncheck Generate GetPivotData` so card links (`=KPIs!B4`) stay draggable and clean.
 5. Insert PivotCharts (**`Alt + F1`**) → hide field buttons (`Hide All Field Buttons`) → set `Axis Options > Maximum = 1.0` for `%` charts.
-6. Insert Slicers (`Insert > Slicer` | `إدراج > مقسم طريقة العرض`) → right-click → `Slicer Settings > uncheck Display Header` → duplicate style with **`Fill: No Color`, `Border: None`**.
-7. Connect every Slicer across all charts via **`Right-click Slicer > Report Connections`** (`اتصالات التقرير`).
+6. Insert Slicers (`Insert > Slicer`) → right-click → `Slicer Settings > uncheck Display Header` → duplicate style with **`Fill: No Color`, `Border: None`**.
+7. Connect every Slicer across all charts via **`Right-click Slicer > Report Connections`**.
 8. Polish: hide gridlines (**`Alt + W + V + G`**), hide helper columns (**`Alt + H + O + U + C`**), stick to 1 base brand color, and uncheck PivotTable column autofit.
 
 ### 3. Dynamic Activity Tracker & Bonus Consulting Visuals
 - **Activity Tracker:** Data Validation dropdowns (`High/Medium/Low`, `Done/In Work/Planned`) → Conditional Formatting auto-coloring → blue-font `=COUNTIF($E$2:$E$100, B2)` summary → **`100% Stacked Bar`** with mandatory **`Switch Row/Column`** and **`Gap Width: 0%`**.
 - **McKinsey Radial Bar:** Helper column `= 100 - Value` → multi-ring **Doughnut Chart** → set helper slices to **`No Fill`** → remove title & legend.
-- **Navigation Sidebar:** Dark-navy left column, white bold active row, link cells via **`Ctrl + K > Place in This Document`** (`مكان في هذا المستند`).
+- **Navigation Sidebar:** Dark-navy left column, white bold active row, link cells via **`Ctrl + K > Place in This Document`**.
 - **Stock Control:** `Available = Qty_in_Hand - Qty_Sold`; `Status = IF(Available<=20, "Reorder", "Available")`; Conditional Formatting fills `"Reorder"` in **Red**.
 
 ## ALWAYS DO Checklist

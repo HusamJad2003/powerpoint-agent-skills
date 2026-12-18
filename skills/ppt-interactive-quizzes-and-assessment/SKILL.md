@@ -23,7 +23,7 @@ Create engaging, cheat-proof quizzes, assessment/rating tools, branching scenari
 - Building shareable **branching decision decks** in PowerPoint or **Canva**.
 
 ## Progressive Disclosure Reference
-- [Triggers, Quizzes, Assessment Apps & Branching Systems](./references/triggers-and-assessment-systems.md) — Step-by-step builds with EN + AR Ribbon paths, exact timings, Selection Pane naming conventions, silhouette masking, ClassPoint setup, and Canva branching recipe.
+- [Triggers, Quizzes, Assessment Apps & Branching Systems](./references/triggers-and-assessment-systems.md) — Step-by-step builds with official English Ribbon paths, exact timings, Selection Pane naming conventions, silhouette masking, ClassPoint setup, and Canva branching recipe.
 
 ## Quiz & Assessment Architecture Selector
 | Need | Architecture | Key Setting | Expected Visual Result |
@@ -37,19 +37,19 @@ Create engaging, cheat-proof quizzes, assessment/rating tools, branching scenari
 | Cloud-shared decision tree | Branching Deck (Canva / PPT) | Invisible overlays + locked page jumps | Interactive scenario tree with zero small-target clicks |
 
 ## Core Build Workflow
-1. **Rename Everything First:** Open `Home > Select > Selection Pane | جزء التحديد` (`Alt + F10`) and name every trigger object cleanly (`Wrong_A`, `Correct_B`, `Btn_Next`, `item_front`, `item_back`, `Rate_1..5`).
-2. **Disable Linear Advance:** On every quiz/assessment/branching slide, uncheck `Transitions > Timing > Advance Slide > On Mouse Click | عند النقر بالماوس`.
+1. **Rename Everything First:** Open `Home > Select > Selection Pane` (`Alt + F10`) and name every trigger object cleanly (`Wrong_A`, `Correct_B`, `Btn_Next`, `item_front`, `item_back`, `Rate_1..5`).
+2. **Disable Linear Advance:** On every quiz/assessment/branching slide, uncheck `Transitions > Timing > Advance Slide > On Mouse Click`.
 3. **Separate Choice Hit Zones:** Use individual shapes or text boxes per answer option—never one multi-line text box.
-4. **Stack Companion Animations Cleanly:** Always click **`Animations > Add Animation | إضافة حركة`** when stacking a second effect, and drag companion reveals (like `Btn_Next`) directly under the winning Trigger with **`Start: With Previous`**.
+4. **Stack Companion Animations Cleanly:** Always click **`Animations > Add Animation`** when stacking a second effect, and drag companion reveals (like `Btn_Next`) directly under the winning Trigger with **`Start: With Previous`**.
 5. **Test Failure Paths:** Enter `Shift + F5` and deliberately click empty slide background, wrong choices repeatedly, and `Try Again` loops before delivering.
 
 ## ALWAYS DO / NEVER DO
 
 ### ALWAYS DO
 - **ALWAYS** rename answer buttons, covers, and rating targets in `Selection Pane` (`Alt + F10`) before opening the `Trigger` dropdown.
-- **ALWAYS** use **`Animations > Add Animation | إضافة حركة`** (not the main gallery) when applying a second animation to the same object (e.g., `Exit > Fade` + `Entrance > Fade` on silhouette covers).
-- **ALWAYS** right-click quiz feedback slides and choose **`Hide Slide | إخفاء الشريحة`** so linear clicking never leaks answers.
-- **ALWAYS** link every `"Try Again"` button on a reusable Wrong slide to **`Insert > Action > Mouse Click > Hyperlink to: Last Slide Viewed | آخر شريحة تم عرضها`**.
+- **ALWAYS** use **`Animations > Add Animation`** (not the main gallery) when applying a second animation to the same object (e.g., `Exit > Fade` + `Entrance > Fade` on silhouette covers).
+- **ALWAYS** right-click quiz feedback slides and choose **`Hide Slide`** so linear clicking never leaks answers.
+- **ALWAYS** link every `"Try Again"` button on a reusable Wrong slide to **`Insert > Action > Mouse Click > Hyperlink to: Last Slide Viewed`**.
 - **ALWAYS** duplicate silhouette guessing-game pairs (`Ctrl + D`) *after* wiring triggers—PowerPoint copies all trigger relationships intact, then just right-click → `Change Picture`.
 
 ### NEVER DO

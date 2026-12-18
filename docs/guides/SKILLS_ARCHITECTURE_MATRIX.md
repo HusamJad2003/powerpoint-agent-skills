@@ -1,6 +1,6 @@
-# 24-Skill Architecture Matrix — مصفوفة معمارية الـ 24 مهارة
+# 24-Skill Architecture Matrix
 
-Complete bilingual map of all **24 standalone AI Agent Skills** organized into **6 domains** — mapping every real-world deliverable directly to the right skill(s) and end-to-end execution workflows.
+Complete map of all **24 standalone AI Agent Skills** organized into **6 domains** — connecting every real-world deliverable directly to the right skill(s) and end-to-end execution workflows.
 
 ---
 
@@ -31,7 +31,7 @@ flowchart TB
 ### Domain 1 — PowerPoint Design & Visual Craft (`6 Skills`)
 | # | Skill Name (`skills/<name>/`) | Core Capability | Real-World Tasks / Use When |
 | :-: | :--- | :--- | :--- |
-| **1** | [`ppt-ribbon-buttons-and-shortcuts`](../../skills/ppt-ribbon-buttons-and-shortcuts/SKILL.md) | EN + AR Ribbon buttons, Selection/Format/Animation panes, Eyedropper, Align/Distribute & 40+ shortcuts | Fast navigation, exact click paths, keyboard productivity |
+| **1** | [`ppt-ribbon-buttons-and-shortcuts`](../../skills/ppt-ribbon-buttons-and-shortcuts/SKILL.md) | Complete Ribbon button paths, Selection/Format/Animation panes, Eyedropper, Align/Distribute & 42+ shortcuts | Fast navigation, exact click paths, keyboard productivity |
 | **2** | [`ppt-slide-master-and-brand-themes`](../../skills/ppt-slide-master-and-brand-themes/SKILL.md) | Slide Master architecture, 6-accent brand palettes, theme fonts, custom placeholders, dynamic rebranding | Corporate templates, locking logos/headers, rebranding decks in 1 click |
 | **3** | [`ppt-consulting-slides-and-scqa`](../../skills/ppt-consulting-slides-and-scqa/SKILL.md) | McKinsey SCQA / Pyramid Principle, MECE, Dot-Dash storylining, Action Titles, Bullet Dimming | Board decks, strategy proposals, executive briefings |
 | **4** | [`ppt-merge-shapes-and-image-masking`](../../skills/ppt-merge-shapes-and-image-masking/SKILL.md) | Merge Shapes (`Union`, `Combine`, `Fragment`, `Intersect`, `Subtract`), Text Masking, custom image placeholders | Cutout titles, geometric hero crops, custom icon masks |
@@ -42,10 +42,10 @@ flowchart TB
 | # | Skill Name (`skills/<name>/`) | Core Capability | Real-World Tasks / Use When |
 | :-: | :--- | :--- | :--- |
 | **7** | [`ppt-simple-3d-motion-graphics`](../../skills/ppt-simple-3d-motion-graphics/SKILL.md) | `.glb`/`.fbx` 3D Models, 5 native 3D animations (`Arrive`, `Turntable`, `Swing`, `Jump & Turn`, `Leave`), 2D-to-3D depth/bevel/flip cards | Product showcases, floating 3D cards, 3D glowing charts without Blender |
-| **8** | [`ppt-morph-transition-mastery`](../../skills/ppt-morph-transition-mastery/SKILL.md) | Morph choreography (`A → B → C`), `!!` object-matching rule, `byObject`/`byWord`/`byChar`, 3D camera orbit Morph | Smooth editorial transitions, spotlights, flipping cards |
+| **8** | [`ppt-morph-transition-mastery`](../../skills/ppt-morph-transition-mastery/SKILL.md) | Morph choreography (`A -> B -> C`), `!!` object-matching rule, `byObject`/`byWord`/`byChar`, 3D camera orbit Morph | Smooth editorial transitions, spotlights, flipping cards |
 | **9** | [`ppt-parallax-and-infinite-zoom`](../../skills/ppt-parallax-and-infinite-zoom/SKILL.md) | 3-layer Parallax cutout/cloud reveals, Split-Crop title motion, continuous Infinite Zoom | High-impact opening sequences, cinematic storytelling |
 | **10** | [`ppt-motion-paths-and-looping-animations`](../../skills/ppt-motion-paths-and-looping-animations/SKILL.md) | Bouncy Motion Paths (`Smooth Start/End`, `Bounce End`), waterfall delay formulas, Audio Bookmark seamless loop hack | Choreographed UI cards, ambient looping lobby slides |
-| **11** | [`ppt-3d-showcase-deck-generator`](../../skills/ppt-3d-showcase-deck-generator/SKILL.md) | End-to-end Python generator (`scripts/generate_showcase_deck.py`) with OOXML `p159:morph` transitions & Arabic RTL Dubai styling | Programmatic executive showcase decks & rapid visual previews |
+| **11** | [`ppt-3d-showcase-deck-generator`](../../skills/ppt-3d-showcase-deck-generator/SKILL.md) | End-to-end Python generator (`scripts/generate_showcase_deck.py`) with OOXML `p159:morph` transitions & `Segoe UI` executive styling | Programmatic executive showcase decks & rapid visual previews |
 
 ### Domain 3 — Interactive PowerPoint & Games (`3 Skills`)
 | # | Skill Name (`skills/<name>/`) | Core Capability | Real-World Tasks / Use When |
@@ -57,8 +57,8 @@ flowchart TB
 ### Domain 4 — AI Presentation Pipelines & Code Automation (`2 Skills`)
 | # | Skill Name (`skills/<name>/`) | Core Capability | Real-World Tasks / Use When |
 | :-: | :--- | :--- | :--- |
-| **15** | [`ppt-ai-presentation-pipelines`](../../skills/ppt-ai-presentation-pipelines/SKILL.md) | Deep Research + LLM + Gamma, Copilot, ChatGPT+ClassPoint/AIPRM, Claude HTML Slides, Canva, Kimi, PopAI, Napkin AI, Arabic AI workflows | Drafting structured decks fast, turning prose into editable diagrams |
-| **16** | [`ppt-python-ooxml-and-vba-automation`](../../skills/ppt-python-ooxml-and-vba-automation/SKILL.md) | `python-pptx`, raw OOXML Morph/3D injection, Arabic RTL shaping, batch VBA macros, agent-skill patterns | Recurring automated reporting decks, batch export & styling |
+| **15** | [`ppt-ai-presentation-pipelines`](../../skills/ppt-ai-presentation-pipelines/SKILL.md) | Deep Research + LLM + Gamma, Copilot, ChatGPT+ClassPoint/AIPRM, Claude HTML Slides, Canva, Kimi, PopAI, Napkin AI | Drafting structured decks fast, turning prose into editable diagrams |
+| **16** | [`ppt-python-ooxml-and-vba-automation`](../../skills/ppt-python-ooxml-and-vba-automation/SKILL.md) | `python-pptx`, raw OOXML Morph/3D injection, RTL shaping patterns, batch VBA macros, agent-skill patterns | Recurring automated reporting decks, batch export & styling |
 
 ### Domain 5 — Power BI, Power Query & DAX (`4 Skills`)
 | # | Skill Name (`skills/<name>/`) | Core Capability | Real-World Tasks / Use When |
@@ -66,22 +66,22 @@ flowchart TB
 | **17** | [`pbi-power-query-etl-and-data-prep`](../../skills/pbi-power-query-etl-and-data-prep/SKILL.md) | Import/DirectQuery/Composite, `Transform data`, `Unpivot`, `Merge`/`Append`, `Split`, `Group By`, folder combine | Cleaning messy CSV/Excel/SQL extracts before modeling |
 | **18** | [`pbi-star-schema-and-data-modeling`](../../skills/pbi-star-schema-and-data-modeling/SKILL.md) | Star Schema (`1:*` Single), role-playing dates, dynamic gap-free `DimDate`, `_Measures`, disable `Auto date/time`, PBIP/TMDL | Fixing slow/broken multi-table models, Git-ready semantic models |
 | **19** | [`pbi-dax-measures-and-time-intelligence`](../../skills/pbi-dax-measures-and-time-intelligence/SKILL.md) | `CALCULATE`, `SUMX`/`AVERAGEX`, `SWITCH(TRUE())`, `LOOKUPVALUE`, `VAR/RETURN`, `TOTALYTD`/`SAMEPERIODLASTYEAR`/`DATESINPERIOD`, Field Parameters, Visual Calcs | Dynamic KPIs, YoY/MoM/rolling metrics, single-chart metric switchers |
-| **20** | [`pbi-modern-ux-bookmarks-and-ai-visuals`](../../skills/pbi-modern-ux-bookmarks-and-ai-visuals/SKILL.md) | EN+AR Ribbon (`Home`–`Optimize`), `1280×720` PowerPoint/Figma backgrounds, Liquid Glass nav, `Card (new)`, Matrix bars/icons, Bookmarks slicer panel, Key Influencers, Decomposition Tree, BPA | Executive Power BI dashboards, root-cause exploration, speed audits |
+| **20** | [`pbi-modern-ux-bookmarks-and-ai-visuals`](../../skills/pbi-modern-ux-bookmarks-and-ai-visuals/SKILL.md) | Power BI Ribbon (`Home`–`Optimize`), `1280×720` PowerPoint/Figma backgrounds, Liquid Glass nav, `Card (new)`, Matrix bars/icons, Bookmarks slicer panel, Key Influencers, Decomposition Tree, BPA | Executive Power BI dashboards, root-cause exploration, speed audits |
 
 ### Domain 6 — Report Writing, Workshops & Excel (`4 Skills`)
 | # | Skill Name (`skills/<name>/`) | Core Capability | Real-World Tasks / Use When |
 | :-: | :--- | :--- | :--- |
 | **21** | [`executive-and-academic-report-writing`](../../skills/executive-and-academic-report-writing/SKILL.md) | 7-Step process, Business/Executive structure, 5C Internal Audit (`IIA 2400`), University/Scientific reports, workshop reports, 11 writing steps | Management memos, audit observations, academic papers |
-| **22** | [`data-storytelling-and-workshop-facilitation`](../../skills/data-storytelling-and-workshop-facilitation/SKILL.md) | 3-Step Data Storytelling (`Plot → Twist → Ending`), Exploratory vs. Explanatory, 15-min micro-workshop, 2-hr OKR workshop, 7-file training package | Persuasive executive briefings, team alignment & training facilitation |
+| **22** | [`data-storytelling-and-workshop-facilitation`](../../skills/data-storytelling-and-workshop-facilitation/SKILL.md) | 3-Step Data Storytelling (`Plot -> Twist -> Ending`), Exploratory vs. Explanatory, 15-min micro-workshop, 2-hr OKR workshop, 7-file training package | Persuasive executive briefings, team alignment & training facilitation |
 | **23** | [`excel-dashboards-pivots-and-slicers`](../../skills/excel-dashboards-pivots-and-slicers/SKILL.md) | Pivot Tables, Calculated Items, Slicers, `100%` stacked-bar Activity Tracker, McKinsey radial bar, custom sidebar, split-screen, stock control | Refreshable Excel dashboards & visual task/inventory trackers |
-| **24** | [`excel-shortcuts-printing-macros-and-megastat`](../../skills/excel-shortcuts-printing-macros-and-megastat/SKILL.md) | 15+ Excel shortcuts, 1-page Print Mastery & Print Area, no-code Macro Recorder forms (`.xlsm`), Office Scripts, MegaStat add-in (`STAT 110`) | Print-perfect PDFs, automated data-entry forms, university stats |
+| **24** | [`excel-shortcuts-printing-macros-and-megastat`](../../skills/excel-shortcuts-printing-macros-and-megastat/SKILL.md) | 20+ Excel shortcuts, 1-page Print Mastery & Print Area, no-code Macro Recorder forms (`.xlsm`), Office Scripts, MegaStat add-in (`STAT 110`) | Print-perfect PDFs, automated data-entry forms, university stats |
 
 ---
 
 ## 3. Top 4 Cross-Domain End-to-End Workflows
 
 ### Workflow A — Executive Consulting Presentation
-1. Outline storyline with **`ppt-consulting-slides-and-scqa`** (SCQA, Pyramid Principle, Action Titles).
+1. Outline the storyline with **`ppt-consulting-slides-and-scqa`** (SCQA, Pyramid Principle, Action Titles).
 2. Lock brand palette, fonts & placeholders with **`ppt-slide-master-and-brand-themes`**.
 3. Build visual polish & charts with **`ppt-glassmorphism-neumorphism-and-lighting`** + **`ppt-data-charts-and-infographics`**.
 4. Optionally draft initial copy via **`ppt-ai-presentation-pipelines`** or generate programmatically via **`ppt-python-ooxml-and-vba-automation`**.
@@ -101,7 +101,7 @@ flowchart TB
 ### Workflow D — Data-Backed Report & Alignment Workshop
 1. Build KPIs, trackers, and clean print-ready exhibits via **`excel-dashboards-pivots-and-slicers`** + **`excel-shortcuts-printing-macros-and-megastat`** (and MegaStat if statistical testing is required).
 2. Draft the executive, 5C audit, or academic report using **`executive-and-academic-report-writing`**.
-3. Distill insights into a `Plot → Twist → Ending` briefing and run a 15-min micro-workshop or 2-hr OKR session with **`data-storytelling-and-workshop-facilitation`**.
+3. Distill insights into a `Plot -> Twist -> Ending` briefing and run a 15-min micro-workshop or 2-hr OKR session with **`data-storytelling-and-workshop-facilitation`**.
 
 ---
 
@@ -109,10 +109,10 @@ flowchart TB
 
 | User Request | Primary Skill | Companion Skill |
 | :--- | :--- | :--- |
-| "What is the Arabic name of Merge Shapes or Selection Pane?" | `ppt-ribbon-buttons-and-shortcuts` | `ppt-merge-shapes-and-image-masking` |
+| "Where do I find Merge Shapes or Selection Pane and what are their exact click paths?" | `ppt-ribbon-buttons-and-shortcuts` | `ppt-merge-shapes-and-image-masking` |
 | "Make a sleek 3D rotating showcase with smooth transitions" | `ppt-simple-3d-motion-graphics` | `ppt-morph-transition-mastery` |
 | "Build a spinning wheel quiz game for my class" | `ppt-spinning-wheel-and-3d-games` | `ppt-interactive-quizzes-and-assessment` |
-| "Generate an Arabic RTL deck automatically from Python" | `ppt-python-ooxml-and-vba-automation` | `ppt-3d-showcase-deck-generator` |
+| "Generate a polished executive deck automatically from Python" | `ppt-python-ooxml-and-vba-automation` | `ppt-3d-showcase-deck-generator` |
 | "Clean monthly Excel folders and unpivot months in Power BI" | `pbi-power-query-etl-and-data-prep` | `pbi-star-schema-and-data-modeling` |
 | "Fix wrong totals & write YoY % and Rolling 3M DAX" | `pbi-dax-measures-and-time-intelligence` | `pbi-star-schema-and-data-modeling` |
 | "Add a pop-out slicer drawer without resetting filters" | `pbi-modern-ux-bookmarks-and-ai-visuals` | — |

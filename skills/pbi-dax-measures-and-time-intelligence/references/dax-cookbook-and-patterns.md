@@ -16,7 +16,7 @@ Average Price = AVERAGE( DimProduct[UnitPrice] )
 Avg Ticket = DIVIDE( [Net Sales], [Total Orders], 0 )   -- Avoid raw '/'
 ```
 
-*(Quick inspection trick: use **`Quick measure` / `مقياس سريع`** as a learning aid, then read the generated DAX in the formula bar to understand `KEEPFILTERS`, `AVERAGEX`, and `CALCULATE`.)*
+*(Quick inspection trick: use **`Quick measure`** as a learning aid, then read the generated DAX in the formula bar to understand `KEEPFILTERS`, `AVERAGEX`, and `CALCULATE`.)*
 
 ---
 
@@ -190,9 +190,9 @@ In Power BI Desktop **Model View**, add a **Calculation Group** with items (`Cur
 
 ---
 
-## 8. Field Parameters (`معلمات الحقول` — Dynamic Metric/Axis Switcher)
+## 8. Field Parameters (Dynamic Metric/Axis Switcher)
 
-1. Navigate to **`Modeling > New parameter > Fields` (`النمذجة > معلمة جديدة > الحقول`)**.
+1. Navigate to **`Modeling > New parameter > Fields`**.
 2. Power BI auto-generates a DAX table using **`NAMEOF()`**:
    ```dax
    Select Metric = {
@@ -207,7 +207,7 @@ In Power BI Desktop **Model View**, add a **Calculation Group** with items (`Cur
 
 ---
 
-## 9. Visual Calculations (`الحسابات المرئية` — Zero Model Bloat)
+## 9. Visual Calculations (Zero Model Bloat)
 
 Select any Matrix/Chart → click **`New calculation`** (or visual header option) to compute directly over aggregated visible cells:
 

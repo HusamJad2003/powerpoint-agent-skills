@@ -1,6 +1,6 @@
 # Glassmorphism, Frosty Edge, Neumorphism & Lighting Recipes
 
-> Every recipe lists **exact EN + AR Ribbon click paths**, **calibrated numeric specs**, **common traps**, and the **Expected Visual Result | النتيجة البصرية المتوقعة**.
+> Every recipe lists **exact official English Ribbon click paths**, **calibrated numeric specs**, **common traps**, and the **Expected Visual Result**.
 
 ---
 
@@ -9,19 +9,19 @@
 Produces a frosted-glass UI container over vivid photography—moving or Morphing the card **automatically updates** the blurred image inside it.
 
 ### Step-by-Step Recipe
-1. **Lock Hero Background (`16:9`):** Insert background photo → `Picture Format > Crop > Aspect Ratio > 16:9 | تنسيق الصورة > قص > نسبة العرض إلى الارتفاع > 16:9`. Fill the entire slide.
+1. **Lock Hero Background (`16:9`):** Insert background photo → `Picture Format > Crop > Aspect Ratio > 16:9`. Fill the entire slide.
 2. **Generate Blurred Twin:** Press `Ctrl+D` to duplicate the photo and drag it briefly aside.
-   - Apply blur: `Picture Format > Artistic Effects > Blur | تأثيرات فنية > تمويه`.
+   - Apply blur: `Picture Format > Artistic Effects > Blur`.
    - Open `Format Picture > Effects > Artistic Effects` → set **`Radius: 30–100`** (`40` for crisp frosted glass; `100` for smooth dreamy bokeh).
    - *(Optional brighter milky frost)*: Adjust `Format Picture > Corrections > Brightness` slightly upward (`+10%` to `+20%`) before copying.
 3. **Bake Blur into Slide Background:**
    - Press **`Ctrl+X`** to cut the blurred photo (so zero blurred copy stays on the canvas).
-   - Right-click empty slide canvas → `Format Background > Fill > Picture or texture fill > Clipboard | تنسيق الخلفية > تعبئة صورة أو مادة > الحافظة`.
+   - Right-click empty slide canvas → `Format Background > Fill > Picture or texture fill > Clipboard`.
 4. **Restore Sharp Foreground:** Center the original sharp `16:9` photo flush across the slide.
 5. **Create Translucent Glass Shape:**
    - Insert `Rounded Rectangle` (`Insert > Shapes > Rounded Rectangle`, e.g., `7 cm × 7 cm` or KPI card dimensions).
    - Set `Shape Outline > No Outline`.
-   - Set `Format Shape > Fill > Slide background fill | تعبئة خلفية الشريحة`.
+   - Set `Format Shape > Fill > Slide background fill`.
 6. **Frosty White Inner Edge:**
    - `Format Shape > Effects > Shadow > Presets > Inside Top` (or `Inside Center`).
    - Color: **White (`#FFFFFF`)**, **Transparency: `0%`**, **Blur: `20 pt`** (up to `100 pt` for soft glowing text panels).
@@ -45,7 +45,7 @@ Produces a frosted-glass UI container over vivid photography—moving or Morphin
 4. Apply `Picture Format > Artistic Effects > Blur` at **maximum radius (`100`)**.
 5. Draw a perfect circle (`Shift + Drag`) over the spotlight region.
 6. **Exact Selection Order:** Click the **blurred screenshot FIRST**, hold `Shift`, click the **circle SECOND** →
-   `Shape Format > Merge Shapes > Intersect | تنسيق الشكل > دمج الأشكال > تقاطع`
+   `Shape Format > Merge Shapes > Intersect`
 7. Add icy rim: `Effects > Shadow > Inner` (White) + `Line: 1 pt White, 20% transparency`.
 8. Open `Selection Pane` (`Alt+F10`) and rename the lens **`!!lens1`**.
 9. Duplicate slide (`Ctrl+D`). On Slide 2, click `Picture Format > Crop`, and drag the **inner lens circle** (NOT the black crop handles!) to a new position. Apply `Transitions > Morph`.
@@ -53,14 +53,14 @@ Produces a frosted-glass UI container over vivid photography—moving or Morphin
 
 ---
 
-## 3. Neumorphic Soft-UI Cards & Ambient Float (النيومورفيزم)
+## 3. Neumorphic Soft-UI Cards & Ambient Float
 
 Creates raised, pillowy, monochromatic UI cards popular in modern dashboards and light/dark app showcases.
 
 ### Exact Lighting Construction
 1. **Canvas Color:** Use a **soft off-white** (`#E8EEF5` / `#ECEFF4`) for light Neumorphism, or **deep matte slate** (`#1E2430`) for dark Neumorphism—*never* pure `#FFFFFF` or `#000000` (highlights/shadows disappear!).
 2. **Card Fill:** Match the **exact canvas hex color** (or shift `+2%` lighter), `No Outline`, generous corner radius.
-3. **Dual Opposing Soft Shadows (The Secret!):**
+3. **Dual Opposing Soft Shadows (The Key Technique):**
    - **Lower Layer (Dark Shadow — Bottom Right):** Color `#B8C4D4` (light mode) or `#0D1117` (dark mode), `Angle: 45°`, `Distance: 8–12 pt`, `Blur: 18–24 pt`, `Transparency: 40–55%`.
    - **Duplicate Card Behind (Light Highlight — Top Left):** Exact same shape stacked flush behind, with `Outer Shadow` Color **`#FFFFFF`** (light mode) or `#2D3748` (dark mode), `Angle: 225°`, `Distance: 8–12 pt`, `Blur: 18–24 pt`, `Transparency: 0–20%`.
    - Group both layers + content (`Ctrl+G`).
@@ -91,4 +91,4 @@ Creates raised, pillowy, monochromatic UI cards popular in modern dashboards and
 - **Expected Visual Result:** White headlines pop sharply on the text side while photography breathes vividly on the opposite edge—zero harsh boxy contrast strips.
 
 ### Image Direct Opacity (No Wrapper Shape Needed)
-- Select any photo → `Picture Format > Transparency | تنسيق الصورة > الشفافية` → adjust directly from **`0%` to `95%`** for delicate watermarks, texture washes, or background fade layers.
+- Select any photo → `Picture Format > Transparency` → adjust directly from **`0%` to `95%`** for delicate watermarks, texture washes, or background fade layers.

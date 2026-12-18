@@ -1,29 +1,29 @@
 ---
 name: pbi-modern-ux-bookmarks-and-ai-visuals
 description: >-
-  Designs app-like Microsoft Power BI Desktop executive dashboards with EN/AR
-  Ribbon mastery, custom PowerPoint/Figma backgrounds, Liquid Glass navigation,
+  Designs app-like Microsoft Power BI Desktop executive dashboards with Ribbon
+  mastery, custom PowerPoint/Figma backgrounds, Liquid Glass navigation,
   Card (new) KPIs, Matrix conditional formatting, Bookmarks/Slicer panels, AI
   visuals (Key Influencers, Decomposition Tree), and performance auditing. Use
-  this skill when the user asks about Power BI UI/UX layout, EN/AR Ribbon
-  buttons, Optimize tab controls, slicer drawers, navigation buttons,
-  conditional formatting, Small Multiples, Visual Interactions, TreeMap, AI
-  root-cause visuals, Performance Analyzer, DAX Studio, or Tabular Editor BPA.
+  this skill when the user asks about Power BI UI/UX layout, Ribbon buttons,
+  Optimize tab controls, slicer drawers, navigation buttons, conditional
+  formatting, Small Multiples, Visual Interactions, TreeMap, AI root-cause
+  visuals, Performance Analyzer, DAX Studio, or Tabular Editor BPA.
 ---
 
-# Power BI Modern UX, Bookmarks & AI Visuals — واجهات باور بي آي والإشارات والذكاء الاصطناعي
+# Power BI Modern UX, Bookmarks & AI Visuals
 
-Standalone bilingual (EN + AR) runbook for turning clean semantic models into fast, executive-ready Power BI reports with app-like navigation and AI root-cause exploration.
+Standalone runbook for turning clean semantic models into fast, executive-ready Power BI reports with app-like navigation and AI root-cause exploration.
 
 ## Core Reference
-- [UX/UI, EN+AR Ribbon Tabs, Bookmarks, AI Visuals & Performance Audit Guide](./references/powerbi-ux-ribbon-and-ai.md)
+- [UX/UI, Ribbon Tabs, Bookmarks, AI Visuals & Performance Audit Guide](./references/powerbi-ux-ribbon-and-ai.md)
 
-## Executive Layout Formula (RTL & LTR)
+## Executive Layout Formula (LTR & RTL)
 - **Visual Budget:** **`5–7` visuals + `5–7` KPI cards max** per overview page.
-- **Reading Order:** **LTR (EN):** Top-Left → Bottom-Right · **RTL (AR):** Top-Right → Bottom-Left.
+- **Reading Order:** **LTR:** Top-Left → Bottom-Right · **RTL:** Top-Right → Bottom-Left.
 - **3-Row Grid:** Top = KPI Cards (`Card (new)`) · Middle = Trends/Drivers (Line/Bar/Small Multiples) · Bottom = Granular Detail (Matrix/TreeMap/Decomposition Tree).
 
-## 5 Core Capabilities (EN + AR Click Paths)
+## 5 Core Capabilities
 
 1. **Custom Layered Backgrounds (`PowerPoint 1280×720 PNG` / `Figma SVG`):**
    - Build Power BI visuals *first*, screenshot at **`View > Page view > Actual size`**, draw cards (`corner radius: 17`) around visuals, export background, and load as `Canvas background` (**Image fit: `Fit`**). Turn OFF redundant visual borders/backgrounds.
@@ -37,14 +37,14 @@ Standalone bilingual (EN + AR) runbook for turning clean semantic models into fa
    - Add Matrix **`Conditional formatting > Data bars`** (`Show bar only` if overlapping) + **`Icons`** (up/down triangles).
    - Configure cross-filtering explicitly via **`Format > Edit interactions`** (Filter vs. Highlight vs. None).
 4. **Pop-Out Slicer Panel (`Bookmarks` + `Selection` + `Buttons`):**
-   - Open **`View > Selection` (`التحديد`)** and **`View > Bookmarks` (`الإشارات المرجعية`)**.
+   - Open **`View > Selection`** and **`View > Bookmarks`**.
    - Group drawer elements (`Right-click > Group` → `Slicer Panel`).
    - On *both* Open & Closed bookmarks: **UNCHECK `Data`**, **UNCHECK `Current Page`**, **CHECK `Display`**, pick **`Selected visuals`**, click **`Update`**.
-   - Assign **`Action > Type: Bookmark`** to Filter/`X` buttons (or use **`Bookmark navigator`** / **`Apply all slicers`** on the **`Optimize` / `تحسين`** tab).
+   - Assign **`Action > Type: Bookmark`** to Filter/`X` buttons (or use **`Bookmark navigator`** / **`Apply all slicers`** on the **`Optimize`** tab).
 5. **AI Visuals & Performance Audit:**
-   - **Key Influencers (`العوامل المؤثرة الرئيسية`):** Drag a **categorical column** into `Analyze` and related dimensions into `Explain by`. Check `Top segments`.
-   - **Decomposition Tree (`شجرة التحليل`):** Drag a **Measure** into `Analyze`, dimensions into `Explain by`, click **`+`** → AI **`High value / Low value`** (max `50` levels / `5,000` points).
-   - **Audit Speed:** **`Optimize > Performance analyzer` (`محلل الأداء`)** → **DAX Studio** (`Server Timings` + `VertiPaq Analyzer`) → **Tabular Editor BPA** (`F10`).
+   - **Key Influencers:** Drag a **categorical column** into `Analyze` and related dimensions into `Explain by`. Check `Top segments`.
+   - **Decomposition Tree:** Drag a **Measure** into `Analyze`, dimensions into `Explain by`, click **`+`** → AI **`High value / Low value`** (max `50` levels / `5,000` points).
+   - **Audit Speed:** **`Optimize > Performance analyzer`** → **DAX Studio** (`Server Timings` + `VertiPaq Analyzer`) → **Tabular Editor BPA** (`F10`).
 
 ## ALWAYS DO Checklist
 - **ALWAYS** size PowerPoint/Figma background boxes *to* your actual Power BI visuals (via an Actual Size screenshot).
@@ -63,5 +63,5 @@ Standalone bilingual (EN + AR) runbook for turning clean semantic models into fa
 
 ## Verification Steps
 1. Change a slicer value, close and reopen the Slicer Panel via **`Ctrl + Click`** — verify the slicer choice persists intact.
-2. Verify every page uses `5–7` visuals max, clean RTL/LTR alignment, zero overlapping Matrix text, and `Show blank as: 0` on KPI cards.
+2. Verify every page uses `5–7` visuals max, clean alignment, zero overlapping Matrix text, and `Show blank as: 0` on KPI cards.
 3. Open **`Optimize > Performance analyzer`**, click **`Start recording` → `Refresh visuals`**, and verify all visuals render cleanly under `1–2 s` (Import mode).

@@ -1,6 +1,6 @@
-# AI Presentation Deck Workflows (EN + AR)
+# AI Presentation Deck Workflows
 
-> Every workflow preserves **factual grounding**, **native `.pptx` editability**, and **Arabic RTL accuracy**. Click paths use `English UI | الواجهة العربية`.
+> Every workflow preserves **factual grounding**, **native `.pptx` editability**, and **Arabic RTL accuracy**. Click paths use the official Microsoft PowerPoint **English UI**.
 
 ---
 
@@ -33,8 +33,8 @@
 ## 3. Microsoft Copilot, Design Ideas & Custom Markdown Skills
 
 1. **Dock Copilot & Designer:**
-   - Open **`Home > Copilot | الشريط الرئيسي > Copilot`** (top-right) → right-click → **`Dock`** (or `Move to Top`).
-   - Pair with **`Design > Designer (Design Ideas) | تصميم > المصمم`** for instant layout variations on any content slide.
+   - Open **`Home > Copilot`** (top-right) → right-click → **`Dock`** (or `Move to Top`).
+   - Pair with **`Design > Designer (Design Ideas)`** for instant layout variations on any content slide.
 2. **Excel/Word-to-Deck (`@PowerPoint` Agent):**
    - Open `microsoft365.com` Copilot → type **`@PowerPoint`** + **`/`** to attach a **cloud-saved** Excel or Word file *(un-synced local files fail!)*.
    - Answer clarifying prompts (audience, tone, slide count) and choose a theme (e.g., `Horizon`).
@@ -121,7 +121,7 @@
 
 1. Copy structured content with clear Heading 1 / Heading 2 hierarchy (`Ctrl + A`, `Ctrl + C`).
 2. Open **`office.com` → Word for the Web** and paste into a blank document.
-3. Click **`File > Export > Export to PowerPoint presentation | ملف > تصدير > التصدير إلى عرض تقديمي في PowerPoint`**.
+3. Click **`File > Export > Export to PowerPoint presentation`**.
 4. Choose a visual design theme, wait for generation, then open PowerPoint for the Web → **`File > Download a Copy`** to polish offline.
 - **Expected Visual Result:** An instant themed `.pptx` draft mapped directly from your document headings in under 30 seconds.
 

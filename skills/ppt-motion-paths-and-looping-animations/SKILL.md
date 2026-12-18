@@ -31,9 +31,9 @@ Read [timing-physics-and-chart-animations.md](./references/timing-physics-and-ch
 
 ## Official Easing Rule (`Animation Pane > Double-Click Effect > Effect Tab`)
 
-- **`Smooth start` (`بدء سلس`):** Ease-in (`0.10–0.25 s`).
-- **`Smooth end` (`إنهاء سلس`):** Ease-out (`0.25–0.50 s` — cleanest executive stop).
-- **`Bounce end` (`إنهاء بالارتداد`):** Elastic landing (`0.20–0.40 s` for cards/games).
+- **`Smooth start`:** Ease-in (`0.10–0.25 s`).
+- **`Smooth end`:** Ease-out (`0.25–0.50 s` — cleanest executive stop).
+- **`Bounce end`:** Elastic landing (`0.20–0.40 s` for cards/games).
 - **Constraint:** `Smooth start + Smooth end` (or `Smooth start + Bounce end`) **must not exceed total `Duration`**, and never combine `Smooth end` with `Bounce end` on the same effect.
 
 ## Official Microsoft Reference
@@ -43,12 +43,12 @@ Read [timing-physics-and-chart-animations.md](./references/timing-physics-and-ch
 ## ALWAYS DO / NEVER DO
 
 ### ALWAYS DO
-- **ALWAYS** click **`Animations > Add Animation`** (`إضافة حركة`) when stacking effects.
+- **ALWAYS** click **`Animations > Add Animation`** when stacking effects.
 - **ALWAYS** check **`Auto-reverse`** on single-object looping motion paths.
 - **ALWAYS** use the **Audio Bookmark Hack** whenever looping 2+ sequential animations.
 - **ALWAYS** drag **only the red endpoint dot** (wait for two-headed arrow!) when offsetting a reversed Motion Path origin.
 - **ALWAYS** place an `Appear (With Previous)` animation at the top of Animation Pane to hide bouncy objects prior to launch.
-- **ALWAYS** double-click **Animation Painter** (`ناسخ الحركة`) to stamp consistent timing across multiple cards in one pass.
+- **ALWAYS** double-click **Animation Painter** to stamp consistent timing across multiple cards in one pass.
 
 ### NEVER DO
 - **NEVER** apply `Repeat: Until End of Slide` to multiple sequential animations — they desynchronize immediately.

@@ -4,24 +4,24 @@
 
 ---
 
-## 1. Storylining Frameworks | أُطر بناء القصة التنفيذية
+## 1. Storylining Frameworks
 
 ### A. SCQA & SCR (Opening Slide & Narrative Arc)
-| Component | Arabic | Purpose |
-| :--- | :--- | :--- |
-| **S — Situation** | الوضع الحالي | Shared, undisputed baseline context everyone agrees on |
-| **C — Complication** | المشكلة / التغير | What shifted, broke, or created urgency requiring action |
-| **Q — Question** | السؤال الجوهري | The exact strategic decision the audience must resolve |
-| **A — Answer** | الإجابة / التوصية | Your core recommendation—**delivered upfront**, never hidden at the end |
+| Component | Purpose |
+| :--- | :--- |
+| **S — Situation** | Shared, undisputed baseline context everyone agrees on |
+| **C — Complication** | What shifted, broke, or created urgency requiring action |
+| **Q — Question** | The exact strategic decision the audience must resolve |
+| **A — Answer** | Your core recommendation—**delivered upfront**, never hidden at the end |
 
 *(Compact variant: **SCR** = Situation → Complication → Resolution.)*
 
 ### B. Minto Pyramid Principle & MECE Grouping
 - **Level 1 (Apex):** Single governing conclusion / recommendation.
-- **Level 2 (Pillars):** `3–4` supporting arguments that are **MECE** — *Mutually Exclusive, Collectively Exhaustive | مستقلة عن بعضها وشاملة معاً* (no overlapping categories, no missing blind spots).
+- **Level 2 (Pillars):** `3–4` supporting arguments that are **MECE** — *Mutually Exclusive, Collectively Exhaustive* (no overlapping categories, no missing blind spots).
 - **Level 3 (Base):** Granular charts, financial tables, benchmarks, and evidence proving each pillar.
 
-### C. Dot-Dash Storylining (منهج النقطة والشرطة)
+### C. Dot-Dash Storylining
 Draft the entire deck in plain text **before** opening PowerPoint:
 ```text
 • Action Title 1 (Dot = Conclusion / Main Takeaway)
@@ -30,7 +30,7 @@ Draft the entire deck in plain text **before** opening PowerPoint:
 • Action Title 2 (Next logical conclusion in the story)
   – Supporting evidence proving Action Title 2
 ```
-- **Expected Result:** Every slide earns its place; if a Dash doesn't prove its Dot, delete it before designing a single box.
+- **Expected Visual Result:** Every slide earns its place; if a Dash doesn't prove its Dot, delete it before designing a single box.
 
 ---
 
@@ -57,16 +57,16 @@ Divide every `16:9` content slide into two zones:
 
 ## 3. The Two-Flow Quality Audit (Horizontal + Vertical)
 
-1. **Horizontal Flow Test (التدفق الأفقي):** Hide the slide bodies (or switch to `View > Outline View | عرض > عرض المخطط التفصيلي`) and read **only** Slide 1 to Slide N titles aloud. If the argument breaks or repeats, restructure the storyline.
-2. **Vertical Flow Test (التدفق العمودي):** Inspect each slide individually—every chart, KPI callout, and bullet inside the body must directly prove that slide's Action Title. Remove orphan numbers.
+1. **Horizontal Flow Test:** Hide the slide bodies (or switch to `View > Outline View`) and read **only** Slide 1 to Slide N titles aloud. If the argument breaks or repeats, restructure the storyline.
+2. **Vertical Flow Test:** Inspect each slide individually—every chart, KPI callout, and bullet inside the body must directly prove that slide's Action Title. Remove orphan numbers.
 
 ---
 
 ## 4. Grid Balance, Alignment & Strategic Color Theory
 
 ### Layout Balance Patterns
-- **Symmetrical Balance (التوازن المتماثل):** Left mirrors right (`2` equal columns or `4`-quadrant grid) — signals rigor, objectivity, and apples-to-apples data comparison.
-- **Asymmetrical / Radial Balance (غير متماثل / شعاعي):** Dominant chart (`65–70%` width) paired with a narrow insight/callout column (`25–30%` width) summarizing key takeaways.
+- **Symmetrical Balance:** Left mirrors right (`2` equal columns or `4`-quadrant grid) — signals rigor, objectivity, and apples-to-apples data comparison.
+- **Asymmetrical / Radial Balance:** Dominant chart (`65–70%` width) paired with a narrow insight/callout column (`25–30%` width) summarizing key takeaways.
 - **Precision Shortcuts:**
   - `Ctrl + Shift + Drag` — duplicates content blocks locked cleanly along horizontal or vertical axes.
   - `Shift + Drag` (`Insert > Shapes > Circle: Hollow`) — draws clean proportional KPI ring badges.

@@ -1,18 +1,17 @@
 # Native 3D Animations, Depth Tricks & 3D Card Recipes
 
-Detailed step-by-step playbook for **Simple 3D Motion Graphics (`3D موشن جرافيكس البسيط`)** inside Microsoft PowerPoint.
+Detailed step-by-step playbook for **Simple 3D Motion Graphics** inside Microsoft PowerPoint.
 
 ---
 
 ## 1. 3D Model Format Controls & `.glb` Asset Standards
 
-- **EN Path:** `Insert > 3D Models > Stock 3D Models` | `This Device...`
-- **AR Path:** `إدراج > نماذج ثلاثية الأبعاد > نماذج من المخزون` | `هذا الجهاز...`
-- **Contextual Tab:** `3D Model Format` (`تنسيق النموذج ثلاثي الأبعاد`)
-  - **3D Model Views (`طرق عرض النموذج ثلاثي الأبعاد`):** Instant orthographic/perspective camera presets.
-  - **Pan & Zoom (`التحريك والتكبير`):** Crops and zooms the camera inside the object bounding box.
-  - **Reset 3D Model (`إعادة تعيين النموذج ثلاثي الأبعاد`):** Restores default orientation and scale.
-  - **Scenes (`مشاهد`):** Animated 3D models (running-person badge) carry up to **~18 embedded animation clips**. Play/Pause with **`Spacebar`** and switch scenes via **`Ctrl + Tab`** or the `Scenes` menu.
+- **Path:** `Insert > 3D Models > Stock 3D Models` | `This Device...`
+- **Contextual Tab:** `3D Model Format`
+  - **3D Model Views:** Instant orthographic/perspective camera presets.
+  - **Pan & Zoom:** Crops and zooms the camera inside the object bounding box.
+  - **Reset 3D Model:** Restores default orientation and scale.
+  - **Scenes:** Animated 3D models (running-person badge) carry up to **~18 embedded animation clips**. Play/Pause with **`Spacebar`** and switch scenes via **`Ctrl + Tab`** or the `Scenes` menu.
 
 | Criterion | Recommended Spec | Why |
 | --- | --- | --- |
@@ -26,19 +25,19 @@ Detailed step-by-step playbook for **Simple 3D Motion Graphics (`3D موشن ج�
 
 ## 2. All 5 Native 3D Animations — Effect Options Matrix
 
-Select a 3D model -> **`Animations > 3D`** (`حركات > ثلاثي الأبعاد`) -> **`Effect Options`** (`خيارات التأثير`):
+Select a 3D model -> **`Animations > 3D`** -> **`Effect Options`**:
 
-| Animation (EN / AR) | Axis & Direction Options | Amount / Intensity | Typical Duration | Audience-Eye Result (`شرح كيف النتائج`) |
+| Animation | Axis & Direction Options | Amount / Intensity | Typical Duration | Audience-Eye Result |
 | --- | --- | --- | --- | --- |
-| **Arrive** (`وصول`) | `In Place`, `Up`, `Down`, `Left`, `Right`; X/Y/Z axis | Subtle / Strong | `1.00–1.50 s` | The 3D model glides cleanly into perspective from off-angle with soft rotational settling. |
-| **Turntable** (`قرص دوار`) | Y (vertical spin), X (tilt), Z (roll); CW / CCW; Object vs Scene Center | `Half Spin`, `Full Spin`, **`Continuous`** | `6.00–12.00 s` | Smooth 360° luxury showroom display; pair with `Repeat: Until End of Slide`. |
-| **Swing** (`أرجحة`) | Left-Right, Back-Forth, Jump & Swing | **`Small`** (`خفيف`) / `Strong` (`قوي`) | `2.00–3.00 s` | Gentle pendulum motion drawing attention to a hero globe or icon without dizzying rotation. |
-| **Jump & Turn** (`قفز والتفاف`) | Rotation direction; Jump height | `Small` / `Strong` | `1.25–1.75 s` | Playful energetic hop + full mid-air spin — ideal for interactive highlights and milestones. |
-| **Leave** (`مغادرة`) | `In Place`, `Up`, `Down`, `Left`, `Right` | Subtle / Strong | `0.75–1.00 s` | Clean rotational exit clearing the stage smoothly for the next idea. |
+| **Arrive** | `In Place`, `Up`, `Down`, `Left`, `Right`; X/Y/Z axis | Subtle / Strong | `1.00–1.50 s` | The 3D model glides cleanly into perspective from off-angle with soft rotational settling. |
+| **Turntable** | Y (vertical spin), X (tilt), Z (roll); CW / CCW; Object vs Scene Center | `Half Spin`, `Full Spin`, **`Continuous`** | `6.00–12.00 s` | Smooth 360° luxury showroom display; pair with `Repeat: Until End of Slide`. |
+| **Swing** | Left-Right, Back-Forth, Jump & Swing | **`Small`** / `Strong` | `2.00–3.00 s` | Gentle pendulum motion drawing attention to a hero globe or icon without dizzying rotation. |
+| **Jump & Turn** | Rotation direction; Jump height | `Small` / `Strong` | `1.25–1.75 s` | Playful energetic hop + full mid-air spin — ideal for interactive highlights and milestones. |
+| **Leave** | `In Place`, `Up`, `Down`, `Left`, `Right` | Subtle / Strong | `0.75–1.00 s` | Clean rotational exit clearing the stage smoothly for the next idea. |
 
 ### Pro Combo: Off-Canvas Glide + Continuous Turntable
 1. Apply **`Animations > Turntable`** -> **`Effect Options > Continuous`**, **`Timing > Repeat: Until End of Slide`**, `Duration: 8.00 s`.
-2. Click **`Animations > Add Animation > Motion Paths > Lines`** (`إضافة حركة > مسارات الحركة > خطوط`) — never use the main gallery!
+2. Click **`Animations > Add Animation > Motion Paths > Lines`** — never use the main gallery!
 3. Drag the path origin off-canvas, set `Start: With Previous`, `Duration: 1.50 s`, `Smooth End: 0.90 s`.
 4. **Result:** The product enters smoothly while already turning under studio lighting.
 
@@ -46,17 +45,16 @@ Select a 3D model -> **`Animations > 3D`** (`حركات > ثلاثي الأبع�
 
 ## 3. 2D-to-3D Depth, Bevel, Lighting & Perspective (Zero Blender)
 
-- **EN:** `Right-click > Format Shape > Effects > 3-D Format` & `3-D Rotation`
-- **AR:** `نقر يمين > تنسيق الشكل > تأثيرات > التنسيق ثلاثي الأبعاد` و `استدارة ثلاثية الأبعاد`
+- **Path:** `Right-click > Format Shape > Effects > 3-D Format` & `3-D Rotation`
 
 | Effect | Parameter | Recommended Value | Visual Effect |
 | --- | --- | --- | --- |
-| **Top Bevel** (`شطف علوي`) | Preset / Size | `Circle` or `Relaxed Inset` — `W: 6 pt, H: 4 pt` | Soft specular edge catching light like machined aluminum or glass |
-| **Bottom Bevel** (`شطف سفلي`) | Preset / Size | `Circle` — `W: 4 pt, H: 2 pt` | Grounded back-edge finish |
-| **Depth** (`العمق`) | Height & Color | `12–36 pt` (15–25% darker than base fill) | Solid extruded slab thickness |
-| **Contour** (`محيط خارجي`) | Width & Color | `0 pt` clean / `1 pt` bright cyan/gold | Optional luminous sci-fi edge highlight |
-| **Material** (`مادة`) | Surface | `Matte`, `Warm Matte`, `Plastic`, or `Metal` | Controls highlight sheen |
-| **Lighting** (`إضاءة`) | Rig & Angle | `Three Point` or `Balanced`, `Angle: 30°–45°` | Studio key + rim + fill light |
+| **Top Bevel** | Preset / Size | `Circle` or `Relaxed Inset` — `W: 6 pt, H: 4 pt` | Soft specular edge catching light like machined aluminum or glass |
+| **Bottom Bevel** | Preset / Size | `Circle` — `W: 4 pt, H: 2 pt` | Grounded back-edge finish |
+| **Depth** | Height & Color | `12–36 pt` (15–25% darker than base fill) | Solid extruded slab thickness |
+| **Contour** | Width & Color | `0 pt` clean / `1 pt` bright cyan/gold | Optional luminous sci-fi edge highlight |
+| **Material** | Surface | `Matte`, `Warm Matte`, `Plastic`, or `Metal` | Controls highlight sheen |
+| **Lighting** | Rig & Angle | `Three Point` or `Balanced`, `Angle: 30°–45°` | Studio key + rim + fill light |
 | **3-D Rotation** | Preset | `Isometric Top Up` (`X=35°, Y=325°, Z=0°`) | Crisp floating dashboard/card stack |
 
 ### Isometric Platform Stack (3 Layers)
@@ -77,7 +75,7 @@ Select a 3D model -> **`Animations > 3D`** (`حركات > ثلاثي الأبع�
 3. Create back face (title + KPI stats) with `3-D Format > Depth: 4 pt`. Name with `!!` in Selection Pane (`!!card_front`, `!!card_back`).
 4. Duplicate slide (`Ctrl + D`).
    - **Slide A:** Scale `65%`, `3-D Rotation: X=0°, Y=0°, Z=0°` (Photo Front).
-   - **Slide B:** Scale `100%`, `3-D Rotation: X=0°, Y=180°, Z=0°` (Stats Back — mirror content so text reads left-to-right/right-to-left cleanly).
+   - **Slide B:** Scale `100%`, `3-D Rotation: X=0°, Y=180°, Z=0°` (Stats Back — mirror content so text reads cleanly left-to-right).
 5. Apply **`Transitions > Morph`** (`2.00 s`) to **both** slides so forward & backward navigation flip smoothly.
 
 ---
@@ -87,7 +85,7 @@ Select a 3D model -> **`Animations > 3D`** (`حركات > ثلاثي الأبع�
 ### Floating Neumorphic Card Loop
 - Group card elements (`Ctrl + G`). Apply `Motion Paths > Lines (Down)` (`~0.4–0.6 cm` travel).
 - Set `Start: With Previous`, `Duration: 2.00 s`, `Smooth Start: 1.00 s`, `Smooth End: 1.00 s`, **`Auto-reverse: Checked`**, `Repeat: Until End of Slide`.
-- Double-click **Animation Painter** (`ناسخ الحركة`) to copy onto remaining cards, staggering delays (`0.0 / 0.2 / 0.4 / 0.8 s`).
+- Double-click **Animation Painter** to copy onto remaining cards, staggering delays (`0.0 / 0.2 / 0.4 / 0.8 s`).
 
 ### Floating Instagram / Social Card Carousel
 - Fan 3 rounded `4:5` photo cards horizontally: Left (`Y=+18°, Scale 85%`), Center (`Y=0°, Scale 112%`), Right (`Y=-18°, Scale 85%`).

@@ -1,18 +1,18 @@
 # Triggers, Interactive Quizzes, Assessment Apps & Branching Decks
 
-> Every Ribbon click path uses `English UI | الواجهة العربية`, exact numeric settings, failure guards, and the **expected visual result**.
+> Every Ribbon click path uses the official Microsoft PowerPoint **English UI**, exact numeric settings, failure guards, and the **expected visual result**.
 
 ---
 
-## 1. Animation Triggers Foundation (المشغّلات)
+## 1. Animation Triggers Foundation
 
 Triggers decouple animations from the slide's linear click order, turning *any* named shape into an independent remote control.
 
-- **Click Path:** `Animations > Trigger > On Click of > [Object Name] | حركات > مشغل > عند النقر فوق > [اسم الكائن]`
+- **Click Path:** `Animations > Trigger > On Click of > [Object Name]`
 - **3 Golden Rules:**
-  1. **Rename first** in `Home > Select > Selection Pane | الشريط الرئيسي > تحديد > جزء التحديد` (`Alt + F10`) — avoid leaving generic names like `Rectangle 14` or `Oval 7`.
-  2. **Never overwrite stacked effects:** Always use **`Animations > Add Animation | إضافة حركة`** (NOT the main gallery) when adding a second animation to the same object.
-  3. **Group companion reactions:** Inside `Animation Pane | جزء الحركة`, drag secondary reactions (such as revealing a `Next` button or explanatory callout) *directly under* the same Trigger header and set **`Start: With Previous | مع السابق`**.
+  1. **Rename first** in `Home > Select > Selection Pane` (`Alt + F10`) — avoid leaving generic names like `Rectangle 14` or `Oval 7`.
+  2. **Never overwrite stacked effects:** Always use **`Animations > Add Animation`** (NOT the main gallery) when adding a second animation to the same object.
+  3. **Group companion reactions:** Inside `Animation Pane`, drag secondary reactions (such as revealing a `Next` button or explanatory callout) *directly under* the same Trigger header and set **`Start: With Previous`**.
 
 ---
 
@@ -23,7 +23,7 @@ Best for self-paced corporate training and quick knowledge checks.
 
 1. Place a **Question Box**, **4 separate Answer Shapes** (A, B, C, D), and a **`Next` Button** (`Ctrl + K` → next question slide).
 2. Open `Selection Pane` (`Alt + F10`) and rename: `Wrong_A`, `Correct_B`, `Wrong_C`, `Wrong_D`, `Btn_Next`.
-3. **Wrong Answers:** Select `Wrong_A` → `Animations > Emphasis > Fill Color | توكيد > لون التعبئة` (**Red**) → `Trigger > On Click of > Wrong_A`. Repeat for `Wrong_C` and `Wrong_D`.
+3. **Wrong Answers:** Select `Wrong_A` → `Animations > Emphasis > Fill Color` (**Red**) → `Trigger > On Click of > Wrong_A`. Repeat for `Wrong_C` and `Wrong_D`.
 4. **Correct Answer:** Select `Correct_B` → `Emphasis > Fill Color` (**Green**) → `Trigger > On Click of > Correct_B`.
 5. **Lock `Next` Button:** Select `Btn_Next` → `Add Animation > Entrance > Zoom` (or `Appear`), set **`Start: With Previous`**, and drag it directly beneath the **`Correct_B` Trigger** inside `Animation Pane`.
 6. Uncheck `Transitions > Timing > On Mouse Click` to prevent skipping.
@@ -34,20 +34,20 @@ Best for self-paced corporate training and quick knowledge checks.
 Best for e-learning, classroom games, and interactive exported PDFs.
 
 1. Create a 3-slide set: **Question Slide**, **Correct Slide** (green + `Continue`), **Wrong Slide** (red + `Try Again`).
-2. **Hide Feedback Slides:** Right-click both feedback slide thumbnails → **`Hide Slide | إخفاء الشريحة`** (shows a slashed slide number—prevents linear reveals).
+2. **Hide Feedback Slides:** Right-click both feedback slide thumbnails → **`Hide Slide`** (shows a slashed slide number—prevents linear reveals).
 3. Disable `Transitions > Timing > Advance Slide > On Mouse Click` on all quiz slides.
 4. Wire answers:
    - Correct choice → `Ctrl + K` → `Place in This Document` → **Correct Slide**.
    - Wrong choices → `Ctrl + K` → **Wrong Slide**.
    - `Continue` button → next **Question Slide**.
-5. **Universal Back Link:** On *every* Wrong Slide, link **`Try Again`** via **`Insert > Action > Mouse Click > Hyperlink to: Last Slide Viewed | آخر شريحة تم عرضها`**. *(Automatically returns players to whichever question sent them there!)*
+5. **Universal Back Link:** On *every* Wrong Slide, link **`Try Again`** via **`Insert > Action > Mouse Click > Hyperlink to: Last Slide Viewed`**. *(Automatically returns players to whichever question sent them there!)*
 - **Expected Visual Result:** A bulletproof non-linear quiz loop where stray clicks never reveal answers and a single Wrong template serves the entire deck.
 
 ### Architecture C: 2-Slide Game-Show Hexagon Reveal
 Best for live presenter-led workshops, webinars, and town halls.
 
 1. Insert a wide **`Hexagon`** (`Insert > Shapes > Hexagon`) for the Question (`Solid Fill`, **`50%` transparency**, **`2 pt`** matching border).
-2. Insert smaller **`Hexagon`** shapes for Options A–D (**`70%` transparency**) plus mini hexagon letter badges (`A`, `B`, `C`, `D`). Style text cleanly (e.g., `Poppins SemiBold` or `Dubai Bold`) and group each option (`Ctrl + G`).
+2. Insert smaller **`Hexagon`** shapes for Options A–D (**`70%` transparency**) plus mini hexagon letter badges (`A`, `B`, `C`, `D`). Style text cleanly (e.g., `Poppins SemiBold` or `Segoe UI Bold`) and group each option (`Ctrl + G`).
 3. Duplicate each question slide (`Ctrl + Shift + D`) so each question has **Slide 1 (Entry)** and **Slide 2 (Reveal)**.
 4. **Slide 1 (Entry):**
    - Question: `Wipe` (`From Left`, **`0.50 s`** duration).
@@ -69,7 +69,7 @@ Best for classrooms, seminars, and 20–200+ live phone participants.
 
 ---
 
-## 3. Assessment & Rating Apps Inside PowerPoint (تطبيقات التقييم الذاتي)
+## 3. Assessment & Rating Apps Inside PowerPoint
 
 Build interactive readiness surveys, coaching scorecards, or feedback rating widgets natively—no external form tools needed.
 
@@ -92,17 +92,17 @@ Build interactive readiness surveys, coaching scorecards, or feedback rating wid
 
 ---
 
-## 4. Click-to-Reveal Guessing Game & Shape Hiding (لعبة التخمين وإخفاء الأشكال)
+## 4. Click-to-Reveal Guessing Game & Shape Hiding
 
 Turn any image, term, or KPI card into a clickable reveal/hide flashcard.
 
 1. Place the revealed photo/answer in the **back layer**, and align a cover shape (or duplicate image) directly on top (`Shape Format > Align > Align Center` + `Align Middle`).
-2. **Black Silhouette Variant:** Select the *top duplicate photo* → **`Picture Format > Corrections | تنسيق الصورة > تصحيحات`** (or `Format Picture > Picture Corrections`) → set **`Brightness: -100% | السطوع: -100%`** to create a crisp solid black silhouette.
+2. **Black Silhouette Variant:** Select the *top duplicate photo* → **`Picture Format > Corrections`** (or `Format Picture > Picture Corrections`) → set **`Brightness: -100%`** to create a crisp solid black silhouette.
 3. Open `Selection Pane` (`Alt + F10`) and name both layers clearly (e.g., `item_front` and `item_back`).
 4. Select `item_front` → `Animations > Exit > Fade` → **`Trigger > On Click of: item_front`**.
 5. Select `item_front` again → **`Animations > Add Animation > Entrance > Fade`** → **`Trigger > On Click of: item_back`**.
 6. *(Optional Answer Label)*: Tie a text callout box's `Entrance > Fade` (`Start: With Previous`) under `item_front`'s trigger and its `Exit > Fade` under `item_back`'s trigger.
-7. **Fast Cloning:** Select both layers and press **`Ctrl + D`**—all Trigger links duplicate intact! Right-click each duplicated photo → **`Change Picture | تغيير الصورة`** to swap content in seconds.
+7. **Fast Cloning:** Select both layers and press **`Ctrl + D`**—all Trigger links duplicate intact! Right-click each duplicated photo → **`Change Picture`** to swap content in seconds.
 - **Expected Visual Result:** Clicking the black silhouette smoothly fades it away to unveil the color photo (and optional label); clicking the revealed photo brings the silhouette back.
 - **Common Mistake:** Using generic names (`Picture 4`, `Oval 7`) in Selection Pane—makes pairing front/back triggers error-prone on multi-item boards.
 

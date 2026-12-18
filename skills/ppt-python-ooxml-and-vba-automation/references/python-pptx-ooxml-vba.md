@@ -178,7 +178,7 @@ def apply_3d_card_effect(shape, rot_x=12, rot_y=-18, rot_z=0, depth_pt=8):
 
 ## 5. VBA Macros for Batch Styling & Slide Export (Zero-Python)
 
-Open PowerPoint → press **`Alt + F11`** → **`Insert > Module | إدراج > وحدة نمطية`** → paste a complete `Sub ... End Sub` block → press **`F5`** to run.
+Open PowerPoint → press **`Alt + F11`** → **`Insert > Module`** → paste a complete `Sub ... End Sub` block → press **`F5`** to run.
 
 ### Macro A: Batch Brand Styling (Font + Accent Titles Across All Slides)
 ```vba

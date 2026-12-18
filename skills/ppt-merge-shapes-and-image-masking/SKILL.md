@@ -12,7 +12,7 @@ description: >-
 
 # PowerPoint Merge Shapes & Image Masking
 
-Create Photoshop-grade photo cutouts, magazine-cover text masks, and reusable custom-shaped picture placeholders natively using **`Shape Format > Merge Shapes | تنسيق الشكل > دمج الأشكال`** and **`Picture Format | تنسيق الصورة`**.
+Create Photoshop-grade photo cutouts, magazine-cover text masks, and reusable custom-shaped picture placeholders natively using **`Shape Format > Merge Shapes`** and **`Picture Format`**.
 
 ## When to Use This Skill
 - Punching transparent letters out of a solid overlay (**Text Masking**) to reveal a background photo or sweeping visual.
@@ -25,12 +25,12 @@ Create Photoshop-grade photo cutouts, magazine-cover text masks, and reusable cu
 - [Merge Shapes, Text Masking & Custom Placeholders Playbook](./references/merge-shapes-and-masking-recipes.md) — Exact selection-order rules for all 5 boolean operators (`Union`, `Combine`, `Fragment`, `Intersect`, `Subtract`), Text Masking, Unified Photo Fill (`Clipboard` + `Tile` offset), Slide Master Custom Picture Placeholders, Overlapped Letters, and Background Removal recipes with expected visual results.
 
 ## Golden Rule: Selection Order Controls the Result
-In **`Shape Format > Merge Shapes | تنسيق الشكل > دمج الأشكال`** (Desktop PowerPoint, 2+ objects selected with `Shift`/`Ctrl`):
-- **`Union | اتحاد`:** Fuses shapes → inherits fill/outline of **1st** selected object.
-- **`Combine | ضم`:** Fuses shapes & **punches out overlap** → select **rectangle FIRST, text SECOND** for Text Masking!
-- **`Fragment | تجزئة`:** Slices every crossing path into independent editable pieces.
-- **`Intersect | تقاطع`:** Keeps **only overlap** → select **Picture Placeholder FIRST, custom shape SECOND** to preserve placeholder behavior!
-- **`Subtract | طرح`:** Cuts 2nd shape out of 1st → select **base shape FIRST, cutter SECOND**!
+In **`Shape Format > Merge Shapes`** (Desktop PowerPoint, 2+ objects selected with `Shift`/`Ctrl`):
+- **`Union`:** Fuses shapes → inherits fill/outline of **1st** selected object.
+- **`Combine`:** Fuses shapes & **punches out overlap** → select **rectangle FIRST, text SECOND** for Text Masking!
+- **`Fragment`:** Slices every crossing path into independent editable pieces.
+- **`Intersect`:** Keeps **only overlap** → select **Picture Placeholder FIRST, custom shape SECOND** to preserve placeholder behavior!
+- **`Subtract`:** Cuts 2nd shape out of 1st → select **base shape FIRST, cutter SECOND**!
 
 ## Core Recipes Quick Table
 | Goal | Click Path | Critical Order | Expected Visual Result |
@@ -48,7 +48,7 @@ In **`Shape Format > Merge Shapes | تنسيق الشكل > دمج الأشكا�
 - **ALWAYS** spellcheck and finalize text *before* running `Merge Shapes > Combine / Subtract` (merging converts text into permanent vector paths).
 - **ALWAYS** double-check **selection order** (`1st object = surviving host properties`).
 - **ALWAYS** set `Shape Outline > No Outline` after merging unless creating intentional stroked frames.
-- **ALWAYS** refine framing after dropping a photo into a custom shape via `Picture Format > Crop | تنسيق الصورة > قص`.
+- **ALWAYS** refine framing after dropping a photo into a custom shape via `Picture Format > Crop`.
 
 ### NEVER DO
 - **NEVER** select the text box *before* the overlay rectangle when subtracting/combining a Text Mask (destroys the overlay!).

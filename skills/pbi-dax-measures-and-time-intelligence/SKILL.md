@@ -10,9 +10,9 @@ description: >-
   DATESINPERIOD, Calculation Groups, Field Parameters, or Visual Calculations.
 ---
 
-# Power BI DAX Measures & Time Intelligence — معادلات DAX والذكاء الزمني
+# Power BI DAX Measures & Time Intelligence
 
-Standalone bilingual (EN + AR) runbook for writing clean, filter-context-aware DAX formulas inside Power BI Desktop.
+Standalone runbook for writing clean, filter-context-aware DAX formulas inside Power BI Desktop.
 
 ## Core Reference
 - [Complete DAX Cookbook, Time Intelligence, Field Parameters & Visual Calcs](./references/dax-cookbook-and-patterns.md)
@@ -21,9 +21,9 @@ Standalone bilingual (EN + AR) runbook for writing clean, filter-context-aware D
 
 | Type | Evaluation Timing | RAM Footprint | Use For |
 | :--- | :--- | :--- | :--- |
-| **Explicit Measure (`مقياس صريح`)** | Dynamic query time (**Filter Context**) | Minimal | **All KPIs, sums, averages, ratios, growth %** |
-| **Calculated Column (`عمود محسوب`)** | Static refresh time (**Row Context**) | High (stored per row) | *Only* static attributes used in **Slicers** or axes |
-| **Visual Calculation (`حساب مرئي`)** | Scoped to one visual's aggregated matrix | Zero model bloat | Running totals (`RUNNINGSUM`), rolling deltas (`PREVIOUS`), `%` of visual |
+| **Explicit Measure** | Dynamic query time (**Filter Context**) | Minimal | **All KPIs, sums, averages, ratios, growth %** |
+| **Calculated Column** | Static refresh time (**Row Context**) | High (stored per row) | *Only* static attributes used in **Slicers** or axes |
+| **Visual Calculation** | Scoped to one visual's aggregated matrix | Zero model bloat | Running totals (`RUNNINGSUM`), rolling deltas (`PREVIOUS`), `%` of visual |
 
 ## Golden Syntax & Pattern Selection
 
@@ -38,14 +38,14 @@ Standalone bilingual (EN + AR) runbook for writing clean, filter-context-aware D
 | Cross-table lookup (no relationship) | `LOOKUPVALUE` | Match data types; use `RELATED()` if relationship exists |
 | Reuse intermediate math once | `VAR ... RETURN` | Makes formulas faster, readable, and debuggable |
 | Period-to-date / YoY / Rolling window | `TOTALYTD`, `SAMEPERIODLASTYEAR`, `DATESINPERIOD` | Reference marked `'DimDate'[Date]` |
-| Switch chart metric dynamically | **Field Parameters** | `Modeling > New parameter > Fields` (`معلمات الحقول`) |
+| Switch chart metric dynamically | **Field Parameters** | `Modeling > New parameter > Fields` |
 
-## Core Build Steps (EN + AR)
-1. Create **`_Measures`** container (`Modeling > New table` \| `النمذجة > جدول جديد` → `_Measures = { 1 }`; hide placeholder column).
-2. Click **`Home > New measure`** (`مقياس جديد`), set **`Measure tools > Home table: _Measures`**, and format with **`Shift + Enter`** line breaks.
+## Core Build Steps
+1. Create **`_Measures`** container (`Modeling > New table` → `_Measures = { 1 }`; hide placeholder column).
+2. Click **`Home > New measure`**, set **`Measure tools > Home table: _Measures`**, and format with **`Shift + Enter`** line breaks.
 3. Always write **`'Table'[Column]`** for columns and **`[Measure Name]`** (unprefixed) for measures.
 4. For **Field Parameters**, add **Explicit Measures only**, set slicer to **`Tile` + `Single Select`**, and place parameter on chart **Values/Y-axis**.
-5. Test complex formulas in **`DAX query view` (`عرض استعلام DAX`)** and cross-check visuals via **`Right-click > Show as a table` (`إظهار كجدول`)**.
+5. Test complex formulas in **`DAX query view`** and cross-check visuals via **`Right-click > Show as a table`**.
 
 ## ALWAYS DO Checklist
 - **ALWAYS** wrap numeric aggregations in **Explicit Measures** inside `_Measures` rather than dragging raw columns onto visuals.

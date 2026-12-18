@@ -1,19 +1,19 @@
-# Excel Dashboards, PivotTables, Slicers & Consulting Visuals — لوحات إكسل التفاعلية
+# Excel Dashboards, PivotTables, Slicers & Consulting Visuals
 
-Complete step-by-step reference with bilingual English and Arabic Excel UI click paths, formulas, formatting exacts, and expected visual outcomes.
+Complete step-by-step reference with Microsoft Excel UI click paths, formulas, formatting exacts, and expected visual outcomes.
 
 ---
 
-## 1. Power Query ETL Foundation (الأتمتة بـ Power Query)
+## 1. Power Query ETL Foundation
 
 Replaces repetitive monthly copy-pasting and fragile `VLOOKUP` chains with a one-click refresh pipeline:
 
-1. **Launch Import:** `Data > Get Data > From File > From Folder` *(Arabic: `البيانات > إحضار البيانات > من ملف > من مجلد`)* or open Editor directly with **`Alt + F12`**.
-2. **Inspect Before Loading:** Always click **`Transform Data`** (`تحويل البيانات`) — never raw `Load`.
+1. **Launch Import:** `Data > Get Data > From File > From Folder` or open Editor directly with **`Alt + F12`**.
+2. **Inspect Before Loading:** Always click **`Transform Data`** — never raw `Load`.
 3. **Filter Valid Files:** Filter the `Extension` column to keep only `.csv` or `.xlsx` (automatically ignores `.txt` logs or temporary `~$` lock files).
-4. **Extract Filename Metadata:** Select `Name` → `Home > Split Column > By Delimiter` (`الشريط الرئيسي > تقسيم العمود > حسب المحدد`, e.g., `-` or `.`) to extract `Year` / `Region` before combining.
-5. **Combine & Clean:** Click the double-downward **Combine Files** icon → remove blank rows & duplicates → run `Transform > Format > Clean` then **`Trim`** (`تنسيق > تنظيف / اقتطاع`) → verify every column data type (`Text`, `Whole Number`, `Decimal`, `Date`).
-6. **Custom Calculated Logic:** `Add Column > Custom Column` (`إضافة عمود > عمود مخصص`), e.g.:
+4. **Extract Filename Metadata:** Select `Name` → `Home > Split Column > By Delimiter` (e.g., `-` or `.`) to extract `Year` / `Region` before combining.
+5. **Combine & Clean:** Click the double-downward **Combine Files** icon → remove blank rows & duplicates → run `Transform > Format > Clean` then **`Trim`** → verify every column data type (`Text`, `Whole Number`, `Decimal`, `Date`).
+6. **Custom Calculated Logic:** `Add Column > Custom Column`, e.g.:
    ```powerquery
    [Quantity] * [Price] * (1 - [Discount])
    ```
@@ -22,25 +22,25 @@ Replaces repetitive monthly copy-pasting and fragile `VLOOKUP` chains with a one
    - Use **`Reference`** (not `Duplicate`) when building derivative queries so upstream edits propagate cleanly.
    - **Standard dataset:** `Home > Close & Load To... > PivotTable Report` (fast Pivot Cache).
    - **Large dataset (`> 1,048,576` rows):** **`Only Create Connection`** + check **`Add this data to the Data Model`** (Power Pivot engine — zero worksheet truncation).
-8. **Monthly Refresh:** Drop new files (identical headers!) into the folder and click **`Data > Refresh All`** (`البيانات > تحديث الكل`).
+8. **Monthly Refresh:** Drop new files (identical headers!) into the folder and click **`Data > Refresh All`**.
 
 ---
 
 ## 2. Pivot Tables, Calculated Items & Borderless Slicers
 
-### Build Sequence (EN + AR UI Paths)
-1. **Create Official Table:** Click inside raw dataset → press **`Ctrl + T`** → confirm `My table has headers` (`يحتوي الجدول على رؤوس`). *Expected Outcome:* banded table auto-expands whenever new rows are pasted.
-2. **Insert PivotTable on Dedicated Sheet:** **`Alt + N + V + T`** (`Insert > PivotTable` \| `إدراج > PivotTable`) → New Worksheet → rename tab to **`KPIs`**.
-3. **Group Categories via Calculated Item:** Select a category label inside the PivotTable → `PivotTable Analyze > Fields, Items, & Sets > Calculated Item` (`تحليل PivotTable > الحقول والعناصر والمجموعات > عنصر محسوب`) → define e.g. `Personal_Transport = Car + Taxi` → hide raw ungrouped items (`Car`, `Taxi`) via the Row Label filter.
-4. **Disable `GetPivotData` (Critical for KPI Cards):** Click inside PivotTable → `PivotTable Analyze > PivotTable > Options dropdown > uncheck Generate GetPivotData` (`تحليل PivotTable > خيارات > إلغاء تحديد إنشاء GetPivotData`). *Expected Outcome:* cell links like `=KPIs!B4` copy down naturally instead of locking to one static value.
+### Build Sequence
+1. **Create Official Table:** Click inside raw dataset → press **`Ctrl + T`** → confirm `My table has headers`. *Expected Outcome:* banded table auto-expands whenever new rows are pasted.
+2. **Insert PivotTable on Dedicated Sheet:** **`Alt + N + V + T`** (`Insert > PivotTable`) → New Worksheet → rename tab to **`KPIs`**.
+3. **Group Categories via Calculated Item:** Select a category label inside the PivotTable → `PivotTable Analyze > Fields, Items, & Sets > Calculated Item` → define e.g. `Personal_Transport = Car + Taxi` → hide raw ungrouped items (`Car`, `Taxi`) via the Row Label filter.
+4. **Disable `GetPivotData` (Critical for KPI Cards):** Click inside PivotTable → `PivotTable Analyze > PivotTable > Options dropdown > uncheck Generate GetPivotData`. *Expected Outcome:* cell links like `=KPIs!B4` copy down naturally instead of locking to one static value.
 5. **Prevent Refresh Layout Breakage:** Right-click PivotTable → `PivotTable Options` → uncheck **`Autofit column widths on update`**.
-6. **Insert Clean PivotCharts:** Press **`Alt + F1`** → `PivotChart Analyze > Field Buttons > Hide All` (`إخفاء كافة أزرار الحقول`). Flip series orientation with `Chart Design > Switch Row/Column`. For percentage bars, right-click axis → `Format Axis > Maximum = 1.0`.
+6. **Insert Clean PivotCharts:** Press **`Alt + F1`** → `PivotChart Analyze > Field Buttons > Hide All`. Flip series orientation with `Chart Design > Switch Row/Column`. For percentage bars, right-click axis → `Format Axis > Maximum = 1.0`.
 7. **Style Borderless Slicers:**
-   - `PivotTable Analyze > Insert Slicer` (`إدراج > مقسم طريقة العرض`).
-   - Right-click Slicer → **`Slicer Settings`** → uncheck **`Display Header`** (`عرض الرأس`).
+   - `PivotTable Analyze > Insert Slicer`.
+   - Right-click Slicer → **`Slicer Settings`** → uncheck **`Display Header`**.
    - Select Slicer → `Slicer` tab → right-click active style → **`Duplicate`** → set `Whole Slicer > Format > Fill: No Color, Border: None`.
    - *Expected Outcome:* floating filter pills that blend seamlessly onto your dashboard canvas without boxy gray headers.
-8. **Connect Multi-Chart Filtering:** Right-click each Slicer → **`Report Connections`** (`اتصالات التقرير`) → check **every** PivotTable/PivotChart on the `KPIs` sheet.
+8. **Connect Multi-Chart Filtering:** Right-click each Slicer → **`Report Connections`** → check **every** PivotTable/PivotChart on the `KPIs` sheet.
 9. **Executive Declutter:** Switch to the `Dashboard` tab → hide gridlines (**`Alt + W + V + G`**), hide helper columns (**`Alt + H + O + U + C`**), stick to 1 base color (e.g., dark navy or forest green headers with bold white text).
 
 ---
@@ -57,15 +57,15 @@ Zero-macro visual task board ideal for teams, project checklists, and operationa
 | **C2:C4** | Live Counts | `=COUNTIF($F$2:$F$100, B2)` *(format font **Blue** to signal live formula)* |
 
 ### Conditional Auto-Coloring
-- Select `Priority` column → `Home > Conditional Formatting > New Rule > Format only cells that contain > Cell Value > equal to` (`الصفحة الرئيسية > تنسيق شرطي > قاعدة جديدة > تنسيق الخلايا التي تحتوي فقط على`):
+- Select `Priority` column → `Home > Conditional Formatting > New Rule > Format only cells that contain > Cell Value > equal to`:
   - `High` = Light Red fill / dark red text
   - `Medium` = Light Amber fill / dark amber text
   - `Low` = Light Gray fill
 - Repeat for `Status`: `Done` = Light Green; `In Work` = Light Yellow; `Planned` = Light Gray.
 
 ### Unified 100% Stacked Progress Bar
-1. Select `B2:C4` → `Insert > Charts > Bar > 100% Stacked Bar` (`إدراج > مخططات > شريطي مكدس بنسبة 100%`).
-2. **Mandatory Step:** Right-click chart → **`Select Data > Switch Row/Column`** (`تحديد البيانات > تبديل الصف/العمود`). *Without this step, Excel renders 3 separate bars instead of 1 unified progress bar!*
+1. Select `B2:C4` → `Insert > Charts > Bar > 100% Stacked Bar`.
+2. **Mandatory Step:** Right-click chart → **`Select Data > Switch Row/Column`**. *Without this step, Excel renders 3 separate bars instead of 1 unified progress bar!*
 3. Order series top-to-bottom: `Done`, `In Work`, `Planned`.
 4. Right-click bar → `Format Data Series` → **`Gap Width: 0%`**.
 5. Color slices: `Done` = Green, `In Work` = Light Yellow, `Planned` = Light Gray. Delete chart title, legend, and value axis.
@@ -76,8 +76,8 @@ Zero-macro visual task board ideal for teams, project checklists, and operationa
 
 ## 4. Interactive Checkboxes (`Developer` Tab)
 
-1. Enable **`Developer`** tab (`المطور`): Right-click Ribbon → **`Customize the Ribbon`** → tick **`Developer`** → `OK`.
-2. Insert: `Developer > Insert > Form Controls > Check Box` (`المطور > إدراج > عناصر تحكم النموذج > خانة اختيار`).
+1. Enable **`Developer`** tab: Right-click Ribbon → **`Customize the Ribbon`** → tick **`Developer`** → `OK`.
+2. Insert: `Developer > Insert > Form Controls > Check Box`.
 3. Click inside the target cell, delete the placeholder text label, resize neatly, and drag the fill handle down to copy checkboxes across rows.
 4. Right-click checkbox → `Format Control > Control > Cell link` → point to a helper column (returns **`TRUE` / `FALSE`**).
 5. Drive completion KPIs using `=COUNTIF(HelperRange, TRUE) / COUNTA(TaskRange)` and strike through completed task names via Conditional Formatting (`=$H2=TRUE`).
@@ -93,7 +93,7 @@ Create curved consulting-style progress arcs natively inside Excel:
    ```excel
    = 100 - B2
    ```
-3. Select labels + actual `%` + helper column (`Ctrl + A`) → `Insert > Pie > More Pie Charts > Doughnut` (`إدراج > دائري > مخطط دائري مجوف`).
+3. Select labels + actual `%` + helper column (`Ctrl + A`) → `Insert > Pie > More Pie Charts > Doughnut`.
 4. Delete the Chart Title and Legend.
 5. Click each helper slice (`100 - %`) twice to isolate it → **`Shape Fill: No Fill`** and **`Outline: No Outline`**.
 6. Apply cohesive brand colors to the active arcs (darkest/brightest for top rank) and place crisp aligned data labels beside the starting `12 o'clock` vertical edge.
@@ -109,7 +109,7 @@ Give multi-tab executive workbooks a modern SaaS navigation feel:
 1. Reserve Columns `A:B` across every sheet as the left sidebar panel; set column background fill to **Dark Navy** (or primary brand color).
 2. List dashboard tab names down Column `B` (e.g., `Overview`, `Sales`, `Regions`, `Raw Data`).
 3. Style the **active sheet row** with **White Fill**, bold dark text, and subtle top/bottom border to visually anchor the user's location.
-4. Select each navigation cell → press **`Ctrl + K`** (`Insert > Link` \| `إدراج > ارتباط`) → choose **`Place in This Document`** (`مكان في هذا المستند`) → select the matching sheet tab.
+4. Select each navigation cell → press **`Ctrl + K`** (`Insert > Link`) → choose **`Place in This Document`** → select the matching sheet tab.
 5. Copy-paste the finished hyperlinked sidebar onto every sheet (updating *only* which row receives the white active highlight) and hide default sheet tabs (`File > Options > Advanced > uncheck Show sheet tabs`) for a pure app experience.
 
 ---
@@ -119,8 +119,8 @@ Give multi-tab executive workbooks a modern SaaS navigation feel:
 ### Side-by-Side Comparison (`View > Window`)
 Compare distant columns (e.g., `2016` vs. `2026` salaries) without exhausting horizontal scrolling:
 1. Select the top-left data cell below column headers and right of ID/Name columns.
-2. Click **`View > Window > Freeze Panes`** (`عرض > نافذة > تجميد الأجزاء`).
-3. Click **`View > Window > Split`** (`عرض > نافذة > تقسيم`) to insert movable vertical/horizontal dividers.
+2. Click **`View > Window > Freeze Panes`**.
+3. Click **`View > Window > Split`** to insert movable vertical/horizontal dividers.
 4. Scroll the right pane to the distant year column right beside the left pane and write variance formulas (`=M2 - C2`) cleanly.
 
 ### Stock Control Sheet With Automated Reorder Alerts

@@ -6,14 +6,13 @@ Full operational cookbook for **Motion Paths**, **Waterfall Delays**, **270° Do
 
 ## 1. Bouncy Motion Paths (`Smooth Start`, `Smooth End`, `Bounce End`)
 
-- **EN:** `Animation Pane > Double-click Effect > Effect Tab`
-- **AR:** `جزء الحركة > نقر مزدوج على التأثير > تبويب التأثير`
+- **Path:** `Animation Pane > Double-click Effect > Effect Tab`
 
 ### Step-by-Step Build
 1. Group each card/icon pair (`Ctrl + G`) in its **final resting position**.
 2. Go to **`Animations > Add Animation > Motion Paths > Lines`**.
 3. Hover over the **red endpoint dot** until the cursor shows a **double-headed arrow** (never drag the whole path line!) and drag it to the starting origin.
-4. Click **`Effect Options > Reverse Path Direction`** (`عكس اتجاه المسار`) so objects travel *from* origin *to* resting position.
+4. Click **`Effect Options > Reverse Path Direction`** so objects travel *from* origin *to* resting position.
 5. Open **`Effect Options...`** dialog:
    - **Snappy Executive Bounce:** `Duration: 1.20 s`, `Smooth Start: 0.00 s`, `Smooth End: 0.00 s`, **`Bounce End: 0.35 s`**.
    - **Dramatic Multi-Bubble Showcase:** `Duration: 8.00 s`, **`Bounce End: 7.33 s`**.
@@ -44,12 +43,12 @@ Standard `Repeat: Until End of Slide` works **strictly for one standalone animat
 1. Insert a **silent audio file** (`.wav` / `.mp3`): **`Insert > Audio > Audio on My PC`**.
    - **Rest-Pause Math:** `Audio Duration = Total Animation Sequence + Desired Rest Pause`
    - *Example:* `5.0 s` animation + `2.0 s` calm pause = **`7.0 s` silent audio file**.
-2. Select audio icon -> **`Playback`** (`تشغيل`):
-   - Check **`Loop until Stopped`** (`تكرار حتى الإيقاف`).
-   - Check **`Hide During Show`** (`إخفاء أثناء العرض`).
-   - Set **`Start: Automatically`** (`تلقائياً`).
-3. Move scrubber to `00:00.00` and click **`Add Bookmark`** (`إضافة إشارة مرجعية`) -> **`Bookmark 1`**.
-4. Select **all animations** in your sequence inside Animation Pane -> **`Animations > Trigger > On Bookmark > Bookmark 1`** (`مشغل > عند الإشارة المرجعية`).
+2. Select audio icon -> **`Playback`**:
+   - Check **`Loop until Stopped`**.
+   - Check **`Hide During Show`**.
+   - Set **`Start: Automatically`**.
+3. Move scrubber to `00:00.00` and click **`Add Bookmark`** -> **`Bookmark 1`**.
+4. Select **all animations** in your sequence inside Animation Pane -> **`Animations > Trigger > On Bookmark > Bookmark 1`**.
 5. **Result:** Every loop re-triggers the complete synchronized multi-step sequence forever with zero drift.
 
 ---
@@ -67,7 +66,7 @@ $$\text{Spin Angle} = 360^\circ \times \text{Target Percentage}$$
 | `92%` | `331.2°` |
 
 1. Draw a `Partial Circle` (`9 cm × 9 cm`, `No Outline`) over a muted track ring (or `Insert > Chart > Doughnut`).
-2. Apply **`Animations > Emphasis > Spin`** (`توكيد > برم`).
+2. Apply **`Animations > Emphasis > Spin`**.
 3. Open `Effect Options`, enter exact angle (e.g., `270°` CW), `Duration: 1.00 s`, `Smooth End: 0.75 s`.
 4. Fade center KPI label (`0.50 s`, `Delay: 0.40 s`).
 
@@ -96,8 +95,8 @@ $$\text{Spin Angle} = 360^\circ \times \text{Target Percentage}$$
 ### Method A: Native Granular Sequence
 1. Select chart -> **`Animations > Wipe (From Bottom)`** or **`Appear`**.
 2. Click **`Effect Options > Sequence`**:
-   - **`By Series`** (`حسب السلسلة`): Product 1 across all quarters, then Product 2.
-   - **`By Category`** (`حسب الفئة`): Q1, then Q2, then Q3, then Q4.
+   - **`By Series`**: Product 1 across all quarters, then Product 2.
+   - **`By Category`**: Q1, then Q2, then Q3, then Q4.
    - **`By Element in Series / Category`**: Individual bar-by-bar (use sparingly).
 3. Expand chart in **Animation Pane**: set **background/axes = `With Previous`**, each **series = `On Click`**.
 

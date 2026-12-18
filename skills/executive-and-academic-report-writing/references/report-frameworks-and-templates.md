@@ -1,10 +1,10 @@
-# Report Frameworks, Templates & 11-Step Impactful Writing — أطر وقوالب التقارير الاحترافية
+# Report Frameworks, Templates & 11-Step Impactful Writing
 
 Complete reference covering the 7-step report process, executive/business/problem/petition reports, internal audit 5C observations (`IIA Standard 2400`), workshop reports, university/scientific reports with source-grounded AI workflow, and the 11 steps for impactful content writing.
 
 ---
 
-## 1. The 7-Step General Report Writing Process (العملية العامة من 7 خطوات)
+## 1. The 7-Step General Report Writing Process
 
 Use this backbone for *any* formal report to eliminate blank-page paralysis and guarantee logical alignment:
 
@@ -25,25 +25,25 @@ Use this backbone for *any* formal report to eliminate blank-page paralysis and 
 ### 2.1 Full Executive / Business Report Architecture
 | Block | Section | Tense / Framing | Key Standards |
 | :--- | :--- | :--- | :--- |
-| **Front Matter** | **Cover Page** (صفحة الغلاف) | Metadata | Organization, title, author/role, recipient, date, confidentiality label |
-| **Front Matter** | **Executive Summary** (الملخص التنفيذي) | Condensed overview | **Write LAST.** Summarizes the *entire* report (background, findings, conclusions, recommendations). Read first by ~95% of executives. |
-| **Front Matter** | **Table of Contents** (فهرس المحتويات) | Navigation | Auto-generated numbered headings + exact page numbers; add List of Tables/Figures for reports >10 pages |
-| **Body** | **1. Introduction** (المقدمة) | Present / future | Background, problem statement, objectives, scope, limitations |
-| **Body** | **2. Methodology** (المنهجية) *(optional)* | Past tense | Data sources, sample size, collection dates, validation rules |
-| **Body** | **3. Findings & Discussion** (النتائج والمناقشة) | Analytical | Informative subheadings, charts/tables, benchmarks, *why* each metric matters |
-| **Body** | **4. Conclusion** (الخاتمة) | **Past tense** | Synthesizes core findings only. **ZERO new facts, numbers, or citations.** |
-| **Body** | **5. Recommendations** (التوصيات) | Imperative / future | Prioritized, concrete actions linked directly to Findings, with owner & deadline |
-| **Back Matter** | **References** (المراجع) | Consistent style | APA / IEEE / Harvard — every in-text citation matched |
-| **Back Matter** | **Appendices** (الملاحق) | Backup data | Raw tables, questionnaires, field logs, full calculations |
+| **Front Matter** | **Cover Page** | Metadata | Organization, title, author/role, recipient, date, confidentiality label |
+| **Front Matter** | **Executive Summary** | Condensed overview | **Write LAST.** Summarizes the *entire* report (background, findings, conclusions, recommendations). Read first by ~95% of executives. |
+| **Front Matter** | **Table of Contents** | Navigation | Auto-generated numbered headings + exact page numbers; add List of Tables/Figures for reports >10 pages |
+| **Body** | **1. Introduction** | Present / future | Background, problem statement, objectives, scope, limitations |
+| **Body** | **2. Methodology** *(optional)* | Past tense | Data sources, sample size, collection dates, validation rules |
+| **Body** | **3. Findings & Discussion** | Analytical | Informative subheadings, charts/tables, benchmarks, *why* each metric matters |
+| **Body** | **4. Conclusion** | **Past tense** | Synthesizes core findings only. **ZERO new facts, numbers, or citations.** |
+| **Body** | **5. Recommendations** | Imperative / future | Prioritized, concrete actions linked directly to Findings, with owner & deadline |
+| **Back Matter** | **References** | Consistent style | APA / IEEE / Harvard — every in-text citation matched |
+| **Back Matter** | **Appendices** | Backup data | Raw tables, questionnaires, field logs, full calculations |
 
-### 2.2 Short 4-Part Business / Problem Report (تقرير عمل / تقرير عن مشكلة)
+### 2.2 Short 4-Part Business / Problem Report
 Best for 1–5 page management memos, incident briefings, and operational escalations:
-1. **Introduction & Problem Statement (المقدمة ووصف المشكلة):** Purpose, scope, when/where the issue occurred, and who is affected.
-2. **Findings, Data & Root Cause (النتائج والتحليل والسبب الجذري):** Quantified observations, operational evidence, and underlying cause.
-3. **Conclusions & Implications (الاستنتاجات والأثر):** What happens if the issue remains unresolved vs. resolved.
-4. **Recommendations & Action Table (التوصيات وخطة العمل):** Concrete fixes sorted by priority (`Action | Owner | Target Date | Estimated Cost/Impact`).
+1. **Introduction & Problem Statement:** Purpose, scope, when/where the issue occurred, and who is affected.
+2. **Findings, Data & Root Cause:** Quantified observations, operational evidence, and underlying cause.
+3. **Conclusions & Implications:** What happens if the issue remains unresolved vs. resolved.
+4. **Recommendations & Action Table:** Concrete fixes sorted by priority (`Action | Owner | Target Date | Estimated Cost/Impact`).
 
-### 2.3 Formal Petition / Official Request Report (خطاب / تقرير التماس أو طلب رسمي)
+### 2.3 Formal Petition / Official Request Report
 Use for formal institutional requests, appeals, administrative petitions, or policy exceptions:
 
 ```text
@@ -55,20 +55,20 @@ Subject: Formal Request / Petition Regarding [Specific Issue]
 
 Respected [Title],
 
-1. Core Request (الطلب المباشر):
+1. Core Request:
    State the exact decision or exception requested in 1–2 neutral sentences.
 
-2. Factual Background (الوقائع والتسلسل الزمني):
+2. Factual Background:
    Present chronological, verifiable facts (dates, reference numbers, policies cited).
    Keep tone strictly respectful, factual, and free of emotional accusations.
 
-3. Impact & Justification (الأثر والمبررات):
+3. Impact & Justification:
    Explain objective operational, academic, or contractual impact supported by evidence.
 
-4. Proposed Remedy (الحل المقترح):
+4. Proposed Remedy:
    Specify the precise, realistic action requested and any commitments offered.
 
-5. Attachments (المرفقات):
+5. Attachments:
    - Attachment 1: [Document Name & Reference]
    - Attachment 2: [Document Name & Reference]
 
@@ -87,19 +87,19 @@ Sincerely,
 
 Draft audit observations continuously during **Planning** and **Fieldwork** rather than rushing during final reporting:
 
-| Element | Arabic Term | Diagnostic Question | Concrete Example |
-| :--- | :--- | :--- | :--- |
-| **1. Criteria** | المعيار | *What should be?* (Policy, law, SLA, standard) | Procurement policy mandates 3 written vendor quotes for POs > $5,000. |
-| **2. Condition** | الحالة الواقعية | *What actually occurred?* (Evidence + sample count) | 7 of 25 reviewed POs (28%, totaling $84,000) contained only 1 quote. |
-| **3. Cause** | السبب الجذري | *Why did the gap occur?* (Control/process failure) | ERP workflow lacks a mandatory quote-attachment gate prior to manager approval. |
-| **4. Consequence** | الأثر / المخاطر | *So what?* (Financial, legal, operational risk) | Elevated risk of overpayment, vendor bias, and regulatory non-compliance. |
-| **5. Corrective Action** | الإجراء التصحيحي | *Who fixes what, by when?* + Risk Rating | IT enables hard attachment validation by Q2 (Owner: ERP Lead; Risk: **High**). |
+| Element | Diagnostic Question | Concrete Example |
+| :--- | :--- | :--- |
+| **1. Criteria** | *What should be?* (Policy, law, SLA, standard) | Procurement policy mandates 3 written vendor quotes for POs > $5,000. |
+| **2. Condition** | *What actually occurred?* (Evidence + sample count) | 7 of 25 reviewed POs (28%, totaling $84,000) contained only 1 quote. |
+| **3. Cause** | *Why did the gap occur?* (Control/process failure) | ERP workflow lacks a mandatory quote-attachment gate prior to manager approval. |
+| **4. Consequence** | *So what?* (Financial, legal, operational risk) | Elevated risk of overpayment, vendor bias, and regulatory non-compliance. |
+| **5. Corrective Action** | *Who fixes what, by when?* + Risk Rating | IT enables hard attachment validation by Q2 (Owner: ERP Lead; Risk: **High**). |
 
-**Risk Rating Discipline:** Tag every observation `High / Medium / Low` (`مرتفع / متوسط / منخفض`) and record management's formal response plus target remediation date.
+**Risk Rating Discipline:** Tag every observation `High / Medium / Low` and record management's formal response plus target remediation date.
 
 ---
 
-## 4. Workshop Report Format (تقرير عن ورشة عمل)
+## 4. Workshop Report Format
 
 Standard structure to document outcomes immediately after any facilitated session (ideally within 24–48 hours):
 - **Header Block:** Workshop title, date/duration, location or platform, facilitator, participant count, and departments represented.
@@ -112,8 +112,8 @@ Standard structure to document outcomes immediately after any facilitated sessio
 
 ## 5. University & Scientific Reports + Source-Grounded AI Workflow
 
-### 5.1 Six Core Sections (التقرير الجامعي / العلمي)
-1. **Cover Page (صفحة الغلاف — A4 Portrait):** Institutional & college transparent PNG logos, Department, Report Title, Student Name & ID, Supervisor Name + academic title, Stage/Section, Submission Date/Year.
+### 5.1 Six Core Sections
+1. **Cover Page (A4 Portrait):** Institutional & college transparent PNG logos, Department, Report Title, Student Name & ID, Supervisor Name + academic title, Stage/Section, Submission Date/Year.
 2. **Abstract (`100–200 words`, dedicated page):** Condensed purpose, method, key result, and takeaway (required for research/graduation reports).
 3. **Table of Contents + Lists of Tables/Figures:** Numbered headings with exact page numbers; body pagination starts at page `1` *after* the TOC.
 4. **Introduction:** Research problem, purpose, scope, significance, and context metrics.
@@ -121,8 +121,8 @@ Standard structure to document outcomes immediately after any facilitated sessio
 6. **Conclusion, Recommendations, References & Appendices:** Past-tense synthesis (zero new facts), evidence-backed recommendations, standardized APA/IEEE bibliography, and raw backup instruments.
 
 ### 5.2 Ethical Source-Grounded AI Research Workflow
-1. **Keyword Extraction:** Generate **3 precise English academic keywords** for each Table of Contents heading.
-2. **Verified Literature Pack (`10+` PDFs):** Search peer-reviewed databases (**Google Scholar**, **Consensus**, or **Academic Search engines**); download full-text PDFs (minimum 10 valid sources).
+1. **Keyword Extraction:** Generate **3 precise academic keywords** for each Table of Contents heading.
+2. **Verified Literature Pack (`10+` PDFs):** Search peer-reviewed databases (**Google Scholar**, **Consensus**, or academic search engines); download full-text PDFs (minimum 10 valid sources).
 3. **Section-by-Section Grounded Drafting:**
    - Upload verified PDFs into a **source-grounded document AI assistant**.
    - Prompt **one section at a time** (`~150 words`), paraphrased (never verbatim), requesting inline source and page citations.
@@ -133,22 +133,22 @@ Standard structure to document outcomes immediately after any facilitated sessio
 
 ---
 
-## 6. Word & Docs Bilingual Formatting Reference
+## 6. Word & Docs Formatting Reference
 
-| Formatting Goal | English UI Path / Shortcut | Arabic UI Path / Shortcut | Expected Visual Outcome |
-| :--- | :--- | :--- | :--- |
-| Heading hierarchy | `Home > Styles > Heading 1 / 2` | `الصفحة الرئيسية > الأنماط > عنوان 1 / 2` | Enables navigation pane & automatic TOC |
-| Justify body text | `Home > Paragraph > Justify` (`Ctrl + J`) | `الصفحة الرئيسية > فقرة > ضبط` (`Ctrl + J`) | Uniform left & right paragraph margins |
-| Line spacing | `Home > Line & Paragraph Spacing` (`1.15–1.5` business; `1.5–2.0` academic) | `الصفحة الرئيسية > تباعد الأسطر والفقرات` | Readable vertical rhythm with no crowding |
-| Font sizing | `16–18 pt Bold` headings, `12–14 pt Regular` body (`Ctrl + ]` / `[`) | Same (`Simplified Arabic` / `Dubai` / `Times New Roman`) | Crisp visual contrast across hierarchy |
-| Auto Table of Contents | `References > Table of Contents` | `مراجع > جدول المحتويات` | Clickable section directory with synced pages |
-| Restart page numbers | `Layout > Breaks > Next Page` → disable `Link to Previous` → `Insert > Page Number` | `تخطيط > فواصل > الصفحة التالية` → تعطيل `ارتباط بالسابق` → `إدراج > رقم الصفحة` | Cover/TOC stay clean; body starts at `1` |
-| Caption tables/figures | `References > Insert Caption` | `مراجع > إدراج تسمية توضيحية` | Sequential numbering (`Table 1`, `Figure 1`) |
-| Final export | `File > Export > Create PDF/XPS` (Standard) | `ملف > تصدير > إنشاء PDF/XPS` | Locked layout with preserved Arabic RTL shaping |
+| Formatting Goal | UI Path / Shortcut | Expected Visual Outcome |
+| :--- | :--- | :--- |
+| Heading hierarchy | `Home > Styles > Heading 1 / 2` | Enables navigation pane & automatic TOC |
+| Justify body text | `Home > Paragraph > Justify` (`Ctrl + J`) | Uniform left & right paragraph margins |
+| Line spacing | `Home > Line & Paragraph Spacing` (`1.15–1.5` business; `1.5–2.0` academic) | Readable vertical rhythm with no crowding |
+| Font sizing | `16–18 pt Bold` headings, `12–14 pt Regular` body (`Ctrl + ]` / `[`) | Crisp visual contrast across hierarchy |
+| Auto Table of Contents | `References > Table of Contents` | Clickable section directory with synced pages |
+| Restart page numbers | `Layout > Breaks > Next Page` → disable `Link to Previous` → `Insert > Page Number` | Cover/TOC stay clean; body starts at `1` |
+| Caption tables/figures | `References > Insert Caption` | Sequential numbering (`Table 1`, `Figure 1`) |
+| Final export | `File > Export > Create PDF/XPS` (Standard) | Locked layout with preserved typography |
 
 ---
 
-## 7. The 11 Steps for Impactful Content Writing (11 خطوة لكتابة محتوى وتقارير مؤثرة)
+## 7. The 11 Steps for Impactful Content Writing
 
 Apply this checklist to executive summaries, reports, proposals, policy briefs, and analytical articles so readers finish the document and act:
 
@@ -162,7 +162,7 @@ Apply this checklist to executive summaries, reports, proposals, policy briefs, 
 8. **Use Descriptive Subheadings:** Write informative headers that communicate the takeaway even when skimmed in 15 seconds.
 9. **Choose Active, Objective Voice:** Replace bloated passive filler with crisp verbs while preserving formal third-person tone.
 10. **Close With a Clear Decision / CTA:** Tell the reader precisely what to approve, fund, fix, or read next—never trail off vaguely.
-11. **Edit Ruthlessly in Two Passes:** Pass 1 cuts unnecessary words/sections; Pass 2 verifies grammar, RTL/LTR formatting, citations, and numerical consistency.
+11. **Edit Ruthlessly in Two Passes:** Pass 1 cuts unnecessary words/sections; Pass 2 verifies grammar, alignment, citations, and numerical consistency.
 
 ---
 

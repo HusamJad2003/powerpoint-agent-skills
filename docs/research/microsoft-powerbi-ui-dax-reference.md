@@ -1,67 +1,67 @@
-# مرجع واجهة Microsoft Power BI Desktop ولغة DAX (عربي + إنجليزي)
-# Microsoft Power BI Desktop UI, Power Query, Star Schema & DAX Reference (EN + AR)
+# Microsoft Power BI Desktop UI, Power Query, Star Schema & DAX Reference
 
-> **نوع المستند / Document Type:** مرجع تقني موثّق (عربي + إنجليزي) | Verified Official Microsoft Learn Reference  
-> **تاريخ التحقق / Verified:** تم فحص جميع روابط `learn.microsoft.com` المذكورة بالأسفل (HTTP 200).  
-> **النطاق / Scope:** علامات التبويب الخمس الرئيسية، محرر Power Query، عرض النموذج ومخطط النجمة، الإشارات المرجعية والأزرار، معلمات الحقول، الحسابات المرئية، دوال DAX الأساسية، المرئيات بالذكاء الاصطناعي، ومشاريع PBIP/TMDL.
+> **Document Type:** Verified Official Microsoft Learn Reference  
+> **Verification Status:** All `learn.microsoft.com` links below were verified returning `HTTP 200`.  
+> **Scope:** All 5 core Ribbon tabs, Power Query Editor, Model View and Star Schema, Bookmarks and Buttons, Field Parameters, Visual Calculations, core DAX functions, AI visuals, and PBIP/TMDL workflows.
 
 ---
 
-## 1. علامات تبويب الشريط في Power BI Desktop / Main Ribbon Tabs
+## 1. Main Ribbon Tabs in Power BI Desktop
 
-### 1.1 Home | الشريط الرئيسي
-| الزر (EN) | الزر (AR) | الوظيفة / Function |
+### 1.1 Home
+| Button | Function |
+|---|---|
+| Get data / Excel workbook / SQL Server | Connects to local and cloud data sources |
+| **Transform data** | Opens the **Power Query Editor** for ETL and data shaping |
+| Refresh | Pulls updated source data and recalculates model visuals |
+| New visual / Text box / More visuals | Adds native visuals or imports custom visuals from AppSource |
+| **New measure / Quick measure** | Creates explicit DAX measures inside the `_Measures` table |
+| Publish | Deploys the report and semantic model to the Power BI Service |
+
+### 1.2 Insert
+- **New page** (Blank / Duplicate)
+- **Visuals & AI:** `Q&A`, **`Key influencers`**, **`Decomposition tree`**, `Narrative` (`Smart Narrative`)
+- **Elements:** `Text box`, **`Buttons`** (`Back`, `Blank`, `Bookmark Navigator`, `Page Navigator`, `Apply all slicers`, `Clear all slicers`), `Shapes`, `Image`
+
+### 1.3 Modeling
+- **Relationships:** `Manage relationships`
+- **Calculations:** `New measure`, `New column`, `New table`, **`New parameter > Fields`** (Field Parameters) / `Numeric range`
+- **Security:** `Manage roles` (Row-Level Security — RLS), `View as`
+- **Q&A / Linguistics:** `Language`, `Q&A setup`
+
+### 1.4 View
+- **Themes** (JSON themes for corporate branding and dark/light customization)
+- **Page view:** `Fit to page` / `Fit to width` / `Actual size`
+- **Mobile layout**
+- **Show panes:** `Filters`, **`Bookmarks`**, **`Selection`**, **`Performance analyzer`**, `Sync slicers`
+
+### 1.5 Optimize
+*(Highly recommended for large models and DirectQuery connections)*
+
+| Button | Function |
+|---|---|
+| **Pause visuals** | Suspends live queries while you edit multiple page elements to eliminate lag |
+| **Refresh visuals** | Performs a one-shot refresh of paused visuals without resuming auto-queries |
+| **Optimization presets** | Switches rapidly between `Interactivity` and `Query reduction` modes |
+| **Apply all slicers** / **Clear all slicers** | Lets users batch multiple slicer changes before firing a single query |
+| **Performance analyzer** | Measures DAX query duration and visual render latency, with `Copy query` export |
+
+---
+
+## 2. Power Query Editor (`Transform data`)
+
+| Tool | Ribbon Path | Purpose |
 |---|---|---|
-| Get data / Excel workbook / SQL Server | الحصول على البيانات | الاتصال بمصادر البيانات السحابية والمحلية |
-| **Transform data** | **تحويل البيانات** | فتح **محرر Power Query (`Power Query Editor`)** لتنظيف البيانات |
-| Refresh | تحديث | إعادة جلب البيانات من المصادر وتحديث النموذج |
-| New visual / Text box / More visuals | عنصر مرئي جديد / مربع نص | إضافة مرئيات أو نصوص أو استيراد مرئيات من AppSource |
-| **New measure / Quick measure** | **مقياس جديد / مقياس سريع** | إنشاء مقاييس DAX داخل جدول المقاييس (`_Measures`) |
-| Publish | نشر | رفع التقرير إلى Power BI Service |
-
-### 1.2 Insert | إدراج
-- **New page (`صفحة جديدة`)** (Blank / Duplicate)
-- **Visuals & AI:** Q&A (`الأسئلة والأجوبة`), **Key influencers (`العوامل المؤثرة الرئيسية`)**, **Decomposition tree (`شجرة التحليل`)**, Narrative (`السرد الذكي`)
-- **Elements:** Text box (`مربع نص`), **Buttons (`أزرار` — Back, Blank, Bookmark Navigator, Page Navigator, Apply all slicers, Clear all slicers)**, Shapes (`أشكال`), Image (`صورة`)
-
-### 1.3 Modeling | النمذجة
-- **Relationships:** Manage relationships (`إدارة العلاقات`)
-- **Calculations:** New measure (`مقياس جديد`), New column (`عمود جديد`), New table (`جدول جديد`), **New parameter > Fields (`معلمات الحقول` — Field Parameters)** / Numeric range
-- **Security:** Manage roles (`إدارة الأدوار` — RLS), View as (`عرض كـ`)
-- **Q&A / Linguistics:** Language, Q&A setup
-
-### 1.4 View | عرض
-- **Themes (`النسق`)** (JSON themes & dark/light customization)
-- **Page view (`طريقة عرض الصفحة`):** Fit to page / Fit to width / Actual size
-- **Mobile layout (`تخطيط الهاتف المحمول`)**
-- **Show panes (`إظهار الأجزاء`):** Filters (`عوامل التصفية`), **Bookmarks (`الإشارات المرجعية`)**, **Selection (`التحديد`)**, **Performance analyzer (`محلل الأداء`)**, Sync slicers (`مزامنة مقسمات طرق العرض`)
-
-### 1.5 Optimize | تحسين
-*(موصى به جداً للنماذج الكبيرة واتصالات DirectQuery)*
-| الزر (EN) | الزر (AR) | الوظيفة / Function |
-|---|---|---|
-| **Pause visuals** | **إيقاف العناصر المرئية مؤقتاً** | يوقف إرسال استعلامات البيانات أثناء إجراء تعديلات متعددة على الصفحة لتجنب البطء |
-| **Refresh visuals** | **تحديث العناصر المرئية** | تحديث لمرة واحدة للعناصر المعلّقة دون إلغاء الإيقاف المؤقت |
-| **Optimization presets** | **إعدادات التحسين المسبقة** | التبديل السريع بين وضع `Interactivity` (تفاعلي) و`Query reduction` (تقليل الاستعلامات) |
-| **Apply all slicers** / **Clear all slicers** | **تطبيق كافة مقسمات طرق العرض / مسح الكل** | إضافة أزرار تسمح باختيار عدة فلاتر ثم تنفيذ الاستعلام دفعة واحدة |
-| **Performance analyzer** | **محلل الأداء** | قياس زمن استعلام DAX وعرض كل مرئي ونسخ استعلام DAX لفحصه |
+| **Unpivot Columns / Unpivot Other Columns** | `Transform > Any Column` | Reshapes wide cross-tab sheets (`Jan, Feb, Mar`) into normalized `Attribute`/`Value` rows ready for Star Schema modeling |
+| **Merge Queries** | `Home > Combine` | Equivalent to `SQL JOIN` (`Left` / `Right` / `Inner` / `Full` / `Anti`) — joins lookup columns via shared keys |
+| **Append Queries** | `Home > Combine` | Equivalent to `SQL UNION` — stacks multiple tables or monthly files with identical columns vertically |
+| **Split Column** | `Home/Transform > Split Column` | Splits text columns by delimiter, character count, or case transition |
+| **Group By** | `Home/Transform > Group By` | Summarizes and aggregates rows (`Sum`, `Count`, `Min`, `Max`, `All Rows`) |
+| **Data Types** | `Transform > Data Type` (or header icon) | Enforces explicit types (`Whole Number`, `Fixed Decimal`, `Date`, `Text`) to compress RAM usage and avoid calculation errors |
 
 ---
 
-## 2. محرر Power Query (`Transform data` | `تحويل البيانات`)
-
-| الأداة (EN) | الأداة (AR) | المسار / Ribbon Path | الغرض والتأثير / Purpose |
-|---|---|---|---|
-| **Unpivot Columns / Unpivot Other Columns** | **إلغاء تبديل الأعمدة / الأخرى** | `Transform > Any Column` | تحويل الجدول العريض (مثل أعمدة شهور `Jan, Feb, Mar`) إلى جدول طولي معياري (`Attribute`, `Value`) مناسب لمخطط النجمة |
-| **Merge Queries** | **دمج الاستعلامات** | `Home > Combine` | يشبه `SQL JOIN` (Left/Right/Inner/Full/Anti) — يضمّ أعمدة جدول إلى آخر وفق مفتاح مشترك |
-| **Append Queries** | **إلحاق الاستعلامات** | `Home > Combine` | يشبه `SQL UNION` — يكدّس صفوف جداول متعددة متطابقة الأعمدة عمودياً في جدول واحد |
-| **Split Column** | **تقسيم العمود** | `Home/Transform > Split Column` | تقسيم عمود نصي حسب محدّد (Delimiter)، عدد أحرف، أو تغيّر الحالة |
-| **Group By** | **تجميع حسب** | `Home/Transform > Group By` | تلخيص الصفوف وتجميعها (Sum, Count, Min, Max, All Rows) |
-| **Data Types** | **أنواع البيانات** | `Transform > Data Type` (أو أيقونة الرأس) | تعيين الأنواع الدقيقة (`Whole Number`, `Fixed Decimal`, `Date`, `Text`) لتقليل الحجم ومنع أخطاء الحسابات |
-
----
-
-## 3. عرض النموذج ومخطط النجمة / Model View & Star Schema
+## 3. Model View & Star Schema
 
 ```mermaid
 flowchart TB
@@ -71,45 +71,44 @@ flowchart TB
   M["_Measures (Empty table for DAX measures)"] -.->|"Organized KPIs"| F
 ```
 
-- **Star Schema (`مخطط النجمة`):** توصي Microsoft بتقسيم الجداول إلى **جداول أبعاد (Dimensions)** للوصف والتصفية والتجميع، و**جداول حقائق (Facts)** للأحداث والقياسات الرقمية.
-- **Cardinality (`العلاقة العددية`):** المعيار الذهبي هو **`One-to-many (1:*)`** من البُعد (مفتاح فريد) إلى الحقيقة (مفاتيح مكررة). تجنّب `Many-to-many (*:*)` إلا عند الضرورة القصوى.
-- **Cross-filter direction (`اتجاه التصفية المتقاطعة`):** اجعلها دائماً **`Single` (أحادي الاتجاه)** من البُعد نحو الحقيقة؛ تجنّب `Both` (ثنائي) لمنع الغموض وتدهور الأداء.
-- **Date Table (`جدول التاريخ`):** أنشئ جدول تواريخ مستمراً بلا فجوات ووسِمه عبر **`Mark as date table`** لتعمل دوال الذكاء الزمني (`Time Intelligence`) بشكل سليم.
+- **Star Schema:** Microsoft recommends separating **Dimension tables** (descriptive attributes for filtering and grouping) from **Fact tables** (events and numeric measures).
+- **Cardinality:** Standardize on **`One-to-many (1:*)`** from dimension (unique key) to fact (repeating keys). Avoid `Many-to-many (*:*)` unless strictly necessary.
+- **Cross-filter direction:** Default to **`Single`** direction from dimension to fact; avoid `Both` to prevent ambiguity and query slowdowns.
+- **Date Table:** Build a continuous, gap-free calendar table and flag it with **`Mark as date table`** so Time Intelligence functions work reliably.
 
 ---
 
-## 4. الأجزاء التفاعلية، معلمات الحقول، والحسابات المرئية
-## Interactive UX Panes, Field Parameters & Visual Calculations
+## 4. Interactive UX Panes, Field Parameters & Visual Calculations
 
-1. **Bookmarks (`الإشارات المرجعية`) + Selection (`التحديد`) + Buttons (`الأزرار`):**
-   - تُخزّن الإشارة المرجعية حالة الصفحة (الفلاتر، الفرز، **إظهار/إخفاء العناصر**).
-   - عند تعديل الإشارات لبناء قائمة فلاتر جانبية (Slicer Drawer)، عطّل **`Data`** إن كنت لا تريد إعادة ضبط اختيارات المستخدم عند فتح/إغلاق القائمة، وفعّل **`Display`** و**`Selected visuals`**.
-   - اربط كل زر عبر **`Action > Type: Bookmark`** أو استخدم **`Bookmark Navigator`**.
-2. **Field Parameters (`معلمات الحقول`):**
-   - المسار: **`Modeling > New parameter > Fields`** (`النمذجة > معلمة جديدة > الحقول`).
-   - تُولّد جدول DAX يستخدم الدالة `NAMEOF()` يمكّن المستخدم من تبديل **المقياس** (Sales / Profit / Margin) أو **البُعد** (Region / Product / Month) داخل نفس المخطط باستخدام `Slicer`.
-   - تتطلب مقاييس **صريحة (Explicit Measures)** وليس تجميعات ضمنية.
-3. **Visual Calculations (`الحسابات المرئية`):**
-   - تُكتَب مباشرة على المرئي (Matrix / Chart) وتعمل على **البيانات المجمّعة الظاهرة على الشاشة فقط**.
-   - مثالية لـ: المجاميع التراكمية (`RUNNINGSUM`)، المتوسطات المتحركة (`MOVINGAVERAGE`)، والمقارنات النسبية دون تعقيد سياق النموذج.
+1. **Bookmarks + Selection + Buttons:**
+   - Bookmarks snapshot page state (filters, sorting, and **visual visibility**).
+   - When configuring bookmarks for a collapsible Slicer Drawer, uncheck **`Data`** so toggling the drawer never resets user filters, and enable **`Display`** and **`Selected visuals`**.
+   - Wire buttons with **`Action > Type: Bookmark`** or use a **`Bookmark Navigator`**.
+2. **Field Parameters:**
+   - Path: **`Modeling > New parameter > Fields`**.
+   - Generates a DAX table using `NAMEOF()` so users can switch **measures** (`Sales` / `Profit` / `Margin`) or **dimensions** (`Region` / `Product` / `Month`) inside one visual via a slicer.
+   - Requires **explicit measures** rather than implicit column aggregations.
+3. **Visual Calculations:**
+   - Authored directly on a Matrix or Chart and computed strictly over **visible aggregated visual data**.
+   - Ideal for running totals (`RUNNINGSUM`), moving averages (`MOVINGAVERAGE`), and variance comparisons without complicating model filter context.
 
 ---
 
-## 5. مرجع دوال DAX الأساسية / Core DAX Functions Cookbook
+## 5. Core DAX Functions Cookbook
 
-| الدالة / Function | الصيغة والاستخدام / Syntax & Pattern | الرابط الرسمي / Verified Microsoft Learn |
+| Function | Syntax & Pattern | Verified Microsoft Learn |
 |---|---|---|
-| **`CALCULATE`** | تعديل سياق التصفية وتحويل سياق الصف: `CALCULATE([Total Sales], DimProduct[Category] = "Bikes")` | https://learn.microsoft.com/en-us/dax/calculate-function-dax |
-| **`SUMX`** | جمع تكراري صفاً بصف: `SUMX(FactSales, FactSales[Quantity] * FactSales[UnitPrice])` | https://learn.microsoft.com/en-us/dax/sumx-function-dax |
-| **`AVERAGEX`** | متوسط تكراري صفاً بصف: `AVERAGEX(VALUES(DimDate[Month]), [Total Sales])` | https://learn.microsoft.com/en-us/dax/averagex-function-dax |
-| **`SWITCH(TRUE())`** | بديل نظيف لـ `IF` المتداخلة: `SWITCH(TRUE(), [Margin] >= 0.3, "High", [Margin] >= 0.15, "Med", "Low")` | https://learn.microsoft.com/en-us/dax/switch-function-dax |
-| **`LOOKUPVALUE`** | بحث متعدد الشروط (عند عدم وجود علاقة): `LOOKUPVALUE(T[Val], T[Key], [Key], "N/A")` — وإن وُجدت علاقة استخدم `RELATED` | https://learn.microsoft.com/en-us/dax/lookupvalue-function-dax |
-| **`VAR / RETURN`** | تقسيم الحسابات لمتغيرات تُقيَّم مرة واحدة وتُحسّن الأداء والوضوح | https://learn.microsoft.com/en-us/dax/var-dax |
-| **`SAMEPERIODLASTYEAR`** | مقارنة نفس الفترة من العام السابق داخل `CALCULATE` | https://learn.microsoft.com/en-us/dax/sameperiodlastyear-function-dax |
-| **`TOTALYTD`** | التراكمي منذ بداية السنة: `TOTALYTD([Total Sales], DimDate[Date])` | https://learn.microsoft.com/en-us/dax/totalytd-function-dax |
-| **`DATESINPERIOD`** | نافذة زمنية متحركة (مثال آخر 3 أشهر): `DATESINPERIOD(DimDate[Date], MAX(DimDate[Date]), -3, MONTH)` | https://learn.microsoft.com/en-us/dax/datesinperiod-function-dax |
+| **`CALCULATE`** | Modifies filter context and triggers context transition: `CALCULATE([Total Sales], DimProduct[Category] = "Bikes")` | https://learn.microsoft.com/en-us/dax/calculate-function-dax |
+| **`SUMX`** | Row-by-row iterator sum: `SUMX(FactSales, FactSales[Quantity] * FactSales[UnitPrice])` | https://learn.microsoft.com/en-us/dax/sumx-function-dax |
+| **`AVERAGEX`** | Row-by-row iterator average: `AVERAGEX(VALUES(DimDate[Month]), [Total Sales])` | https://learn.microsoft.com/en-us/dax/averagex-function-dax |
+| **`SWITCH(TRUE())`** | Clean replacement for nested `IF`: `SWITCH(TRUE(), [Margin] >= 0.3, "High", [Margin] >= 0.15, "Med", "Low")` | https://learn.microsoft.com/en-us/dax/switch-function-dax |
+| **`LOOKUPVALUE`** | Multi-condition lookup (when no relationship exists): `LOOKUPVALUE(T[Val], T[Key], [Key], "N/A")` — prefer `RELATED` when joined | https://learn.microsoft.com/en-us/dax/lookupvalue-function-dax |
+| **`VAR / RETURN`** | Stores intermediate results evaluated once for readability and speed | https://learn.microsoft.com/en-us/dax/var-dax |
+| **`SAMEPERIODLASTYEAR`** | Prior-year shift inside `CALCULATE` | https://learn.microsoft.com/en-us/dax/sameperiodlastyear-function-dax |
+| **`TOTALYTD`** | Cumulative year-to-date metric: `TOTALYTD([Total Sales], DimDate[Date])` | https://learn.microsoft.com/en-us/dax/totalytd-function-dax |
+| **`DATESINPERIOD`** | Rolling window (example: last 3 months): `DATESINPERIOD(DimDate[Date], MAX(DimDate[Date]), -3, MONTH)` | https://learn.microsoft.com/en-us/dax/datesinperiod-function-dax |
 
-### مثال متكامل يجمع `VAR/RETURN` و`CALCULATE` و`SAMEPERIODLASTYEAR`
+### Combined Example Using `VAR/RETURN`, `CALCULATE`, and `SAMEPERIODLASTYEAR`
 ```dax
 Sales YoY % =
 VAR CurrentSales = [Total Sales]
@@ -124,28 +123,28 @@ RETURN
 
 ---
 
-## 6. المرئيات المعتمدة على الذكاء الاصطناعي / AI Visuals
+## 6. AI Visuals
 
-- **Key Influencers | العوامل المؤثرة الرئيسية:**
-  - يحلل تلقائياً أكثر العوامل تأثيراً في ارتفاع أو انخفاض نتيجة معينة (مثل فقدان العملاء أو زيادة المبيعات) ويرتّب الشرائح المؤثرة (`Top Segments`).
+- **Key Influencers:**
+  - Automatically detects drivers raising or lowering a target metric (such as churn or revenue growth) and ranks **`Top Segments`**.
   - https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-influencers
-- **Decomposition Tree | شجرة التحليل:**
-  - أداة استكشاف وتحليل سبب جذري (Root-Cause Analysis) تفكك المقياس عبر عدة أبعاد بأي ترتيب، مع ميزة **`High value / Low value`** لاقتراح أهم عامل تلقائياً بالذكاء الاصطناعي.
+- **Decomposition Tree:**
+  - Interactive root-cause analysis visual breaking a metric down across dimensions in any order, with AI **`High value / Low value`** split recommendations.
   - https://learn.microsoft.com/en-us/power-bi/visuals/power-bi-visualization-decomposition-tree
 
 ---
 
-## 7. سير عمل المشاريع الاحترافية (PBIP & TMDL)
+## 7. Professional Project Workflows (PBIP & TMDL)
 
-- **Power BI Projects (`.pbip`):** يحفظ تعريفات النموذج والتقرير كملفات نصية صالحة للتحكم بالإصدارات (`Git`) والمراجعة التعاونية والعمل مع وكلاء الذكاء الاصطناعي.
-- **TMDL View (`عرض TMDL`):** لغة **Tabular Model Definition Language** النصية المنظمة لتحرير المقاييس والجداول والعلاقات جماعياً وإعادة استخدامها بكفاءة عالية.
+- **Power BI Projects (`.pbip`):** Saves model and report definitions as human-readable text files ready for **`Git`** version control, pull requests, and AI agent collaboration.
+- **TMDL View:** Structured **Tabular Model Definition Language** text editor for bulk-creating and refactoring measures, tables, and relationships efficiently.
 
 ---
 
-## 8. المراجع الرسمية الموثّقة (HTTP 200) / Verified Official References
+## 8. Verified Official References (HTTP 200)
 
 - Star Schema Guidance (EN): https://learn.microsoft.com/en-us/power-bi/guidance/star-schema
-- Star Schema Guidance (AR): https://learn.microsoft.com/ar-sa/power-bi/guidance/star-schema
+- Star Schema Guidance (Arabic Edition): https://learn.microsoft.com/ar-sa/power-bi/guidance/star-schema
 - Date Tables Guidance: https://learn.microsoft.com/en-us/power-bi/guidance/model-date-tables
 - Set & Use Date Tables in Desktop: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-date-tables
 - Model View in Power BI Desktop: https://learn.microsoft.com/en-us/power-bi/transform-model/desktop-modeling-view

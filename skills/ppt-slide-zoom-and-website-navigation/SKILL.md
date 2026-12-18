@@ -23,22 +23,22 @@ Transform linear slide decks into clickable, web-app-style experiences and Prezi
 - Building **Mouse-Over Hover Zoom** cards for desktop kiosks and product showcases.
 
 ## Progressive Disclosure Reference
-- [Zoom Dashboards, Collapsible Sidebars & Navigation UX](./references/zoom-and-sidebar-ux.md) — Complete bilingual step-by-step builds, exact ribbon paths, XML/PDF behavior, timing specs, device warnings, and troubleshooting.
+- [Zoom Dashboards, Collapsible Sidebars & Navigation UX](./references/zoom-and-sidebar-ux.md) — Complete step-by-step builds, exact English Ribbon paths, XML/PDF behavior, timing specs, device warnings, and troubleshooting.
 
 ## Quick Navigation Pattern Selector
-| Goal | Best Pattern | Primary Ribbon Path (EN \| AR) | Expected Visual Result |
+| Goal | Best Pattern | Primary Ribbon Path | Expected Visual Result |
 | :--- | :--- | :--- | :--- |
-| Executive Q&A / chapter hub | Summary / Section Zoom | `Insert > Zoom > Summary / Section Zoom \| إدراج > تكبير/تصغير` | Clicking a tile zooms smoothly into the chapter and returns to the hub |
-| Visual map / document callouts | Slide Zoom + Custom Icon | `Insert > Zoom > Slide Zoom \| تكبير/تصغير الشريحة` → `Change Image` | Map pins dive into detail slides with zero gray border frames |
-| Continuous nested dive | Infinite Zoom | `Transitions > Morph \| تحويل تدريجي` + `After: 00:00.00` | Seamless self-advancing camera dive without stalling for clicks |
+| Executive Q&A / chapter hub | Summary / Section Zoom | `Insert > Zoom > Summary / Section Zoom` | Clicking a tile zooms smoothly into the chapter and returns to the hub |
+| Visual map / document callouts | Slide Zoom + Custom Icon | `Insert > Zoom > Slide Zoom` → `Change Image` | Map pins dive into detail slides with zero gray border frames |
+| Continuous nested dive | Infinite Zoom | `Transitions > Morph` + `After: 00:00.00` | Seamless self-advancing camera dive without stalling for clicks |
 | App-like section dock | Morph Icon Bar | `Ctrl + K` (link **first**) + duplicate + `Morph (0.50 s)` | Active pill glides fluidly to the selected icon while content slides in |
 | Website-style drawer | Collapsible Sidebar | `Motion Paths > Lines` or `Fade` + `Trigger > On Click of` | Hamburger button slides or fades a full-height drawer open/closed |
-| Grouped `Icon + Text` button | Invisible Action Overlay | `Insert > Shapes > Action Buttons > Custom \| زر إجراء: مخصص` | Entire button zone is clickable with zero underlines or color shifts |
-| Desktop hover showcase | Mouse-Over Hover Zoom | `Insert > Action > Mouse Over \| تمرير الماوس` + BG reset | Hovering inflates/flips a card; moving off-card resets to resting hub |
+| Grouped `Icon + Text` button | Invisible Action Overlay | `Insert > Shapes > Action Buttons > Custom` | Entire button zone is clickable with zero underlines or color shifts |
+| Desktop hover showcase | Mouse-Over Hover Zoom | `Insert > Action > Mouse Over` + BG reset | Hovering inflates/flips a card; moving off-card resets to resting hub |
 
 ## Core Build Workflow
-1. **Plan Sections & Layers:** Group slides into named Sections (`Home > Section > Add Section | الشريط الرئيسي > مقطع`) and rename every toggle/cover shape inside `Selection Pane` (`Alt + F10`) *before* wiring triggers or actions.
-2. **Lock Linear Advance:** On interactive hub/menu slides, uncheck `Transitions > Timing > Advance Slide > On Mouse Click | عند النقر بالماوس` so stray clicks cannot break flow.
+1. **Plan Sections & Layers:** Group slides into named Sections (`Home > Section > Add Section`) and rename every toggle/cover shape inside `Selection Pane` (`Alt + F10`) *before* wiring triggers or actions.
+2. **Lock Linear Advance:** On interactive hub/menu slides, uncheck `Transitions > Timing > Advance Slide > On Mouse Click` so stray clicks cannot break flow.
 3. **Link Before Duplicating:** Assign all `Ctrl + K` hyperlinks, `ScreenTips`, and `Action Settings` on Slide 1 *first*, then duplicate (`Ctrl + Shift + D` for slides / `Ctrl + D` for objects) to avoid multiplying manual edits.
 4. **Cover Groups with Invisible Hit Zones:** Place a `100%` transparent solid-fill rectangle (`No Outline`) over grouped `Icon + Text` buttons instead of linking groups directly.
 5. **Audit Full Navigation:** Run `Shift + F5` and test every link, hover reset, `Return to Zoom` toggle, and back-to-home corner button (and test exported PDF links if delivering a read-ahead).
@@ -46,7 +46,7 @@ Transform linear slide decks into clickable, web-app-style experiences and Prezi
 ## ALWAYS DO / NEVER DO
 
 ### ALWAYS DO
-- **ALWAYS** remove the default gray frame on Zoom thumbnails (`Zoom > Zoom Border > No Outline | بدون مخطط تفصيلي`) and turn off default reflections (`Zoom Effects > Reflection > None`).
+- **ALWAYS** remove the default gray frame on Zoom thumbnails (`Zoom > Zoom Border > No Outline`) and turn off default reflections (`Zoom Effects > Reflection > None`).
 - **ALWAYS** link navigation icons *before* duplicating slides across sections (`N` links instead of `N × N`).
 - **ALWAYS** use a **100% transparent Solid Fill** rectangle (`No Outline`) over grouped `Icon + Text` cards for reliable hit-testing across all PowerPoint builds.
 - **ALWAYS** rename hamburger toggles and hover cover rectangles in `Selection Pane` (`Alt + F10`) before attaching `Trigger` or `Action` links.

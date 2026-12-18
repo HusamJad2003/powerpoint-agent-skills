@@ -23,7 +23,7 @@ Never expect strategic depth from a 1-line prompt inside a slide generator:
 3. **Visual Rendering:** Send the approved outline to **Gamma**, **Microsoft Copilot**, **Napkin AI** (`.pptx`), **Kimi Slides** (Arabic RTL), **Canva Magic Design**, **PopAI**, or **Nano Banana 2**.
 
 ## Progressive Disclosure Reference
-- [AI Presentation Workflows & Tool Comparison Matrix](./references/ai-deck-workflows.md) — Step-by-step EN + AR workflows for Gamma, Claude, ChatGPT, Copilot, Canva Magic Design, Kimi Slides, PopAI, Napkin AI, Nano Banana 2, Julius AI, AnyGen, Word-to-PPT, and Arabic RTL recovery fixes.
+- [AI Presentation Workflows & Tool Comparison Matrix](./references/ai-deck-workflows.md) — Step-by-step workflows for Gamma, Claude, ChatGPT, Copilot, Canva Magic Design, Kimi Slides, PopAI, Napkin AI, Nano Banana 2, Julius AI, AnyGen, Word-to-PPT, and Arabic RTL recovery fixes.
 
 ## Quick AI Tool Selector
 | Goal | Recommended Tool | Export Editability | Arabic RTL |

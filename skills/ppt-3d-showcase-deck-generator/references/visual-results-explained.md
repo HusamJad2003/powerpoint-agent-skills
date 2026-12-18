@@ -1,10 +1,10 @@
-# Visual Results Explained (`شرح كيف النتائج`)
+# Visual Results Explained
 
-Before building an animation, understand **exactly** what the audience sees frame by frame. Every recipe below pairs a **keyframe flow**, **EN + AR Ribbon click path**, **exact numeric parameters**, and a clear **audience-eye description**.
+Before building an animation, understand **exactly** what the audience sees frame by frame. Every recipe below pairs a **keyframe flow**, **exact PowerPoint Ribbon click path**, **numeric parameters**, and a clear **audience-eye description**.
 
 ---
 
-## 1. 3D Morph Camera Orbit (`مدار الكاميرا ثلاثي الأبعاد`)
+## 1. 3D Morph Camera Orbit
 
 ```text
 ┌───────────────────────────┐                      ┌───────────────────────────┐
@@ -15,15 +15,13 @@ Before building an animation, understand **exactly** what the audience sees fram
 └───────────────────────────┘                      └───────────────────────────┘
 ```
 
-- **EN:** `Insert > 3D Models > Stock 3D Models` -> `Selection Pane (!!model)` -> `Transitions > Morph`
-- **AR:** `إدراج > نماذج ثلاثية الأبعاد` ← `جزء التحديد (!!model)` ← `انتقالات > تحويل تدريجي`
+- **Path:** `Insert > 3D Models > Stock 3D Models` -> `Selection Pane (!!model)` -> `Transitions > Morph`
 - **Parameters:** `Duration: 1.00–1.50 s` | `Y Rotation: +45° to +75°` | `BG Zoom: 108%–115%` | `Z-Order: Bring to Front`
-- **What the audience sees:** Camera sweeps smoothly around the solid 3D model as the background gently pushes forward (dolly-zoom feel) and crisp spec text glides in from the edge.
-- **ما يراه الجمهور:** تلتف الكاميرا بسلاسة حول المجسم ثلاثي الأبعاد مع تقريب خفيف للخلفية، وتنزلق بطاقة المواصفات من الجانب دون أي قطع مفاجئ.
+- **What the audience sees:** The camera sweeps smoothly around the solid 3D model while the background gently pushes forward (dolly-zoom feel) and the spec callout card glides in seamlessly from the right edge with zero abrupt cuts.
 
 ---
 
-## 2. 3-Layer Parallax Cloud & Cutout Reveal (`إظهار بارالاكس 3 طبقات`)
+## 2. 3-Layer Parallax Cloud & Cutout Reveal
 
 ```text
 LAYER STACK (Back → Front)
@@ -33,14 +31,13 @@ LAYER STACK (Back → Front)
   4. 4 PNG Clouds           : Off-Canvas  ──► Corners (35–75% opacity)
 ```
 
-- **EN:** `Picture Format > Remove Background > Keep Changes` -> `Arrange > Send Backward` -> `Transitions > Morph`
-- **AR:** `تنسيق الصورة > إزالة الخلفية > الاحتفاظ بالتغييرات` ← `ترتيب > نقل للخلف` ← `انتقالات > تحويل تدريجي`
+- **Path:** `Picture Format > Remove Background > Keep Changes` -> `Arrange > Send Backward` -> `Transitions > Morph`
 - **Parameters:** `Duration: 1.50–5.00 s` | `Cloud Opacity: 35–75%` | `Title Shadow: Blur 12 pt, Transp 45%`
-- **ما يراه الجمهور:** تنقشع السحب نحو الزوايا بينما يرتفع العنوان فعلياً من *خلف* قمة الجبل أو المبنى بعمق سينمائي حقيقي.
+- **What the audience sees:** Translucent clouds drift outward toward the frame corners while the bold headline rises physically from *behind* the mountain ridge or skyline with authentic cinematic depth.
 
 ---
 
-## 3. Split-Crop Title Reveal (`كشف العنوان بالقصّ المنقسم`)
+## 3. Split-Crop Title Reveal
 
 ```text
 [0.00 s] Slide 1: Line Flies In (Bounce End)  ───────   (Title & Subtitle cropped hidden)
@@ -50,28 +47,25 @@ LAYER STACK (Back → Front)
                       ▼ SUBTITLE UNFOLDS ▼
 ```
 
-- **EN:** `Paste as Picture` -> `Picture Format > Crop` -> `Fly In (With Previous, Bounce End)` -> `Advance After 00:00.00` -> `Morph (1.00 s)`
-- **AR:** `لصق كصورة` ← `تنسيق الصورة > اقتصاص` ← `تحرك للداخل (مع السابق، إنهاء بالارتداد)` ← `بعد 00:00.00` ← `تحويل تدريجي`
+- **Path:** `Paste as Picture` -> `Picture Format > Crop` -> `Fly In (With Previous, Bounce End)` -> `Advance After 00:00.00` -> `Morph (1.00 s)`
 - **Parameters:** `Line Weight: 3.5–4.5 pt` | `Fly-In: 1.00 s` | `Morph: 1.00 s` | `On Mouse Click: OFF`
-- **ما يراه الجمهور:** ينطلق خط أفقي رفيع يتوقف بارتداد ناعم، ثم ينبثق العنوان للأعلى والفرعي للأسفل من قلب الخط.
+- **What the audience sees:** A crisp horizontal line zips across the canvas and settles with a gentle bounce, then the title slices upward and the subtitle unfolds downward straight out of the line.
 
 ---
 
-## 4. `!!` Object-Matching Morph (`مطابقة الكائنات المختلفة عبر !!`)
+## 4. `!!` Object-Matching Morph
 
-- **EN:** `Home > Select > Selection Pane` (`Alt + F10`) -> rename both `!!badge` -> `Transitions > Morph`
-- **AR:** `الشريط الرئيسي > تحديد > جزء التحديد` ← أعد التسمية إلى `!!badge` ← `انتقالات > تحويل تدريجي`
+- **Path:** `Home > Select > Selection Pane` (`Alt + F10`) -> rename both objects `!!badge` -> `Transitions > Morph`
 - **Parameters:** `Duration: 0.50–0.80 s` (UI) | `1:1 Unique Name per Slide` | `option="byObject"`
-- **ما يراه الجمهور:** يتحول الشكل الأول ولونه وحجمه وموقعه مباشرةً إلى الشكل الثاني في حركة واحدة متصلة بدلاً من التلاشي الباهت.
+- **What the audience sees:** Rather than cross-fading between two disconnected slides, the first shape continuously interpolates its geometry, fill color, scale, and position into the second shape in a single fluid motion.
 
 ---
 
-## 5. 3D Flipping Photo Card (`بطاقة صورة ثلاثية الأبعاد قابلة للقلب`)
+## 5. 3D Flipping Photo Card
 
-- **EN:** `Format Shape > Effects > 3-D Rotation (Y = 180°)` -> `Transitions > Morph` on **both** slides
-- **AR:** `تنسيق الشكل > تأثيرات > استدارة ثلاثية الأبعاد (Y = 180°)` ← `انتقالات > تحويل تدريجي (الشريحتان)`
+- **Path:** `Format Shape > Effects > 3-D Rotation (Y = 180°)` -> `Transitions > Morph` on **both** slides
 - **Parameters:** `Card: 16 cm × 9 cm` | `Depth: 4 pt` | `Scale: 65% ↔ 100%` | `Morph: 2.00 s`
-- **ما يراه الجمهور:** تكبر بطاقة الصورة باتجاه الجمهور وتدور 180° حول محورها العمودي لتكشف الوجه الخلفي بالتفاصيل.
+- **What the audience sees:** The photo card scales toward the viewer and pivots 180° around its vertical axis like a physical card to reveal metrics and details on its reverse face.
 
 ---
 
@@ -87,7 +81,7 @@ LAYER STACK (Back → Front)
 
 ---
 
-## 7. Quick Troubleshooting Table (`حل المشكلات الشائعة`)
+## 7. Quick Troubleshooting Table
 
 | Symptom | Root Cause | Exact Fix |
 | --- | --- | --- |
@@ -97,7 +91,7 @@ LAYER STACK (Back → Front)
 | Floating card snaps abruptly back | `Auto-reverse` unchecked | Enable **`Auto-reverse`** in Effect Options |
 | Looping 3-step sequence desyncs | Used `Repeat` on multiple items | Switch to **Audio Bookmark Hack** |
 | Bars fly up from bottom slide edge | Missing baseline mask | Add background-colored mask (`No Outline`) |
-| Arabic Morph splits cursive letters | Used `Characters` mode | Switch to **`Objects`** or **`Words`** |
+| Cursive headline splits into letters | Used `Characters` mode | Switch to **`Objects`** or **`Words`** |
 
 ## Official Microsoft References
 
