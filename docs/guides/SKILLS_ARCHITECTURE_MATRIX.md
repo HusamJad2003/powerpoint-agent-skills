@@ -35,17 +35,17 @@ flowchart TB
 | **2** | [`ppt-slide-master-and-brand-themes`](../../skills/ppt-slide-master-and-brand-themes/SKILL.md) | Slide Master architecture, 6-accent brand palettes, theme fonts, custom placeholders, dynamic rebranding | Corporate templates, locking logos/headers, rebranding decks in 1 click |
 | **3** | [`ppt-consulting-slides-and-scqa`](../../skills/ppt-consulting-slides-and-scqa/SKILL.md) | McKinsey SCQA / Pyramid Principle, MECE, Dot-Dash storylining, Action Titles, Bullet Dimming | Board decks, strategy proposals, executive briefings |
 | **4** | [`ppt-merge-shapes-and-image-masking`](../../skills/ppt-merge-shapes-and-image-masking/SKILL.md) | Merge Shapes (`Union`, `Combine`, `Fragment`, `Intersect`, `Subtract`), Text Masking, custom image placeholders | Cutout titles, geometric hero crops, custom icon masks |
-| **5** | [`ppt-glassmorphism-neumorphism-and-lighting`](../../skills/ppt-glassmorphism-neumorphism-and-lighting/SKILL.md) | Glassmorphism (`Slide background fill` + blur), Frosty Edge, Neumorphic floating cards, soft lighting intro slides | Modern hero slides, frosted overlays on photography |
-| **6** | [`ppt-data-charts-and-infographics`](../../skills/ppt-data-charts-and-infographics/SKILL.md) | Highlighted consulting charts, 270° donut counters, hexagonal/process/timeline infographics, granular series animations | Clean KPI visuals, multi-step diagrams, chart decluttering |
+| **5** | [`ppt-glassmorphism-neumorphism-and-lighting`](../../skills/ppt-glassmorphism-neumorphism-and-lighting/SKILL.md) | Glassmorphism (`Slide background fill` + blur), Frosty Edge, `#ECEFF1` dual-shadow Neumorphism (Elevated ↔ Inset), hanging pendulum cards with reflections | Modern hero slides, tactile soft-UI panels, frosted overlays |
+| **6** | [`ppt-data-charts-and-infographics`](../../skills/ppt-data-charts-and-infographics/SKILL.md) | Highlighted consulting charts, segmented ratio gauges with counterweight needle pivot, 3D glass liquid tubes, 270° donut counters, infographics | Clean KPI visuals, animated gauge & liquid-fill metrics |
 
 ### Domain 2 — Simple 3D Motion Graphics & Animations (`5 Skills`)
 | # | Skill Name (`skills/<name>/`) | Core Capability | Real-World Tasks / Use When |
 | :-: | :--- | :--- | :--- |
-| **7** | [`ppt-simple-3d-motion-graphics`](../../skills/ppt-simple-3d-motion-graphics/SKILL.md) | `.glb`/`.fbx` 3D Models, 5 native 3D animations (`Arrive`, `Turntable`, `Swing`, `Jump & Turn`, `Leave`), 2D-to-3D depth/bevel/flip cards | Product showcases, floating 3D cards, 3D glowing charts without Blender |
-| **8** | [`ppt-morph-transition-mastery`](../../skills/ppt-morph-transition-mastery/SKILL.md) | Morph choreography (`A -> B -> C`), `!!` object-matching rule, `byObject`/`byWord`/`byChar`, 3D camera orbit Morph | Smooth editorial transitions, spotlights, flipping cards |
-| **9** | [`ppt-parallax-and-infinite-zoom`](../../skills/ppt-parallax-and-infinite-zoom/SKILL.md) | 3-layer Parallax cutout/cloud reveals, Split-Crop title motion, continuous Infinite Zoom | High-impact opening sequences, cinematic storytelling |
-| **10** | [`ppt-motion-paths-and-looping-animations`](../../skills/ppt-motion-paths-and-looping-animations/SKILL.md) | Bouncy Motion Paths (`Smooth Start/End`, `Bounce End`), waterfall delay formulas, Audio Bookmark seamless loop hack | Choreographed UI cards, ambient looping lobby slides |
-| **11** | [`ppt-3d-showcase-deck-generator`](../../skills/ppt-3d-showcase-deck-generator/SKILL.md) | End-to-end Python generator (`scripts/generate_showcase_deck.py`) with OOXML `p159:morph` transitions & `Segoe UI` executive styling | Programmatic executive showcase decks & rapid visual previews |
+| **7** | [`ppt-simple-3d-motion-graphics`](../../skills/ppt-simple-3d-motion-graphics/SKILL.md) | `.glb`/`.fbx` 3D Models, 5 native 3D animations, isometric glowing pedestals, 3D glass liquid tubes, editorial front/back flip cards | Product showcases, floating 3D cards, 3D liquid charts without Blender |
+| **8** | [`ppt-morph-transition-mastery`](../../skills/ppt-morph-transition-mastery/SKILL.md) | Morph choreography (`A -> B -> C`), `!!` object-matching rule, liquid-wave sidebar (`Edit Points`), accordion folder tabs, Z-order sliding drawers | Smooth editorial navigation, move-out & return mechanics, flipping cards |
+| **9** | [`ppt-parallax-and-infinite-zoom`](../../skills/ppt-parallax-and-infinite-zoom/SKILL.md) | Mountain cutout title reveals, 3-layer Parallax, Split-Crop title motion, Earth-to-clouds-to-postcard Infinite Zoom chains | High-impact opening sequences, cinematic storytelling |
+| **10** | [`ppt-motion-paths-and-looping-animations`](../../skills/ppt-motion-paths-and-looping-animations/SKILL.md) | 3D perspective orbiting agenda ring math, rolling-wheel road journeys, bouncy Motion Paths, waterfall delays, Audio Bookmark loops | Orbiting carousels, choreographed UI cards, ambient looping lobby slides |
+| **11** | [`ppt-3d-showcase-deck-generator`](../../skills/ppt-3d-showcase-deck-generator/SKILL.md) | End-to-end Python generator (`scripts/generate_showcase_deck.py`) building the 22-slide animated showcase deck with 13 `p159:morph` transitions & 8 live GIFs | Programmatic animated showcase decks & live motion previews |
 
 ### Domain 3 — Interactive PowerPoint & Games (`3 Skills`)
 | # | Skill Name (`skills/<name>/`) | Core Capability | Real-World Tasks / Use When |
@@ -90,7 +90,7 @@ flowchart TB
 1. Build hub navigation via **`ppt-slide-zoom-and-website-navigation`**.
 2. Layer hero depth & 3D motion via **`ppt-simple-3d-motion-graphics`**, **`ppt-morph-transition-mastery`**, **`ppt-parallax-and-infinite-zoom`**, and **`ppt-motion-paths-and-looping-animations`**.
 3. Add audience engagement with **`ppt-interactive-quizzes-and-assessment`** or **`ppt-spinning-wheel-and-3d-games`**.
-4. Generate/inspect reproducible decks via **`ppt-3d-showcase-deck-generator`**.
+4. Generate the 22-slide animated showcase deck and inspect the 8 live GIF demos via **`ppt-3d-showcase-deck-generator`** (see [`3D_MOTION_GRAPHICS_AND_RESULTS.md`](3D_MOTION_GRAPHICS_AND_RESULTS.md)).
 
 ### Workflow C — Production Power BI Dashboard
 1. Connect, clean, and unpivot raw sources using **`pbi-power-query-etl-and-data-prep`**.

@@ -67,7 +67,138 @@ Because Morph moves every element during the **same** transition duration, dista
 
 ---
 
-## 6. Official `[MS-PPTX]` OOXML Morph Transition Snippet
+## 6. Liquid-Wave Sidebar (`Edit Points` + Morph)
+
+Creates an organic vertical navigation bar whose curved liquid bulge flows smoothly up and down to hug the currently active icon—just like a modern mobile tab indicator.
+
+### Palette & Geometry Specs
+- **Main Stage Background:** `#F4F6FA` (light slate canvas) or `#0B1220` (dark executive canvas).
+- **Liquid Sidebar Fill:** `#1E293B` (dark rail) or `#0F766E` (teal accent rail), `No Outline`.
+- **Active Icon Pill / Cutout Dot:** `#38BDF8` (cyan) or `#FFFFFF` (`1.6 cm × 1.6 cm` perfect circle).
+- **Sidebar Elevation Shadow:** `Format Shape > Effects > Shadow > Outer > Offset Right` (`Color: #0F172A`, `Angle: 0°`, `Distance: 6 pt`, `Blur: 18 pt`, `Transparency: 72%`).
+
+### Exact Z-Order Stack (Back → Front)
+```text
+[Layer 4 — Front]   Slide Content Group (per active section)
+[Layer 3 — Mid-Top] Active Indicator Circle (!!wave_dot) + Nav Icons (!!icon_1..!!icon_4)
+[Layer 2 — Mid-Low] Liquid-Wave Sidebar Shape (!!wave_rail)
+[Layer 1 — Back]    Solid Canvas Background (#F4F6FA)
+```
+
+### Step-by-Step Build
+1. **Create Base Sidebar:** Insert a `Rectangle` flush along the left edge (`Width: 2.6 cm`, `Height: 19.05 cm` for 16:9 widescreen, `No Outline`). Apply fill `#1E293B` and the right-side soft shadow above.
+2. **Place 4 Navigation Icons:** Align icons vertically at `Y = 4.0, 7.5, 11.0, 14.5 cm`, centered horizontally inside the rail (`X = 1.3 cm`). Name them `!!icon_1` through `!!icon_4` in **`Home > Select > Selection Pane`** (`Alt + F10`).
+3. **Carve the Liquid Bulge with `Edit Points`:**
+   - Select the sidebar rectangle → **`Shape Format > Edit Shape > Edit Points`**.
+   - Hold `Ctrl` and click along the **right vertical edge** to add **3 new vertex points**:
+     - **Point A (Top shoulder):** `1.6 cm` above Icon 1's center.
+     - **Point B (Peak / Crest):** aligned horizontally with Icon 1's center.
+     - **Point C (Bottom shoulder):** `1.6 cm` below Icon 1's center.
+   - Right-click each of Points A, B, and C → choose **`Smooth Point`** (essential so there are no jagged kinks!).
+   - Drag **Point B** rightward by `+1.2 cm` (or inward by `-1.1 cm` for an inverted concave notch!) and pull the white Bezier tangent handles symmetrically to form a fluid S-curve wave enveloping `!!icon_1`.
+   - Rename the sidebar **`!!wave_rail`**.
+4. **Place Active Indicator Dot:** Insert an `Oval` (`1.4 cm × 1.4 cm`, `#38BDF8`, `No Outline`, shadow: `Angle: 90°, Distance: 4 pt, Blur: 10 pt, Transp: 65%`) centered on Icon 1's crest. Name it **`!!wave_dot`**.
+5. **Duplicate Slide (`Ctrl + D`) for Section 2:**
+   - Select `!!wave_rail` → **`Shape Format > Edit Shape > Edit Points`**.
+   - *Critical rule:* **Never delete or add new vertices on Slide 2!** Morph smoothly interpolates Bezier vertices *only* when the point count matches exactly.
+   - Slide **Points A, B, and C** downward as a trio to wrap around `!!icon_2` (resetting the old bulge edge back to straight vertical `X = 2.6 cm`).
+   - Move `!!wave_dot` vertically to `!!icon_2`, swap off-canvas content panels (Slide 1 exits upward/left, Slide 2 enters from below/right).
+6. Apply **`Transitions > Morph`** (`option="byObject"`, `Duration: 0.75 s`) on Slides 2, 3, and 4.
+
+- **Expected Live Motion Outcome:**
+  - *What moves out:* Previous section content glides off-stage left/up while the previous icon shrinks back to its resting column X-position (`1.3 cm`).
+  - *What morphs/rotates:* The vertical edge of `!!wave_rail` ripples smoothly down the sidebar like liquid mercury, carrying the glowing `!!wave_dot` pill directly beneath the newly active icon while nudging that icon slightly rightward.
+  - *What returns:* Clicking back to an earlier slide reverses the wave crest fluidly up the rail back to its exact resting curve.
+
+---
+
+## 7. Accordion Sliding Folder Tabs (Move-Out & Return Choreography)
+
+Recreates physical filing-cabinet folder tabs stacked cleanly along the canvas edge: selecting any tab pulls that entire sheet forward while the previous sheet tucks neatly back into the deck.
+
+### Palette & Geometry Specs
+- **Backdrop Canvas:** `#E2E8F0` (cool studio gray).
+- **4 Folder Tab Colors (Left → Right / Stacked):**
+  - Tab 1 (`Overview`): `#1E3A8A` (Navy) | Sheet Fill: `#FFFFFF`
+  - Tab 2 (`Strategy`): `#0F766E` (Teal) | Sheet Fill: `#F8FAFC`
+  - Tab 3 (`Finance`): `#B45309` (Amber) | Sheet Fill: `#FFFBEB`
+  - Tab 4 (`Roadmap`): `#334155` (Slate) | Sheet Fill: `#F1F5F9`
+- **Unified Card Shadow:** `Angle: 180°` (leftward cast shadow onto the sheet beneath), `Distance: 8 pt`, `Blur: 20 pt`, `Transparency: 68%`, Color `#0F172A`.
+
+### Exact Z-Order Stack (Back → Front)
+```text
+[Layer 5 — Front]   Folder Tab 4 Group (!!folder_4) — right-edge ear + full panel
+[Layer 4 — Mid-Hi]  Folder Tab 3 Group (!!folder_3)
+[Layer 3 — Mid-Lo]  Folder Tab 2 Group (!!folder_2)
+[Layer 2 — Low]     Folder Tab 1 Group (!!folder_1) — initial active expanded sheet
+[Layer 1 — Back]    Solid Canvas Background (#E2E8F0)
+```
+*(Each folder group is built by uniting a main `Rectangle` (`22 cm × 15.5 cm`) with a protruding `Rounded Rectangle` tab ear (`1.4 cm × 3.8 cm`, staggered downward vertically at `Y = 1.5, 5.1, 8.7, 12.3 cm`) via **`Shape Format > Merge Shapes > Union`**.)*
+
+### Step-by-Step Build & Move-Out / Return Math
+1. **Build Resting Collapsed Dock (Slide 1 — Tab 1 Open):**
+   - `!!folder_1`: Main body fully visible (`X = 2.0 cm` to `24.0 cm`).
+   - `!!folder_2`: Tucked rightward so only its narrow `1.8 cm` spine + protruding ear peek out (`X = 25.0 cm`, body extending off-canvas right).
+   - `!!folder_3`: Stacked `1.8 cm` further right (`X = 26.8 cm`).
+   - `!!folder_4`: Stacked `1.8 cm` further right (`X = 28.6 cm`).
+   - Keep each folder's title text rotated or neatly placed inside its ear + main sheet content hidden on tucked folders (or off-stage inside the body).
+2. **Slide 2 — Tab 2 Moves Out (Tab 1 Stays Left):**
+   - Duplicate Slide 1 (`Ctrl + D`).
+   - Drag **`!!folder_2`** leftward from `X = 25.0 cm` to `X = 3.8 cm` (revealing its full body right over `!!folder_1`'s body, leaving `!!folder_1`'s ear + `1.8 cm` colored spine exposed on the left!).
+   - Keep `!!folder_3` and `!!folder_4` docked neatly on the right rail (`X = 26.8 cm`, `28.6 cm`).
+3. **Slide 3 — Tab 3 Moves Out (Tab 2 Returns Left, Tab 1 Remains Tucked):**
+   - Drag **`!!folder_3`** leftward to `X = 5.6 cm`, leaving both `!!folder_1` and `!!folder_2` visible as a stepped left accordion rail!
+4. **Slide 4 — Return Choreography (Jump Back to Tab 1):**
+   - Duplicate Slide 1 as Slide 4 (or slide `!!folder_2`, `!!folder_3`, and `!!folder_4` simultaneously back rightward to `X = 25.0, 26.8, 28.6 cm`).
+5. **Apply `Transitions > Morph`** (`option="byObject"`, `Duration: 0.85 s`) on **all** slides (1–4). *(Tip: hyperlink each ear to its exact target slide using `Insert > Link > Place in This Document` for click-to-open interactive accordion decks!)*
+
+- **Expected Live Motion Outcome:**
+  - *What moves out:* Clicking Tab 2 smoothly glides the entire Tab 2 sheet across the canvas from the right dock, sliding straight over Tab 1's content without flicker.
+  - *What shifts/compresses:* Previous tabs stack into a clean, stepped colored bookmark rail on the left edge showing the viewer's exact progress.
+  - *What returns:* Selecting Tab 1 sweeps Tabs 2, 3, and 4 back to the right rail in unison, revealing the original sheet untouched.
+
+---
+
+## 8. Interlocking Z-Order Sliding Drawer (Cutout Window Mask)
+
+An architectural pocket-drawer illusion where a hidden detail panel slides cleanly *out of* a visible wall seam or recessed frame—never awkwardly floating over the frame border.
+
+### Palette & Geometry Specs
+- **Outer Housing / Facade Mask:** `#0F172A` (matte navy) or `#F8FAFC` (crisp studio white matching slide background).
+- **Recessed Pocket Cavity (Back Wall):** `#1E293B` (darker tone inside the slot for realistic depth).
+- **Sliding Drawer Panel:** `#FFFFFF` body with `4 pt` top accent bar `#38BDF8` (`No Outline`).
+- **Drawer Handle / Tab Pull:** `#38BDF8` pill (`0.5 cm × 3.0 cm`) with `Shadow: Angle 0°, Dist 4 pt, Blur 10 pt, Transp 60%`.
+- **Drawer Cast Shadow:** `Angle: 0°` (casts rightward as drawer emerges), `Distance: 10 pt`, `Blur: 22 pt`, `Transparency: 65%`, Color `#020617`.
+
+### Exact Z-Order Stack (Back → Front)
+```text
+[Layer 4 — Front]   Front Facade / Masking Cover Wall (!!facade_wall) + Drawer Handle on outer seam
+[Layer 3 — Mid-Top] Sliding Drawer Content Group (!!drawer_panel) — title, KPIs, callout button
+[Layer 2 — Mid-Low] Recessed Cavity Shadow Strip (thin dark gradient, 100% -> 25% transp.)
+[Layer 1 — Back]    Background Stage & Main Hero Card (!!hero_anchor)
+```
+> **Interlocking Secret:** The masking wall (`!!facade_wall`) sits **in front of** the drawer when closed (`Send Backward` applied to `!!drawer_panel` so it tucks cleanly *under* the facade seam). Optionally cut a window aperture inside `!!facade_wall` using **`Shape Format > Merge Shapes > Subtract`** (select `facade_wall` FIRST, aperture rectangle SECOND) to let the drawer peek through a recessed slot!
+
+### Step-by-Step Build
+1. **Build Slide 2 (Open Drawer State) First:**
+   - Place the main hero frame on the left half (`X = 1.5 cm` to `15.5 cm`) inside `!!hero_anchor`.
+   - Build the sliding drawer group **`!!drawer_panel`** (`11.0 cm × 12.0 cm`) emerging cleanly to the right (`X = 15.5 cm` to `26.5 cm`), with handle **`!!drawer_pull`** docked on its outer right edge (`X = 26.5 cm`).
+   - Place a vertical inner-lip shadow rectangle (`0.8 cm` wide, linear gradient `#020617` `55%` transp. → `100%` transp.) immediately along the vertical seam at `X = 15.5 cm` so the drawer appears physically *inside* the slot.
+   - Ensure **`!!hero_anchor` + left facade cover** sit **above** `!!drawer_panel` in **`Selection Pane`** (`Alt + F10`).
+2. **Duplicate Backward to Slide 1 (Closed Drawer State):**
+   - Select **`!!drawer_panel`** and **`!!drawer_pull`** → drag straight **left** (`Shift`-drag to lock Y axis!) completely *behind* `!!hero_anchor` until only the glowing `!!drawer_pull` handle peeks out past `X = 15.5 cm`.
+3. **Optional Slide 3 (Swap Drawer B):**
+   - Add a second drawer **`!!drawer_panel_b`** stacked on the exact same vertical track behind `!!hero_anchor`. On Slide 3, retract `!!drawer_panel` left *back into* the slot while sliding `!!drawer_panel_b` outward to the right.
+4. Apply **`Transitions > Morph`** (`option="byObject"`, `Duration: 0.70 s`) across Slides 1 → 2 → 3.
+
+- **Expected Live Motion Outcome:**
+  - *What moves out:* `!!drawer_panel` glides cleanly sideways from *behind* the vertical hero seam—clipped crisply at the interlocking facade border with zero stray edge bleed.
+  - *What stays locked:* The outer facade wall, recessed seam shadow strip, and hero headline remain anchored rock-solid.
+  - *What returns:* On Slide 3 (or stepping back to Slide 1), the drawer retracts smoothly back inside the slot while the pull tab snaps flush against the seam.
+
+---
+
+## 9. Official `[MS-PPTX]` OOXML Morph Transition Snippet
 
 Per Microsoft Open Specifications **`[MS-PPTX]`**:
 - **Namespace:** `http://schemas.microsoft.com/office/powerpoint/2015/09/main` (`p159`)

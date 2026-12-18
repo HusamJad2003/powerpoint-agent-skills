@@ -1,136 +1,152 @@
-# Simple 3D Motion Graphics, Morph Choreography & Visual Results Guide
+# Simple 3D Motion Graphics, Live Morph Demos & Construction Guide
 
-> A practical, visually illustrated English guide covering how to build **simple 3D motion graphics** and cinematic **Morph** transitions directly inside Microsoft PowerPoint (no Blender or After Effects required) — featuring **real slide previews**, exact Ribbon click paths, numeric parameters, and clear descriptions of what the audience sees on screen.
+> **Zero Blender. Zero After Effects. Zero dark generic boxes.**
+> Every animation below is built strictly from native PowerPoint shapes, valid OOXML Morph transitions (`<p159:morph option="byObject"/>`), and layered vector geometry inside [`templates/Power_Skills_3D_Motion_Showcase.pptx`](../../templates/Power_Skills_3D_Motion_Showcase.pptx) (**22 slides · 16:9 · 100% pure English LTR**).
 
----
-
-## Main Preview: Complete Executive Showcase Deck (14 Slides / 16:9 HD)
-
-![Hero Cover — Power Skills Hub 24 Agent Skills](../assets/slides/slide_01.png)
-
-- **Ready-to-Run Deck:** `templates/Power_Skills_3D_Motion_Showcase.pptx` (includes real `<p159:morph option="byObject"/>` transitions across Slides 2–14 and crisp `Segoe UI` LTR typography).
 - **Programmatic Generator:** [`skills/ppt-3d-showcase-deck-generator/scripts/generate_showcase_deck.py`](../../skills/ppt-3d-showcase-deck-generator/scripts/generate_showcase_deck.py)
+- **Skill Reference:** [`skills/ppt-3d-showcase-deck-generator/SKILL.md`](../../skills/ppt-3d-showcase-deck-generator/SKILL.md)
+- **Technical Keyframe Breakdown:** [`visual-results-explained.md`](../../skills/ppt-3d-showcase-deck-generator/references/visual-results-explained.md)
 
 ---
 
-## 1. The 24-Skill Ecosystem Across 6 Specialized Domains
+## Quick Index — 8 Live PowerPoint Motion Demos
 
-![24-Skill Architecture across 6 Domains](../assets/slides/slide_02.png)
-
-The five skills dedicated to 3D motion graphics and visual transitions:
-
-| # | Skill (`skills/`) | Core Focus |
-| --- | --- | --- |
-| 07 | [`ppt-simple-3d-motion-graphics`](../../skills/ppt-simple-3d-motion-graphics/SKILL.md) | `.glb`/`.fbx` models, the 5 native 3D animations, 2D-to-3D tricks without Blender, Flip & Neumorphic cards |
-| 08 | [`ppt-morph-transition-mastery`](../../skills/ppt-morph-transition-mastery/SKILL.md) | Selection Pane `!!` rule, `byObject`/`byWord`/`byChar` modes, rotating wheels, OOXML injection |
-| 09 | [`ppt-parallax-and-infinite-zoom`](../../skills/ppt-parallax-and-infinite-zoom/SKILL.md) | 3-layer parallax (`Remove Background` + PNG clouds), Split-Crop title reveals, Infinite Zoom |
-| 10 | [`ppt-motion-paths-and-looping-animations`](../../skills/ppt-motion-paths-and-looping-animations/SKILL.md) | Bounce physics, Waterfall formulas, `270°` Donut counters, Audio Bookmark Hack, chart narration |
-| 11 | [`ppt-3d-showcase-deck-generator`](../../skills/ppt-3d-showcase-deck-generator/SKILL.md) | `python-pptx` deck generation, `1920×1080 PNG` export, and visual result breakdowns |
-
----
-
-## 2. PowerPoint Ribbon & Secret Buttons Map
-
-![PowerPoint Ribbon & Secret Buttons Map](../assets/slides/slide_03.png)
-
-| Tool | Exact Ribbon Path | Why It Matters for 3D Motion |
-| --- | --- | --- |
-| **Selection Pane** | `Home > Select > Selection Pane` (`Alt+F10`) | Rename mismatched shapes with `!!` so Morph pairs them `1:1` |
-| **3D Model Views** | `3D Model Format > 3D Model Views` | Preset camera angles prevent wobble across slides |
-| **Animation Pane** | `Animations > Animation Pane` | Precision control over `Delay`, `Bounce End`, and Triggers |
-| **Merge Shapes** | `Shape Format > Merge Shapes` | Build custom frosted-glass lenses and photo masks |
-| **Crop & Remove Bg** | `Picture Format > Crop / Remove Background` | Isolate foreground cutouts for parallax and control crop handles |
-
----
-
-## 3. Simple 3D Motion Graphics (5 Native Animations + Depth Without Blender)
-
-![Simple 3D Motion Graphics — 5 Native 3D Animations](../assets/slides/slide_04.png)
-
-### The 5 Native 3D Model Animations (`Animations > 3D`)
-
-| # | Animation | Category | Recommended Settings | Audience-Eye Result |
+| # | Demo | Slides | Key Technique | Live Preview |
 | --- | --- | --- | --- | --- |
-| 1 | **Arrive** | Entrance | `1.00–1.50 s`, `With Previous` | Model glides cleanly into view with soft rotational settling |
-| 2 | **Turntable** | Emphasis | `Continuous`, `6–12 s`, `Repeat: Until End of Slide` | Smooth 360° showroom spin highlighting every angle |
-| 3 | **Swing** | Emphasis | `Small`, `2.0–3.0 s`, `Repeat` | Subtle pendulum sway that draws focus without distraction |
-| 4 | **Jump & Turn** | Emphasis | `1.25–1.75 s`, `On Click` | Energetic hop + full spin to spotlight a key milestone |
-| 5 | **Leave** | Exit | `0.75–1.00 s`, `After Previous` | Graceful spin-away exit clearing space for the next point |
-
-### Flat 2D-to-3D Conversion Recipe (Zero Blender)
-1. `Format Shape > Effects > 3-D Format`:
-   - **Top Bevel:** `Circle` (`Width: 6 pt`, `Height: 4 pt`)
-   - **Depth:** `12 pt` to `36 pt` (15–25% darker than base fill)
-   - **Material:** `Plastic` or `Matte` | **Lighting:** `Three Point` (`Angle: 30°–45°`)
-2. `3-D Rotation`: `Isometric Top Up` (`X=35°, Y=325°`).
-3. **Official `.glb` Guidelines:** Prefer `.glb` files under `5–15 MB` with `1024×1024` textures for smooth 60 FPS playback. Trigger embedded animation scenes with **`Spacebar`** and switch scenes using **`Ctrl+Tab`**.
+| 01 | Liquid-Wave Vertical Sidebar | 1–3 | Custom Bezier `<a:custGeom>` + color-wash morph | [`01_liquid_sidebar.gif`](../assets/demos/01_liquid_sidebar.gif) |
+| 02 | Accordion Sliding Folder Tabs | 4–6 | Full-height gliding folder spines | [`02_accordion_tabs.gif`](../assets/demos/02_accordion_tabs.gif) |
+| 03 | Interlocking Sliding Drawers | 7–9 | Z-order masked drawers sliding behind pills | [`03_sliding_drawers.gif`](../assets/demos/03_sliding_drawers.gif) |
+| 04 | 3D Perspective Orbiting Agenda | 10–12 | Parametric ellipse math + dynamic Z-order | [`04_orbit_carousel.gif`](../assets/demos/04_orbit_carousel.gif) |
+| 05 | Neumorphic Soft-UI Motion | 13–14 | Dual opposite outer shadows ↔ inner shadow | [`05_neumorphic_motion.gif`](../assets/demos/05_neumorphic_motion.gif) |
+| 06 | Hanging Pendulum Cards | 15–17 | Top rail pins, stretching strings & reflections | [`06_hanging_frames.gif`](../assets/demos/06_hanging_frames.gif) |
+| 07 | Segmented Ratio Gauges | 18–19 | `blockArc` wedges + counterweight needle pivot | [`07_ratio_gauges.gif`](../assets/demos/07_ratio_gauges.gif) |
+| 08 | 3D Glass Tubes & Card Flip | 20–22 | Layered glass cylinders + `<a:scene3d>` tilt | [`08_3d_tubes_and_flip.gif`](../assets/demos/08_3d_tubes_and_flip.gif) |
 
 ---
 
-## 4. Visual Results Explained: 3D Camera Orbit (`Slide A → Morph → Slide B`)
+## Demo 1 — Liquid-Wave Vertical Navigation Sidebar (Slides 1–3)
 
-![3D Morph Camera Orbit Keyframe Breakdown](../assets/slides/slide_05.png)
+![Liquid-Wave Vertical Navigation Sidebar](../assets/demos/01_liquid_sidebar.gif)
 
-```text
-┌───────────────────────────┐                      ┌───────────────────────────┐
-│ SLIDE A (Establishing)    │   Morph  1.00–1.50s  │ SLIDE B (Detail Orbit)    │
-│   [3D Model] Front-Iso    │ ──────────────────►  │  [3D Model] Y:+45°..+75°  │
-│   Scale: 100%  BG: 100%   │   option="byObject"  │  Scale: 135–140% BG:112%  │
-│   Callout: Off-right      │                      │  Callout: Glides in       │
-└───────────────────────────┘                      └───────────────────────────┘
-```
+![Hero Keyframe — Slide 01](../assets/slides/slide_01.png)
 
-- **What the audience sees:** The camera orbits smoothly around the 3D model while the background pushes forward slightly (`108%–115%` dolly-zoom feel) and the spec card glides in cleanly from the right edge with zero harsh jump cuts.
-- **Golden Rule:** Keep **`Bring to Front`** enabled on the 3D model across every slide, and avoid stacking multiple heavy active `.glb` models on one transition.
+### How to Build It Manually (Edit Points + Morph)
+1. Draw a full-bleed background rectangle (`!!d1_canvas_bg`) in Magenta (`#D8256A`) so Morph smoothly interpolates hue to Golden Yellow (`#FAD05A`) and Deep Teal (`#0F766E`).
+2. Add a vertical white rail on the left edge (`x = 0..1.48"`).
+3. Shape a curved semicircular bulge (`!!d1_wave`) using `Shape Format > Edit Shape > Edit Points` (smooth Bezier handles top and bottom) and send it **behind** the white rail so the white-on-white left seam disappears.
+4. Duplicate the slide, move `!!d1_wave` and the active colored icon puck downward to Icon `02`, swap hero artwork off-stage vertically, and apply **`Transitions > Morph` (`Duration: 0.90 s`)**.
 
 ---
 
-## 5. 3-Layer Parallax & Split-Crop Title Reveal
+## Demo 2 — Accordion Sliding Folder Tabs (Slides 4–6)
 
-![3-Layer Parallax & Split-Crop Title Motion](../assets/slides/slide_06.png)
+![Accordion Sliding Folder Tabs](../assets/demos/02_accordion_tabs.gif)
 
-- **The Secret to Authentic Parallax:** Every depth layer must travel at a different speed and scale (`BG: 1.0×` → `Title: 1.6×` → `FG Cutout: 2.2×`). Identical motion across layers destroys the depth illusion.
-- **Mandatory Z-Order Stack (Back → Front):** `[Full Photo] → [Title Text] → [Cutout Foreground] → [4 PNG Clouds]`.
-- **Split-Crop Title Reveal:** PowerPoint cannot crop live editable text boxes. Copy text and **`Paste as Picture`**, **hide** (never delete) the original text box in Selection Pane for future edits, and set `Transitions > Advance Slide > After: 00:00.00` with **`On Mouse Click` unchecked**.
+![Hero Keyframe — Slide 02](../assets/slides/slide_02.png)
 
----
-
-## 6. The `!!` Rule, Waterfall Bounce Timing & Audio Bookmark Hack
-
-![Morph !! Rule & Bouncy Waterfall Timing](../assets/slides/slide_07.png)
-
-- **Official `!!` Matching Rule:** To morph two completely different shapes or photos into one another, rename both using the exact same `!!`-prefixed identifier (e.g., `!!badge`) with strict `1:1` uniqueness per slide.
-- **Easing Constraints (`Smooth Start / Smooth End / Bounce End`):** `Smooth start + Smooth end` (or `Bounce end`) must never exceed total `Duration`, and never pair `Smooth end` with `Bounce end` on the same effect.
-- **Audio Bookmark Hack for Multi-Step Loops:** To loop a synchronized multi-step sequence, insert a silent audio file whose length equals `Sequence Duration + Rest Pause` (e.g., `5.0 s + 2.0 s = 7.0 s`), enable **`Loop until Stopped`** and **`Hide During Show`**, add a bookmark at `00:00.00`, and assign all animations to **`Trigger > On Bookmark 1`**.
+### How to Build It Manually
+1. Create five full-height vertical folder rectangles (`#F5C400`, `#F97316`, `#E11D74`, `#7C3AED`, `#2563EB`), keeping closed spine width at `0.92"` and active open width at `9.65"`.
+2. Add a soft left-edge drop shadow (`dir: 180°`, `blur: 14 pt`, `alpha: 22%`) to every panel so tabs separate physically.
+3. Attach matched pill handles (`!!d2_handle0..4`) and rotated vertical labels (`-90°`) at consistent coordinates.
+4. On subsequent slides, glide intermediate tab spines cleanly across the opposite edge to expose the next folder workspace (`Morph: 0.90 s`).
 
 ---
 
-## 7. Glassmorphism, Neumorphism & `270°` Donut KPI Rings
+## Demo 3 — Interlocking Expandable Sliding Drawer Cards (Slides 7–9)
 
-![Glassmorphism, Neumorphism & 270° Donut KPI Cards](../assets/slides/slide_08.png)
+![Interlocking Expandable Sliding Drawer Cards](../assets/demos/03_sliding_drawers.gif)
 
-- **Donut Counter Formula:** `Spin Angle = 360° × Percentage` (`75% = 270°`, `85% = 306°`, `50% = 180°`). Use `Emphasis > Spin` with `1.00 s` duration and `Smooth End: 0.75 s`.
-- **Floating Neumorphic Loop:** `Motion Paths > Lines (Down)`, `Duration: 2.00 s`, `Smooth Start/End: 1.00 s`, **`Auto-reverse: ON`**, staggered delays (`0.0 / 0.2 / 0.4 / 0.8 s`).
+![Hero Keyframe — Slide 03](../assets/slides/slide_03.png)
+
+### How to Build It Manually (Z-Order Masking Trick)
+1. Place three bold rounded pills on the right edge (`#00B8F4` Cyan, `#FF2AA8` Magenta, `#F59E0B` Amber) on a crisp `#F1F3F5` studio canvas.
+2. Build three matching white detail drawers **strictly behind** an opaque `#F1F3F5` masking rectangle and behind the colored pills in **`Home > Select > Selection Pane` (`Alt+F10`)**.
+3. On Slide 2, pull Drawers `01` & `02` straight left into the open well (`Morph: 0.85 s`).
+4. On Slide 3, retract Drawer `01` back behind Pill `01` while sliding Drawer `03` out cleanly. Zero clipping masks required!
 
 ---
 
-## 8. Remaining Showcase Deck Previews (Slides 09–14)
+## Demo 4 — 3D Perspective Orbiting Circular Agenda (Slides 10–12)
 
-| Slide | Key Topic |
+![3D Perspective Orbiting Circular Agenda](../assets/demos/04_orbit_carousel.gif)
+
+![Hero Keyframe — Slide 04](../assets/slides/slide_04.png)
+
+### How to Build It Manually (3D Ellipse Math)
+1. Draw a flattened oval orbit ring (`w = 9.30"`, `h = 2.04"`) over a soft `#EAECEF` backdrop with an angled architectural ribbon in the upper-left corner.
+2. Position five blue medallions (`!!d4_mring0..4`) around the ellipse at `72°` increments using:
+   - **Front Spotlight (`90°`):** Diameter `2.10"`, deep `#1D70B8` ring, crisp drop shadow.
+   - **Side Nodes (`18°`, `162°`):** Diameter `1.32"`, medium blue ring.
+   - **Rear Nodes (`234°`, `306°`):** Diameter `0.84"`, muted `#7CB2E2` ring.
+3. Advance every medallion clockwise by one slot on the next slide, **reorder rear-to-front in Selection Pane**, and apply **`Transitions > Morph` (`Duration: 1.00 s`)**.
+
+---
+
+## Demo 5 — Neumorphic Soft-UI Elevated ↔ Inset Motion (Slides 13–14)
+
+![Neumorphic Soft-UI Motion](../assets/demos/05_neumorphic_motion.gif)
+
+![Hero Keyframe — Slide 05](../assets/slides/slide_05.png)
+
+### How to Build It Manually (Dual Opposite Shadows)
+1. Match canvas and disc fill color identically (**`#ECEFF1`**) — Neumorphism collapses if the base differs.
+2. Because PowerPoint applies one outer shadow per shape, stack two circles for every **Elevated** disc:
+   - **Back Circle:** Outer shadow pointing **top-left (`225°`)**, color `#FFFFFF`, `blur: 18 pt`, `dist: 9 pt`.
+   - **Front Circle:** Outer shadow pointing **bottom-right (`45°`)**, color `#90A4AE`, `blur: 20 pt`, `dist: 10 pt`, `alpha: 48%`.
+3. To morph into an **Inset** socket, fade the white highlight circle and switch the front disc to **Inner Shadow (`45°`, `#78909C`, `alpha: 58%`)** while nudging the disc gently downward (`Morph: 0.95 s`).
+
+---
+
+## Demo 6 — Hanging Pendulum Cards with Floor Reflections (Slides 15–17)
+
+![Hanging Pendulum Cards](../assets/demos/06_hanging_frames.gif)
+
+![Hero Keyframe — Slide 06](../assets/slides/slide_06.png)
+
+### How to Build It Manually (Top Rail & Reflections)
+1. Span a brushed metallic horizontal rail across the upper white wall with five colored circular pins (`1..5`).
+2. Attach thin vertical string rectangles (`2 pt` wide) linking each pin to a vibrant rounded-square card and a soft-edged floor reflection shape below the horizon line (`y = 5.95"`).
+3. Start all cards retracted high near the rail on Slide 1; drop them to staggered lengths with subtle `±2–3°` pendulum tilts on Slide 2 (`Morph: 0.95 s`); alternate odd/even heights on Slide 3 while brightening reflections as cards approach the floor.
+
+---
+
+## Demo 7 — Segmented Speedometer Ratio Gauges (Slides 18–19)
+
+![Segmented Speedometer Ratio Gauges](../assets/demos/07_ratio_gauges.gif)
+
+![Hero Keyframe — Slide 07](../assets/slides/slide_07.png)
+
+### How to Build It Manually (Counterweight Needle Pivot Trick)
+1. Build six discrete `blockArc` wedges spanning `180° → 0°` with crisp dark gaps (`4.2°`) over a slate-charcoal backdrop (`#121418`).
+2. **Prevent needle wobble:** A plain triangle rotates around its midpoint, drifting off the dial center. Make the needle bounding box **symmetrical across the hub** — left half holds the visible colored pointer; right half holds an invisible counterweight extending the exact same distance past the pivot!
+3. Rotate `!!d7_needle0..2` from `0°` on Slide 1 to **`(pct / 100) × 180°`** on Slide 2 (`85% → 153°`, `50% → 90°`, `72% → 129.6°`) while coloring active wedges and revealing tabular KPIs (`Morph: 1.00 s`).
+
+---
+
+## Demo 8 — 3D Glass Liquid Tubes & 3D Editorial Card Flip (Slides 20–22)
+
+![3D Glass Liquid Tubes & Flip Cards](../assets/demos/08_3d_tubes_and_flip.gif)
+
+![Hero Keyframe — Slide 08](../assets/slides/slide_08.png)
+
+### How to Build Both Effects Manually
+1. **3D Glass Liquid Tubes (Slides 20–21) — Mandatory Layer Stack (Back → Front):**
+   - Soft studio floor shadow → Brushed teal `CAN` pedestal base.
+   - Translucent glass back shell (`#FFFFFF`, `alpha: 28%`).
+   - Rising gradient liquid column (`!!d8_liquid0..4`) + bottom oval + floating top meniscus ellipse (`!!d8_meniscus0..4`).
+   - **Front specular highlights:** thin translucent vertical white streaks (`alpha: 44%` / `30%`) + crisp top glass rim sitting *in front of* the liquid.
+2. **3D Editorial Flipping Card (Slide 22):**
+   - Place crisp flat front cards on warm editorial paper (`#F4F3EE`) with hairline black borders (`1.25 pt`).
+   - Tilt the flipped dark-charcoal center card via **`Format Shape > Effects > 3-D Rotation`** (`X = 6°`, `Y = -15°`, `Perspective Relaxed Moderately`) with a `14 pt` terracotta extrusion depth (`#C2410C`).
+
+---
+
+## Related Skills in This Hub
+
+| Skill | Focus |
 | --- | --- |
-| ![Interactive Decks & Sidebar Mockup](../assets/slides/slide_09.png) | **Slide 09:** Interactive decks, `Slide Zoom`, triggers, and collapsible sidebar mockup |
-| ![AI & python-pptx Automation Pipeline](../assets/slides/slide_10.png) | **Slide 10:** AI presentation pipeline, `python-pptx`, and OOXML Morph injection |
-| ![Power BI Star Schema & DAX](../assets/slides/slide_11.png) | **Slide 11:** Star Schema architecture and core DAX measure patterns |
-| ![Power BI Modern UX & AI Visuals](../assets/slides/slide_12.png) | **Slide 12:** Modern Power BI UX, Bookmarks, and AI visuals |
-| ![Executive Reports & 15-Min Workshops](../assets/slides/slide_13.png) | **Slide 13:** Executive reporting (`7-Step` / `5C`), data storytelling, and `15-min` workshops |
-| ![Quick-Start & 24-Skill Map](../assets/slides/slide_14.png) | **Slide 14:** One-command installation for all 24 skills on PowerShell & Bash |
-
----
-
-## 9. Official Documented References
-
-- [Morph transition: Tips and tricks — Microsoft Support](https://support.microsoft.com/en-us/office/morph-transition-tips-and-tricks-bc7f48ff-f152-4ee8-9081-d3121788024f)
-- [Use the Morph transition in PowerPoint — Microsoft Support](https://support.microsoft.com/office/use-the-morph-transition-in-powerpoint-8dd9c7bada-b74bc-4ff4-95a9-f5bf529f795e)
-- [Get creative with 3D models — Microsoft Support](https://support.microsoft.com/office/get-creative-with-3d-models-b4923a10-f0ae-4ab6-b258-ba5e13d2a45d)
-- [3D animation effects in PowerPoint — Microsoft Support](https://support.microsoft.com/office/3d-animation-effects-in-powerpoint-744319d6-5cfa-4ebf-8461-8d070bdaff96)
-- Complete `[MS-PPTX]` specification details for `CT_MorphTransition` under `http://schemas.microsoft.com/office/powerpoint/2015/09/main` are documented in [`docs/research/microsoft-powerpoint-3d-morph-motion.md`](../research/microsoft-powerpoint-3d-morph-motion.md).
+| [`ppt-simple-3d-motion-graphics`](../../skills/ppt-simple-3d-motion-graphics/SKILL.md) | Native 3D `.glb`/`.fbx` models, 5 3D animations, depth/bevel recipes |
+| [`ppt-morph-transition-mastery`](../../skills/ppt-morph-transition-mastery/SKILL.md) | `!!` matching rules, Word/Character Morph, carousel & timeline choreography |
+| [`ppt-glassmorphism-neumorphism-and-lighting`](../../skills/ppt-glassmorphism-neumorphism-and-lighting/SKILL.md) | Dual opposite shadows, frosted surfaces, ambient lighting, specular rims |
+| [`ppt-motion-paths-and-looping-animations`](../../skills/ppt-motion-paths-and-looping-animations/SKILL.md) | Waterfall delays, bounce physics, spinning donuts & Audio Bookmark loops |
+| [`ppt-3d-showcase-deck-generator`](../../skills/ppt-3d-showcase-deck-generator/SKILL.md) | Automated `python-pptx` deck generation, GIF slicing, and PNG export |

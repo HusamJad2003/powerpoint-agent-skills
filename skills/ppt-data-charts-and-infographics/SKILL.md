@@ -23,13 +23,15 @@ Replace cluttered bullet lists and overwhelming static graphs with **story-focus
 - Creating animated horizontal **milestone timelines** and **3D folded ribbon** callouts.
 
 ## Reference Guide
-- [Charts, 270° Donut Counters, Timelines & Infographic Recipes](./references/charts-donuts-and-infographics.md) — Step-by-step live Excel highlighting, 3 chart animation methods, exact `360 × %` donut math, `0.85 cm` 10% Morph bar grid, masked Fly-In bars, 3D folded ribbons, SmartArt cycle ungrouping, 3D staircase pie charts, and timeline timing tables.
+- [Charts, 270° Donut Counters, Ratio Gauges, Glass Tubes & Infographic Recipes](./references/charts-donuts-and-infographics.md) — Step-by-step live Excel highlighting, 3 chart animation methods, exact `360 × %` donut math, Ratio Counter segmented arc + hidden mirror counterweight needle pivot trick, 3D Glass Tube liquid fill chart, `0.85 cm` 10% Morph bar grid, masked Fly-In bars, 3D folded ribbons, SmartArt cycle ungrouping, 3D staircase pie charts, and timeline timing tables.
 
 ## Quick Chart & Infographic Selector
 | Need | Best Recipe | Key Math / Setting | Expected Visual Result |
 | :--- | :--- | :--- | :--- |
 | Live updating top-3 chart | Excel Helper Series + `By Series` | Paste **`Keep Source Formatting & Link Data`** | Gray context appears first; top bars pop next |
 | Animated KPI % ring | Exact-Angle Donut Spin | **`Angle = 360 × Percentage`** (e.g., `75% = 270°`) | Smooth ring sweep landing cleanly on target % |
+| Speedometer / Ratio gauge | Segmented Arc + Mirror Counterweight Needle | **`Needle Angle = 180° × Ratio`** (`Group` invisible twin!) | Needle sweeps cleanly around fixed center pin |
+| Visual capacity comparison | 3D Glass Tube Liquid Fill Chart | Usable tube height ÷ `10` = `10%` snap block | Glowing columns rise inside fixed glass walls |
 | Zero-baseline bar race | Measured Morph Grid / Masked Fly-In | `8.5 cm ÷ 10 = 0.85 cm` per `10%` block | Bars rise sharply out of baseline, never screen bottom |
 | Reveal complex chart slowly | Native / Mask / Multi-Slide | `Appear` or `Fade` → **`By Series / Category`** | Audience follows your voice, never overwhelmed |
 | 4–8 step process / cycle | SmartArt → Shapes → `Subtract` | `Ctrl+Shift+G` ungroup + `Morph 1.0 s` | Custom ring segments spotlight & scale per slide |

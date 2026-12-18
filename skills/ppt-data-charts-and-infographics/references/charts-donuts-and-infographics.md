@@ -87,7 +87,100 @@ Stack 3 animations via **`Add Animation`** on any infographic callout badge:
 
 ---
 
-## 5. Animated Horizontal Milestone Timeline
+## 5. Ratio Counter Segmented Arc + Hidden Mirror Counterweight Needle Pivot Trick
+
+Builds a razor-accurate 180° semi-circular KPI gauge whose pointer needle sweeps cleanly around the center dial pin—zero wobbling or off-axis drifting!
+
+### Palette & Geometry Specs
+- **Background Canvas:** `#0F172A` (dark executive) or `#F8FAFC` (crisp light board deck).
+- **Segmented 180° Arc Colors (Left → Right):**
+  - Low (`0–33%`): `#EF4444` (Crimson)
+  - Caution (`33–67%`): `#F59E0B` (Amber)
+  - Target (`67–100%`): `#10B981` (Emerald)
+  - *(Gap separation: `2 pt` canvas-colored outline around each slice creates clean modern tick splits.)*
+- **Pointer Needle (`Isosceles Triangle`):** Length `5.8 cm`, Base `0.7 cm`, Fill `#FFFFFF` (dark canvas) or `#1E293B` (light canvas), `No Outline`, shadow `Angle: 90°, Dist: 4 pt, Blur: 8 pt, Transp: 65%`.
+- **Center Pivot Cap (`Oval`):** `1.2 cm × 1.2 cm`, Fill `#38BDF8` (ring `#0F172A`, `2.5 pt` stroke), sits **on top of** the needle base.
+
+### Exact Z-Order Stack (Back → Front)
+```text
+[Layer 5 — Front]   Numeric Ratio Readout Badge (placed just below pivot cap)
+[Layer 4 — Mid-Hi]  Center Pivot Cap Oval (!!pivot_cap) — conceals seam cleanly
+[Layer 3 — Mid]     Grouped Mirror-Counterweight Needle (!!gauge_needle)
+[Layer 2 — Low]     3-Segment 180° Arc (Doughnut bottom 50% hidden OR Block Arc trio)
+[Layer 1 — Back]    Soft Recessed Backing Semi-Circle + Subtle Outer Tick Marks
+```
+
+### The Hidden Mirror Counterweight Trick (Why Standard `Spin` Fails)
+If you animate a single triangle needle with `Emphasis > Spin`, PowerPoint rotates it around the **triangle's own geometric center**, causing its base to break away from the dial pin!
+
+1. **Build the 180° Segmented Arc:**
+   - Option A (Chart): `Insert > Chart > Doughnut` with values `[1, 1, 1, 3]` → right-click chart → **`Format Data Series > Angle of first slice: 270°`**, **`Doughnut Hole Size: 68%`**. Set the bottom `3` slice to **`No Fill` / `No Outline`**.
+   - Option B (Shapes): Place 3 `Block Arc` segments (`12 cm × 12 cm`) rotated into a clean `180°` arch with `2 pt` canvas-matched borders.
+2. **Build the Balanced Needle Assembly:**
+   - Draw the visible pointer triangle pointing straight **left** (`9 o'clock` = `0%` baseline), with its flat **base edge** touching the exact center pivot dot.
+   - Duplicate the needle (`Ctrl+D`), go to **`Shape Format > Rotate > Flip Horizontal`**, and align its base edge **flush back-to-back** with the visible needle so it points straight **right** (`3 o'clock` = `100%`).
+   - Set this duplicate counterweight twin to **`No Fill` and `No Outline`** (completely invisible!).
+   - Select **both** triangles → press **`Ctrl+G` Group**! Because both halves share identical length across the base seam, the group's exact rotation center now locks **dead-on the gauge pivot dot**!
+   - Rename the group **`!!gauge_needle`** in **`Selection Pane`** (`Alt+F10`).
+3. **Exact Sweep Angle Formula:**
+   $$\text{Rotation Angle} = 180^\circ \times \text{Target Ratio}$$
+   - `25%` → **`45°`** CW | `50%` → **`90°`** CW | **`75%` → `135°` CW** | `92%` → **`165.6°`** CW.
+4. **Animate or Morph:**
+   - *Single-Slide Spin:* Apply **`Animations > Emphasis > Spin`**, open `Effect Options`, enter custom angle (e.g., `135°` CW), `Duration: 1.15 s`, **`Smooth End: 0.85 s`**. Pair numeric readout with `Fade` (`Delay: 0.45 s`).
+   - *Multi-Slide Ratio Counter:* Duplicate slide (`Ctrl+D`), rotate `!!gauge_needle` clockwise to each milestone (`32% = 57.6°` → `68% = 122.4°` → `92% = 165.6°`), update KPI number, and apply **`Transitions > Morph`** (`0.90 s`).
+
+- **Expected Live Motion Outcome:**
+  - *What rotates:* The visible needle sweeps cleanly across the colored segments like a precision automotive tachometer—its flat base stays pinned invisibly behind the center pivot cap.
+  - *What shifts/updates:* Stepping between Morph slides swings the needle forward or backward smoothly to the new target ratio while the readout updates.
+  - *What stays locked:* The segmented arc, tick marks, and center cap remain rock-solid stationary.
+
+---
+
+## 6. 3D Glass Tube Liquid Fill Chart (Multi-Metric KPI Comparison)
+
+Turns boring vertical column charts into 3–5 luminous glass laboratory cylinders filled with measured glowing liquids that rise synchronously out of zero baseline.
+
+### Palette & Geometry Specs (4-Tube Executive Row)
+- **Canvas Background:** `#0B1220` (dark slate makes glass sheen & liquid glow shine).
+- **Tube Dimensions (Each Vessel):** Outer Glass Shell `3.0 cm × 9.2 cm` (`No Outline`), spaced evenly (`Shape Format > Align > Distribute Horizontally`).
+- **Usable Liquid Track Height:** **`8.0 cm`** (`10` snapped `0.80 cm` guide blocks off-canvas → **`1 block = 10%`**!).
+- **Inner Liquid Column Width:** `2.46 cm` (leaves crisp `0.27 cm` translucent glass wall margin on both sides).
+- **Suggested KPI Liquid Palettes (Body Bottom → Top | Meniscus Oval Cap | Glow):**
+  - Tube 1 (`Q1`): `#0284C7` → `#38BDF8` | Cap `#7DD3FC` | Glow `#0EA5E9` (`14 pt, 60% transp.`)
+  - Tube 2 (`Q2`): `#059669` → `#34D399` | Cap `#6EE7B7` | Glow `#10B981` (`14 pt, 60% transp.`)
+  - Tube 3 (`Q3`): `#D97706` → `#FBBF24` | Cap `#FDE68A` | Glow `#F59E0B` (`14 pt, 60% transp.`)
+  - Tube 4 (`Q4`): `#7C3AED` → `#A78BFA` | Cap `#DDD6FE` | Glow `#8B5CF6` (`14 pt, 60% transp.`)
+- **Glass Shell Gradient (`Linear 0°` Horizontal):** `#FFFFFF` (`74%` transp.) → `#E2E8F0` (`92%`) → `#CBD5E1` (`94%`) → `#FFFFFF` (`68%`).
+- **Top & Bottom Glass Rim Ovals:** `3.0 cm × 0.72 cm`, Fill `#FFFFFF` (`86%` transp.), Line `1.25 pt #FFFFFF` (`55%` transp.).
+
+### Exact Z-Order Stack Per Tube (Back → Front)
+```text
+[Layer 7 — Front]   % Metric Callout Pill + Vertical Glass Specular Streak (0.25 cm, #FFFFFF 72%→95%)
+[Layer 6 — Mid-Hi]  Front Glass Wall Overlay + Open Top Rim Oval
+[Layer 5 — Mid]     Liquid Meniscus Top Oval (!!liq_cap_1..4) — separate object so oval never squashes!
+[Layer 4 — Mid-Lo]  Measured Liquid Column (!!liq_col_1..4) — snapped to 0.80 cm = 10% guide blocks
+[Layer 3 — Low]     Back Glass Wall + Bottom Base Rim Oval
+[Layer 2 — Ground]  Colored Floor Reflection Pool (Soft Edges: 22 pt, Transp: 58%)
+[Layer 1 — Back]    Dark Canvas (#0B1220) + Horizontal Baseline Rule (1 pt #334155)
+```
+
+### Step-by-Step Build & Morph Reveal
+1. **Create Off-Canvas `10%` Guide Ladder:** Stack `10` white outlined rectangles (`0.80 cm` height each = `8.0 cm` total) off the left edge of the slide so Smart Guides snap exact percentages without appearing in Slide Show.
+2. **Build Slide 2 (Filled Target State) First:** Snap each `!!liq_col_n` column to its exact `%` height (e.g., `Q1 = 45% (3.6 cm)`, `Q2 = 62% (4.96 cm)`, `Q3 = 88% (7.04 cm)`, `Q4 = 75% (6.0 cm)`). Position each `!!liq_cap_n` meniscus oval flush over the top edge of its column. Place category labels beneath bases and bold `%` pills floating `0.6 cm` above each meniscus cap.
+3. **Duplicate Backward to Slide 1 (Zero / Empty State):**
+   - Compress every `!!liq_col_n` down to `0.2 cm` height flush on the tube inner base.
+   - Move each `!!liq_cap_n` directly onto that `0.2 cm` lip.
+   - Dim floor reflection pools (`Transp: 95%`) and hide `%` pill text (match to `#0B1220` or `0%` opacity).
+4. **Apply `Transitions > Morph`** (`option="byObject"`, `Duration: 1.25 s`) to Slide 2. *(Optional multi-period story: add Slide 3 comparing Next Year targets by snapping columns directly to new heights!)*
+
+- **Expected Live Motion Outcome:**
+  - *What moves up:* All 4 glowing liquid columns rise smoothly in unison from zero to their exact calibrated heights while the glossy meniscus ovals glide upward without distortion and `%` readouts float cleanly into view.
+  - *What glows/stays locked:* Glass walls, rim ovals, and specular highlight streaks remain locked in place while ambient floor glow pools brighten proportionally beneath each base.
+  - *What returns:* Navigating back to Slide 1 smoothly drains every cylinder down to empty simultaneously.
+
+---
+
+## 7. Animated Horizontal Milestone Timeline
 
 1. **Draw Track:** Draw a straight horizontal line (`Shift + Drag`, **`1.5 pt`** weight), add milestone circles (`Ctrl+D` across dates), vertical connector ticks, and grouped text boxes (`Ctrl+G`).
 2. **Exact `Animation Pane` Timeline Sequence:**

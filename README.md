@@ -1,39 +1,46 @@
 # Power Skills Hub — AI Agent Skills for PowerPoint, 3D Motion, Power BI & Reports
 
-**An open-source, pure-English library of 24 standalone AI Agent Skills (`SKILL.md`) across 6 domains:** executive PowerPoint design, Simple 3D Motion Graphics, cinematic Morph transitions, interactive decks and games, AI and `python-pptx`/OOXML automation, Power BI modeling and DAX, executive and academic report writing, and Excel dashboards.
+**An open-source, pure-English library of 24 standalone AI Agent Skills (`SKILL.md`) across 6 domains:** executive PowerPoint design, Simple 3D Motion Graphics, live Morph transitions, interactive decks and games, AI and `python-pptx`/OOXML automation, Power BI modeling and DAX, executive and academic report writing, and Excel dashboards.
 
-> **A 24-Skill AI Agent Hub** engineered for **Antigravity, Claude Code, Codex, and any `SKILL.md`-compatible coding or productivity agent** — grounded in official Microsoft PowerPoint, Power BI, DAX, and OOXML documentation plus open-source Agent-Skill architecture patterns.
+> **A 24-Skill AI Agent Hub** engineered for **Antigravity, Claude Code, Codex, and any `SKILL.md`-compatible coding or productivity agent** — grounded in official Microsoft PowerPoint, Power BI, DAX, and OOXML documentation plus real native PowerPoint Morph mechanics.
 
 [![Skills](https://img.shields.io/badge/AI%20Agent%20Skills-24%20Standalone-0EA5E9?style=flat-square)](#complete-24-skill-catalog)
 [![Domains](https://img.shields.io/badge/Domains-6-F59E0B?style=flat-square)](#complete-24-skill-catalog)
+[![Showcase](https://img.shields.io/badge/Live%20Morph%20Deck-22%20Slides%20%C2%B7%208%20GIFs-D8256A?style=flat-square)](#live-animated-powerpoint-motion-gallery)
 [![Language](https://img.shields.io/badge/Language-English-10B981?style=flat-square)](#)
 [![License](https://img.shields.io/badge/License-MIT-64748B?style=flat-square)](LICENSE)
 
 ---
 
-## Key Highlights
+## Live Animated PowerPoint Motion Gallery
 
-- **24 Single-Responsibility Skills:** Each skill focuses on a clear technique with a concise `SKILL.md` entry point and deep progressive-disclosure reference files under `references/`.
-- **Exact Official Microsoft UI Click Paths:** Every tool instruction uses verified Microsoft 365 ribbon paths — for example, `Shape Format > Merge Shapes > Fragment` — paired with keyboard shortcuts, numeric parameters, and the **expected visual or analytical outcome**.
-- **Grounded in Official Microsoft & GitHub Standards:** Directly cites `support.microsoft.com`, `learn.microsoft.com`, the `[MS-PPTX]` `p159:morph` OOXML schema, Star Schema guidance, and `PBIP/TMDL` workflows.
-- **Ready-to-Use 14-Slide Showcase Deck (`16:9` + `Morph`):** Programmatically generated in Python (`python-pptx`) using **Segoe UI** LTR typography, native OOXML Morph transitions, and `1920x1080` PNG slide previews.
-- **One-Command Installation:** Cross-platform installer scripts for Windows PowerShell and macOS/Linux Bash discover all 24 skills and deploy them to any compatible agent directory.
+Every looping animation below is rendered **directly from PowerPoint** running our 22-slide [`templates/Power_Skills_3D_Motion_Showcase.pptx`](templates/Power_Skills_3D_Motion_Showcase.pptx) (`16:9` widescreen · `Segoe UI` LTR · 13 genuine `<p159:morph option="byObject"/>` transitions · `advTm="1400"` auto-playback). Real shapes physically glide out, orbit in 3D perspective, rotate on counterweight pivots, fill glass cylinders, flip in 3D, and return — zero Blender, zero After Effects.
+
+| 01 · Liquid-Wave Vertical Sidebar (Slides 1–3) | 02 · Accordion Sliding Folder Tabs (Slides 4–6) |
+| :---: | :---: |
+| ![Liquid-Wave Vertical Sidebar](docs/assets/demos/01_liquid_sidebar.gif) | ![Accordion Sliding Folder Tabs](docs/assets/demos/02_accordion_tabs.gif) |
+| Custom Bezier wave glides between icons as canvas morphs Magenta → Gold → Teal · [HD Keyframe](docs/assets/slides/slide_01.png) | Five full-height folder spines slide edge-to-edge to open and switch workspaces · [HD Keyframe](docs/assets/slides/slide_02.png) |
+| **03 · Interlocking Sliding Drawers (Slides 7–9)** | **04 · 3D Perspective Orbiting Agenda (Slides 10–12)** |
+| ![Interlocking Sliding Drawers](docs/assets/demos/03_sliding_drawers.gif) | ![3D Perspective Orbiting Agenda](docs/assets/demos/04_orbit_carousel.gif) |
+| Z-order masked white drawers slide smoothly out from behind colored pills and retract · [HD Keyframe](docs/assets/slides/slide_03.png) | Five medallions orbit clockwise along a 3D ellipse, scaling into the front spotlight · [HD Keyframe](docs/assets/slides/slide_04.png) |
+| **05 · Neumorphic Soft-UI Motion (Slides 13–14)** | **06 · Hanging Pendulum Cards (Slides 15–17)** |
+| ![Neumorphic Soft-UI Motion](docs/assets/demos/05_neumorphic_motion.gif) | ![Hanging Pendulum Cards](docs/assets/demos/06_hanging_frames.gif) |
+| Dual opposite soft shadows morph smoothly between elevated discs and inset sockets · [HD Keyframe](docs/assets/slides/slide_05.png) | Cards drop on vertical strings from a metallic top rail with floor reflections · [HD Keyframe](docs/assets/slides/slide_06.png) |
+| **07 · Segmented Ratio Gauges (Slides 18–19)** | **08 · 3D Glass Liquid Tubes & Card Flip (Slides 20–22)** |
+| ![Segmented Ratio Gauges](docs/assets/demos/07_ratio_gauges.gif) | ![3D Glass Liquid Tubes and Card Flip](docs/assets/demos/08_3d_tubes_and_flip.gif) |
+| Counterweight-pivoted needles sweep cleanly from 0° to 85% / 50% / 72% as wedges light up · [HD Keyframe](docs/assets/slides/slide_07.png) | Layered liquid columns rise inside translucent cylinders, ending with a 3D-tilted card flip · [HD Keyframe](docs/assets/slides/slide_08.png) |
+
+> For the exact mechanical recipes (Edit Points, Z-order masking, counterweight needle pivot, 3D ellipse math, dual shadows, glass cylinder stack, and `<a:scene3d>` flip), see the **[3D Motion Graphics & Visual Results Guide](docs/guides/3D_MOTION_GRAPHICS_AND_RESULTS.md)**.
 
 ---
 
-## Visual Preview Gallery
+## Key Highlights
 
-All preview slides below are generated programmatically from [`templates/Power_Skills_3D_Motion_Showcase.pptx`](templates/Power_Skills_3D_Motion_Showcase.pptx) using `Segoe UI` LTR typography and native `p159:morph` transitions between slides:
-
-| Slide 01 — Hero Cover | Slide 04 — Simple 3D Motion Graphics |
-| :---: | :---: |
-| ![Hero Cover](docs/assets/slides/slide_01.png) | ![Simple 3D Motion Graphics](docs/assets/slides/slide_04.png) |
-| **Slide 05 — 3D Morph Camera Orbit (Keyframes A -> B)** | **Slide 06 — Three-Layer Parallax & Split-Crop** |
-| ![3D Morph Camera Orbit](docs/assets/slides/slide_05.png) | ![Parallax and Split-Crop](docs/assets/slides/slide_06.png) |
-| **Slide 08 — Glassmorphism, Neumorphism & 270° KPI Donut** | **Slide 11 — Power BI Star Schema & DAX** |
-| ![Glassmorphism and 270 Donut](docs/assets/slides/slide_08.png) | ![Power BI Star Schema and DAX](docs/assets/slides/slide_11.png) |
-
-> For all 14 slides and step-by-step explanations of expected visual results, see the **[3D Motion Graphics & Visual Results Guide](docs/guides/3D_MOTION_GRAPHICS_AND_RESULTS.md)**.
+- **Real Motion, Not Static Slides:** 8 native PowerPoint Morph demos across 22 studio-lit slides show objects moving out, orbiting, filling, flipping, and returning cleanly using `!!` object matching.
+- **24 Single-Responsibility Skills:** Each skill focuses on one craft area with a concise `SKILL.md` entry point and deep progressive-disclosure reference guides under `references/`.
+- **Exact Official Microsoft UI Click Paths:** Every instruction cites verified Microsoft 365 ribbon paths — e.g., `Shape Format > Merge Shapes > Fragment` or `Transitions > Morph` — paired with shortcuts, numeric parameters, hex colors, and expected visual outcomes.
+- **Grounded in Official Microsoft & GitHub Standards:** Cites `support.microsoft.com`, `learn.microsoft.com`, the `[MS-PPTX]` `p159:morph` OOXML schema, Star Schema modeling, and `PBIP/TMDL` workflows.
+- **One-Command Installation:** Cross-platform PowerShell and Bash scripts discover all 24 skills and deploy them into any `SKILL.md`-compatible agent directory.
 
 ---
 
@@ -41,10 +48,10 @@ All preview slides below are generated programmatically from [`templates/Power_S
 
 | Resource | Description |
 | :--- | :--- |
-| **[Showcase Presentation Deck (`.pptx`)](templates/Power_Skills_3D_Motion_Showcase.pptx)** | Executive 14-slide presentation (`16:9`, pure English LTR, `Segoe UI`, native OOXML Morph transitions) |
-| **[3D Motion Graphics & Visual Results Guide](docs/guides/3D_MOTION_GRAPHICS_AND_RESULTS.md)** | Breakdown of **Simple 3D Motion Graphics**, the 5 native 3D animations, the Morph `!!` matching rule, and visual outcomes per technique |
+| **[22-Slide Animated Showcase Deck (`.pptx`)](templates/Power_Skills_3D_Motion_Showcase.pptx)** | Ready-to-run `16:9` presentation with 8 studio-crafted Morph sequences, 13 genuine `p159:morph` transitions, and `Segoe UI` LTR typography |
+| **[3D Motion Graphics & Visual Results Guide](docs/guides/3D_MOTION_GRAPHICS_AND_RESULTS.md)** | All 8 live GIFs paired with step-by-step mechanical recipes, layer stacks, timing formulas, and expected motion outcomes |
 | **[Complete Ribbon Buttons Reference](docs/guides/COMPLETE_RIBBON_BUTTONS_REFERENCE.md)** | Button-by-button guide for PowerPoint, Power BI, and Power Query with 44+ keyboard shortcuts |
-| **[24-Skill Architecture Matrix](docs/guides/SKILLS_ARCHITECTURE_MATRIX.md)** | End-to-end cross-domain workflows and a quick-lookup decision table mapping tasks to all 24 skills |
+| **[24-Skill Architecture Matrix](docs/guides/SKILLS_ARCHITECTURE_MATRIX.md)** | End-to-end cross-domain workflows and quick-lookup decision table mapping tasks to all 24 skills |
 | **[Official Documentation Research (`docs/research/`)](docs/research/)** | [GitHub Skills Ecosystem](docs/research/github-skills-ecosystem.md) · [PowerPoint UI Buttons](docs/research/microsoft-powerpoint-ui-buttons.md) · [3D & Morph](docs/research/microsoft-powerpoint-3d-morph-motion.md) · [Power BI & DAX](docs/research/microsoft-powerbi-ui-dax-reference.md) |
 
 ---
@@ -58,17 +65,17 @@ All preview slides below are generated programmatically from [`templates/Power_S
 | **2** | `ppt-slide-master-and-brand-themes` | [SKILL.md](skills/ppt-slide-master-and-brand-themes/SKILL.md) | [Reference](skills/ppt-slide-master-and-brand-themes/references/master-layouts-and-tokens.md) | Slide Master hierarchy, brand color palettes, theme fonts, and custom placeholders |
 | **3** | `ppt-consulting-slides-and-scqa` | [SKILL.md](skills/ppt-consulting-slides-and-scqa/SKILL.md) | [Reference](skills/ppt-consulting-slides-and-scqa/references/scqa-pyramid-action-titles.md) | McKinsey `SCQA`, Pyramid Principle, Action Titles, MECE grouping, and bullet dimming |
 | **4** | `ppt-merge-shapes-and-image-masking` | [SKILL.md](skills/ppt-merge-shapes-and-image-masking/SKILL.md) | [Reference](skills/ppt-merge-shapes-and-image-masking/references/merge-shapes-and-masking-recipes.md) | All 5 `Merge Shapes` boolean ops, text masking cutouts, and custom image masks |
-| **5** | `ppt-glassmorphism-neumorphism-and-lighting` | [SKILL.md](skills/ppt-glassmorphism-neumorphism-and-lighting/SKILL.md) | [Reference](skills/ppt-glassmorphism-neumorphism-and-lighting/references/glass-neumorphism-and-shadows.md) | Frosted `Glassmorphism`, `Frosty Edge`, soft-UI Neumorphism, and ambient lighting |
-| **6** | `ppt-data-charts-and-infographics` | [SKILL.md](skills/ppt-data-charts-and-infographics/SKILL.md) | [Reference](skills/ppt-data-charts-and-infographics/references/charts-donuts-and-infographics.md) | Consulting highlight charts, `270°` donut KPI rings, and multi-step infographics |
+| **5** | `ppt-glassmorphism-neumorphism-and-lighting` | [SKILL.md](skills/ppt-glassmorphism-neumorphism-and-lighting/SKILL.md) | [Reference](skills/ppt-glassmorphism-neumorphism-and-lighting/references/glass-neumorphism-and-shadows.md) | Dual-shadow `#ECEFF1` Neumorphism (Elevated ↔ Inset), frosted glass, and hanging cards with reflections |
+| **6** | `ppt-data-charts-and-infographics` | [SKILL.md](skills/ppt-data-charts-and-infographics/SKILL.md) | [Reference](skills/ppt-data-charts-and-infographics/references/charts-donuts-and-infographics.md) | Segmented ratio gauges with counterweight needle pivot, 3D glass liquid tubes, and `270°` KPI donuts |
 
 ### Domain 2: Simple 3D Motion Graphics & Animations (`5 Skills`)
 | # | Skill | `SKILL.md` | Reference / Script | Focus |
 | :-: | :--- | :---: | :---: | :--- |
-| **7** | `ppt-simple-3d-motion-graphics` | [SKILL.md](skills/ppt-simple-3d-motion-graphics/SKILL.md) | [Reference](skills/ppt-simple-3d-motion-graphics/references/native-3d-and-depth-tricks.md) | `.glb/.fbx` 3D models, 5 native 3D animations, and 2D-to-3D depth without Blender |
-| **8** | `ppt-morph-transition-mastery` | [SKILL.md](skills/ppt-morph-transition-mastery/SKILL.md) | [Reference](skills/ppt-morph-transition-mastery/references/morph-rules-and-choreography.md) | **`!!`** Morph matching rule, Objects/Words/Characters modes, and camera orbits |
-| **9** | `ppt-parallax-and-infinite-zoom` | [SKILL.md](skills/ppt-parallax-and-infinite-zoom/SKILL.md) | [Reference](skills/ppt-parallax-and-infinite-zoom/references/parallax-and-split-crop-recipes.md) | Three-layer parallax reveals, `Split-Crop` title motion, and continuous Infinite Zoom |
-| **10** | `ppt-motion-paths-and-looping-animations` | [SKILL.md](skills/ppt-motion-paths-and-looping-animations/SKILL.md) | [Reference](skills/ppt-motion-paths-and-looping-animations/references/timing-physics-and-chart-animations.md) | Bouncy motion paths, waterfall delay formulas, and `Audio Bookmark` seamless loops |
-| **11** | `ppt-3d-showcase-deck-generator` | [SKILL.md](skills/ppt-3d-showcase-deck-generator/SKILL.md) | [Ref](skills/ppt-3d-showcase-deck-generator/references/visual-results-explained.md) · [Script](skills/ppt-3d-showcase-deck-generator/scripts/generate_showcase_deck.py) | Programmatic 14-slide English executive deck with native `p159:morph` transitions |
+| **7** | `ppt-simple-3d-motion-graphics` | [SKILL.md](skills/ppt-simple-3d-motion-graphics/SKILL.md) | [Reference](skills/ppt-simple-3d-motion-graphics/references/native-3d-and-depth-tricks.md) | `.glb/.fbx` 3D models, isometric glowing pedestals, 3D glass tubes, editorial flip cards, and Turntable workflows |
+| **8** | `ppt-morph-transition-mastery` | [SKILL.md](skills/ppt-morph-transition-mastery/SKILL.md) | [Reference](skills/ppt-morph-transition-mastery/references/morph-rules-and-choreography.md) | **`!!`** Morph matching, liquid-wave sidebar (`Edit Points`), accordion folder tabs, and Z-order sliding drawers |
+| **9** | `ppt-parallax-and-infinite-zoom` | [SKILL.md](skills/ppt-parallax-and-infinite-zoom/SKILL.md) | [Reference](skills/ppt-parallax-and-infinite-zoom/references/parallax-and-split-crop-recipes.md) | Mountain cutout title reveals, `Split-Crop` motion, and Earth-to-clouds-to-postcard Infinite Zoom chains |
+| **10** | `ppt-motion-paths-and-looping-animations` | [SKILL.md](skills/ppt-motion-paths-and-looping-animations/SKILL.md) | [Reference](skills/ppt-motion-paths-and-looping-animations/references/timing-physics-and-chart-animations.md) | 3D perspective orbit ring math, rolling-wheel road journeys, bouncy motion paths, and `Audio Bookmark` loops |
+| **11** | `ppt-3d-showcase-deck-generator` | [SKILL.md](skills/ppt-3d-showcase-deck-generator/SKILL.md) | [Ref](skills/ppt-3d-showcase-deck-generator/references/visual-results-explained.md) · [Script](skills/ppt-3d-showcase-deck-generator/scripts/generate_showcase_deck.py) | Programmatic 22-slide animated showcase deck with 13 native `p159:morph` transitions and live GIF previews |
 
 ### Domain 3: Interactive Presentations & Games (`3 Skills`)
 | # | Skill | `SKILL.md` | Reference | Focus |
@@ -141,7 +148,7 @@ chmod +x ./scripts/install-skills.sh
 
 ---
 
-## Regenerate the Showcase PPTX
+## Regenerate the 22-Slide Animated Showcase PPTX
 
 ```bash
 pip install python-pptx==1.0.2

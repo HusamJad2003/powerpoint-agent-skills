@@ -4,26 +4,49 @@ Step-by-step builds with exact Z-order stacks, scale factors, and timing math.
 
 ---
 
-## 1. 3-Layer Cutout Parallax & Cloud Reveal
+## 1. Foreground Mountain Cutout Parallax (Title Rising Behind Peak + Atmospheric Mist)
+
+Creates an epic cinema-opener illusion where oversized headline typography rises straight up *from behind* a crisp mountain summit while mist and clouds part across foreground depth layers.
+
+### Palette & Lighting Specs
+- **Background Sky Treatment:** Full high-res alpine landscape photo (`Picture Format > Corrections > Brightness: -15%`, subtle cool navy wash `#0F172A` at `18%` transp. if sky is too bright).
+- **Mid-Gap Atmospheric Mist Strip:** Rectangle (`Full Width × 5.5 cm`), `Linear Gradient` (`90°` vertical): `#E2E8F0` (`100%` transp. at top) → `#F8FAFC` (`45%` transp. at ridge horizon) → `#E2E8F0` (`100%` transp. at bottom). Softens the base of emerging letters!
+- **Hero Display Headline (`!!hero_title`):** Heavy sans/condensed font (`96–130 pt`, bold uppercase, `#FFFFFF`, `Tracking: Loose +4 pt`, Shadow: `Angle: 90°, Dist: 8 pt, Blur: 18 pt, Transp: 50%, Color: #020617`).
+- **4 Corner PNG Clouds (`!!cloud_1`..`!!cloud_4`):** Transparent-background cloud cutouts at varied scales (`55%`, `75%`, `110%`, `135%`) and opacities (`35%–70%`).
 
 ### Exact Z-Order Stack (Back → Front)
 ```text
-[Layer 4 — Front]   4 Transparent PNG Clouds (35%–75% opacity, varied scales)
-[Layer 3 — Mid-Top] Foreground Cutout PNG (Remove Background > Keep Changes)
-[Layer 2 — Mid-Low] Hero Title Text (subtle drop shadow: Blur 12 pt, Transp 45%)
-[Layer 1 — Back]    Full Original Landscape Photo (oversized, optional -50% brightness)
+[Layer 5 — Front]   4 Transparent PNG Clouds (!!cloud_1..!!cloud_4, diagonal corner split)
+[Layer 4 — Mid-Hi]  Foreground Mountain Peak Cutout PNG (!!fg_peak — Remove Background)
+[Layer 3 — Mid]     Hero Title Typography (!!hero_title — rises cleanly from behind peak!)
+[Layer 2 — Mid-Low] Atmospheric Mist Gradient Strip (softens lower letter seam behind ridge)
+[Layer 1 — Back]    Full Original Mountain Photo (!!bg_sky — 16:9 full-bleed oversized)
 ```
 
-### Step-by-Step Build
-1. Insert a high-res photo with a crisp foreground subject (mountain ridge, skyline, person). Duplicate slide (`Ctrl + D`).
-2. Select the foreground copy -> **`Picture Format > Remove Background`** -> mark areas to keep/remove -> click **`Keep Changes`**.
-3. Copy (`Ctrl + C`) the cutout and paste (`Ctrl + V`) directly over the full original photo (perfect alignment!).
-4. Insert your bold headline box, add subtle shadow, and send it **between** Layer 1 and Layer 3 (`Arrange > Send Backward`).
-5. Scatter 4 transparent PNG clouds at corners (`35%–75%` opacity).
-6. Duplicate slide (`Ctrl + D`):
-   - **Slide A:** Drag all 4 clouds off-canvas along **4 diagonal angles**; drag the Title *down behind* the cutout ridge.
-   - **Slide B:** Center-scale (`Ctrl + Shift + Drag`) Layer 1 **`+6%`** (`100% → 106%`, shift up `0.8 cm`), Layer 3 **`+14%`** (`100% → 114%`, shift down `0.4 cm`), lift Title cleanly above the ridge, converge clouds into frame corners.
-7. Apply **`Transitions > Morph`** (`1.50 s` punchy reveal, up to `5.00 s` slow cinematic pan).
+### Step-by-Step Build (Pixel-Locked Cutout Alignment)
+1. **Isolate the Mountain Summit:**
+   - Insert full `16:9` mountain photo on Slide 1 and name it **`!!bg_sky`** inside **`Home > Select > Selection Pane`** (`Alt + F10`).
+   - Duplicate the photo in-place (`Ctrl + D` + align `Left` & `Top` to exact `0, 0`).
+   - Select the top copy → **`Picture Format > Remove Background`**.
+   - Use **`Mark Areas to Keep`** to trace the jagged summit ridge line tightly, and **`Mark Areas to Remove`** to erase **every pixel of sky** above the peak. Click **`Keep Changes`**.
+   - Rename this foreground cutout **`!!fg_peak`**.
+2. **Sandwich Mist & Headline:**
+   - Place the atmospheric mist gradient strip directly behind `!!fg_peak` (`Arrange > Send Backward`).
+   - Insert **`!!hero_title`** and tuck it strictly **between** the mist strip and `!!fg_peak` in `Selection Pane` so the mountain ridge cleanly occludes its lower half on Slide 1!
+3. **Stage Corner Cloud Layers:** Place `!!cloud_1..4` around outer corners (`35%–70%` transp.) **above** `!!fg_peak` so wisps drift in front of the summit.
+4. **Build Keyframe States (Exact Scale & Travel Table):**
+   | Layer | Slide A (Hidden / Establish) | Slide B (Peak Reveal) | Slide C (Optional Dive Exit) |
+   | :--- | :--- | :--- | :--- |
+   | **`!!bg_sky`** | `Scale 100%`, centered | `Scale 106%` (`Ctrl+Shift`), shift up `0.8 cm` | `Scale 116%`, darker scrim `40%` |
+   | **`!!hero_title`** | Tucked **down behind peak** (`Y = +5.2 cm` below crest) | Rises above crest to upper third (`Y = 3.2 cm`) | Lifts further up & fades `85%` |
+   | **`!!fg_peak`** | `Scale 100%`, pinned flush | `Scale 114%` (`Ctrl+Shift`), shift down `0.5 cm` | `Scale 132%`, parts toward bottom |
+   | **`!!cloud_1..4`** | Spread far **off-canvas** along 4 diagonal angles | Drift gently into frame corners (`35%–70%`) | Sweep completely across/out off edges |
+5. **Apply `Transitions > Morph`** (`option="byObject"`, `Duration: 1.80 s` punchy or `3.80 s` slow cinematic glide) on Slide B (and Slide C).
+
+- **Expected Live Motion Outcome:**
+  - *What moves up/out:* The bold title climbs majestically out of the soft misty gap *behind* the jagged mountain silhouette while the background sky drifts slowly (`1.0×`) and the summit rushes subtly toward the viewer (`2.2×`).
+  - *What parts:* Outer PNG clouds glide inward along independent diagonal paths across the ridge line without clipping.
+  - *What returns:* Navigating back to Slide A smoothly tucks the headline back behind the summit ridge and pulls clouds back out of frame.
 
 ---
 
@@ -75,8 +98,45 @@ Broadcast-style intro where headline and subtitle slice cleanly out of a central
 3. Resize the thumbnail to sit cleanly inside your newspaper/tablet/frame area.
 4. Remove default border & reflection; add **`Zoom > Zoom Effects > Inner Shadow`** for realistic inset depth.
 
-### Chained Infinite Zoom
-1. Stack zoomed-out overview (Slide 1) -> mid zoom (Slide 2) -> deep detail (Slide 3).
-2. Apply **`Transitions > Morph`** (`1.00–1.50 s`) on Slides 2 and 3.
-3. On the intermediate transition slide, uncheck **`On Mouse Click`** under `Transitions > Advance Slide`, check **`After`**, and set **`00:01.00`**.
-4. **Audience sees:** A seamless continuous camera dive punching through nested visual worlds without stopping.
+### Chained Infinite Zoom: Earth → Clouds → Vintage Postcard
+A continuous 4-slide camera dive plunging from deep space straight through parted clouds into a framed vintage destination postcard—purely using nested scale math, transparency cross-fades, and **`Transitions > Advance Slide > After`**.
+
+#### Palette & Asset Specs
+- **Deep-Space Canvas (Slide 1):** `#030712` radial gradient to `#0B1736` + subtle starfield PNG/vector dots (`1–2 pt`, `35–75%` transp.).
+- **Earth Sphere (`!!earth_hero`):** High-res transparent PNG globe (`11.5 cm × 11.5 cm` on Slide 1) + behind-layer cyan atmospheric glow oval (`13.2 cm × 13.2 cm`, `#38BDF8`, `Soft Edges: 38 pt`, `Transp: 52%`).
+- **4 Cloud-Breach Layers (`!!c_top`, `!!c_btm`, `!!c_left`, `!!c_right`):** Dense wispy transparent PNG cloud banks placed **in front of** the postcard target but expanding outward toward the 4 canvas edges.
+- **Vintage Postcard Frame (`!!postcard_group` — `Ctrl + G`):**
+  - Cream matte border card: `16.5 cm × 11.0 cm`, Fill `#F5EFE0`, `No Outline`, rotated **`-3°`**, Shadow `Angle: 90°, Dist: 16 pt, Blur: 28 pt, Transp: 55%, Color: #020617`.
+  - Inner photo window: `14.8 cm × 9.3 cm` (`Picture Format > Color > Sepia / Warm Tone` + faint grain/vignette).
+  - Corner postage stamp badge (`#B91C1C` border, dashed inner rule) + subtle handwritten-style city caption.
+
+#### Exact Z-Order Stack (Back → Front)
+```text
+[Layer 5 — Front]   4 Parting PNG Cloud Banks (!!c_top, !!c_btm, !!c_left, !!c_right)
+[Layer 4 — Mid-Hi]  Earth Globe + Atmosphere Halo (!!earth_hero — swells past frame & fades!)
+[Layer 3 — Mid]     Vintage Postcard Group (!!postcard_group — grows from 8% → 100%)
+[Layer 2 — Low]     Warm Aerial Horizon / Paper Texture Backdrop (#E8DFCC on Slide 3–4)
+[Layer 1 — Back]    Deep-Space Starfield (#030712 radial gradient, scales 100% → 125%)
+```
+
+#### 4-Slide Infinite Zoom Choreography & Auto-Advance Table
+```mermaid
+flowchart LR
+  S1["Slide 1: Deep Space<br/>Earth: 100% | Clouds: Tiny 10%<br/>Postcard: Hidden 5%<br/>On Click"] -->|"Morph 1.30 s"| S2["Slide 2: Cloud Breach (Bridge)<br/>Earth: 650% + 90% Transp.<br/>Clouds: Full-Frame Parting<br/>After: 00:00.00 (No Click!)"]
+  S2 -->|"Morph 1.25 s"| S3["Slide 3: Vintage Postcard Arrival<br/>Clouds: Off-Canvas 4 Corners<br/>Postcard: 100% (-3° Tilt)<br/>On Click"]
+  S3 -->|"Morph 1.15 s"| S4["Slide 4: Interior Close-Up<br/>Postcard: 185% (0° Straight)<br/>Caption & Story Panel In"]
+```
+
+| Slide | `!!earth_hero` | `!!c_top..right` | `!!postcard_group` | `Advance Slide` | `Morph Duration` |
+| :--- | :--- | :--- | :--- | :--- | :---: |
+| **Slide 1 (Establish)** | `100%`, centered, `0%` transp. | `10%`, clustered at Earth center (`95%` transp.) | `5%` hidden behind Earth (`100%` transp.) | `On Mouse Click` | *(start slide)* |
+| **Slide 2 (Cloud Breach Bridge)** | `650%` (`Ctrl+Shift`), `88%` transp. | `140%`, overlapping mid-frame (`15%` transp.) | `28%`, crisp center peep-hole (`45%` transp.) | **`After: 00:00.00`** (`On Click` **OFF**) | `1.30 s` |
+| **Slide 3 (Postcard Landing)** | `1200%` off-frame, `100%` transp. | Swept **far off-canvas** to 4 edges (`85%` transp.) | **`100%`**, tilted `-3°`, full crisp shadow | `On Mouse Click` | `1.25 s` |
+| **Slide 4 (Optional Deep Dive)** | *(removed)* | *(off-canvas)* | `185%` rotated straight to `0°` (fills screen!) | `On Mouse Click` | `1.15 s` |
+
+> **Anti-Stutter Rule:** Never delete `!!earth_hero` or `!!c_top..right` on Slide 3 — keep them pushed off-canvas at `100%` transparency so Morph executes one uninterrupted mathematical zoom curve instead of abruptly snapping! Uncheck **`On Mouse Click`** on Slide 2 (`Advance Slide > After: 00:00.00`) so Slide 2 plays purely as an invisible mid-flight camera breach.
+
+- **Expected Live Motion Outcome:**
+  - *What rushes out/past:* The camera hurtles straight toward planet Earth until the continent fills the lens, bursts right through dense layered cloud banks parting smoothly to all 4 corners, and settles calmly onto a tilted `#F5EFE0` vintage destination postcard suspended over a warm textured backdrop.
+  - *What rotates/straightens:* Advancing to Slide 4 rotates the tilted `-3°` postcard flush to `0°` while zooming deep into the framed photograph itself.
+  - *What returns:* Stepping backward smoothly reverses the dive back out through the clouds into deep space around Earth.

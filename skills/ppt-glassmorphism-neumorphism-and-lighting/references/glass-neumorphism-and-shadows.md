@@ -53,26 +53,108 @@ Produces a frosted-glass UI container over vivid photography—moving or Morphin
 
 ---
 
-## 3. Neumorphic Soft-UI Cards & Ambient Float
+## 3. Neumorphic Soft-UI Cards (`#ECEFF1` Elevated & Inset Dual-Shadow Recipes)
 
-Creates raised, pillowy, monochromatic UI cards popular in modern dashboards and light/dark app showcases.
+Creates sculpted, pillowy, monochromatic UI surfaces extruded directly *out of* or pressed *into* a `#ECEFF1` cool-gray studio canvas—never pure `#FFFFFF` or `#000000`, where opposing shadows vanish!
 
-### Exact Lighting Construction
-1. **Canvas Color:** Use a **soft off-white** (`#E8EEF5` / `#ECEFF4`) for light Neumorphism, or **deep matte slate** (`#1E2430`) for dark Neumorphism—*never* pure `#FFFFFF` or `#000000` (highlights/shadows disappear!).
-2. **Card Fill:** Match the **exact canvas hex color** (or shift `+2%` lighter), `No Outline`, generous corner radius.
-3. **Dual Opposing Soft Shadows (The Key Technique):**
-   - **Lower Layer (Dark Shadow — Bottom Right):** Color `#B8C4D4` (light mode) or `#0D1117` (dark mode), `Angle: 45°`, `Distance: 8–12 pt`, `Blur: 18–24 pt`, `Transparency: 40–55%`.
-   - **Duplicate Card Behind (Light Highlight — Top Left):** Exact same shape stacked flush behind, with `Outer Shadow` Color **`#FFFFFF`** (light mode) or `#2D3748` (dark mode), `Angle: 225°`, `Distance: 8–12 pt`, `Blur: 18–24 pt`, `Transparency: 0–20%`.
-   - Group both layers + content (`Ctrl+G`).
-4. **Optional Subtle Floating Loop:**
-   - Apply `Animations > Motion Paths > Lines` (`Direction: Down`, shorten red endpoint dot for gentle travel).
-   - Set `Start: With Previous`, `Duration: 2.00 s`, `Effect Options > Smooth Start: 1.00 s`, `Smooth End: 1.00 s`, **`Auto-reverse: Checked`**, `Timing > Repeat: Until End of Slide`.
-   - Double-click **`Animation Painter`** to stamp onto adjacent cards, staggering **`Delay`**: `0.2 s`, `0.4 s`, `0.8 s`.
-- **Expected Visual Result:** Soft sculpted cards appear extruded smoothly out of the canvas and breathe gently up and down in staggered wave rhythm.
+### Part A: Elevated (Convex / Raised) Dual-Shadow Card
+Use for active KPI tiles, floating icon buttons, and hero dashboard panels.
+
+- **Exact Hex Palette:**
+  - Slide Background Canvas: **`#ECEFF1`** (`Format Background > Fill > Solid fill`)
+  - Card Base Fill: **`#ECEFF1`** (`No Outline`, `Rounded Rectangle` corner radius `~18–22%`)
+  - Dark Bottom-Right Shadow: **`#B0BEC5`** (or `#BCC8CE` for softer porcelain look)
+  - Light Top-Left Highlight: **`#FFFFFF`**
+  - Foreground Text / Icons: **`#263238`** (primary) / **`#607D8B`** (muted) / **`#0284C7`** (active accent)
+
+- **Exact Z-Order Stack (Back → Front):**
+  ```text
+  [Layer 3 — Front]   Icon + KPI Value + Label (cleanly centered, No Shadow)
+  [Layer 2 — Mid]     Elevated Twin Card (!!neu_dark) — #ECEFF1 + Dark Bottom-Right Outer Shadow
+  [Layer 1 — Back]    Highlight Twin Card (!!neu_light) — #ECEFF1 + White Top-Left Outer Shadow
+  ```
+
+- **Exact Dual Outer Shadow Calibration:**
+  | Layer | `Shadow > Outer` Angle | Distance | Blur | Transparency | Color |
+  | :--- | :---: | :---: | :---: | :---: | :---: |
+  | **Layer 1 (Top-Left Light)** | **`225°`** | **`8 pt`** | **`16 pt`** | **`0%–10%`** | **`#FFFFFF`** |
+  | **Layer 2 (Bottom-Right Dark)** | **`45°`** | **`8 pt`** | **`16 pt`** | **`35%–45%`** | **`#B0BEC5`** |
+
+- **Step-by-Step Build:**
+  1. Set canvas background to `#ECEFF1`. Draw a `Rounded Rectangle` (`7 cm × 5.5 cm`), Fill `#ECEFF1`, `No Outline`.
+  2. Apply the **Bottom-Right Dark Outer Shadow** (`Angle: 45°`, `Dist: 8 pt`, `Blur: 16 pt`, `Transp: 40%`, `#B0BEC5`). Name it **`!!neu_dark`**.
+  3. Duplicate flush (`Ctrl+D`), select **`Send Backward`** behind `!!neu_dark`, replace its shadow with **Top-Left Light Outer Shadow** (`Angle: 225°`, `Dist: 8 pt`, `Blur: 16 pt`, `Transp: 5%`, `#FFFFFF`). Name it **`!!neu_light`**.
+  4. Place crisp `#263238` content on top and align exact center/middle. *(Dark-mode variant: Canvas `#1E2430`, Dark Shadow `#0D1117`, Light Highlight `#2D3748` at `20%` transp.)*
+
+### Part B: Inset (Concave / Pressed) Dual-Shadow Well
+Use for pressed toggle states, recessed icon trays, input slots, and progress bar troughs.
+
+- **Exact Z-Order Stack (Back → Front):**
+  ```text
+  [Layer 3 — Front]   Recessed Label / Active Dot (muted or accent #0284C7)
+  [Layer 2 — Mid]     Inner White Rim Overlay — Fill: No Fill, Outline: No Line, Inside Bottom-Right White Shadow
+  [Layer 1 — Back]    Inset Base Shape — Fill: #ECEFF1, Inside Top-Left Dark Shadow
+  ```
+- **Exact Dual `Shadow > Inside` Calibration:**
+  | Layer | `Shadow > Inside` Preset | Angle | Distance | Blur | Transparency | Color |
+  | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+  | **Layer 1 (Top-Left Inner Dark)** | **`Inside Top Left`** | **`45°`** | **`5 pt`** | **`12 pt`** | **`35%–45%`** | **`#B0BEC5`** |
+  | **Layer 2 (Bottom-Right Inner Light)** | **`Inside Bottom Right`** | **`225°`** | **`5 pt`** | **`12 pt`** | **`0%–12%`** | **`#FFFFFF`** |
+  *(Tip: PowerPoint only allows one shadow per shape—stacking a transparent **`No Fill`** duplicate carrying the opposing `Inside` shadow gives true dual-sided concave realism!)*
+
+- **Live Morph Press-In & Ambient Float Interaction:**
+  - **Slide 1 (Elevated Button):** Active `#ECEFF1` elevated dual-shadow card (`!!btn_1`).
+  - **Slide 2 (Pressed Button):** Swap `!!btn_1`'s outer shadow pair down (`Dist: 0–2 pt, Transp: 100%`) and reveal the stacked Inset well behind it (`Dist: 5 pt`), shifting the label/icon down by `0.06 cm` and switching icon color to `#0284C7`. Apply **`Transitions > Morph`** (`0.55 s`).
+  - **Idle Floating Loop:** Group elevated card layers (`Ctrl+G`) → `Animations > Motion Paths > Lines (Down, 0.5 cm)`, `Start: With Previous`, `Duration: 2.00 s`, `Smooth Start: 1.00 s`, `Smooth End: 1.00 s`, **`Auto-reverse: Checked`**, `Repeat: Until End of Slide`. Double-click **`Animation Painter`** and stagger `Delay`: `0.0, 0.2, 0.4, 0.8 s`.
+- **Expected Live Motion Outcome:**
+  - *What moves out/down:* Clicking or advancing smoothly collapses the raised soft-UI shadows inward so the tile sinks physically *into* the `#ECEFF1` surface while its icon illuminates in accent cyan.
+  - *What returns:* Stepping back re-inflates the dual opposite shadows cleanly out of the canvas.
 
 ---
 
-## 4. Calibrated Shadows, Dark Scrims & Gradient Overlays
+## 4. Hanging Pendulum Cards (Top Rail + Vertical Strings + Floor Reflection)
+
+Suspends editorial cards, team portraits, or milestone tags from a sleek horizontal overhead bar so they swing like physical gallery plaques above a glossy floor reflection.
+
+### Palette & Geometry Specs
+- **Studio Backdrop:** Soft vertical gradient `#F1F5F9` (top) → `#E2E8F0` (horizon) → `#CBD5E1` (glossy floor edge).
+- **Top Overhead Rail:** `Rectangle` across full slide width (`Width: 33.867 cm`, `Height: 0.35 cm`, `Y = 1.2 cm`), `Linear Gradient` brushed metal (`#94A3B8` → `#475569` → `#1E293B`), `No Outline`, shadow (`Angle: 90°, Dist: 5 pt, Blur: 10 pt, Transp: 65%`).
+- **Hanging Strings (×2 per card):** Straight vertical lines (`Weight: 1.0 pt`, Color `#475569`, dashed or solid), anchored flush from `Y = 1.4 cm` (rail center) down to card top edge (`Y = 5.0 cm`).
+- **Mounting Eyelets / Anchor Pins:** Tiny `Oval` beads (`0.35 cm × 0.35 cm`, `#38BDF8` or `#1E293B`, `No Outline`) perched where each string meets the rail and where it enters the card top border.
+- **Hanging Card Body:** `Rounded Rectangle` (`6.0 cm × 8.2 cm`, `#FFFFFF`, `1 pt` border `#CBD5E1`, shadow `Angle: 90°, Dist: 12 pt, Blur: 22 pt, Transp: 72%`).
+
+### Exact Z-Order Stack (Back → Front)
+```text
+[Layer 5 — Front]   Overhead Mounting Rail + Top Anchor Beads (clips string tops cleanly!)
+[Layer 4 — Mid-Hi]  Hanging Card Group (!!pend_1) — Card + Strings + Hidden Top Counterweight!
+[Layer 3 — Mid]     Mirrored Floor Reflection Picture (flipped vertical copy, soft fade mask)
+[Layer 2 — Low]     Glossy Floor Plane Strip (subtle white horizontal sheen at Y = 15.2 cm)
+[Layer 1 — Back]    Studio Backdrop Gradient (#F1F5F9 → #CBD5E1)
+```
+
+### The Exact Rail-Pivot Counterweight Trick (No Off-Center Wobble!)
+PowerPoint's **`Spin`** and **`Teeter`** animations always rotate around the **center of the object's bounding box**. If you animate just the card + strings, it rotates awkwardly around the middle of the card instead of swinging from the ceiling rail!
+1. Measure the exact vertical distance **`L`** from the top rail mounting bead (`Y_rail`) down to the **bottom edge of the card** (`Y_bottom`).
+2. Duplicate the vertical string line, mirror it **straight upward above the top rail** by the **exact same length `L`** (so `Y_rail` sits *dead center* in the group's bounding box!), and format the top counterweight line as **`No Line` / `100%` transparent**.
+3. Select: `[Card Body + Content + Visible Strings + Invisible Top Counterweight]` → **`Ctrl+G` Group**. Name it **`!!pend_1`** in `Selection Pane`.
+4. **Add Pendulum Swing Motion:**
+   - Entrance: `Animations > Spin` (`+8°` CW, `0.60 s`, `Smooth End: 0.45 s`), OR
+   - Idle Sway: `Animations > Add Animation > Emphasis > Spin` (`+4°` CW, `1.80 s`, `Smooth Start: 0.80 s`, `Smooth End: 0.80 s`, **`Auto-reverse: Checked`**, **`Repeat: Until End of Slide`**).
+   - Stagger adjacent cards (`!!pend_2`, `!!pend_3`) with `Delay: 0.35 s, 0.70 s` and alternating angles (`+4°`, `-5°`, `+3.5°`).
+
+### Crisp Floor Reflection Construction
+1. Select the finished card **only** (excluding top strings), press **`Ctrl+C` → `Paste Special > Picture (PNG)`**.
+2. Go to **`Picture Format > Rotate > Flip Vertical`** and align flush beneath the floor line (`Y = 15.2 cm`, leaving `0.3–0.5 cm` air gap to emphasize floating suspension).
+3. Apply **`Picture Format > Transparency`** (**`72%–80%`**) **OR** place a subtle gradient rectangle matching the floor color (`#E2E8F0`: `100%` transp. at top → `0%` transp. at bottom) across the lower half of the reflection so it dissolves seamlessly into the studio surface!
+4. Optionally apply `Format Picture > Picture Effects > Reflection > Tight Reflection, touching` for single-click alternative reflections.
+- **Expected Live Motion Outcome:**
+  - *What rotates/swings:* Each gallery card pivots cleanly from its exact eyelet bead on the overhead bar—strings stay taut and pinned to the rail with zero detachment.
+  - *What glides/reflects:* Pairing consecutive slides with `Transitions > Morph` slides new cards along the rail from off-canvas right (slightly tilted `+6°` mid-motion!) and settles them straight (`0°`) above their diffused floor reflection.
+  - *What returns:* Clicking back swings the previous card rightward along the rail track back into its resting slot.
+
+---
+
+## 5. Calibrated Shadows, Dark Scrims & Gradient Overlays
 
 ### Shadow Calibration Presets (Replace Default Office Shadows!)
 | Elevation Tier | Angle | Distance | Blur | Transparency | Best For |

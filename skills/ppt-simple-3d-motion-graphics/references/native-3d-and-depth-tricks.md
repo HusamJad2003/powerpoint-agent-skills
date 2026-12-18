@@ -108,7 +108,152 @@ Select a 3D model -> **`Animations > 3D`** -> **`Effect Options`**:
 
 ---
 
-## 7. 3D Camera Orbit Morph & Circular Text Equator
+## 7. 3D Isometric Glowing Pedestal + Split Neon Ring
+
+Stages hero icons, KPI badges, or `.glb` products on an illuminated floating platform wrapped by a luminous neon ring passing *behind* and *in front of* the object.
+
+### Palette & Geometry Specs
+- **Stage Background:** `#060B17` radial gradient to `#0F172A` center glow.
+- **Pedestal Disc (`Oval`):** `14 cm × 14 cm` (before 3D rotation), Fill `#1E293B`, `No Outline`.
+  - `3-D Format > Top Bevel`: `Circle` (`W: 10 pt, H: 6 pt`), `Depth`: **`28 pt`** (Color `#0B1220`).
+  - `Material`: `Plastic` | `Lighting`: `Three Point`, `Angle: 35°`.
+  - `3-D Rotation`: **`Presets > Isometric Top Up`** (`X=35°, Y=325°, Z=0°`).
+- **Neon Ring (`Circle: Hollow`):** `18 cm × 18 cm`, thin stroke, Fill **`#38BDF8`** (`No Outline`), same `Isometric Top Up` rotation.
+  - `Format Shape > Effects > Glow`: Color **`#38BDF8`**, `Size: 22 pt`, `Transparency: 48%`.
+- **Ambient Floor Pool:** Oval placed beneath pedestal (`#0284C7`, `Soft Edges: 45 pt`, `Transparency: 55%`).
+
+### Exact Z-Order Stack (Back → Front)
+```text
+[Layer 5 — Front]   Neon Ring FRONT Half-Arc (!!ring_front) — wraps across hero waist
+[Layer 4 — Mid-Hi]  Hero Object / .glb Model / Floating Badge (!!hero_item)
+[Layer 3 — Mid]     Neon Ring BACK Half-Arc (!!ring_back) — tucks behind hero
+[Layer 2 — Low]     3D Isometric Stepped Pedestal Discs (base + glowing accent rim)
+[Layer 1 — Back]    Ambient Floor Pool Glow + Deep Radial Gradient Canvas (#060B17)
+```
+
+### Step-by-Step Build (True Wrap-Around Split Trick)
+1. **Build Stepped Pedestal:** Stack 2 concentric ovals (`15.5 cm` dark matte base + `13.5 cm` glowing top plate with `Contour: 1.5 pt #38BDF8`). Apply identical **`Isometric Top Up`** rotation.
+2. **Split the Neon Ring for True 3D Depth:**
+   - Draw the `Circle: Hollow` ring, apply `Isometric Top Up` + `Glow (22 pt, #38BDF8)`.
+   - Duplicate the ring (`Ctrl + D`) or cut it horizontally into **upper (`!!ring_back`)** and **lower (`!!ring_front`)** halves using a horizontal `Rectangle` → **`Shape Format > Merge Shapes > Fragment`** (keep upper + lower halves, delete the bisecting rectangle!).
+   - Place `!!hero_item` vertically **between** `!!ring_back` and `!!ring_front` in **`Selection Pane`** (`Alt + F10`).
+3. **Animate / Morph:**
+   - Slide A: Pedestal compact (`85%`), `!!hero_item` lowered onto disc, ring glow subtle.
+   - Slide B: Pedestal holds anchor, `!!hero_item` levitates upward `+1.4 cm`, `!!ring_front` + `!!ring_back` tilt gently (`Z: +12°` / `-12°`), apply **`Transitions > Morph`** (`1.00 s`).
+   - *Optional Continuous Idle:* Apply `Motion Paths > Lines (Up, 0.35 cm, 2.20 s, Smooth Start/End: 1.00 s, Auto-reverse: ON, Repeat: Until End of Slide)` to `!!hero_item`.
+
+- **Expected Live Motion Outcome:**
+  - *What moves out:* The hero asset rises cleanly off the glowing disc while passing realistically *through* the split neon halo.
+  - *What glows/rotates:* The back and front neon arcs tilt slightly out of phase, framing the hero with true foreground/background occlusion.
+  - *What returns:* On reverse navigation, the hero lowers back down onto the pedestal while the ring closes symmetrically.
+
+---
+
+## 8. 3D Glass Cylinder Liquid Tube (Hollow Vessel Construction)
+
+Builds a photorealistic translucent glass cylinder filled with glowing liquid—usable for scientific explainers, capacity meters, or hero product slides.
+
+### Palette & Geometry Specs
+- **Background Canvas:** `#0B1220` (dark contrast makes specular glass edges pop).
+- **Glass Shell Body:** Vertical `Rectangle` (`4.2 cm × 11.0 cm`), `Linear Gradient` (`0°` horizontal):
+  - Stop 1 (`0%`): `#FFFFFF`, `Transp: 72%` (left specular edge)
+  - Stop 2 (`22%`): `#E2E8F0`, `Transp: 90%` (clear glass center)
+  - Stop 3 (`80%`): `#CBD5E1`, `Transp: 92%`
+  - Stop 4 (`100%`): `#FFFFFF`, `Transp: 68%` (right specular rim)
+- **Glass Top/Bottom Rim Ovals:** `4.2 cm × 1.0 cm`, Fill `#FFFFFF` (`Transp: 86%`), Line `1.25 pt #FFFFFF` (`Transp: 55%`).
+- **Inner Liquid Column:** `3.6 cm` wide (leaving `0.3 cm` glass wall margin on both sides!), `Linear Gradient`: `#22D3EE` → `#0284C7` (or `#34D399` → `#059669`), `No Outline`, `Glow: #06B6D4, 14 pt, Transp: 62%`.
+- **Liquid Meniscus Top Oval:** `3.6 cm × 0.85 cm`, Fill `#67E8F9` (25% lighter than body top), `No Outline`.
+- **Ground Shadow:** Oval directly under base (`#020617`, `Soft Edges: 22 pt`, `Transp: 45%`).
+
+### Exact Z-Order Stack (Back → Front)
+```text
+[Layer 6 — Front]   Vertical Specular Highlight Bar (0.35 cm wide, #FFFFFF 70% -> 95% transp.)
+[Layer 5 — Mid-Hi]  Front Glass Body Overlay + Top Glass Rim Oval (open lip)
+[Layer 4 — Mid]     Liquid Meniscus Top Oval (!!liq_cap) — moves strictly with column top!
+[Layer 3 — Mid-Lo]  Inner Liquid Column Body (!!liq_body) — scales vertically from base
+[Layer 2 — Low]     Back Glass Wall + Bottom Base Oval (grounded rim)
+[Layer 1 — Back]    Soft Floor Reflection Glow matching liquid hue
+```
+
+### Step-by-Step Build & Morph Fill Animation
+1. Align the bottom glass oval, inner liquid base, and back glass wall on the exact same baseline (`Shape Format > Align > Align Center`).
+2. Group nothing across `!!liq_body` and `!!liq_cap` if their heights change independently—keep them as **separate `!!` named objects** so the meniscus oval keeps its crisp ellipse proportions instead of squashing vertically during scaling!
+3. **Slide A (Empty / Low State):** Shrink `!!liq_body` downward to `1.0 cm` height flush on the inner base; place `!!liq_cap` directly on top of that `1.0 cm` mark.
+4. **Slide B (Filled State):** Drag the **top handle** of `!!liq_body` upward to target height (e.g., `7.8 cm` = `78%`) and move `!!liq_cap` to sit precisely flush over its new top edge.
+5. Apply **`Transitions > Morph`** (`1.15 s`, `byObject`).
+
+- **Expected Live Motion Outcome:**
+  - *What moves out/up:* The glowing liquid column rises vertically inside the glass wall margins while the glossy meniscus oval rides cleanly on top without stretching.
+  - *What stays locked:* Both the outer glass rim, specular vertical sheen bar, and floor shadow stay pinned stationary so the liquid looks strictly *contained*.
+  - *What returns:* Stepping backward smoothly drains the liquid column back to baseline while dimming the floor reflection.
+
+---
+
+## 9. 3D Editorial Flipping Cards (True Front/Back Swap Without Mirrored Text)
+
+Solves the #1 PowerPoint card-flip bug: if you rotate a text box straight from `Y=0°` to `Y=180°`, the back face text renders backwards! Use this **two-step midpoint swap** for razor-sharp readable editorial cards.
+
+### Exact Specs
+- **Card Dimensions:** `8.5 cm × 11.5 cm` `Rounded Rectangle` (`No Outline`), Dark Studio Canvas `#0B1220`.
+- **Front Face (`!!card_front`):** Full-bleed editorial photo + bottom gradient scrim (`#020617`, `35% → 100%`) + serif headline.
+- **Back Face (`!!card_back`):** Deep matte slate `#1E293B`, `1 pt` rim `#38BDF8` (`65%` transp.), headline + KPI stats + callout arrow.
+- **Ground Shadow:** `Angle: 90°, Distance: 18 pt, Blur: 26 pt, Transp: 55%` (tightens to `Dist: 6 pt` at the `90°` edge midpoint for physical weight!).
+
+### Exact Z-Order & 3-Slide Midpoint Flip Protocol
+```mermaid
+flowchart LR
+  S1["Slide 1: Front Face<br/>!!card_front: Y=0°, Visible<br/>!!card_back: Y=270°, Hidden (0% Opacity)"] -->|"Morph 0.40 s<br/>Advance: After 00:00.00"| S2["Slide 2: 90° Edge Midpoint<br/>Both at Y=90° (Knife-Edge)<br/>Swap Visibility Front→Back"]
+  S2 -->|"Morph 0.45 s<br/>byObject"| S3["Slide 3: Readable Back<br/>!!card_front: Y=180°, Hidden<br/>!!card_back: Y=0°, Full Opacity"]
+```
+
+1. **Slide 1 (Front View):** Set `!!card_front` to `3-D Rotation: Y=0°`, full visibility. Stack `!!card_back` behind it at `Y=270°` (`Format Shape > Fill/Text: 100% transparency`, or tucked right behind the front card).
+2. **Slide 2 (Auto-Advancing Midpoint):** Duplicate Slide 1 (`Ctrl + D`). Rotate `!!card_front` to **`Y=90°`** (paper-thin edge!) and `!!card_back` to **`Y=270°`**. Swap Z-order so `!!card_back` moves **in front** right at the razor edge! Under **`Transitions > Advance Slide`**, uncheck **`On Mouse Click`** and set **`After: 00:00.00`**.
+3. **Slide 3 (Back View):** Duplicate Slide 2 (`Ctrl + D`). Rotate `!!card_back` to **`Y=0°`** (text reads perfectly left-to-right!), scale to `108%` for editorial focus, and hide `!!card_front` (`100%` transp.) behind it.
+4. Apply **`Transitions > Morph`** (`0.40 s` into midpoint, `0.45 s` out of midpoint). *(Quick single-slide alternative: pair `Exit > Collapse / Stretch` on Front with `Entrance > Stretch` on Back at `0.30 s` each.)*
+
+- **Expected Live Motion Outcome:**
+  - *What rotates:* The photo front slices sideways cleanly to a razor-thin vertical edge, seamlessly hands off to the matte back card at `90°`, and swings open to reveal crisp, forward-reading editorial stats.
+  - *What stays locked:* Canvas background and neighboring cards remain anchored while the active card pops forward (`108%` scale) with realistic shadow expansion.
+  - *What returns:* Reverse transition replays the exact `90°` swap back to the photograph.
+
+---
+
+## 10. 3D Earth / Atom Deep-Space Turntable & Zoom Workflow
+
+Builds a cinematic orbital hero slide—either a `.glb` planet Earth or a pure-vector 3D Atom with tilted glowing orbits—that smoothly spins and dives into detail.
+
+### Palette & Geometry Specs
+- **Deep-Space Canvas:** `#030712` radial gradient to `#0C1938` core vignette + subtle scattered white dot stars (`1–2 pt`, `35–75%` transp.).
+- **Earth Atmosphere Halo:** `Oval` slightly larger than Earth (`+1.2 cm`), `#38BDF8`, `Soft Edges: 35 pt`, `Transparency: 55%` (placed **behind** the `.glb` Earth).
+- **Atom Core Nucleus:** `Oval` cluster or glossy radial sphere (`#F59E0B` → `#B45309`, `Glow: #FBBF24, 24 pt, Transp: 50%`).
+- **3 Orbital Rings (`Circle: Hollow`, `0.25 pt` thin ring, `#38BDF8`, `Glow: 10 pt`):**
+  - Orbit A: `3-D Rotation: X=65°, Y=20°, Z=0°`
+  - Orbit B: `3-D Rotation: X=65°, Y=-20°, Z=60°`
+  - Orbit C: `3-D Rotation: X=65°, Y=0°, Z=-60°`
+  - *(Split each ring into `back_arc` + `front_arc` via `Merge Shapes > Fragment` so electrons pass physically behind and in front of the nucleus!)*
+
+### Step-by-Step Build & Dual Motion Stack
+1. **Slide 1 (Macro Deep-Space Establish):**
+   - Place `.glb` Earth (or grouped Atom core + split orbital rings) centered at `Scale: 95%`, named **`!!space_core`**.
+   - **Native Continuous Motion (Earth `.glb`):** Apply **`Animations > 3D > Turntable`** (`Effect Options: Continuous`, `Y-axis`, `Duration: 14.00 s`, `Timing > Repeat: Until End of Slide`).
+   - **Native Continuous Motion (Atom Vector):** Attach orbiting electron dots along tilted elliptical `Motion Paths > Shapes > Oval` (`Duration: 3.5–5.0 s`, `Smooth Start: 0, Smooth End: 0`, `Repeat: Until End of Slide`) staggered across the 3 rings.
+2. **Slide 2 (Orbital Close-Up Zoom):**
+   - Duplicate Slide 1 (`Ctrl + D`).
+   - Scale `!!space_core` up to **`165%–200%`** and nudge it leftward (`X = 3.0 cm`) so the hero hemisphere fills the left edge.
+   - Rotate `.glb` Earth to the target continent (using `3D Model Format > 3D Model Views` or dragging smoothly), **and** scale up the starfield background slightly (`100% → 118%`) for true deep-space parallax!
+   - Bring regional callout card + leader line in from the right off-canvas area.
+3. **Slide 3 (Return / Next Target):**
+   - Duplicate Slide 1 for smooth zoom-out return, OR duplicate Slide 2 and rotate Earth `+75°` toward the next hub.
+4. Apply **`Transitions > Morph`** (`Duration: 1.25 s`, `byObject`) on Slides 2 and 3.
+
+- **Expected Live Motion Outcome:**
+  - *What rotates:* The planet turns majestically under studio rim light (or electrons zip continuously along split front/back orbital rings).
+  - *What zooms/moves out:* Advancing slides smoothly dives the camera toward the target hemisphere while distant stars expand gently behind it and analytical callout cards slide in from off-screen right.
+  - *What returns:* Navigating to Slide 3 pulls back smoothly to the full deep-space view with zero jump cuts.
+
+---
+
+## 11. 3D Camera Orbit Morph & Circular Text Equator
 
 ```mermaid
 flowchart LR

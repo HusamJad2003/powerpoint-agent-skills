@@ -22,7 +22,7 @@ Elevate flat slides into modern translucent, tactile UI surfaces using native **
 *(Skip heavy blur/glass aesthetics for dense financial spreadsheets or printouts requiring maximum black-on-white contrast.)*
 
 ## Reference Guide
-- [Glassmorphism, Frosty Edge, Neumorphism & Shadow Specs](./references/glass-neumorphism-and-shadows.md) — Exact numeric recipes for dynamic `Slide background fill` glass cards, specular `45°` white gradient rims, Morph-able frosted lenses, Neumorphic dual-shadow cards, floating soft-UI motion, dark scrim overlays, and calibrated shadow presets with expected visual results.
+- [Glassmorphism, Frosty Edge, Neumorphism & Shadow Specs](./references/glass-neumorphism-and-shadows.md) — Exact numeric recipes for dynamic `Slide background fill` glass cards, specular `45°` white gradient rims, Morph-able frosted lenses, exact `#ECEFF1` Elevated & Inset dual-shadow Neumorphism, Hanging Pendulum Cards with top-rail + vertical strings + floor reflection, dark scrim overlays, and calibrated shadow presets with expected live motion outcomes.
 
 ## Surface Recipe Quick Matrix
 | Aesthetic Surface | Core Mechanism | Key Numeric Spec | Expected Visual Result |
@@ -30,7 +30,9 @@ Elevate flat slides into modern translucent, tactile UI surfaces using native **
 | **Dynamic Glass Card** | Blurred BG in `Format Background > Clipboard` + `Slide background fill` | Blur radius **`30–100`** (`40` ideal) | Real-time frosted blur adapts when dragged |
 | **Frosty Glass Edge** | `Shadow > Inside Top/Center` + `45°` gradient rim | White `#FFFFFF`, **`0%` transp.**, **`20 pt` blur** | Subtle icy specular rim catching light |
 | **Morph Frosted Lens** | Blurred screenshot + circle → `Merge Shapes > Intersect` | `1 pt` white rim (`20%` transp.), `!!lens1` | Gliding glass magnifying circle across slides |
-| **Neumorphic Card** | Canvas-matched fill + dual opposing soft shadows | Light top-left + dark bottom-right shadow | Tactile extruded UI surface |
+| **Neumorphic Elevated (`#ECEFF1`)** | Canvas-matched `#ECEFF1` + dual opposite `Outer` shadows | Light `225°` `#FFFFFF` + dark `45°` `#B0BEC5` | Tactile convex card extruded cleanly upward |
+| **Neumorphic Inset (`#ECEFF1`)** | Canvas-matched `#ECEFF1` + dual opposite `Inside` shadows | Dark `Inside Top Left` `#B0BEC5` + white `Inside Bottom Right` | Recessed concave well / pressed toggle button |
+| **Hanging Pendulum Card** | Top rail + vertical strings + mirror pivot + floor reflection | Sway `±4°–8°`, reflection `72–82%` transp. | Gallery card swings from rail with floor sheen |
 | **Photo Contrast Scrim** | Black rectangle / 2-stop gradient above photo | `40–60%` transp. (or `40% → 100%` left→right) | Vivid photo with effortless white-text legibility |
 | **Elevated Modern Card** | Soft diffused Outer Shadow (never harsh default!) | Blur **`10–22 pt`**, Dist **`5–20 pt`**, Transp. **`50–80%`** | Crisp floating elevation, zero muddy black halos |
 

@@ -15,7 +15,7 @@ description: >-
 
 Build studio-grade **3D motion graphics** directly inside **Microsoft PowerPoint 2019 / 2021 / Microsoft 365** — no Blender, Cinema 4D, or After Effects needed.
 
-For deep step-by-step recipes, exact lighting/bevel tables, `.glb` optimization limits, and card-flip coordinates, read [native-3d-and-depth-tricks.md](./references/native-3d-and-depth-tricks.md).
+For deep step-by-step recipes, exact lighting/bevel tables, `.glb` optimization limits, 3D Isometric Glowing Pedestals + Neon Rings, 3D Glass Cylinder Liquid Tubes, 3D Editorial Flipping Cards, and 3D Earth/Atom deep-space Turntable/Zoom workflows, read [native-3d-and-depth-tricks.md](./references/native-3d-and-depth-tricks.md).
 
 ## 5 Native 3D Animations (`Animations > 3D`)
 

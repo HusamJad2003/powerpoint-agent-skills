@@ -14,7 +14,7 @@ description: >-
 
 Replace jarring slide cuts with effortless cinematic motion using **Morph** (`Transitions > Morph`) in PowerPoint 2019 / 2021 / Microsoft 365.
 
-Read [morph-rules-and-choreography.md](./references/morph-rules-and-choreography.md) for full step-by-step builds, Crop-Expand handle rules, rotating wheel geometry, and the schema-valid OOXML `<mc:AlternateContent>` snippet.
+Read [morph-rules-and-choreography.md](./references/morph-rules-and-choreography.md) for full step-by-step builds: Crop-Expand handle rules, rotating wheel geometry, Liquid-Wave Sidebar (`Edit Points`), Accordion Sliding Folder Tabs, Interlocking Z-Order Sliding Drawers, and the schema-valid OOXML `<mc:AlternateContent>` snippet.
 
 ## The 3 Official Morph Modes (`ST_TransitionMorphOption`)
 
@@ -42,6 +42,16 @@ Path: **`Transitions > Morph > Effect Options`**
 | Standard presentation morph | `0.80 – 1.10 s` | Smooth, zero lag or boredom |
 | Hero / 3D / Rotating Wheel | `1.00 – 1.50 s` | Cinematic focus shift |
 | Dramatic spotlight / flip | `1.50 – 2.00 s` | Reserve for openers & dividers |
+
+## Mechanical Morph Pattern Selector
+
+| UI / Motion Pattern | Core Trick | Typical `!!` Names | Duration |
+| --- | --- | --- | --- |
+| **Liquid-Wave Sidebar** | `Edit Points` Bezier wave curves wrapped around active icon | `!!wave_rail`, `!!active_dot` | `0.70–0.90 s` |
+| **Accordion Folder Tabs** | Offset vertical/horizontal tabs tucked behind front rail | `!!tab_1`..`!!tab_4` | `0.75–1.00 s` |
+| **Interlocking Sliding Drawer** | Drawer panel sandwiched between back wall & cutout facade | `!!drawer_panel`, `!!drawer_pull` | `0.65–0.85 s` |
+| **Rotating Timeline Wheel** | Grouped ring + nodes (`Ctrl + G`) counter-rotated `90°` / `45°` | `!!wheel_outer`, `!!wheel_inner` | `0.85–1.10 s` |
+| **Object Spotlight** | Full grayscale photo + cropped color twin sliding lens | `!!spotlight_lens` | `0.80–1.00 s` |
 
 ## Official Microsoft References
 

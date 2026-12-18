@@ -1,21 +1,27 @@
 #!/usr/bin/env python3
 """
-Generate the 14-slide 16:9 English LTR executive showcase deck:
+Generate the 22-slide 16:9 human-crafted animated PowerPoint showcase deck:
     templates/Power_Skills_3D_Motion_Showcase.pptx
 
+8 Live Multi-Slide Morph & 3D Motion Demos (100% pure English, LTR Segoe UI):
+  1. Slides  1- 3: Liquid-Wave Vertical Navigation Sidebar (Magenta -> Gold -> Teal)
+  2. Slides  4- 6: Accordion Sliding Folder Tabs (5 full-height colored panels)
+  3. Slides  7- 9: Interlocking Expandable Sliding Drawer Cards (Z-order masking)
+  4. Slides 10-12: 3D Perspective Orbiting Circular Agenda (5-node ellipse track)
+  5. Slides 13-14: Neumorphic Soft-UI Elevated <-> Inset Motion (dual shadows)
+  6. Slides 15-17: Hanging Pendulum Cards with Reflections (top rail & strings)
+  7. Slides 18-19: Segmented Speedometer Ratio Gauges (counterweight needles)
+  8. Slides 20-22: 3D Glass Liquid Tubes & 3D Editorial Flipping Cards
+
 Features:
-- 24-Skill Architecture across 6 Domains (100% pure English, LTR-aligned).
-- Dark navy/slate + gold/cyan palette (#0B1220, #131E33, #F59E0B, #38BDF8, #F8FAFC).
-- Clean Segoe UI typography (lang="en-US", <a:pPr rtl="0"/>) with Consolas monospace
-  for code, formulas, paths, and CLI commands.
-- Schema-valid OOXML <mc:AlternateContent> Morph transitions
-  (http://schemas.microsoft.com/office/powerpoint/2015/09/main, <p159:morph option="byObject"/>)
-  injected after <p:clrMapOvr> on slides 2..14.
-- Valid ST_PositiveFixedAngle 3D camera rotations & blockArc donut rings.
-- Slide 2 single-line headers for 6 domains / 24 skills.
-- Slide 8 high-contrast frosted Glassmorphism card + 270-degree donut rings.
-- Slide 11 orthogonal 1 -> * Star Schema connectors with detached _Measures (No Join) box.
-- Zero hardcoded personal filesystem paths.
+- Schema-valid OOXML <mc:AlternateContent><p159:morph option="byObject"/>
+  transitions (duration 850ms-1000ms, advTm=1400ms for smooth auto-playback).
+- Exact matching `!!`-prefixed shape names across consecutive slides so PowerPoint
+  physically glides, slides, orbits, fills, rotates, and returns every object.
+- True custom Bezier <a:custGeom> liquid wave bulge, exact <a:prstGeom prst="blockArc">
+  gauge wedges normalized to [0, 21600000), dual opposite Neumorphic shadows,
+  translucent glass cylinders, and OOXML <a:scene3d> 3D card perspective tilt.
+- Zero Arabic characters, zero personal filesystem paths, zero generic dark-navy boxes.
 
 Usage:
     python generate_showcase_deck.py
@@ -25,6 +31,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import math
 from pathlib import Path
 from lxml import etree
 
@@ -32,10 +39,10 @@ from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
-from pptx.util import Inches, Pt
+from pptx.util import Emu, Inches, Pt
 
 # ---------------------------------------------------------------------------
-# Namespaces & Palette
+# OOXML Namespaces & Canvas Constants
 # ---------------------------------------------------------------------------
 A_NS = "http://schemas.openxmlformats.org/drawingml/2006/main"
 P_NS = "http://schemas.openxmlformats.org/presentationml/2006/main"
@@ -43,76 +50,115 @@ MC_NS = "http://schemas.openxmlformats.org/markup-compatibility/2006"
 P14_NS = "http://schemas.microsoft.com/office/powerpoint/2010/main"
 P159_NS = "http://schemas.microsoft.com/office/powerpoint/2015/09/main"
 
-BG_DARK = RGBColor(0x0B, 0x12, 0x20)        # #0B1220
-BG_DEEPER = RGBColor(0x07, 0x0D, 0x18)      # #070D18
-CARD_BG = RGBColor(0x13, 0x1E, 0x33)        # #131E33
-CARD_BG_ALT = RGBColor(0x1A, 0x29, 0x44)    # #1A2944
-CARD_GLASS = RGBColor(0x1E, 0x2F, 0x4D)     # #1E2F4D
-BORDER = RGBColor(0x26, 0x3A, 0x5C)         # #263A5C
-BORDER_SOFT = RGBColor(0x1D, 0x2E, 0x4B)
-
-GOLD = RGBColor(0xF5, 0x9E, 0x0B)           # #F59E0B
-GOLD_SOFT = RGBColor(0xFC, 0xD3, 0x4D)      # #FCD34D
-GOLD_DARK = RGBColor(0x78, 0x35, 0x0F)
-CYAN = RGBColor(0x38, 0xBD, 0xF8)           # #38BDF8
-CYAN_SOFT = RGBColor(0x7D, 0xD3, 0xFC)
-CYAN_DARK = RGBColor(0x0C, 0x4A, 0x6E)
-EMERALD = RGBColor(0x10, 0xB9, 0x81)
-ROSE = RGBColor(0xF4, 0x3F, 0x5E)
-VIOLET = RGBColor(0xA7, 0x8B, 0xFA)
-SLATE_MID = RGBColor(0x33, 0x41, 0x55)
-
-TEXT_WHITE = RGBColor(0xF8, 0xFA, 0xFC)     # #F8FAFC
-TEXT_LIGHT = RGBColor(0xE2, 0xE8, 0xF0)
-TEXT_MUTED = RGBColor(0x94, 0xA3, 0xB8)
-TEXT_DIM = RGBColor(0x64, 0x74, 0x8B)
-
 FONT_UI = "Segoe UI"
+FONT_SEMI = "Segoe UI Semibold"
 FONT_MONO = "Consolas"
 
-SLIDE_W = Inches(13.333)
-SLIDE_H = Inches(7.5)
-TOTAL_SLIDES = 14
+SLIDE_W_IN = 13.333
+SLIDE_H_IN = 7.5
+SLIDE_W = Inches(SLIDE_W_IN)
+SLIDE_H = Inches(SLIDE_H_IN)
+EMU_PER_IN = 914400
+EMU_PER_PT = 12700
+
+WHITE = RGBColor(0xFF, 0xFF, 0xFF)
+BLACK = RGBColor(0x11, 0x11, 0x11)
+SLATE_900 = RGBColor(0x0F, 0x17, 0x2A)
+SLATE_800 = RGBColor(0x1E, 0x29, 0x3B)
+SLATE_600 = RGBColor(0x47, 0x55, 0x69)
+SLATE_500 = RGBColor(0x64, 0x74, 0x8B)
+SLATE_400 = RGBColor(0x94, 0xA3, 0xB8)
+SLATE_300 = RGBColor(0xCB, 0xD5, 0xE1)
+SLATE_200 = RGBColor(0xE2, 0xE8, 0xF0)
+
+# Global shape id counter for custom XML shapes
+_CUSTOM_ID = 5000
+
+
+def _next_id() -> str:
+    global _CUSTOM_ID
+    _CUSTOM_ID += 1
+    return str(_CUSTOM_ID)
+
+
+def _pos_angle(deg: float) -> str:
+    """Normalize any degree value to OOXML ST_PositiveFixedAngle [0, 21600000)."""
+    return str(int(round((deg % 360.0) * 60000.0)) % 21600000)
 
 
 # ---------------------------------------------------------------------------
-# OOXML Helpers (Morph Transitions, LTR Fonts, Shadows, Glow, 3D Tilt)
+# Transition Helpers (Morph + Cut/Fade Boundaries)
 # ---------------------------------------------------------------------------
-def inject_morph_transition(slide, option: str = "byObject", duration_ms: int = 900) -> None:
-    """Inject schema-valid <mc:AlternateContent> Morph transition into a slide."""
+def _clear_transitions(slide) -> None:
     sld = slide._element
     for child in list(sld):
         if child.tag == f"{{{P_NS}}}transition":
             sld.remove(child)
-        elif child.tag == f"{{{MC_NS}}}AlternateContent" and child.find(f".//{{{P159_NS}}}morph") is not None:
+        elif child.tag == f"{{{MC_NS}}}AlternateContent" and (
+            child.find(f".//{{{P159_NS}}}morph") is not None
+            or child.find(f".//{{{P_NS}}}transition") is not None
+        ):
             sld.remove(child)
 
-    spd = "fast" if duration_ms <= 600 else ("med" if duration_ms <= 1200 else "slow")
-    xml = f"""
-    <mc:AlternateContent xmlns:mc="{MC_NS}" xmlns:p="{P_NS}" xmlns:p159="{P159_NS}">
-      <mc:Choice Requires="p159">
-        <p:transition spd="{spd}" p14:dur="{duration_ms}" xmlns:p14="{P14_NS}">
-          <p159:morph option="{option}"/>
-        </p:transition>
-      </mc:Choice>
-      <mc:Fallback>
-        <p:transition spd="{spd}">
-          <p:fade/>
-        </p:transition>
-      </mc:Fallback>
-    </mc:AlternateContent>
-    """.strip()
-    ac_el = etree.fromstring(xml)
+
+def _insert_after_clrmap(slide, el) -> None:
+    sld = slide._element
     clr = sld.find(f"{{{P_NS}}}clrMapOvr")
     if clr is not None:
         idx = list(sld).index(clr) + 1
     else:
         csld = sld.find(f"{{{P_NS}}}cSld")
         idx = list(sld).index(csld) + 1 if csld is not None else len(sld)
-    sld.insert(idx, ac_el)
+    sld.insert(idx, el)
 
 
-def set_shape_fill_alpha(shape, alpha_pct: int) -> None:
+def inject_morph(slide, duration_ms: int = 900, adv_ms: int = 1400, option: str = "byObject") -> None:
+    """Inject schema-valid <mc:AlternateContent><p159:morph/> transition."""
+    _clear_transitions(slide)
+    spd = "fast" if duration_ms <= 650 else ("med" if duration_ms <= 1200 else "slow")
+    xml = f"""
+    <mc:AlternateContent xmlns:mc="{MC_NS}" xmlns:p="{P_NS}" xmlns:p159="{P159_NS}">
+      <mc:Choice Requires="p159">
+        <p:transition spd="{spd}" advClick="1" advTm="{adv_ms}" p14:dur="{duration_ms}" xmlns:p14="{P14_NS}">
+          <p159:morph option="{option}"/>
+        </p:transition>
+      </mc:Choice>
+      <mc:Fallback>
+        <p:transition spd="{spd}" advClick="1" advTm="{adv_ms}">
+          <p:fade/>
+        </p:transition>
+      </mc:Fallback>
+    </mc:AlternateContent>
+    """.strip()
+    _insert_after_clrmap(slide, etree.fromstring(xml))
+
+
+def inject_cut(slide, adv_ms: int = 1400, fade_ms: int = 0) -> None:
+    """Set a clean demo-entry transition (instant cut or quick fade) with auto-advance."""
+    _clear_transitions(slide)
+    if fade_ms > 0:
+        xml = f"""
+        <p:transition xmlns:p="{P_NS}" xmlns:p14="{P14_NS}" spd="fast" advClick="1" advTm="{adv_ms}" p14:dur="{fade_ms}">
+          <p:fade/>
+        </p:transition>
+        """.strip()
+    else:
+        xml = f"""
+        <p:transition xmlns:p="{P_NS}" spd="fast" advClick="1" advTm="{adv_ms}">
+          <p:cut/>
+        </p:transition>
+        """.strip()
+    _insert_after_clrmap(slide, etree.fromstring(xml))
+
+
+# ---------------------------------------------------------------------------
+# Color, Alpha, Shadow, Gradient & 3D OOXML Helpers
+# ---------------------------------------------------------------------------
+def rgb_hex(c: RGBColor) -> str:
+    return f"{c[0]:02X}{c[1]:02X}{c[2]:02X}"
+
+
+def set_fill_alpha(shape, alpha_pct: int) -> None:
     spPr = shape._element.spPr
     solid = spPr.find(f"{{{A_NS}}}solidFill")
     if solid is None or len(solid) == 0:
@@ -139,16 +185,85 @@ def set_line_alpha(shape, alpha_pct: int) -> None:
     alpha.set("val", str(int(alpha_pct * 1000)))
 
 
-def add_shadow(shape, blur_pt: float = 16, dist_pt: float = 6, alpha_pct: int = 45,
-               hex_color: str = "000000", dir_deg: int = 90) -> None:
+def set_linear_gradient(shape, color1: RGBColor, color2: RGBColor, angle_deg: float = 90.0,
+                        alpha1: int = 100, alpha2: int = 100, mid_color: RGBColor | None = None,
+                        mid_pos: int = 50000, mid_alpha: int = 100) -> None:
+    spPr = shape._element.spPr
+    for tag in ("solidFill", "noFill", "gradFill"):
+        old = spPr.find(f"{{{A_NS}}}{tag}")
+        if old is not None:
+            spPr.remove(old)
+    grad = etree.Element(f"{{{A_NS}}}gradFill")
+    grad.set("rotWithShape", "1")
+    gsLst = etree.SubElement(grad, f"{{{A_NS}}}gsLst")
+
+    stops = [(0, color1, alpha1)]
+    if mid_color is not None:
+        stops.append((mid_pos, mid_color, mid_alpha))
+    stops.append((100000, color2, alpha2))
+
+    for pos, clr, alp in stops:
+        gs = etree.SubElement(gsLst, f"{{{A_NS}}}gs")
+        gs.set("pos", str(pos))
+        srgb = etree.SubElement(gs, f"{{{A_NS}}}srgbClr")
+        srgb.set("val", rgb_hex(clr))
+        if alp < 100:
+            a = etree.SubElement(srgb, f"{{{A_NS}}}alpha")
+            a.set("val", str(int(alp * 1000)))
+
+    lin = etree.SubElement(grad, f"{{{A_NS}}}lin")
+    lin.set("ang", _pos_angle(angle_deg))
+    lin.set("scaled", "1")
+
+    ln = spPr.find(f"{{{A_NS}}}ln")
+    if ln is not None:
+        spPr.insert(list(spPr).index(ln), grad)
+    else:
+        spPr.append(grad)
+
+
+def set_bg_solid(slide, color: RGBColor) -> None:
+    fill = slide.background.fill
+    fill.solid()
+    fill.fore_color.rgb = color
+
+
+def set_bg_gradient(slide, top_color: RGBColor, bot_color: RGBColor, angle_deg: float = 90.0) -> None:
+    cSld = slide._element.find(f"{{{P_NS}}}cSld")
+    old_bg = cSld.find(f"{{{P_NS}}}bg")
+    if old_bg is not None:
+        cSld.remove(old_bg)
+    bg = etree.Element(f"{{{P_NS}}}bg")
+    bgPr = etree.SubElement(bg, f"{{{P_NS}}}bgPr")
+    grad = etree.SubElement(bgPr, f"{{{A_NS}}}gradFill")
+    gsLst = etree.SubElement(grad, f"{{{A_NS}}}gsLst")
+    for pos, clr in ((0, top_color), (100000, bot_color)):
+        gs = etree.SubElement(gsLst, f"{{{A_NS}}}gs")
+        gs.set("pos", str(pos))
+        srgb = etree.SubElement(gs, f"{{{A_NS}}}srgbClr")
+        srgb.set("val", rgb_hex(clr))
+    lin = etree.SubElement(grad, f"{{{A_NS}}}lin")
+    lin.set("ang", _pos_angle(angle_deg))
+    lin.set("scaled", "1")
+    etree.SubElement(bgPr, f"{{{A_NS}}}effectLst")
+    cSld.insert(0, bg)
+
+
+def _get_effect_lst(shape):
     spPr = shape._element.spPr
     eff = spPr.find(f"{{{A_NS}}}effectLst")
     if eff is None:
         eff = etree.SubElement(spPr, f"{{{A_NS}}}effectLst")
+    return eff
+
+
+def add_outer_shadow(shape, blur_pt: float = 14, dist_pt: float = 5, alpha_pct: int = 24,
+                     hex_color: str = "000000", dir_deg: float = 90) -> None:
+    eff = _get_effect_lst(shape)
     shdw = etree.SubElement(eff, f"{{{A_NS}}}outerShdw")
-    shdw.set("blurRad", str(int(blur_pt * 12700)))
-    shdw.set("dist", str(int(dist_pt * 12700)))
-    shdw.set("dir", str(int((dir_deg % 360) * 60000)))
+    shdw.set("blurRad", str(int(blur_pt * EMU_PER_PT)))
+    shdw.set("dist", str(int(dist_pt * EMU_PER_PT)))
+    shdw.set("dir", _pos_angle(dir_deg))
     shdw.set("algn", "ctr")
     shdw.set("rotWithShape", "0")
     srgb = etree.SubElement(shdw, f"{{{A_NS}}}srgbClr")
@@ -157,29 +272,43 @@ def add_shadow(shape, blur_pt: float = 16, dist_pt: float = 6, alpha_pct: int = 
     alpha.set("val", str(int(alpha_pct * 1000)))
 
 
-def add_glow(shape, rad_pt: float = 12, alpha_pct: int = 45, hex_color: str = "38BDF8") -> None:
-    spPr = shape._element.spPr
-    eff = spPr.find(f"{{{A_NS}}}effectLst")
-    if eff is None:
-        eff = etree.SubElement(spPr, f"{{{A_NS}}}effectLst")
+def add_inner_shadow(shape, blur_pt: float = 12, dist_pt: float = 5, alpha_pct: int = 45,
+                     hex_color: str = "90A4AE", dir_deg: float = 45) -> None:
+    eff = _get_effect_lst(shape)
+    shdw = etree.SubElement(eff, f"{{{A_NS}}}innerShdw")
+    shdw.set("blurRad", str(int(blur_pt * EMU_PER_PT)))
+    shdw.set("dist", str(int(dist_pt * EMU_PER_PT)))
+    shdw.set("dir", _pos_angle(dir_deg))
+    srgb = etree.SubElement(shdw, f"{{{A_NS}}}srgbClr")
+    srgb.set("val", hex_color.lstrip("#").upper())
+    alpha = etree.SubElement(srgb, f"{{{A_NS}}}alpha")
+    alpha.set("val", str(int(alpha_pct * 1000)))
+
+
+def add_glow(shape, rad_pt: float = 10, alpha_pct: int = 40, hex_color: str = "38BDF8") -> None:
+    eff = _get_effect_lst(shape)
     glow = etree.SubElement(eff, f"{{{A_NS}}}glow")
-    glow.set("rad", str(int(rad_pt * 12700)))
+    glow.set("rad", str(int(rad_pt * EMU_PER_PT)))
     srgb = etree.SubElement(glow, f"{{{A_NS}}}srgbClr")
     srgb.set("val", hex_color.lstrip("#").upper())
     alpha = etree.SubElement(srgb, f"{{{A_NS}}}alpha")
     alpha.set("val", str(int(alpha_pct * 1000)))
 
 
-def add_3d_tilt(shape, rot_x_deg: float = 12, rot_y_deg: float = -18, rot_z_deg: float = 0,
-                depth_pt: float = 10, depth_hex: str = "0B1220") -> None:
+def add_soft_edge(shape, rad_pt: float = 6) -> None:
+    eff = _get_effect_lst(shape)
+    se = etree.SubElement(eff, f"{{{A_NS}}}softEdge")
+    se.set("rad", str(int(rad_pt * EMU_PER_PT)))
+
+
+def add_3d_perspective(shape, rot_x_deg: float = 8, rot_y_deg: float = -18, rot_z_deg: float = 1.5,
+                       depth_pt: float = 12, depth_hex: str = "C2410C", bevel_prst: str = "circle") -> None:
+    """Apply OOXML 3D camera perspective and solid extrusion edge."""
     spPr = shape._element.spPr
     for tag in ("scene3d", "sp3d"):
         old = spPr.find(f"{{{A_NS}}}{tag}")
         if old is not None:
             spPr.remove(old)
-
-    def _pos_angle(deg: float) -> str:
-        return str(int(round((deg % 360.0) * 60000)))
 
     scene3d = etree.SubElement(spPr, f"{{{A_NS}}}scene3d")
     cam = etree.SubElement(scene3d, f"{{{A_NS}}}camera")
@@ -193,20 +322,33 @@ def add_3d_tilt(shape, rot_x_deg: float = 12, rot_y_deg: float = -18, rot_z_deg:
     lgt.set("dir", "t")
 
     sp3d = etree.SubElement(spPr, f"{{{A_NS}}}sp3d")
-    sp3d.set("extrusionH", str(int(depth_pt * 12700)))
+    sp3d.set("extrusionH", str(int(depth_pt * EMU_PER_PT)))
     bevel_t = etree.SubElement(sp3d, f"{{{A_NS}}}bevelT")
-    bevel_t.set("w", str(int(3.5 * 12700)))
-    bevel_t.set("h", str(int(2.0 * 12700)))
-    bevel_t.set("prst", "circle")
+    bevel_t.set("w", str(int(3.0 * EMU_PER_PT)))
+    bevel_t.set("h", str(int(1.8 * EMU_PER_PT)))
+    bevel_t.set("prst", bevel_prst)
     ext_clr = etree.SubElement(sp3d, f"{{{A_NS}}}extrusionClr")
     srgb = etree.SubElement(ext_clr, f"{{{A_NS}}}srgbClr")
     srgb.set("val", depth_hex.lstrip("#").upper())
 
 
-def style_paragraph(p, text: str, font_size: float = 12, color: RGBColor = TEXT_WHITE,
-                    bold: bool = False, align: PP_ALIGN = PP_ALIGN.LEFT,
-                    font_name: str = FONT_UI, lang: str = "en-US",
-                    line_spacing: float = 1.15, space_after: float = 0, space_before: float = 0) -> None:
+def remove_shape_shadow_inherit(shape) -> None:
+    """Suppress theme effectRef shadow inheritance cleanly."""
+    style = shape._element.find(f"{{{P_NS}}}style")
+    if style is not None:
+        eff_ref = style.find(f"{{{A_NS}}}effectRef")
+        if eff_ref is not None:
+            eff_ref.set("idx", "0")
+
+
+# ---------------------------------------------------------------------------
+# Typography & Basic Shape Builders
+# ---------------------------------------------------------------------------
+def style_paragraph(p, text: str, size: float = 12, color: RGBColor = SLATE_900,
+                    bold: bool = False, italic: bool = False, align: PP_ALIGN = PP_ALIGN.LEFT,
+                    font_name: str = FONT_UI, line_spacing: float = 1.15,
+                    space_after: float = 0, space_before: float = 0,
+                    char_spacing: int = 0) -> None:
     p.alignment = align
     p.line_spacing = line_spacing
     p.space_after = Pt(space_after)
@@ -220,18 +362,20 @@ def style_paragraph(p, text: str, font_size: float = 12, color: RGBColor = TEXT_
         PP_ALIGN.CENTER: "ctr",
         PP_ALIGN.JUSTIFY: "just",
     }
-    if align in algn_map:
-        pPr.set("algn", algn_map[align])
+    pPr.set("algn", algn_map[align])
 
     run = p.add_run()
     run.text = text
-    run.font.size = Pt(font_size)
+    run.font.size = Pt(size)
     run.font.bold = bold
+    run.font.italic = italic
     run.font.color.rgb = color
     run.font.name = font_name
 
     rPr = run._r.get_or_add_rPr()
-    rPr.set("lang", lang)
+    rPr.set("lang", "en-US")
+    if char_spacing != 0:
+        rPr.set("spc", str(int(char_spacing * 100)))
     for tag in ("latin", "ea", "cs"):
         el = rPr.find(f"{{{A_NS}}}{tag}")
         if el is None:
@@ -239,1151 +383,1652 @@ def style_paragraph(p, text: str, font_size: float = 12, color: RGBColor = TEXT_
         el.set("typeface", font_name)
 
 
-def add_bg(slide, color: RGBColor = BG_DARK) -> None:
-    fill = slide.background.fill
-    fill.solid()
-    fill.fore_color.rgb = color
-
-
-def add_rect(slide, x, y, w, h, fill: RGBColor | None = CARD_BG, line: RGBColor | None = BORDER,
-             line_pt: float = 0.75, radius: float = 0.06, shape_type=MSO_SHAPE.ROUNDED_RECTANGLE,
-             name: str | None = None, alpha_pct: int = 100, line_alpha_pct: int = 100):
-    shp = slide.shapes.add_shape(shape_type, Inches(x), Inches(y), Inches(w), Inches(h))
-    if name:
-        shp.name = name
-    if shape_type == MSO_SHAPE.ROUNDED_RECTANGLE and shp.adjustments:
-        shp.adjustments[0] = radius
-    if fill is not None:
-        shp.fill.solid()
-        shp.fill.fore_color.rgb = fill
+def add_shape(slide, x: float, y: float, w: float, h: float,
+              shape_type=MSO_SHAPE.RECTANGLE,
+              fill: RGBColor | None = WHITE,
+              line: RGBColor | None = None,
+              line_pt: float = 0.75,
+              radius: float | None = None,
+              name: str | None = None,
+              alpha_pct: int = 100,
+              line_alpha_pct: int = 100,
+              rot_deg: float = 0.0):
+    sh = slide.shapes.add_shape(shape_type, Inches(x), Inches(y), Inches(w), Inches(h))
+    remove_shape_shadow_inherit(sh)
+    if fill is None:
+        sh.fill.background()
+    else:
+        sh.fill.solid()
+        sh.fill.fore_color.rgb = fill
         if alpha_pct < 100:
-            set_shape_fill_alpha(shp, alpha_pct)
+            set_fill_alpha(sh, alpha_pct)
+
+    if line is None:
+        sh.line.fill.background()
     else:
-        shp.fill.background()
-    if line is not None and line_pt > 0:
-        shp.line.color.rgb = line
-        shp.line.width = Pt(line_pt)
+        sh.line.color.rgb = line
+        sh.line.width = Pt(line_pt)
         if line_alpha_pct < 100:
-            set_line_alpha(shp, line_alpha_pct)
-    else:
-        shp.line.fill.background()
-    shp.shadow.inherit = False
-    return shp
+            set_line_alpha(sh, line_alpha_pct)
+
+    if radius is not None and len(sh.adjustments) > 0:
+        sh.adjustments[0] = radius
+
+    if rot_deg != 0.0:
+        sh.rotation = rot_deg % 360.0
+
+    if name:
+        sh.name = name
+    return sh
 
 
-def add_text_box(slide, x, y, w, h, text: str, font_size: float = 12, color: RGBColor = TEXT_WHITE,
-                 bold: bool = False, align: PP_ALIGN = PP_ALIGN.LEFT,
-                 anchor: MSO_ANCHOR = MSO_ANCHOR.TOP, font_name: str = FONT_UI,
-                 line_spacing: float = 1.15, name: str | None = None,
-                 margin_lr: float = 0.04, margin_tb: float = 0.02, word_wrap: bool = True):
+def add_text(slide, x: float, y: float, w: float, h: float, text: str,
+             size: float = 14, color: RGBColor = SLATE_900,
+             bold: bool = False, italic: bool = False,
+             align: PP_ALIGN = PP_ALIGN.LEFT, anchor: MSO_ANCHOR = MSO_ANCHOR.TOP,
+             font_name: str = FONT_UI, line_spacing: float = 1.15,
+             char_spacing: int = 0, name: str | None = None,
+             rot_deg: float = 0.0, pad_lr: float = 0.02, pad_tb: float = 0.0):
     tb = slide.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h))
+    tf = tb.text_frame
+    tf.word_wrap = True
+    tf.vertical_anchor = anchor
+    tf.margin_left = Inches(pad_lr)
+    tf.margin_right = Inches(pad_lr)
+    tf.margin_top = Inches(pad_tb)
+    tf.margin_bottom = Inches(pad_tb)
+    style_paragraph(tf.paragraphs[0], text, size=size, color=color, bold=bold,
+                    italic=italic, align=align, font_name=font_name,
+                    line_spacing=line_spacing, char_spacing=char_spacing)
+    if rot_deg != 0.0:
+        tb.rotation = rot_deg % 360.0
     if name:
         tb.name = name
-    tf = tb.text_frame
-    tf.word_wrap = word_wrap
-    tf.vertical_anchor = anchor
-    tf.margin_left = Inches(margin_lr)
-    tf.margin_right = Inches(margin_lr)
-    tf.margin_top = Inches(margin_tb)
-    tf.margin_bottom = Inches(margin_tb)
-    style_paragraph(tf.paragraphs[0], text, font_size=font_size, color=color, bold=bold,
-                    align=align, font_name=font_name, line_spacing=line_spacing)
     return tb
 
 
-def add_badge(slide, x, y, w, h, text: str, bg: RGBColor = CYAN_DARK, border: RGBColor = CYAN,
-              fg: RGBColor = CYAN_SOFT, font_size: float = 9.0, bold: bool = True,
-              font_name: str = FONT_UI):
-    shp = add_rect(slide, x, y, w, h, fill=bg, line=border, line_pt=0.8, radius=0.45, alpha_pct=88)
-    tf = shp.text_frame
+def add_pill_label(slide, x: float, y: float, w: float, h: float, text: str,
+                   fill: RGBColor, text_color: RGBColor = WHITE, size: float = 10,
+                   bold: bool = True, char_spacing: int = 1, name: str | None = None,
+                   line: RGBColor | None = None, line_pt: float = 0.75,
+                   alpha_pct: int = 100):
+    sh = add_shape(slide, x, y, w, h, MSO_SHAPE.ROUNDED_RECTANGLE,
+                   fill=fill, line=line, line_pt=line_pt, radius=0.5,
+                   name=name, alpha_pct=alpha_pct)
+    tf = sh.text_frame
     tf.word_wrap = False
     tf.vertical_anchor = MSO_ANCHOR.MIDDLE
-    tf.margin_left = Inches(0.06)
-    tf.margin_right = Inches(0.06)
-    tf.margin_top = Inches(0.01)
-    tf.margin_bottom = Inches(0.01)
-    style_paragraph(tf.paragraphs[0], text, font_size=font_size, color=fg, bold=bold,
-                    align=PP_ALIGN.CENTER, font_name=font_name, line_spacing=1.0)
-    return shp
+    tf.margin_left = Inches(0.05)
+    tf.margin_right = Inches(0.05)
+    tf.margin_top = Inches(0)
+    tf.margin_bottom = Inches(0)
+    style_paragraph(tf.paragraphs[0], text, size=size, color=text_color, bold=bold,
+                    align=PP_ALIGN.CENTER, font_name=FONT_SEMI if bold else FONT_UI,
+                    char_spacing=char_spacing)
+    return sh
 
 
-def add_card_header(slide, x: float, y: float, w: float, title: str, tag_right: str | None = None,
-                    title_color: RGBColor = GOLD_SOFT, tag_color: RGBColor = TEXT_MUTED,
-                    title_size: float = 12.0, tag_size: float = 8.8) -> None:
-    """Clean single-line LTR card header with optional subtle right-aligned label."""
-    if tag_right:
-        add_text_box(slide, x, y, w * 0.62, 0.30, title, font_size=title_size, color=title_color,
-                     bold=True, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.MIDDLE, word_wrap=False)
-        add_text_box(slide, x + w * 0.62, y, w * 0.38, 0.30, tag_right, font_size=tag_size, color=tag_color,
-                     bold=True, align=PP_ALIGN.RIGHT, anchor=MSO_ANCHOR.MIDDLE, word_wrap=False)
+def add_custom_bezier_shape(slide, x: float, y: float, w: float, h: float,
+                            path_w: int, path_h: int,
+                            commands: list[tuple],
+                            fill: RGBColor, line: RGBColor | None = None,
+                            line_pt: float = 0, name: str = "custShape",
+                            alpha_pct: int = 100):
+    """Append a schema-valid <p:sp> with exact <a:custGeom> Bezier commands.
+
+    commands entries:
+      ("M", x, y)
+      ("L", x, y)
+      ("C", x1, y1, x2, y2, x3, y3)
+      ("Z",)
+    """
+    sp = etree.SubElement(slide.shapes._spTree, f"{{{P_NS}}}sp")
+
+    nvSpPr = etree.SubElement(sp, f"{{{P_NS}}}nvSpPr")
+    cNvPr = etree.SubElement(nvSpPr, f"{{{P_NS}}}cNvPr")
+    cNvPr.set("id", _next_id())
+    cNvPr.set("name", name)
+    etree.SubElement(nvSpPr, f"{{{P_NS}}}cNvSpPr")
+    etree.SubElement(nvSpPr, f"{{{P_NS}}}nvPr")
+
+    spPr = etree.SubElement(sp, f"{{{P_NS}}}spPr")
+    xfrm = etree.SubElement(spPr, f"{{{A_NS}}}xfrm")
+    off = etree.SubElement(xfrm, f"{{{A_NS}}}off")
+    off.set("x", str(int(round(x * EMU_PER_IN))))
+    off.set("y", str(int(round(y * EMU_PER_IN))))
+    ext = etree.SubElement(xfrm, f"{{{A_NS}}}ext")
+    ext.set("cx", str(int(round(w * EMU_PER_IN))))
+    ext.set("cy", str(int(round(h * EMU_PER_IN))))
+
+    custGeom = etree.SubElement(spPr, f"{{{A_NS}}}custGeom")
+    etree.SubElement(custGeom, f"{{{A_NS}}}avLst")
+    etree.SubElement(custGeom, f"{{{A_NS}}}gdLst")
+    etree.SubElement(custGeom, f"{{{A_NS}}}ahLst")
+    etree.SubElement(custGeom, f"{{{A_NS}}}cxnLst")
+    rect = etree.SubElement(custGeom, f"{{{A_NS}}}rect")
+    rect.set("l", "0")
+    rect.set("t", "0")
+    rect.set("r", "r")
+    rect.set("b", "b")
+
+    pathLst = etree.SubElement(custGeom, f"{{{A_NS}}}pathLst")
+    path = etree.SubElement(pathLst, f"{{{A_NS}}}path")
+    path.set("w", str(path_w))
+    path.set("h", str(path_h))
+
+    for cmd in commands:
+        op = cmd[0]
+        if op == "M":
+            el = etree.SubElement(path, f"{{{A_NS}}}moveTo")
+            pt = etree.SubElement(el, f"{{{A_NS}}}pt")
+            pt.set("x", str(int(cmd[1])))
+            pt.set("y", str(int(cmd[2])))
+        elif op == "L":
+            el = etree.SubElement(path, f"{{{A_NS}}}lnTo")
+            pt = etree.SubElement(el, f"{{{A_NS}}}pt")
+            pt.set("x", str(int(cmd[1])))
+            pt.set("y", str(int(cmd[2])))
+        elif op == "C":
+            el = etree.SubElement(path, f"{{{A_NS}}}cubicBezTo")
+            for idx in (1, 3, 5):
+                pt = etree.SubElement(el, f"{{{A_NS}}}pt")
+                pt.set("x", str(int(cmd[idx])))
+                pt.set("y", str(int(cmd[idx + 1])))
+        elif op == "Z":
+            etree.SubElement(path, f"{{{A_NS}}}close")
+
+    solidFill = etree.SubElement(spPr, f"{{{A_NS}}}solidFill")
+    srgb = etree.SubElement(solidFill, f"{{{A_NS}}}srgbClr")
+    srgb.set("val", rgb_hex(fill))
+    if alpha_pct < 100:
+        alp = etree.SubElement(srgb, f"{{{A_NS}}}alpha")
+        alp.set("val", str(int(alpha_pct * 1000)))
+
+    ln = etree.SubElement(spPr, f"{{{A_NS}}}ln")
+    if line is None:
+        etree.SubElement(ln, f"{{{A_NS}}}noFill")
     else:
-        add_text_box(slide, x, y, w, 0.30, title, font_size=title_size, color=title_color,
-                     bold=True, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.MIDDLE, word_wrap=False)
+        ln.set("w", str(int(line_pt * EMU_PER_PT)))
+        lfill = etree.SubElement(ln, f"{{{A_NS}}}solidFill")
+        lsrgb = etree.SubElement(lfill, f"{{{A_NS}}}srgbClr")
+        lsrgb.set("val", rgb_hex(line))
+
+    etree.SubElement(spPr, f"{{{A_NS}}}effectLst")
+    return sp
 
 
-def add_ambient_orbs(slide, slide_num: int) -> None:
-    x1 = 10.6 - (slide_num % 4) * 0.45
-    y1 = -0.9 + (slide_num % 3) * 0.35
-    orb1 = add_rect(slide, x1, y1, 3.8, 3.8, fill=CYAN, line=None,
-                    shape_type=MSO_SHAPE.OVAL, name="!!orb_cyan", alpha_pct=7)
-    add_glow(orb1, rad_pt=36, alpha_pct=18, hex_color="38BDF8")
+def add_block_arc_xml(slide, cx: float, cy: float, radius_in: float,
+                      start_deg: float, end_deg: float, thickness_ratio: float,
+                      fill: RGBColor, name: str, alpha_pct: int = 100):
+    """Add an exact schema-valid <a:prstGeom prst='blockArc'> wedge centered at (cx, cy).
 
-    x2 = -1.2 + (slide_num % 3) * 0.55
-    y2 = 4.9 - (slide_num % 4) * 0.25
-    orb2 = add_rect(slide, x2, y2, 3.4, 3.4, fill=GOLD, line=None,
-                    shape_type=MSO_SHAPE.OVAL, name="!!orb_gold", alpha_pct=6)
-    add_glow(orb2, rad_pt=32, alpha_pct=16, hex_color="F59E0B")
+    Uses OOXML angles directly in 60000ths of a degree (0 = East/3 o'clock,
+    90 = South/6 o'clock, 180 = West/9 o'clock, 270 = North/12 o'clock).
+    thickness_ratio in (0, 0.5] specifies ring width as fraction of diameter (50000 max).
+    """
+    sp = etree.SubElement(slide.shapes._spTree, f"{{{P_NS}}}sp")
 
+    nvSpPr = etree.SubElement(sp, f"{{{P_NS}}}nvSpPr")
+    cNvPr = etree.SubElement(nvSpPr, f"{{{P_NS}}}cNvPr")
+    cNvPr.set("id", _next_id())
+    cNvPr.set("name", name)
+    etree.SubElement(nvSpPr, f"{{{P_NS}}}cNvSpPr")
+    etree.SubElement(nvSpPr, f"{{{P_NS}}}nvPr")
 
-def add_header(slide, slide_num: int, section_en: str, title_en: str, subtitle_en: str,
-               accent: RGBColor = GOLD) -> None:
-    add_bg(slide, BG_DARK)
-    add_ambient_orbs(slide, slide_num)
+    spPr = etree.SubElement(sp, f"{{{P_NS}}}spPr")
+    xfrm = etree.SubElement(spPr, f"{{{A_NS}}}xfrm")
+    off = etree.SubElement(xfrm, f"{{{A_NS}}}off")
+    off.set("x", str(int(round((cx - radius_in) * EMU_PER_IN))))
+    off.set("y", str(int(round((cy - radius_in) * EMU_PER_IN))))
+    ext = etree.SubElement(xfrm, f"{{{A_NS}}}ext")
+    diam_emu = int(round(2.0 * radius_in * EMU_PER_IN))
+    ext.set("cx", str(diam_emu))
+    ext.set("cy", str(diam_emu))
 
-    add_rect(slide, 0, 0, 13.333, 0.055, fill=accent, line=None,
-             shape_type=MSO_SHAPE.RECTANGLE, name="!!top_rule")
+    prstGeom = etree.SubElement(spPr, f"{{{A_NS}}}prstGeom")
+    prstGeom.set("prst", "blockArc")
+    avLst = etree.SubElement(prstGeom, f"{{{A_NS}}}avLst")
 
-    add_text_box(slide, 0.55, 0.22, 9.25, 0.52, title_en,
-                 font_size=24, color=TEXT_WHITE, bold=True,
-                 align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.MIDDLE, line_spacing=1.05, word_wrap=False)
+    for gd_name, fmla in (
+        ("adj1", f"val {_pos_angle(start_deg)}"),
+        ("adj2", f"val {_pos_angle(end_deg)}"),
+        ("adj3", f"val {int(round(thickness_ratio * 100000))}"),
+    ):
+        gd = etree.SubElement(avLst, f"{{{A_NS}}}gd")
+        gd.set("name", gd_name)
+        gd.set("fmla", fmla)
 
-    add_text_box(slide, 0.55, 0.78, 12.23, 0.32, subtitle_en,
-                 font_size=11.0, color=TEXT_MUTED, bold=False,
-                 align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.MIDDLE, line_spacing=1.05)
+    solidFill = etree.SubElement(spPr, f"{{{A_NS}}}solidFill")
+    srgb = etree.SubElement(solidFill, f"{{{A_NS}}}srgbClr")
+    srgb.set("val", rgb_hex(fill))
+    if alpha_pct < 100:
+        alp = etree.SubElement(srgb, f"{{{A_NS}}}alpha")
+        alp.set("val", str(int(alpha_pct * 1000)))
 
-    add_badge(slide, 9.95, 0.31, 2.83, 0.30, section_en,
-              bg=CARD_BG_ALT, border=accent, fg=GOLD_SOFT if accent == GOLD else CYAN_SOFT,
-              font_size=8.3)
-
-    add_rect(slide, 0.55, 1.22, 12.23, 0.018, fill=BORDER, line=None,
-             shape_type=MSO_SHAPE.RECTANGLE, name="!!header_line")
-
-
-def add_footer(slide, slide_num: int, hint_en: str = "power-skills-hub  •  24 English AI Agent Skills") -> None:
-    add_rect(slide, 0.55, 6.95, 12.23, 0.014, fill=BORDER_SOFT, line=None,
-             shape_type=MSO_SHAPE.RECTANGLE)
-    prog_w = 12.23 * (slide_num / TOTAL_SLIDES)
-    add_rect(slide, 0.55, 6.94, prog_w, 0.036, fill=GOLD, line=None,
-             shape_type=MSO_SHAPE.RECTANGLE, name="!!progress_bar")
-
-    add_text_box(slide, 0.55, 7.03, 9.2, 0.32, hint_en,
-                 font_size=9.2, color=TEXT_DIM, align=PP_ALIGN.LEFT,
-                 anchor=MSO_ANCHOR.MIDDLE)
-
-    add_text_box(slide, 11.2, 7.03, 1.58, 0.32, f"{slide_num:02d}  /  {TOTAL_SLIDES:02d}",
-                 font_size=9.8, color=GOLD_SOFT, bold=True, align=PP_ALIGN.RIGHT,
-                 anchor=MSO_ANCHOR.MIDDLE)
-
-
-def add_donut_arc(slide, cx: float, cy: float, outer_d: float, pct: int, color: RGBColor,
-                  track_color: RGBColor = SLATE_MID, thickness_ratio: float = 0.16,
-                  label_text: str | None = None, sublabel_text: str | None = None) -> None:
-    x = cx - outer_d / 2
-    y = cy - outer_d / 2
-
-    track = add_rect(slide, x, y, outer_d, outer_d, fill=track_color, line=None,
-                     shape_type=MSO_SHAPE.DONUT, alpha_pct=65)
-    if track.adjustments:
-        track.adjustments[0] = thickness_ratio
-
-    start_deg = 270.0
-    end_deg = (start_deg + max(5.0, min(359.0, 360.0 * (pct / 100.0)))) % 360.0
-    arc = slide.shapes.add_shape(MSO_SHAPE.BLOCK_ARC, Inches(x), Inches(y), Inches(outer_d), Inches(outer_d))
-    arc.fill.solid()
-    arc.fill.fore_color.rgb = color
-    arc.line.fill.background()
-    prst_geom = arc._element.spPr.find(f"{{{A_NS}}}prstGeom")
-    av_lst = prst_geom.find(f"{{{A_NS}}}avLst")
-    if av_lst is None:
-        av_lst = etree.SubElement(prst_geom, f"{{{A_NS}}}avLst")
-    for old_gd in list(av_lst):
-        av_lst.remove(old_gd)
-    for gname, gval in [
-        ("adj1", int(round(start_deg * 60000))),
-        ("adj2", int(round(end_deg * 60000))),
-        ("adj3", int(round(thickness_ratio * 100000))),
-    ]:
-        gd = etree.SubElement(av_lst, f"{{{A_NS}}}gd")
-        gd.set("name", gname)
-        gd.set("fmla", f"val {gval}")
-    add_glow(arc, rad_pt=8, alpha_pct=38, hex_color=f"{color[0]:02X}{color[1]:02X}{color[2]:02X}")
-
-    if label_text:
-        add_text_box(slide, x + 0.12, cy - 0.30, outer_d - 0.24, 0.44, label_text,
-                     font_size=22, color=TEXT_WHITE, bold=True,
-                     align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-    if sublabel_text:
-        add_text_box(slide, x + 0.08, cy + 0.14, outer_d - 0.16, 0.30, sublabel_text,
-                     font_size=8.8, color=TEXT_MUTED, bold=True,
-                     align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+    ln = etree.SubElement(spPr, f"{{{A_NS}}}ln")
+    etree.SubElement(ln, f"{{{A_NS}}}noFill")
+    etree.SubElement(spPr, f"{{{A_NS}}}effectLst")
+    return sp
 
 
-def add_connector_arrow(slide, x: float, y: float, w: float, h: float, fill: RGBColor = GOLD) -> None:
-    arr = add_rect(slide, x, y, w, h, fill=fill, line=None, shape_type=MSO_SHAPE.RIGHT_ARROW)
-    add_glow(arr, rad_pt=6, alpha_pct=35, hex_color=f"{fill[0]:02X}{fill[1]:02X}{fill[2]:02X}")
+def add_scene_tag(slide, label: str, x: float = 0.45, y: float = 7.05,
+                  color: RGBColor = SLATE_500, alpha_pct: int = 85) -> None:
+    """Subtle editorial micro-caption at bottom corner (non-intrusive)."""
+    add_text(slide, x, y, 10.5, 0.28, label, size=8.5, color=color,
+             bold=False, font_name=FONT_MONO, char_spacing=1, name=f"cap_{label[:8]}")
 
 
-# ---------------------------------------------------------------------------
-# Slide Builders (14 Distinct Showcase Slides)
-# ---------------------------------------------------------------------------
-def build_slide_01_hero(slide) -> None:
-    add_bg(slide, BG_DEEPER)
-    add_ambient_orbs(slide, 1)
-
-    for gx in [9.4, 10.7, 12.0]:
-        add_rect(slide, gx, 0, 0.01, 7.5, fill=BORDER_SOFT, line=None, shape_type=MSO_SHAPE.RECTANGLE, alpha_pct=35)
-
-    # Left column: Hero Typography & KPI Summary (clean English LTR)
-    add_badge(slide, 0.55, 1.15, 3.82, 0.36, "POWER SKILLS HUB  •  24 AGENT SKILLS",
-              bg=CARD_BG_ALT, border=GOLD, fg=GOLD_SOFT, font_size=9.0)
-
-    add_text_box(slide, 0.55, 1.72, 7.40, 1.72,
-                 "Presentation Design &\n3D Motion Skills Hub",
-                 font_size=42, color=TEXT_WHITE, bold=True,
-                 align=PP_ALIGN.LEFT, line_spacing=1.10)
-
-    add_text_box(slide, 0.55, 3.52, 7.40, 0.44,
-                 "PowerPoint 3D Motion  •  Morph  •  Power BI  •  AI Automation  •  Excel",
-                 font_size=13.5, color=CYAN_SOFT, bold=True,
-                 align=PP_ALIGN.LEFT, line_spacing=1.1)
-
-    add_rect(slide, 0.55, 4.10, 5.20, 0.045, fill=GOLD, line=None, shape_type=MSO_SHAPE.RECTANGLE)
-
-    add_text_box(slide, 0.55, 4.32, 7.25, 0.90,
-                 "A production-ready modular library of 24 standalone AI agent skills across six domains: executive slide design, simple 3D motion graphics, interactive decks, automation, Power BI & DAX analytics, and executive reporting.",
-                 font_size=12.6, color=TEXT_LIGHT, align=PP_ALIGN.LEFT, line_spacing=1.32)
-
-    stats = [
-        ("24", "Agent Skills", GOLD),
-        ("6", "Core Domains", CYAN),
-        ("5", "3D Motions", VIOLET),
-        ("14", "HD Slides", EMERALD),
-    ]
-    for idx, (num, lbl, col) in enumerate(stats):
-        sx = 0.55 + idx * 1.86
-        add_rect(slide, sx, 5.55, 1.66, 1.00, fill=CARD_BG, line=BORDER, line_pt=0.9, radius=0.08)
-        add_rect(slide, sx + 0.18, 5.55, 1.30, 0.045, fill=col, line=None, shape_type=MSO_SHAPE.RECTANGLE)
-        add_text_box(slide, sx + 0.08, 5.66, 1.50, 0.44, num, font_size=22, color=col, bold=True,
-                     align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-        add_text_box(slide, sx + 0.08, 6.13, 1.50, 0.30, lbl, font_size=9.8, color=TEXT_MUTED,
-                     bold=True, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-
-    # Right column: 3D Tilted Showcase Visual
-    back_card = add_rect(slide, 8.72, 1.82, 3.85, 3.85, fill=CYAN_DARK, line=CYAN, line_pt=1.0,
-                         radius=0.07, name="!!orbit_back", alpha_pct=28)
-    add_3d_tilt(back_card, rot_x_deg=14, rot_y_deg=-20, depth_pt=14, depth_hex="082F49")
-
-    mid_card = add_rect(slide, 8.40, 1.50, 3.85, 3.85, fill=CARD_BG_ALT, line=GOLD, line_pt=1.2,
-                        radius=0.07, name="!!orbit_mid", alpha_pct=90)
-    add_3d_tilt(mid_card, rot_x_deg=10, rot_y_deg=-12, depth_pt=10, depth_hex="0B1220")
-    add_shadow(mid_card, blur_pt=24, dist_pt=14, alpha_pct=55)
-
-    add_donut_arc(slide, 10.33, 2.92, 1.65, 75, GOLD, track_color=BORDER, thickness_ratio=0.17,
-                  label_text="270°", sublabel_text="SPIN ARC")
-    for i, (bh, bc) in enumerate(zip([0.42, 0.72, 0.56, 0.96, 0.78], [CYAN_DARK, CYAN, VIOLET, GOLD, EMERALD])):
-        b = add_rect(slide, 8.97 + i * 0.56, 4.92 - bh, 0.36, bh, fill=bc, line=None, radius=0.15)
-        add_glow(b, rad_pt=8, alpha_pct=40, hex_color=f"{bc[0]:02X}{bc[1]:02X}{bc[2]:02X}")
-
-    add_badge(slide, 8.38, 5.75, 2.02, 0.34, "Morph  <p159:morph/>", bg=CARD_BG, border=CYAN, fg=CYAN_SOFT, font_size=8.6, font_name=FONT_MONO)
-    add_badge(slide, 10.58, 5.75, 1.98, 0.34, "14 Slides  •  16:9 HD", bg=CARD_BG, border=GOLD, fg=GOLD_SOFT, font_size=8.8)
-
-    add_footer(slide, 1, "Executive Showcase  •  OOXML Morph transitions active on Slides 2–14")
+def add_oval_icon_glyph(slide, cx: float, cy: float, kind: str, color: RGBColor,
+                        size: float = 0.34, prefix: str = "ico") -> None:
+    """Draw minimalist crisp vector icons inside navigation circles & medallions."""
+    r = size / 2.0
+    if kind == "bulb":
+        add_shape(slide, cx - r * 0.65, cy - r * 0.85, r * 1.3, r * 1.25,
+                  MSO_SHAPE.OVAL, fill=None, line=color, line_pt=2.1, name=f"{prefix}_a")
+        add_shape(slide, cx - r * 0.34, cy + r * 0.36, r * 0.68, r * 0.22,
+                  MSO_SHAPE.ROUNDED_RECTANGLE, fill=color, radius=0.35, name=f"{prefix}_b")
+        add_shape(slide, cx - r * 0.24, cy + r * 0.66, r * 0.48, r * 0.16,
+                  MSO_SHAPE.ROUNDED_RECTANGLE, fill=color, radius=0.4, name=f"{prefix}_c")
+    elif kind == "chart":
+        bw = size * 0.21
+        gap = size * 0.10
+        x0 = cx - (3 * bw + 2 * gap) / 2.0
+        for i, hf in enumerate((0.45, 0.90, 0.65)):
+            bh = size * hf * 0.85
+            add_shape(slide, x0 + i * (bw + gap), cy + r * 0.72 - bh, bw, bh,
+                      MSO_SHAPE.ROUNDED_RECTANGLE, fill=color, radius=0.18, name=f"{prefix}_bar{i}")
+    elif kind == "target":
+        add_shape(slide, cx - r * 0.85, cy - r * 0.85, size * 0.85, size * 0.85,
+                  MSO_SHAPE.OVAL, fill=None, line=color, line_pt=2.0, name=f"{prefix}_o1")
+        add_shape(slide, cx - r * 0.48, cy - r * 0.48, size * 0.48, size * 0.48,
+                  MSO_SHAPE.OVAL, fill=None, line=color, line_pt=1.8, name=f"{prefix}_o2")
+        add_shape(slide, cx - r * 0.18, cy - r * 0.18, size * 0.18, size * 0.18,
+                  MSO_SHAPE.OVAL, fill=color, name=f"{prefix}_o3")
+    elif kind == "layers":
+        for i, dy in enumerate((-0.24, 0.0, 0.24)):
+            add_shape(slide, cx - r * 0.82, cy + size * dy - r * 0.28, size * 0.82, size * 0.36,
+                      MSO_SHAPE.DIAMOND, fill=color if i == 0 else None,
+                      line=color, line_pt=1.7, name=f"{prefix}_l{i}")
+    elif kind == "grid":
+        sq = size * 0.34
+        gap = size * 0.14
+        sx = cx - (2 * sq + gap) / 2.0
+        sy = cy - (2 * sq + gap) / 2.0
+        for rr in range(2):
+            for cc in range(2):
+                add_shape(slide, sx + cc * (sq + gap), sy + rr * (sq + gap), sq, sq,
+                          MSO_SHAPE.ROUNDED_RECTANGLE, fill=color, radius=0.18,
+                          name=f"{prefix}_g{rr}{cc}")
+    elif kind == "rocket":
+        add_shape(slide, cx - r * 0.36, cy - r * 0.88, r * 0.72, size * 0.72,
+                  MSO_SHAPE.CHEVRON if False else MSO_SHAPE.PENTAGON,
+                  fill=color, rot_deg=270, name=f"{prefix}_rk")
+        add_shape(slide, cx - r * 0.18, cy + r * 0.48, r * 0.36, r * 0.32,
+                  MSO_SHAPE.OVAL, fill=color, alpha_pct=70, name=f"{prefix}_fl")
+    elif kind == "compass":
+        add_shape(slide, cx - r * 0.85, cy - r * 0.85, size * 0.85, size * 0.85,
+                  MSO_SHAPE.OVAL, fill=None, line=color, line_pt=2.0, name=f"{prefix}_cp")
+        add_shape(slide, cx - r * 0.26, cy - r * 0.56, r * 0.52, r * 1.12,
+                  MSO_SHAPE.DIAMOND, fill=color, rot_deg=35, name=f"{prefix}_cn")
+    elif kind == "shield":
+        add_shape(slide, cx - r * 0.68, cy - r * 0.78, r * 1.36, r * 1.56,
+                  MSO_SHAPE.PENTAGON, fill=None, line=color, line_pt=2.1, rot_deg=90, name=f"{prefix}_sh")
+        add_shape(slide, cx - r * 0.22, cy - r * 0.22, r * 0.44, r * 0.44,
+                  MSO_SHAPE.OVAL, fill=color, name=f"{prefix}_sc")
+    elif kind == "bolt":
+        add_shape(slide, cx - r * 0.50, cy - r * 0.80, size * 0.50, size * 0.80,
+                  MSO_SHAPE.LIGHTNING_BOLT, fill=color, name=f"{prefix}_blt")
+    elif kind == "star":
+        add_shape(slide, cx - r * 0.82, cy - r * 0.82, size * 0.82, size * 0.82,
+                  MSO_SHAPE.STAR_5_POINT, fill=color, name=f"{prefix}_st")
 
 
-def build_slide_02_overview(slide) -> None:
-    add_header(slide, 2, "02  •  24-SKILL ARCHITECTURE",
-               "24-Skill Modular Architecture Across 6 Domains",
-               "Standalone AI Agent Skills with Progressive Disclosure (SKILL.md < 250 lines + references/)", GOLD)
+# ===========================================================================
+# DEMO 1 (Slides 1-3): Liquid-Wave Vertical Navigation Sidebar
+# ===========================================================================
+def build_demo1_liquid_sidebar(prs: Presentation) -> None:
+    """Magenta -> Golden Yellow -> Deep Teal with smooth custom Bezier wave bulge."""
+    blank = prs.slide_layouts[6]
+    magenta = RGBColor(0xD8, 0x25, 0x6A)
+    gold = RGBColor(0xFA, 0xD0, 0x5A)
+    teal = RGBColor(0x0F, 0x76, 0x6E)
+    gold_ink = RGBColor(0x2D, 0x22, 0x05)
 
-    bar_items = [
-        ("6 Domains", "Specialized capability tracks", CYAN, 2.85),
-        ("24 Skills", "Standalone & agent-ready", GOLD, 2.85),
-        ("100% EN", "Verified Microsoft UI paths", EMERALD, 2.85),
-        ("MS Specs", "OOXML schemas & checklists", VIOLET, 2.85),
-    ]
-    fx = 0.55
-    for main_lbl, sub_lbl, col, sw in bar_items:
-        box = add_rect(slide, fx, 1.48, sw, 0.78, fill=CARD_BG_ALT, line=col, line_pt=1.1, radius=0.08)
-        add_shadow(box, blur_pt=10, dist_pt=3, alpha_pct=34)
-        add_text_box(slide, fx + 0.08, 1.54, sw - 0.16, 0.34, main_lbl, font_size=15.5, color=col,
-                     bold=True, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-        add_text_box(slide, fx + 0.08, 1.89, sw - 0.16, 0.28, sub_lbl, font_size=9.5, color=TEXT_LIGHT,
-                     align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-        fx += sw + 0.275
+    # Sidebar layout constants
+    rail_w = 1.48
+    icon_x = 0.76
+    icon_ys = [2.15, 3.75, 5.35]
+    bulge_h = 2.60
+    bulge_w = 1.18
 
-    domains = [
-        ("D01 • 6 SKILLS", "Slide Design & UI", CYAN, [
-            "ppt-ribbon-buttons-and-shortcuts",
-            "ppt-slide-master-and-brand-themes",
-            "ppt-consulting-slides-and-scqa",
-            "ppt-merge-shapes-and-image-masking",
-            "ppt-glassmorphism-neumorphism-and-lighting",
-            "ppt-data-charts-and-infographics",
-        ]),
-        ("D02 • 5 SKILLS", "3D Motion & Morph", GOLD, [
-            "ppt-simple-3d-motion-graphics",
-            "ppt-morph-transition-mastery",
-            "ppt-parallax-and-infinite-zoom",
-            "ppt-motion-paths-and-looping-animations",
-            "ppt-3d-showcase-deck-generator",
-        ]),
-        ("D03 • 3 SKILLS", "Interactive & Games", EMERALD, [
-            "ppt-slide-zoom-and-website-navigation",
-            "ppt-interactive-quizzes-and-assessment",
-            "ppt-spinning-wheel-and-3d-games",
-        ]),
-        ("D04 • 2 SKILLS", "AI & Automation", VIOLET, [
-            "ppt-ai-presentation-pipelines",
-            "ppt-python-ooxml-and-vba-automation",
-        ]),
-        ("D05 • 4 SKILLS", "Power BI & DAX", CYAN, [
-            "pbi-power-query-etl-and-data-prep",
-            "pbi-star-schema-and-data-modeling",
-            "pbi-dax-measures-and-time-intelligence",
-            "pbi-modern-ux-bookmarks-and-ai-visuals",
-        ]),
-        ("D06 • 4 SKILLS", "Reports & Excel", ROSE, [
-            "executive-and-academic-report-writing",
-            "data-storytelling-and-workshop-facilitation",
-            "excel-dashboards-pivots-and-slicers",
-            "excel-shortcuts-printing-macros-and-megastat",
-        ]),
+    # Smooth Bezier bulge protruding rightward from vertical rail edge
+    bulge_cmds = [
+        ("M", 0, 0),
+        ("C", 0, 260, 1000, 260, 1000, 500),
+        ("C", 1000, 740, 0, 740, 0, 1000),
+        ("Z",),
     ]
 
-    cw, ch, gx, gy = 3.88, 2.04, 0.295, 0.24
-    for i, (tag, title_en, col, slugs) in enumerate(domains):
-        cx = 0.55 + (i % 3) * (cw + gx)
-        cy = 2.48 + (i // 3) * (ch + gy)
-        card = add_rect(slide, cx, cy, cw, ch, fill=CARD_BG, line=BORDER, line_pt=0.9, radius=0.06)
-        add_shadow(card, blur_pt=12, dist_pt=4, alpha_pct=38)
-        add_rect(slide, cx + 0.16, cy, cw - 0.32, 0.055, fill=col, line=None, shape_type=MSO_SHAPE.RECTANGLE)
-        add_badge(slide, cx + 0.16, cy + 0.15, 1.24, 0.26, tag, bg=CARD_BG_ALT, border=col, fg=col, font_size=7.6)
-        add_text_box(slide, cx + 1.48, cy + 0.13, cw - 1.62, 0.30, title_en,
-                     font_size=11.5, color=TEXT_WHITE, bold=True, align=PP_ALIGN.LEFT,
-                     anchor=MSO_ANCHOR.MIDDLE, word_wrap=False)
-
-        tb = slide.shapes.add_textbox(Inches(cx + 0.16), Inches(cy + 0.52), Inches(cw - 0.32), Inches(ch - 0.62))
-        tf = tb.text_frame
-        tf.word_wrap = False
-        for si, slug in enumerate(slugs):
-            p = tf.paragraphs[0] if si == 0 else tf.add_paragraph()
-            style_paragraph(p, f"•  {slug}", font_size=8.1, color=TEXT_LIGHT, bold=False,
-                            align=PP_ALIGN.LEFT, font_name=FONT_MONO,
-                            line_spacing=1.18, space_after=2.2)
-
-    add_footer(slide, 2, "6 + 5 + 3 + 2 + 4 + 4  =  24 Standalone Skills  •  SKILL.md (<250 lines) + references/")
-
-
-def build_slide_03_ribbon(slide) -> None:
-    add_header(slide, 3, "03  •  UI & RIBBON MASTERY",
-               "PowerPoint Ribbon Tabs & Essential Power Buttons",
-               "High-Leverage Contextual Tabs, Hidden Task Panes & Keyboard Shortcuts for Rapid Production", CYAN)
-
-    ribbon = add_rect(slide, 0.55, 1.48, 12.23, 0.62, fill=CARD_BG_ALT, line=BORDER, line_pt=1.0, radius=0.05)
-    add_shadow(ribbon, blur_pt=10, dist_pt=3, alpha_pct=30)
-    tabs = [
-        ("Home", False),
-        ("Insert", False),
-        ("Transitions", True),
-        ("Animations", True),
-        ("3D Model Format", True),
-        ("Shape Format", False),
-        ("View", False),
+    states = [
+        dict(
+            active=0, bg=magenta, accent=magenta, ink=WHITE,
+            kicker="DEMO 01 / LIQUID NAVIGATION",
+            headline="IDEA",
+            sub="Pure Bezier wave glide morphing across vibrant color-wash canvases.",
+            is_first=True,
+        ),
+        dict(
+            active=1, bg=gold, accent=RGBColor(0xD9, 0x77, 0x06), ink=gold_ink,
+            kicker="DEMO 01 / MORPH 0.9S",
+            headline="GROWTH",
+            sub="Six rounded bars and a rising trend arrow glide onto stage while the bulb exits.",
+            is_first=False,
+        ),
+        dict(
+            active=2, bg=teal, accent=teal, ink=WHITE,
+            kicker="DEMO 01 / MORPH 0.9S",
+            headline="SCALE",
+            sub="The liquid wave settles onto Milestone 3 as concentric rings lock into focus.",
+            is_first=False,
+        ),
     ]
-    tx = 0.72
-    for label, active in tabs:
-        tw = 1.62
-        if active:
-            add_rect(slide, tx, 1.56, tw, 0.45, fill=GOLD, line=None, radius=0.14)
-            add_text_box(slide, tx + 0.04, 1.56, tw - 0.08, 0.45, label, font_size=9.8, color=BG_DARK,
-                         bold=True, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+
+    icon_kinds = ["bulb", "chart", "target"]
+    icon_labels = ["01", "02", "03"]
+
+    for s_idx, st in enumerate(states):
+        sl = prs.slides.add_slide(blank)
+        set_bg_solid(sl, st["bg"])
+
+        # Matched full-bleed color canvas so Morph interpolates background hue smoothly!
+        add_shape(sl, 0, 0, SLIDE_W_IN, SLIDE_H_IN, MSO_SHAPE.RECTANGLE,
+                  fill=st["bg"], name="!!d1_canvas_bg")
+
+        # Soft decorative translucent circle accent on right (morphs smoothly across scenes)
+        deco_positions = [(8.4, 1.15, 5.4), (7.6, 0.75, 5.8), (8.2, 1.40, 5.2)]
+        dx, dy, dd = deco_positions[s_idx]
+        add_shape(sl, dx, dy, dd, dd, MSO_SHAPE.OVAL,
+                  fill=WHITE, alpha_pct=11 if st["ink"] == WHITE else 28,
+                  name="!!d1_ambient_orb")
+
+        # Second smaller accent ring
+        orb2_pos = [(11.2, 5.3, 1.6), (6.05, 0.72, 1.25), (10.8, 0.65, 1.9)]
+        o2x, o2y, o2d = orb2_pos[s_idx]
+        add_shape(sl, o2x, o2y, o2d, o2d, MSO_SHAPE.OVAL,
+                  fill=None, line=WHITE, line_pt=2.5, line_alpha_pct=30 if st["ink"] == WHITE else 55,
+                  name="!!d1_ring_orb")
+
+        # Moving liquid wave bulge drawn FIRST behind white rail so white-on-white seam is invisible!
+        ay = icon_ys[st["active"]]
+        bulge_sp = add_custom_bezier_shape(
+            sl, rail_w - 0.08, ay - bulge_h / 2.0, bulge_w + 0.04, bulge_h,
+            1000, 1000, bulge_cmds, fill=WHITE, name="!!d1_wave"
+        )
+        # Subtle soft drop shadow on the right edge of bulge
+        spPr = bulge_sp.find(f"{{{P_NS}}}spPr")
+        eff = spPr.find(f"{{{A_NS}}}effectLst")
+        shdw = etree.SubElement(eff, f"{{{A_NS}}}outerShdw")
+        shdw.set("blurRad", str(int(18 * EMU_PER_PT)))
+        shdw.set("dist", str(int(5 * EMU_PER_PT)))
+        shdw.set("dir", _pos_angle(0))
+        shdw.set("algn", "ctr")
+        shdw.set("rotWithShape", "0")
+        sc = etree.SubElement(shdw, f"{{{A_NS}}}srgbClr")
+        sc.set("val", "000000")
+        sa = etree.SubElement(sc, f"{{{A_NS}}}alpha")
+        sa.set("val", "14000")
+
+        # Left vertical white sidebar rail (static anchor sitting cleanly over bulge's left edge)
+        add_shape(sl, 0, 0, rail_w, SLIDE_H_IN, MSO_SHAPE.RECTANGLE,
+                  fill=WHITE, name="!!d1_rail")
+        # Brand dot mark at top of sidebar
+        add_shape(sl, 0.56, 0.52, 0.36, 0.36, MSO_SHAPE.OVAL,
+                  fill=st["accent"], name="!!d1_brand_dot")
+        add_shape(sl, 0.67, 0.63, 0.14, 0.14, MSO_SHAPE.OVAL,
+                  fill=WHITE, name="!!d1_brand_core")
+
+        # Active colored circle badge hugging the peak of the wave
+        badge_x = rail_w + 0.36
+        badge = add_shape(sl, badge_x - 0.44, ay - 0.44, 0.88, 0.88, MSO_SHAPE.OVAL,
+                          fill=st["accent"], name="!!d1_active_puck")
+        add_outer_shadow(badge, blur_pt=12, dist_pt=3, alpha_pct=26, hex_color="000000", dir_deg=90)
+
+        # Render the 3 sidebar icons — active one slides into the puck on the wave!
+        for i, iy in enumerate(icon_ys):
+            is_act = (i == st["active"])
+            cx = badge_x if is_act else icon_x
+            clr = WHITE if is_act else SLATE_400
+            add_oval_icon_glyph(sl, cx, iy, icon_kinds[i], clr,
+                                size=0.40 if is_act else 0.32,
+                                prefix=f"!!d1_ico{i}")
+            if not is_act:
+                add_text(sl, icon_x - 0.25, iy + 0.24, 0.50, 0.22, icon_labels[i],
+                         size=8, color=SLATE_400, bold=True, align=PP_ALIGN.CENTER,
+                         name=f"!!d1_ilbl{i}")
+            else:
+                # Park label cleanly just left of rail center at tiny opacity/size off puck
+                add_text(sl, icon_x - 0.40, iy - 0.12, 0.44, 0.24, icon_labels[i],
+                         size=9.5, color=st["accent"], bold=True, align=PP_ALIGN.CENTER,
+                         name=f"!!d1_ilbl{i}")
+
+        # Bottom minimal slide pill indicator on sidebar
+        add_text(sl, 0.24, 6.72, 1.0, 0.28, f"{s_idx + 1} / 3",
+                 size=9.5, color=SLATE_500, bold=True, align=PP_ALIGN.CENTER,
+                 font_name=FONT_MONO, name="!!d1_pager")
+
+        # Left text stage
+        add_pill_label(sl, 3.25, 1.92, 2.75, 0.34, st["kicker"],
+                       fill=WHITE if st["ink"] == WHITE else gold_ink,
+                       text_color=st["accent"] if st["ink"] == WHITE else gold,
+                       size=8.5, char_spacing=1, name="!!d1_kicker",
+                       alpha_pct=92 if st["ink"] == WHITE else 95)
+        add_text(sl, 3.20, 2.40, 5.2, 1.45, st["headline"],
+                 size=78, color=st["ink"], bold=True, font_name=FONT_UI,
+                 char_spacing=2, name="!!d1_title")
+        add_text(sl, 3.25, 3.92, 4.35, 1.10, st["sub"],
+                 size=15.5, color=st["ink"], line_spacing=1.35,
+                 name="!!d1_sub")
+
+        # Progress dashes under headline
+        for i in range(3):
+            is_act = (i == s_idx)
+            w_dash = 0.72 if is_act else 0.26
+            x_dash = 3.25 + i * 0.40 + (0.46 if i > s_idx else 0)
+            if i == 0:
+                x_dash = 3.25
+            elif i == 1:
+                x_dash = 3.25 + (0.86 if s_idx == 0 else 0.40)
+            else:
+                x_dash = 3.25 + (1.26 if s_idx in (0, 1) else 0.80)
+            add_shape(sl, x_dash, 5.25, w_dash, 0.09, MSO_SHAPE.ROUNDED_RECTANGLE,
+                      fill=st["ink"], alpha_pct=95 if is_act else 32,
+                      radius=0.5, name=f"!!d1_dash{i}")
+
+        # --- HERO VECTOR ARTWORK (morphs physically on/off right stage!) ---
+        # A) Minimalist Vector Lightbulb (ON stage Slide 1, slides UP off-canvas Slides 2-3)
+        by_off = 0.0 if s_idx == 0 else -7.8
+        bulb_cx = 10.15
+        bulb_cy = 3.45 + by_off
+        bulb_glow = add_shape(sl, bulb_cx - 1.55, bulb_cy - 1.55, 3.10, 3.10,
+                              MSO_SHAPE.OVAL, fill=WHITE, alpha_pct=18,
+                              name="!!d1_bulb_halo")
+        # Rays around lightbulb
+        for r_idx, ang_deg in enumerate((-135, -90, -45, 0, 180)):
+            rad = math.radians(ang_deg)
+            rx = bulb_cx + math.cos(rad) * 1.48 - 0.19
+            ry = bulb_cy - 0.15 + math.sin(rad) * 1.48 - 0.04
+            add_shape(sl, rx, ry, 0.38, 0.09, MSO_SHAPE.ROUNDED_RECTANGLE,
+                      fill=WHITE, radius=0.5, rot_deg=ang_deg, name=f"!!d1_ray{r_idx}")
+        add_shape(sl, bulb_cx - 0.92, bulb_cy - 1.12, 1.84, 1.84,
+                  MSO_SHAPE.OVAL, fill=WHITE, name="!!d1_bulb_glass")
+        add_shape(sl, bulb_cx - 0.48, bulb_cy + 0.56, 0.96, 0.44,
+                  MSO_SHAPE.ROUNDED_RECTANGLE, fill=WHITE, radius=0.2, name="!!d1_bulb_neck")
+        # Inner filament accent
+        add_shape(sl, bulb_cx - 0.34, bulb_cy - 0.45, 0.68, 0.68,
+                  MSO_SHAPE.OVAL, fill=None, line=magenta, line_pt=4.0, name="!!d1_bulb_fil")
+        add_shape(sl, bulb_cx - 0.05, bulb_cy + 0.22, 0.10, 0.56,
+                  MSO_SHAPE.ROUNDED_RECTANGLE, fill=magenta, radius=0.5, name="!!d1_bulb_stem")
+        add_shape(sl, bulb_cx - 0.44, bulb_cy + 1.08, 0.88, 0.16,
+                  MSO_SHAPE.ROUNDED_RECTANGLE, fill=RGBColor(0xF8, 0xD7, 0xE5),
+                  radius=0.5, name="!!d1_bulb_base1")
+        add_shape(sl, bulb_cx - 0.34, bulb_cy + 1.32, 0.68, 0.16,
+                  MSO_SHAPE.ROUNDED_RECTANGLE, fill=RGBColor(0xF8, 0xD7, 0xE5),
+                  radius=0.5, name="!!d1_bulb_base2")
+
+        # B) 6 Vibrant Rounded Bar Columns + Rising Red Trend Arrow (Slide 2 ON stage, below off-canvas Slides 1 & 3)
+        chart_base_y = 5.45 if s_idx == 1 else (10.6 if s_idx == 0 else -3.8)
+        bar_heights = [1.05, 1.55, 1.92, 2.38, 2.86, 3.45]
+        bar_colors = [
+            RGBColor(0xEA, 0x58, 0x0C),
+            RGBColor(0xD9, 0x77, 0x06),
+            RGBColor(0x0F, 0x76, 0x6E),
+            RGBColor(0x25, 0x63, 0xEB),
+            RGBColor(0x7C, 0x3A, 0xED),
+            RGBColor(0xE1, 0x1D, 0x48),
+        ]
+        bar_x0 = 8.15
+        bar_w = 0.56
+        bar_gap = 0.20
+        add_shape(sl, bar_x0 - 0.18, chart_base_y + 0.04, 4.78, 0.10,
+                  MSO_SHAPE.ROUNDED_RECTANGLE, fill=gold_ink, radius=0.5, name="!!d1_chart_base")
+        for bi, (bh, bc) in enumerate(zip(bar_heights, bar_colors)):
+            col_h = bh if s_idx == 1 else 0.30
+            sh = add_shape(sl, bar_x0 + bi * (bar_w + bar_gap), chart_base_y - col_h,
+                           bar_w, col_h, MSO_SHAPE.ROUNDED_RECTANGLE,
+                           fill=bc, radius=0.22, name=f"!!d1_bar{bi}")
+            add_outer_shadow(sh, blur_pt=10, dist_pt=3, alpha_pct=18, hex_color="000000", dir_deg=90)
+        # Rising crimson trend arrow (snug alignment between shaft and head)
+        arr_y = chart_base_y - 3.60 if s_idx == 1 else chart_base_y - 1.2
+        add_shape(sl, 8.26, arr_y + 0.72, 4.28, 0.17, MSO_SHAPE.ROUNDED_RECTANGLE,
+                  fill=RGBColor(0xDC, 0x26, 0x26), radius=0.5, rot_deg=-26, name="!!d1_trend_shaft")
+        add_shape(sl, 12.06, arr_y - 0.36, 0.56, 0.56, MSO_SHAPE.ISOSCELES_TRIANGLE,
+                  fill=RGBColor(0xDC, 0x26, 0x26), rot_deg=64, name="!!d1_trend_head")
+
+        # C) Milestone Target Ring Graphic (Slide 3 ON stage, slides up/down off-stage Slides 1-2)
+        ty_off = 0.0 if s_idx == 2 else 8.2
+        tcx, tcy = 10.22, 3.68 + ty_off
+        ring_specs = [
+            (3.40, WHITE, 18, "!!d1_tr0"),
+            (2.58, WHITE, 28, "!!d1_tr1"),
+            (1.76, RGBColor(0x5E, 0xEA, 0xD4), 95, "!!d1_tr2"),
+            (0.96, WHITE, 100, "!!d1_tr3"),
+        ]
+        for diam, clr, alp, rnm in ring_specs:
+            add_shape(sl, tcx - diam / 2, tcy - diam / 2, diam, diam,
+                      MSO_SHAPE.OVAL, fill=clr, alpha_pct=alp, name=rnm)
+        add_text(sl, tcx - 0.50, tcy - 0.25, 1.0, 0.50, "100%",
+                 size=17, color=teal, bold=True, align=PP_ALIGN.CENTER,
+                 anchor=MSO_ANCHOR.MIDDLE, name="!!d1_tpct")
+        # 3 orbiting milestone pills around target
+        m_nodes = [
+            (tcx - 1.90, tcy - 1.35, "Q1  KICKOFF"),
+            (tcx + 0.55, tcy - 1.68, "Q2  LAUNCH"),
+            (tcx + 0.35, tcy + 1.48, "Q3  SCALE"),
+        ]
+        for mi, (mx, my, mlbl) in enumerate(m_nodes):
+            add_pill_label(sl, mx, my, 1.48, 0.40, mlbl, fill=WHITE, text_color=teal,
+                           size=9, name=f"!!d1_mpill{mi}")
+
+        if st["is_first"]:
+            inject_cut(sl, adv_ms=1400)
         else:
-            add_text_box(slide, tx + 0.04, 1.56, tw - 0.08, 0.45, label, font_size=9.8, color=TEXT_MUTED,
-                         bold=False, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-        tx += tw + 0.10
+            inject_morph(sl, duration_ms=900, adv_ms=1400)
 
-    buttons = [
-        ("Selection Pane", "Alt + F10", "Home > Select > Selection Pane",
-         "Rename objects with !! prefix for 1:1 Morph pairing and lock overlapping Z-order layers.", GOLD),
-        ("Merge Shapes", "Boolean Ops", "Shape Format > Merge Shapes",
-         "Union, Combine, Fragment, Intersect & Subtract to craft custom masks and glass lenses.", CYAN),
-        ("Animation Pane", "Precision Timing", "Animations > Animation Pane",
-         "Control exact durations, waterfall delays, easing curves, triggers, and loop bookmarks.", EMERALD),
-        ("3D Model Views", "Camera Presets", "3D Model Format > 3D Model Views",
-         "Pick consistent orthographic and perspective angles to eliminate wobble during Morph.", VIOLET),
-        ("Slide Master", "Global Theme", "View > Slide Master (Shift+Normal)",
-         "Lock logos, custom picture placeholders, 12-slot color palettes, and font pairings.", ROSE),
-        ("Crop & Remove Bg", "Depth Cutouts", "Picture Format > Crop / Remove Bg",
-         "White handles zoom inner photos; black handles expand frames for parallax & Split-Crop.", CYAN),
+
+# ===========================================================================
+# DEMO 2 (Slides 4-6): Accordion Sliding Folder Tabs
+# ===========================================================================
+def build_demo2_accordion_tabs(prs: Presentation) -> None:
+    """5 full-height vertical folder panels where spines glide left/right across the canvas."""
+    blank = prs.slide_layouts[6]
+
+    tabs = [
+        dict(num="01", label="STRATEGY",   color=RGBColor(0xF5, 0xC4, 0x00), ink=SLATE_900, sub_ink=RGBColor(0x42, 0x32, 0x00)),
+        dict(num="02", label="DISCOVERY",  color=RGBColor(0xF9, 0x73, 0x16), ink=WHITE,     sub_ink=RGBColor(0xFF, 0xED, 0xD5)),
+        dict(num="03", label="ANALYTICS",  color=RGBColor(0xE1, 0x1D, 0x74), ink=WHITE,     sub_ink=RGBColor(0xFC, 0xE7, 0xF3)),
+        dict(num="04", label="FUNNEL",     color=RGBColor(0x7C, 0x3A, 0xED), ink=WHITE,     sub_ink=RGBColor(0xED, 0xE9, 0xFE)),
+        dict(num="05", label="DELIVERY",   color=RGBColor(0x25, 0x63, 0xEB), ink=WHITE,     sub_ink=RGBColor(0xDB, 0xEA, 0xFE)),
     ]
-    cw, ch = 3.88, 1.72
-    for i, (title_n, badge_txt, path_en, desc_en, col) in enumerate(buttons):
-        cx = 0.55 + (i % 3) * (cw + 0.295)
-        cy = 2.34 + (i // 3) * (ch + 0.22)
-        add_rect(slide, cx, cy, cw, ch, fill=CARD_BG, line=BORDER, radius=0.06)
-        add_rect(slide, cx, cy + 0.16, 0.065, ch - 0.32, fill=col, line=None, shape_type=MSO_SHAPE.RECTANGLE)
-        add_text_box(slide, cx + 0.18, cy + 0.14, 2.25, 0.32, title_n,
-                     font_size=13.0, color=TEXT_WHITE, bold=True, align=PP_ALIGN.LEFT, word_wrap=False)
-        add_badge(slide, cx + 2.48, cy + 0.17, 1.24, 0.25, badge_txt, bg=BG_DARK, border=col, fg=col, font_size=7.6)
-        add_rect(slide, cx + 0.18, cy + 0.55, cw - 0.34, 0.32, fill=BG_DEEPER, line=BORDER_SOFT, radius=0.14)
-        add_text_box(slide, cx + 0.26, cy + 0.55, cw - 0.50, 0.32, path_en,
-                     font_size=8.4, color=GOLD_SOFT, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.MIDDLE,
-                     font_name=FONT_MONO, word_wrap=False)
-        add_text_box(slide, cx + 0.18, cy + 0.98, cw - 0.34, 0.60, desc_en,
-                     font_size=9.5, color=TEXT_LIGHT, align=PP_ALIGN.LEFT, line_spacing=1.22)
 
-    add_rect(slide, 0.55, 6.18, 12.23, 0.62, fill=CARD_BG_ALT, line=GOLD, line_pt=0.9, radius=0.08)
-    shortcuts = [
-        ("Ctrl + D", "Duplicate item"),
-        ("Ctrl + G", "Group shapes"),
-        ("Ctrl+Shift+C/V", "Copy formatting"),
-        ("Alt+Shift+C", "Anim. Painter"),
-        ("Shift + F5", "Present slide"),
+    spine_w = 0.92
+    open_w = SLIDE_W_IN - 4 * spine_w  # 9.653"
+
+    # Slide 4 -> Open 0 (Gold), Spines 1..4 on right
+    # Slide 5 -> Open 3 (Purple), Spines 0..2 on left, Spine 4 on right (Tabs 2 & 3 glide LEFT!)
+    # Slide 6 -> Open 2 (Magenta), Spines 0..1 on left, Spines 3..4 on right (Tab 3 glides BACK!)
+    open_sequence = [0, 3, 2]
+
+    for s_idx, open_i in enumerate(open_sequence):
+        sl = prs.slides.add_slide(blank)
+        set_bg_solid(sl, tabs[open_i]["color"])
+
+        # Compute exact x & width for every panel
+        xs = []
+        ws = []
+        cursor = 0.0
+        for i in range(5):
+            xs.append(cursor)
+            w = open_w if i == open_i else spine_w
+            ws.append(w)
+            cursor += w
+
+        # Draw panels left-to-right so spines sit cleanly side-by-side with crisp shadows
+        for i, tab in enumerate(tabs):
+            px, pw = xs[i], ws[i]
+            is_open = (i == open_i)
+
+            panel = add_shape(sl, px, 0, pw + 0.02, SLIDE_H_IN, MSO_SHAPE.RECTANGLE,
+                              fill=tab["color"], name=f"!!d2_panel{i}")
+            add_outer_shadow(panel, blur_pt=14, dist_pt=3, alpha_pct=22,
+                             hex_color="000000", dir_deg=180)
+
+            # Rounded top pill tab handle attached to each spine
+            handle_x = px + (0.48 if is_open else 0.16)
+            handle_w = 1.68 if is_open else 0.60
+            add_pill_label(sl, handle_x, 0.42, handle_w, 0.44,
+                           f"{tab['num']}  {tab['label']}" if is_open else tab["num"],
+                           fill=WHITE, text_color=tab["color"] if tab["color"] != RGBColor(0xF5, 0xC4, 0x00) else SLATE_900,
+                           size=10 if is_open else 11, name=f"!!d2_handle{i}")
+
+            # Vertical spine label (visible when closed, slid to subtle corner when open)
+            if not is_open:
+                add_text(sl, px - 1.15, 3.65, 3.22, 0.42,
+                         f"{tab['num']}  {tab['label']}",
+                         size=12.5, color=tab["ink"], bold=True, align=PP_ALIGN.CENTER,
+                         char_spacing=2, rot_deg=270, name=f"!!d2_spine_txt{i}")
+                # Bottom mini indicator bar on closed spine
+                add_shape(sl, px + 0.28, 6.62, 0.36, 0.09, MSO_SHAPE.ROUNDED_RECTANGLE,
+                          fill=tab["ink"], alpha_pct=55, radius=0.5, name=f"!!d2_spine_dot{i}")
+            else:
+                add_text(sl, px + 0.50, 6.62, 4.0, 0.30,
+                         f"ACTIVE FOLDER  /  TAB {tab['num']} OF 05",
+                         size=8.5, color=tab["sub_ink"], bold=True, font_name=FONT_MONO,
+                         char_spacing=1, name=f"!!d2_spine_txt{i}")
+                add_shape(sl, px + pw - 1.25, 6.68, 0.72, 0.08, MSO_SHAPE.ROUNDED_RECTANGLE,
+                          fill=tab["ink"], alpha_pct=85, radius=0.5, name=f"!!d2_spine_dot{i}")
+
+        # --- Open Workspace Graphics (matched cleanly by tab index!) ---
+        ox = xs[open_i]
+
+        # Tab 01 (Gold) Editorial Strategy graphic
+        if open_i == 0:
+            add_text(sl, ox + 0.52, 1.25, 5.8, 1.35, "01. Strategy\nArchitecture",
+                     size=44, color=SLATE_900, bold=True, line_spacing=1.06, name="d2_g0_h1")
+            add_text(sl, ox + 0.52, 2.86, 4.35, 0.90,
+                     "Five interlocking folder layers turn flat slide decks into tactile workspaces.",
+                     size=14.5, color=RGBColor(0x42, 0x32, 0x00), line_spacing=1.35, name="d2_g0_sub")
+            # 3 crisp white editorial roadmap strips
+            for ri, (tag, txt, stat) in enumerate([
+                ("DEFINE",   "Clear narrative & audience hook",  "WEEK 1"),
+                ("DESIGN",   "Modular color-coded section tabs", "WEEK 2"),
+                ("ANIMATE",  "Morph panels glide full width",    "WEEK 3"),
+            ]):
+                ry = 4.08 + ri * 0.78
+                row = add_shape(sl, ox + 0.52, ry, 4.75, 0.62, MSO_SHAPE.ROUNDED_RECTANGLE,
+                                fill=WHITE, radius=0.20, name=f"d2_g0_row{ri}")
+                add_outer_shadow(row, blur_pt=10, dist_pt=2, alpha_pct=12, hex_color="000000", dir_deg=90)
+                add_pill_label(sl, ox + 0.68, ry + 0.16, 0.95, 0.30, tag,
+                               fill=SLATE_900, text_color=tabs[0]["color"], size=8, name=f"d2_g0_t{ri}")
+                add_text(sl, ox + 1.76, ry + 0.16, 2.55, 0.30, txt,
+                         size=10.5, color=SLATE_800, bold=True, name=f"d2_g0_x{ri}")
+                add_text(sl, ox + 4.32, ry + 0.18, 0.80, 0.26, stat,
+                         size=8.5, color=SLATE_500, bold=True, align=PP_ALIGN.RIGHT,
+                         font_name=FONT_MONO, name=f"d2_g0_s{ri}")
+
+            # Right editorial compass/notebook vector art
+            cx, cy = ox + 7.45, 3.60
+            add_shape(sl, cx - 1.55, cy - 1.55, 3.10, 3.10, MSO_SHAPE.OVAL,
+                      fill=WHITE, alpha_pct=92, name="d2_g0_circ")
+            add_shape(sl, cx - 1.18, cy - 1.18, 2.36, 2.36, MSO_SHAPE.OVAL,
+                      fill=None, line=SLATE_900, line_pt=2.0, name="d2_g0_ring")
+            add_shape(sl, cx - 0.30, cy - 0.88, 0.60, 1.76, MSO_SHAPE.DIAMOND,
+                      fill=RGBColor(0xE1, 0x1D, 0x74), rot_deg=32, name="d2_g0_needle")
+            add_shape(sl, cx - 0.14, cy - 0.14, 0.28, 0.28, MSO_SHAPE.OVAL,
+                      fill=WHITE, line=SLATE_900, line_pt=2.0, name="d2_g0_hub")
+            add_text(sl, cx - 1.2, cy + 1.72, 2.4, 0.34, "DIRECTION LOCKED",
+                     size=9.5, color=SLATE_900, bold=True, align=PP_ALIGN.CENTER,
+                     font_name=FONT_MONO, char_spacing=2, name="d2_g0_cap")
+
+        # Tab 04 (Purple) 4-Stage Visual Funnel
+        elif open_i == 3:
+            add_text(sl, ox + 0.52, 1.18, 5.8, 0.85, "04. Conversion Funnel",
+                     size=38, color=WHITE, bold=True, name="d2_g3_h1")
+            add_text(sl, ox + 0.52, 2.02, 5.5, 0.48,
+                     "Tabs 02 & 03 glided smoothly left to open the Purple workspace.",
+                     size=13.5, color=tabs[3]["sub_ink"], name="d2_g3_sub")
+
+            funnel_stages = [
+                ("01", "AWARENESS",   "10,000 Views",   8.15, RGBColor(0xC4, 0xB5, 0xFD), SLATE_900),
+                ("02", "ENGAGEMENT",  "4,200 Clicks",   6.80, RGBColor(0xA7, 0x8B, 0xFA), SLATE_900),
+                ("03", "EVALUATION",  "1,480 Trials",   5.50, RGBColor(0xF5, 0xC4, 0x00), SLATE_900),
+                ("04", "CONVERSION",  "620 Customers",  4.35, RGBColor(0x10, 0xB9, 0x81), WHITE),
+            ]
+            for fi, (fnum, ftitle, fmetric, fw, fclr, fink) in enumerate(funnel_stages):
+                fy = 2.86 + fi * 0.90
+                fx = ox + (open_w - fw) / 2.0
+                bar = add_shape(sl, fx, fy, fw, 0.70, MSO_SHAPE.ROUNDED_RECTANGLE,
+                                fill=fclr, radius=0.35, name=f"d2_g3_f{fi}")
+                add_outer_shadow(bar, blur_pt=10, dist_pt=2, alpha_pct=18, hex_color="000000", dir_deg=90)
+                # Circular badge on left inside funnel bar
+                add_shape(sl, fx + 0.14, fy + 0.11, 0.48, 0.48, MSO_SHAPE.OVAL,
+                          fill=WHITE, name=f"d2_g3_b{fi}")
+                add_text(sl, fx + 0.14, fy + 0.11, 0.48, 0.48, fnum,
+                         size=11, color=SLATE_900, bold=True, align=PP_ALIGN.CENTER,
+                         anchor=MSO_ANCHOR.MIDDLE, name=f"d2_g3_bn{fi}")
+                add_text(sl, fx + 0.76, fy + 0.17, 2.20, 0.36, ftitle,
+                         size=12, color=fink, bold=True, char_spacing=1, name=f"d2_g3_ft{fi}")
+                add_text(sl, fx + fw - 2.05, fy + 0.19, 1.80, 0.32, fmetric,
+                         size=11.5, color=fink, bold=True, align=PP_ALIGN.RIGHT,
+                         font_name=FONT_MONO, name=f"d2_g3_fm{fi}")
+
+        # Tab 03 (Magenta) Dashboard Monitor + Magnifying Glass
+        elif open_i == 2:
+            add_text(sl, ox + 0.52, 1.18, 5.8, 0.85, "03. Live Analytics",
+                     size=38, color=WHITE, bold=True, name="d2_g2_h1")
+            add_text(sl, ox + 0.52, 2.02, 5.2, 0.52,
+                     "Tab 03 returned rightward while revealing the monitor inspection card.",
+                     size=13.5, color=tabs[2]["sub_ink"], name="d2_g2_sub")
+
+            # Clean vector monitor frame
+            mx, my, mw, mh = ox + 1.05, 2.78, 5.95, 3.25
+            mon = add_shape(sl, mx, my, mw, mh, MSO_SHAPE.ROUNDED_RECTANGLE,
+                            fill=SLATE_900, line=WHITE, line_pt=4.0, radius=0.06, name="d2_g2_mon")
+            add_outer_shadow(mon, blur_pt=18, dist_pt=6, alpha_pct=28, hex_color="000000", dir_deg=90)
+            # Monitor stand
+            add_shape(sl, mx + mw / 2 - 0.38, my + mh, 0.76, 0.42, MSO_SHAPE.RECTANGLE,
+                      fill=RGBColor(0xF8, 0xD7, 0xE5), name="d2_g2_neck")
+            add_shape(sl, mx + mw / 2 - 1.05, my + mh + 0.38, 2.10, 0.16, MSO_SHAPE.ROUNDED_RECTANGLE,
+                      fill=WHITE, radius=0.5, name="d2_g2_stand")
+            # Inside screen: 3 dots + 5 bars
+            for di, dc in enumerate((RGBColor(0xFB, 0x71, 0x85), RGBColor(0xFA, 0xCC, 0x15), RGBColor(0x34, 0xD3, 0x99))):
+                add_shape(sl, mx + 0.28 + di * 0.26, my + 0.26, 0.14, 0.14, MSO_SHAPE.OVAL,
+                          fill=dc, name=f"d2_g2_dot{di}")
+            add_text(sl, mx + 0.30, my + 0.62, 3.4, 0.36, "Quarterly Growth Signal",
+                     size=13, color=WHITE, bold=True, name="d2_g2_mtitle")
+            bar_hs = [0.72, 1.15, 0.96, 1.56, 1.92]
+            bar_cs = [RGBColor(0x38, 0xBD, 0xF8), RGBColor(0xA7, 0x8B, 0xFA),
+                      RGBColor(0xFB, 0xBF, 0x24), RGBColor(0x34, 0xD3, 0x99),
+                      RGBColor(0xF4, 0x3F, 0x5E)]
+            for bi, (bh, bc) in enumerate(zip(bar_hs, bar_cs)):
+                add_shape(sl, mx + 0.52 + bi * 0.88, my + mh - 0.34 - bh, 0.56, bh,
+                          MSO_SHAPE.ROUNDED_RECTANGLE, fill=bc, radius=0.14, name=f"d2_g2_b{bi}")
+
+            # Overlapping crisp vector magnifying glass
+            gx, gy = mx + 5.15, my + 1.10
+            # Handle connected squarely into the gold lens rim (behind rim)
+            add_shape(sl, gx + 0.44, gy + 0.78, 1.56, 0.28, MSO_SHAPE.ROUNDED_RECTANGLE,
+                      fill=RGBColor(0xFB, 0xBF, 0x24), radius=0.5, rot_deg=44, name="d2_g2_ghandle")
+            lens = add_shape(sl, gx - 0.88, gy - 0.88, 1.76, 1.76, MSO_SHAPE.OVAL,
+                             fill=WHITE, alpha_pct=92, line=RGBColor(0xFB, 0xBF, 0x24),
+                             line_pt=8.0, name="d2_g2_glens")
+            add_outer_shadow(lens, blur_pt=14, dist_pt=4, alpha_pct=25, hex_color="000000", dir_deg=90)
+            add_text(sl, gx - 0.72, gy - 0.32, 1.44, 0.44, "+42%",
+                     size=24, color=tabs[2]["color"], bold=True, align=PP_ALIGN.CENTER,
+                     name="d2_g2_gpct")
+            add_text(sl, gx - 0.72, gy + 0.14, 1.44, 0.28, "LIFT",
+                     size=9, color=SLATE_500, bold=True, align=PP_ALIGN.CENTER,
+                     char_spacing=2, name="d2_g2_glbl")
+
+        if s_idx == 0:
+            inject_cut(sl, adv_ms=1400, fade_ms=250)
+        else:
+            inject_morph(sl, duration_ms=900, adv_ms=1400)
+
+
+# ===========================================================================
+# DEMO 3 (Slides 7-9): Interlocking Expandable Sliding Drawer Cards
+# ===========================================================================
+def build_demo3_sliding_drawers(prs: Presentation) -> None:
+    """3 white drawers tucked cleanly behind right-rail colored pills via Z-order masking."""
+    blank = prs.slide_layouts[6]
+    studio_bg = RGBColor(0xF1, 0xF3, 0xF5)
+
+    drawers = [
+        dict(
+            num="01", title="Research", color=RGBColor(0x00, 0xB8, 0xF4),
+            desc="Field interviews, workflow audits, and telemetry synthesis distilled into sharp themes.",
+            kpi="140+ Insights", sub_kpi="48 User Sessions",
+            ico="compass",
+        ),
+        dict(
+            num="02", title="Design", color=RGBColor(0xFF, 0x2A, 0xA8),
+            desc="System tokens, motion choreography, and tactile component states prototyped live.",
+            kpi="98% Reuse", sub_kpi="32 Patterns",
+            ico="layers",
+        ),
+        dict(
+            num="03", title="Deliver", color=RGBColor(0xF5, 0x9E, 0x0B),
+            desc="Pixel-checked handoff, OOXML verification, and crisp executive deck publication.",
+            kpi="0 Defects", sub_kpi="100% Verified",
+            ico="rocket",
+        ),
     ]
-    sx = 0.72
-    for key, desc in shortcuts:
-        add_badge(slide, sx, 6.32, 1.26, 0.32, key, bg=BG_DARK, border=GOLD, fg=GOLD_SOFT, font_size=8.4, font_name=FONT_MONO)
-        add_text_box(slide, sx + 1.32, 6.32, 1.04, 0.32, desc, font_size=8.9, color=TEXT_LIGHT,
-                     align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.MIDDLE)
-        sx += 2.40
 
-    add_footer(slide, 3, "Full encyclopedia in docs/guides/COMPLETE_RIBBON_BUTTONS_REFERENCE.md")
+    pill_x = 8.48
+    pill_w = 4.22
+    pill_h = 1.40
+    row_ys = [1.80, 3.55, 5.30]
 
-
-def build_slide_04_simple_3d(slide) -> None:
-    add_header(slide, 4, "04  •  SIMPLE 3D MOTION GRAPHICS",
-               "Simple 3D Motion: 5 Native Animations, Zero Blender",
-               "All 5 Native 3D Model Animations (.glb/.fbx) + 2D-to-3D Bevel, Depth & Perspective Recipes", GOLD)
-
-    anims_3d = [
-        ("01", "Arrive", "Entrance", "Smooth perspective glide onto stage with gentle spin.", "1.0–1.5 s | With Prev", EMERALD),
-        ("02", "Turntable", "Emphasis", "Continuous 360° studio spin for hero product views.", "Continuous | Repeat", GOLD),
-        ("03", "Swing", "Emphasis", "Subtle pendulum wobble to focus eyes cleanly.", "Subtle | 2.0–3.0 s", CYAN),
-        ("04", "Jump & Turn", "Emphasis", "Energetic hop plus full mid-air 360° highlight.", "1.25–1.75 s | Click", VIOLET),
-        ("05", "Leave", "Exit", "Clean rotational exit clearing space for next beat.", "0.75–1.0 s | After", ROSE),
+    # Slide 7: All closed | Slide 8: #1 & #2 OPEN | Slide 9: #1 CLOSED, #2 & #3 OPEN
+    open_states = [
+        [False, False, False],
+        [True,  True,  False],
+        [False, True,  True],
     ]
-    cw = 2.28
-    for i, (num, en_n, cat, desc, timing, col) in enumerate(anims_3d):
-        cx = 0.55 + i * (cw + 0.205)
-        c = add_rect(slide, cx, 1.50, cw, 2.38, fill=CARD_BG, line=col, line_pt=1.0, radius=0.07)
-        add_shadow(c, blur_pt=12, dist_pt=5, alpha_pct=42)
-        cube = add_rect(slide, cx + 0.86, 1.74, 0.56, 0.52, fill=col, line=TEXT_WHITE, line_pt=0.6,
-                        shape_type=MSO_SHAPE.CUBE, alpha_pct=88)
-        add_3d_tilt(cube, rot_x_deg=15 + i * 5, rot_y_deg=-25 + i * 12, depth_pt=4, depth_hex="0B1220")
-        add_badge(slide, cx + 0.14, 1.62, 0.48, 0.26, num, bg=BG_DARK, border=col, fg=col, font_size=8.4)
-        add_text_box(slide, cx + 0.12, 2.38, cw - 0.24, 0.32, en_n, font_size=14.0, color=TEXT_WHITE,
-                     bold=True, align=PP_ALIGN.CENTER)
-        add_text_box(slide, cx + 0.12, 2.68, cw - 0.24, 0.22, cat.upper(), font_size=8.4, color=col,
-                     bold=True, align=PP_ALIGN.CENTER)
-        add_text_box(slide, cx + 0.14, 2.94, cw - 0.28, 0.50, desc, font_size=9.2, color=TEXT_LIGHT,
-                     align=PP_ALIGN.CENTER, line_spacing=1.18)
-        add_badge(slide, cx + 0.14, 3.50, cw - 0.28, 0.28, timing, bg=BG_DARK, border=BORDER, fg=TEXT_MUTED, font_size=7.9, font_name=FONT_MONO)
 
-    add_rect(slide, 0.55, 4.18, 5.55, 2.55, fill=CARD_BG_ALT, line=BORDER, radius=0.07)
-    add_text_box(slide, 0.80, 4.30, 5.05, 0.32, "2D → 3D Isometric Stack (Zero Blender)",
-                 font_size=12, color=CYAN_SOFT, bold=True, align=PP_ALIGN.LEFT)
+    for s_idx, is_open_list in enumerate(open_states):
+        sl = prs.slides.add_slide(blank)
+        set_bg_solid(sl, studio_bg)
 
-    layer_specs = [
-        (4.65, 5.75, CYAN_DARK),
-        (4.65, 5.32, CARD_GLASS),
-        (4.65, 4.88, GOLD),
+        # Crisp light studio header
+        add_pill_label(sl, 0.72, 0.50, 2.75, 0.32, "DEMO 03 / Z-ORDER DRAWERS",
+                       fill=SLATE_900, text_color=WHITE, size=8.2, name="!!d3_badge")
+        add_text(sl, 0.70, 0.90, 7.6, 0.55, "Interlocking Sliding Drawer Cards",
+                 size=29, color=SLATE_900, bold=True, name="!!d3_title")
+        sub_msgs = [
+            "State 1 of 3 — All white detail drawers sit masked behind their right-rail pills.",
+            "State 2 of 3 — Drawers 01 & 02 glide smoothly out to the left from behind each pill.",
+            "State 3 of 3 — Drawer 01 retracts back behind Pill 01 while Drawer 03 slides out.",
+        ]
+        add_text(sl, 0.72, 1.44, 7.6, 0.30, sub_msgs[s_idx],
+                 size=11.5, color=SLATE_500, name="!!d3_sub")
+
+        # Soft guide rail behind open drawer area on left
+        add_shape(sl, 0.72, 1.80, 7.45, 4.90, MSO_SHAPE.ROUNDED_RECTANGLE,
+                  fill=RGBColor(0xE6, 0xEA, 0xEE), line=RGBColor(0xD8, 0xDE, 0xE5),
+                  line_pt=1.0, radius=0.04, name="!!d3_well")
+        add_text(sl, 1.05, 3.92, 6.80, 0.60, "SELECT A PILL ON THE RIGHT TO SLIDE ITS DRAWER OPEN",
+                 size=10, color=SLATE_400, bold=True, align=PP_ALIGN.CENTER,
+                 anchor=MSO_ANCHOR.MIDDLE, font_name=FONT_MONO, char_spacing=1,
+                 name="!!d3_hint")
+
+        # Render drawers BEHIND pills (critical Z-order masking!)
+        for i, d in enumerate(drawers):
+            ry = row_ys[i]
+            opened = is_open_list[i]
+            dw = 7.72 if opened else 3.60
+            dx = 0.78 if opened else (pill_x + 0.30)
+            dy = ry + 0.10
+            dh = pill_h - 0.20
+
+            drw = add_shape(sl, dx, dy, dw, dh, MSO_SHAPE.ROUNDED_RECTANGLE,
+                            fill=WHITE, line=RGBColor(0xE2, 0xE8, 0xF0), line_pt=1.0,
+                            radius=0.14, name=f"!!d3_drawer{i}")
+            add_outer_shadow(drw, blur_pt=14, dist_pt=4, alpha_pct=12, hex_color="0F172A", dir_deg=90)
+
+            # Left accent strip inside drawer
+            add_shape(sl, dx + 0.02, dy + 0.14, 0.11, dh - 0.28, MSO_SHAPE.ROUNDED_RECTANGLE,
+                      fill=d["color"], radius=0.5, name=f"!!d3_dstrip{i}")
+            add_text(sl, dx + 0.30, dy + 0.16, 4.45, 0.28,
+                     f"{d['num']}  /  {d['title'].upper()} DETAILS",
+                     size=9.5, color=d["color"], bold=True, char_spacing=1,
+                     name=f"!!d3_dhead{i}")
+            add_text(sl, dx + 0.30, dy + 0.44, 4.45, 0.62, d["desc"],
+                     size=11, color=SLATE_600, line_spacing=1.25, name=f"!!d3_ddesc{i}")
+            # KPI column inside drawer right edge (generous air left of pull tab)
+            add_text(sl, dx + 5.05, dy + 0.28, 1.85, 0.36, d["kpi"],
+                     size=16, color=SLATE_900, bold=True, align=PP_ALIGN.RIGHT,
+                     name=f"!!d3_dkpi{i}")
+            add_text(sl, dx + 5.05, dy + 0.66, 1.85, 0.28, d["sub_kpi"],
+                     size=9, color=SLATE_400, bold=True, align=PP_ALIGN.RIGHT,
+                     font_name=FONT_MONO, name=f"!!d3_dskpi{i}")
+
+        # Opaque masking rail directly behind right-side pills (ensures ZERO text bleed when closed!)
+        add_shape(sl, pill_x + 0.10, 1.65, 4.75, 5.25, MSO_SHAPE.RECTANGLE,
+                  fill=studio_bg, name="!!d3_mask")
+
+        # Draw the 3 bold right-rail pills ON TOP of drawers
+        for i, d in enumerate(drawers):
+            ry = row_ys[i]
+            opened = is_open_list[i]
+
+            # Interlocking numbered tab peeking off left side of pill
+            tab = add_shape(sl, pill_x - 0.34, ry + 0.41, 0.62, 0.58,
+                            MSO_SHAPE.ROUNDED_RECTANGLE, fill=SLATE_900 if opened else WHITE,
+                            line=d["color"], line_pt=2.0, radius=0.35, name=f"!!d3_tab{i}")
+            add_text(sl, pill_x - 0.34, ry + 0.41, 0.52, 0.58, "−" if opened else "+",
+                     size=17, color=WHITE if opened else d["color"], bold=True,
+                     align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE, name=f"!!d3_tsym{i}")
+
+            pill = add_shape(sl, pill_x, ry, pill_w, pill_h, MSO_SHAPE.ROUNDED_RECTANGLE,
+                             fill=d["color"], radius=0.28, name=f"!!d3_pill{i}")
+            add_outer_shadow(pill, blur_pt=14, dist_pt=5, alpha_pct=22, hex_color="0F172A", dir_deg=90)
+
+            # White circular icon badge
+            add_shape(sl, pill_x + 0.34, ry + 0.32, 0.76, 0.76, MSO_SHAPE.OVAL,
+                      fill=WHITE, name=f"!!d3_pbadge{i}")
+            add_oval_icon_glyph(sl, pill_x + 0.72, ry + 0.70, d["ico"], d["color"],
+                                size=0.36, prefix=f"!!d3_pico{i}")
+
+            add_text(sl, pill_x + 1.28, ry + 0.24, 2.55, 0.32, f"STAGE {d['num']}",
+                     size=9.5, color=WHITE, bold=True, font_name=FONT_MONO,
+                     char_spacing=1, name=f"!!d3_pnum{i}")
+            add_text(sl, pill_x + 1.28, ry + 0.54, 2.55, 0.52, d["title"],
+                     size=24, color=WHITE, bold=True, name=f"!!d3_ptit{i}")
+            add_text(sl, pill_x + 3.45, ry + 0.48, 0.58, 0.42, "OPEN" if opened else "PULL",
+                     size=7.5, color=WHITE, bold=True, align=PP_ALIGN.RIGHT,
+                     font_name=FONT_MONO, name=f"!!d3_pstat{i}")
+
+        add_scene_tag(sl, "Z-ORDER MASKING  |  NO CLIPPING REQUIRED  |  MORPH 0.85S",
+                      x=0.72, y=7.02, color=SLATE_500)
+
+        if s_idx == 0:
+            inject_cut(sl, adv_ms=1400, fade_ms=250)
+        else:
+            inject_morph(sl, duration_ms=850, adv_ms=1400)
+
+
+# ===========================================================================
+# DEMO 4 (Slides 10-12): 3D Perspective Orbiting Circular Agenda
+# ===========================================================================
+def build_demo4_orbit_carousel(prs: Presentation) -> None:
+    """5 blue medallions orbiting clockwise along a 3D perspective ellipse."""
+    blank = prs.slide_layouts[6]
+    bg_gray = RGBColor(0xEA, 0xEC, 0xEF)
+    blue_main = RGBColor(0x1D, 0x70, 0xB8)
+    blue_deep = RGBColor(0x0F, 0x4C, 0x81)
+    blue_rear = RGBColor(0x7C, 0xB2, 0xE2)
+
+    nodes = [
+        dict(num="I",   title="TOPIC I — STRATEGY",  sub="Aligning narrative goals with clear executive milestones.", ico="compass"),
+        dict(num="II",  title="TOPIC II — MOTION",   sub="Choreographing smooth 3D orbital depth without clutter.",  ico="layers"),
+        dict(num="III", title="TOPIC III — DATA",    sub="Turning dense metrics into visual hero moments.",          ico="chart"),
+        dict(num="IV",  title="TOPIC IV — IMPACT",   sub="Spotlight focus scales smoothly as items glide forward.",  ico="bolt"),
+        dict(num="V",   title="TOPIC V — LAUNCH",    sub="Consistent visual rhythm from opening to final takeaway.", ico="star"),
     ]
-    for lx, ly, lcol in layer_specs:
-        ly_shp = add_rect(slide, lx - 3.68, ly - 0.05, 2.85, 0.66, fill=lcol, line=TEXT_WHITE,
-                          line_pt=0.7, radius=0.14, alpha_pct=90)
-        add_3d_tilt(ly_shp, rot_x_deg=22, rot_y_deg=-18, depth_pt=8, depth_hex="070D18")
-        add_shadow(ly_shp, blur_pt=14, dist_pt=8, alpha_pct=45)
 
-    add_text_box(slide, 4.10, 4.86, 1.90, 0.35, "Top Bevel: Circle 6 pt", font_size=9.2, color=GOLD_SOFT, bold=True)
-    add_text_box(slide, 4.10, 5.32, 1.90, 0.35, "Depth: 12–36 pt", font_size=9.2, color=CYAN_SOFT, bold=True)
-    add_text_box(slide, 4.10, 5.78, 1.90, 0.35, "Shadow: 65% • 24 pt", font_size=9.2, color=TEXT_MUTED, bold=True)
+    # Perspective ellipse track parameters (centered slightly higher so front medallion clears callout!)
+    ecx, ecy = 6.666, 3.22
+    rx, ry = 4.65, 1.02
 
-    recipe = add_rect(slide, 6.38, 4.18, 6.40, 2.55, fill=CARD_BG, line=GOLD, line_pt=1.0, radius=0.07)
-    add_shadow(recipe, blur_pt=14, dist_pt=5, alpha_pct=38)
-    add_card_header(slide, 6.62, 4.30, 5.92, "Zero-Blender 3D Extrusion Recipe", "3-D FORMAT",
-                    title_color=GOLD_SOFT, tag_color=TEXT_MUTED, title_size=12.5, tag_size=8.4)
-    steps = [
-        ("1.  Format Shape > Effects > 3-D Format  •  Circle Bevel (6×4 pt), Depth 12–36 pt", TEXT_LIGHT, False),
-        ("2.  Material: Plastic or Matte  •  Lighting: Three Point (Angle 30°–45°)", TEXT_LIGHT, False),
-        ("3.  3-D Rotation: Isometric Top Up  (X = 35°, Y = 325°)", TEXT_LIGHT, False),
-        ("4.  Turntable (Continuous)  +  Add Animation > Motion Path (Lines)", CYAN_SOFT, False),
-        ("Golden Rule: Always click 'Add Animation' — never overwrite in the gallery.", GOLD_SOFT, True),
+    # 5 orbital slots clockwise from front-bottom spotlight (90 deg = South/front)
+    slot_angles = [90.0, 162.0, 234.0, 306.0, 18.0]
+    slot_diams  = [2.10, 1.32,  0.84,  0.84,  1.32]
+    slot_depth_order = [2, 3, 1, 4, 0]  # draw rear first -> front spotlight last!
+
+    for step in range(3):
+        sl = prs.slides.add_slide(blank)
+        set_bg_solid(sl, bg_gray)
+
+        # Angled architectural top-left ribbon
+        add_shape(sl, -0.55, -0.25, 4.95, 1.48, MSO_SHAPE.PARALLELOGRAM,
+                  fill=blue_deep, rot_deg=-4, name="!!d4_ribbon_back")
+        add_shape(sl, -0.35, -0.20, 4.35, 1.24, MSO_SHAPE.PARALLELOGRAM,
+                  fill=blue_main, rot_deg=-4, name="!!d4_ribbon_front")
+        add_text(sl, 0.42, 0.24, 3.60, 0.62, "AGENDA",
+                 size=32, color=WHITE, bold=True, char_spacing=3, name="!!d4_agenda_lbl")
+        add_text(sl, 4.72, 0.36, 7.80, 0.38,
+                 f"DEMO 04 / 3D PERSPECTIVE ORBIT  —  STEP {step + 1} OF 3  (MORPH 1.0S)",
+                 size=10, color=SLATE_500, bold=True, font_name=FONT_MONO,
+                 align=PP_ALIGN.RIGHT, name="!!d4_meta")
+
+        # Ambient studio ground shadow under ellipse
+        sh_oval = add_shape(sl, ecx - 4.7, 4.72, 9.4, 0.44, MSO_SHAPE.OVAL,
+                            fill=RGBColor(0xCB, 0xD5, 0xE1), alpha_pct=45, name="!!d4_floor_sh")
+        add_soft_edge(sh_oval, rad_pt=18)
+
+        # Tilted ellipse orbit track ring
+        track = add_shape(sl, ecx - rx, ecy - ry, 2 * rx, 2 * ry, MSO_SHAPE.OVAL,
+                          fill=None, line=RGBColor(0xB8, 0xC4, 0xD0), line_pt=2.5,
+                          name="!!d4_track")
+        # Subtle inner concentric track hairline
+        add_shape(sl, ecx - rx * 0.88, ecy - ry * 0.88, 2 * rx * 0.88, 2 * ry * 0.88,
+                  MSO_SHAPE.OVAL, fill=None, line=WHITE, line_pt=1.2,
+                  line_alpha_pct=85, name="!!d4_track_in")
+
+        # Compute each node's current slot on the ellipse (clockwise orbit!)
+        node_to_slot = {i: (i + step) % 5 for i in range(5)}
+        slot_to_node = {v: k for k, v in node_to_slot.items()}
+
+        # Draw medallions strictly back -> front so foreground always overlaps cleanly
+        for slot in slot_depth_order:
+            ni = slot_to_node[slot]
+            nd = nodes[ni]
+            ang = slot_angles[slot]
+            rad = math.radians(ang)
+            mx = ecx + math.cos(rad) * rx
+            my = ecy + math.sin(rad) * ry
+            diam = slot_diams[slot]
+            is_front = (slot == 0)
+            is_rear = slot in (2, 3)
+
+            ring_clr = blue_main if is_front else (blue_rear if is_rear else RGBColor(0x3B, 0x82, 0xC4))
+            outer = add_shape(sl, mx - diam / 2, my - diam / 2, diam, diam,
+                              MSO_SHAPE.OVAL, fill=ring_clr, name=f"!!d4_mring{ni}")
+            if is_front:
+                add_outer_shadow(outer, blur_pt=22, dist_pt=8, alpha_pct=30,
+                                 hex_color="0F172A", dir_deg=90)
+            elif not is_rear:
+                add_outer_shadow(outer, blur_pt=12, dist_pt=4, alpha_pct=20,
+                                 hex_color="0F172A", dir_deg=90)
+
+            in_d = diam * 0.78
+            add_shape(sl, mx - in_d / 2, my - in_d / 2, in_d, in_d,
+                      MSO_SHAPE.OVAL, fill=WHITE, alpha_pct=90 if is_rear else 100,
+                      name=f"!!d4_minn{ni}")
+            add_oval_icon_glyph(sl, mx, my - diam * 0.08, nd["ico"],
+                                ring_clr, size=diam * 0.34, prefix=f"!!d4_mico{ni}")
+            add_text(sl, mx - diam * 0.35, my + diam * 0.14, diam * 0.70, diam * 0.22,
+                     nd["num"], size=13 if is_front else (9.5 if not is_rear else 7.5),
+                     color=ring_clr, bold=True, align=PP_ALIGN.CENTER,
+                     anchor=MSO_ANCHOR.MIDDLE, name=f"!!d4_mnum{ni}")
+
+        # Spotlight callout below front medallion (clean gap under medallion rim)
+        front_ni = slot_to_node[0]
+        front_nd = nodes[front_ni]
+        card = add_shape(sl, ecx - 3.35, 5.66, 6.70, 1.18, MSO_SHAPE.ROUNDED_RECTANGLE,
+                         fill=WHITE, line=RGBColor(0xD8, 0xE0, 0xE8), line_pt=1.0,
+                         radius=0.18, name="!!d4_callout")
+        add_outer_shadow(card, blur_pt=14, dist_pt=4, alpha_pct=10, hex_color="0F172A", dir_deg=90)
+        add_pill_label(sl, ecx - 0.85, 5.49, 1.70, 0.30, f"SPOTLIGHT {front_nd['num']}",
+                       fill=blue_main, text_color=WHITE, size=8.2, name="!!d4_spot_pill")
+        add_text(sl, ecx - 3.05, 5.84, 6.10, 0.42, front_nd["title"],
+                 size=22, color=blue_deep, bold=True, align=PP_ALIGN.CENTER,
+                 char_spacing=1, name="!!d4_topic_h")
+        add_text(sl, ecx - 3.05, 6.26, 6.10, 0.40, front_nd["sub"],
+                 size=12.5, color=SLATE_600, align=PP_ALIGN.CENTER,
+                 name="!!d4_topic_sub")
+
+        add_scene_tag(sl, "ELLIPSE MATH: X=CX+RX*COS(T)  Y=CY+RY*SIN(T)",
+                      x=0.42, y=7.06, color=SLATE_500)
+
+        if step == 0:
+            inject_cut(sl, adv_ms=1400, fade_ms=250)
+        else:
+            inject_morph(sl, duration_ms=1000, adv_ms=1400)
+
+
+# ===========================================================================
+# DEMO 5 (Slides 13-14): Neumorphic Soft-UI Elevated <-> Inset Motion
+# ===========================================================================
+def build_demo5_neumorphic_motion(prs: Presentation) -> None:
+    """Monochrome #ECEFF1 sculpted discs with true dual opposite soft shadows."""
+    blank = prs.slide_layouts[6]
+    base = RGBColor(0xEC, 0xEF, 0xF1)
+    base_inset = RGBColor(0xE2, 0xE7, 0xEA)
+    magenta = RGBColor(0xE1, 0x1D, 0x74)
+
+    items = [
+        ("1", "PLAN",    "Scope & arc",      "compass"),
+        ("2", "BUILD",   "Modular UI",       "grid"),
+        ("3", "ANIMATE", "Fluid Morph",      "bolt"),
+        ("4", "VERIFY",  "Visual QA",        "shield"),
+        ("5", "SHIP",    "Ready deck",       "star"),
     ]
-    tb = slide.shapes.add_textbox(Inches(6.62), Inches(4.78), Inches(5.92), Inches(1.80))
-    tf = tb.text_frame
-    tf.word_wrap = True
-    for idx, (st, scol, is_bold) in enumerate(steps):
-        p = tf.paragraphs[0] if idx == 0 else tf.add_paragraph()
-        style_paragraph(p, st, font_size=10.1, color=scol, bold=is_bold,
-                        align=PP_ALIGN.LEFT, font_name=FONT_UI,
-                        line_spacing=1.28, space_after=6)
 
-    add_footer(slide, 4, "3D Asset Target: .glb (<5–15 MB)  •  Spacebar plays embedded Scenes  •  Ctrl+Tab switches")
+    xs = [1.85, 4.26, 6.666, 9.07, 11.48]
+    diam = 1.78
 
-
-def build_slide_05_camera_orbit(slide) -> None:
-    add_header(slide, 5, "05  •  VISUAL RESULTS: 3D MORPH ORBIT",
-               "Visual Results: 3D Morph Camera Orbit",
-               "Slide A (Establishing) → Morph 1.50 s (byObject) → Slide B (Detail Orbit + Spec Callout)", CYAN)
-
-    add_rect(slide, 0.55, 1.56, 4.95, 3.25, fill=BG_DEEPER, line=CYAN, line_pt=1.3, radius=0.06)
-    add_badge(slide, 0.72, 1.72, 2.25, 0.30, "SLIDE A  •  ESTABLISHING", bg=CYAN_DARK, border=CYAN, fg=CYAN_SOFT, font_size=8.6)
-    model_a = add_rect(slide, 2.02, 2.38, 1.95, 1.65, fill=CYAN, line=TEXT_WHITE, line_pt=0.9,
-                       shape_type=MSO_SHAPE.CUBE, name="!!orbit_cube_a")
-    add_3d_tilt(model_a, rot_x_deg=12, rot_y_deg=0, depth_pt=10, depth_hex="0C4A6E")
-    add_glow(model_a, rad_pt=14, alpha_pct=35, hex_color="38BDF8")
-    add_text_box(slide, 0.75, 4.24, 4.55, 0.42, "Scale: 100%  |  Front-Iso (Y = 0°)  |  BG Zoom: 100%",
-                 font_size=9.2, color=TEXT_MUTED, align=PP_ALIGN.CENTER, font_name=FONT_MONO)
-
-    add_connector_arrow(slide, 5.72, 2.86, 1.88, 0.62, fill=GOLD)
-    add_text_box(slide, 5.56, 2.38, 2.20, 0.42, "Morph  1.50 s", font_size=13.5, color=GOLD_SOFT,
-                 bold=True, align=PP_ALIGN.CENTER)
-    add_text_box(slide, 5.56, 3.58, 2.20, 0.46, 'option="byObject"\nName: !!model',
-                 font_size=9.0, color=CYAN_SOFT, align=PP_ALIGN.CENTER, font_name=FONT_MONO)
-
-    add_rect(slide, 7.83, 1.56, 4.95, 3.25, fill=BG_DEEPER, line=GOLD, line_pt=1.3, radius=0.06)
-    add_badge(slide, 8.00, 1.72, 2.25, 0.30, "SLIDE B  •  DETAIL ORBIT", bg=GOLD_DARK, border=GOLD, fg=GOLD_SOFT, font_size=8.6)
-    model_b = add_rect(slide, 8.38, 2.38, 1.72, 1.50, fill=GOLD, line=TEXT_WHITE, line_pt=0.9,
-                       shape_type=MSO_SHAPE.CUBE, name="!!orbit_cube_b")
-    add_3d_tilt(model_b, rot_x_deg=16, rot_y_deg=38, depth_pt=10, depth_hex="78350F")
-    add_glow(model_b, rad_pt=16, alpha_pct=40, hex_color="F59E0B")
-    add_rect(slide, 10.68, 2.42, 1.85, 1.48, fill=CARD_BG_ALT, line=GOLD, line_pt=0.9, radius=0.08)
-    add_text_box(slide, 10.78, 2.54, 1.65, 0.30, "SPEC CALLOUT", font_size=9.5, color=GOLD_SOFT, bold=True, align=PP_ALIGN.CENTER)
-    add_text_box(slide, 10.78, 2.94, 1.65, 0.80, "Y: +45°..75°\nScale: 140%\nBG: 112%",
-                 font_size=9.2, color=CYAN_SOFT, align=PP_ALIGN.CENTER, font_name=FONT_MONO, line_spacing=1.24)
-    add_text_box(slide, 8.03, 4.24, 4.55, 0.42, "Scale: 140%  |  Rotate Y: +75°  |  Bring to Front",
-                 font_size=9.2, color=TEXT_MUTED, align=PP_ALIGN.CENTER, font_name=FONT_MONO)
-
-    add_rect(slide, 0.55, 5.05, 5.95, 1.68, fill=CARD_BG, line=BORDER, radius=0.07)
-    add_card_header(slide, 0.80, 5.16, 5.45, "Exact Numeric Parameters", "SPECS",
-                    title_color=CYAN_SOFT, tag_color=TEXT_MUTED, title_size=11.5, tag_size=8.4)
-    params = [
-        "•  Duration: 1.00 s – 1.50 s   (smooth executive arc)",
-        "•  Z-Order: Bring to Front on EVERY slide (no clipping)",
-        "•  BG Dolly Feel: Scale background 108%–115% on Slide B",
-        "•  Rule: Keep ONE active .glb model per Morph sequence",
+    # Slide 13: [Elevated, Inset, Elevated, Inset, Elevated]
+    # Slide 14: [Inset, Elevated, Inset, Elevated, Inset] + gentle vertical glide
+    configs = [
+        [True, False, True, False, True],
+        [False, True, False, True, False],
     ]
-    tb = slide.shapes.add_textbox(Inches(0.80), Inches(5.52), Inches(5.45), Inches(1.12))
-    tf = tb.text_frame
-    tf.word_wrap = True
-    for i, line in enumerate(params):
-        p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
-        style_paragraph(p, line, font_size=9.6, color=TEXT_LIGHT, font_name=FONT_MONO, line_spacing=1.22, space_after=2.5)
 
-    add_rect(slide, 6.80, 5.05, 5.98, 1.68, fill=CARD_BG_ALT, line=GOLD, line_pt=1.0, radius=0.07)
-    add_card_header(slide, 7.05, 5.16, 5.48, "What the Audience Sees", "KEYFRAME FLOW",
-                    title_color=GOLD_SOFT, tag_color=TEXT_MUTED, title_size=11.5, tag_size=8.4)
-    add_text_box(slide, 7.05, 5.54, 5.48, 1.04,
-                 "The camera orbits smoothly around the solid 3D model while the background pushes slightly forward (dolly-zoom feel). At the same moment, the spec callout card glides cleanly in from the right edge — zero jarring jump cuts.",
-                 font_size=10.6, color=TEXT_WHITE, align=PP_ALIGN.LEFT, line_spacing=1.32)
+    for s_idx, elevated_flags in enumerate(configs):
+        sl = prs.slides.add_slide(blank)
+        set_bg_solid(sl, base)
 
-    add_footer(slide, 5, "Use a hidden buffer slide with Transition = None to reset 3D angles cleanly")
+        add_pill_label(sl, 0.72, 0.56, 2.95, 0.32, "DEMO 05 / NEUMORPHIC SOFT-UI",
+                       fill=magenta, text_color=WHITE, size=8.2, name="!!d5_badge")
+        add_text(sl, 0.70, 0.98, 10.5, 0.62, "Elevated  ↔  Inset  Soft-UI Motion",
+                 size=32, color=SLATE_800, bold=True, name="!!d5_title")
+        add_text(sl, 0.72, 1.62, 10.5, 0.36,
+                 "Dual opposite shadows (white top-left highlight + cool gray bottom-right drop) transition smoothly into recessed inner sockets.",
+                 size=12.5, color=SLATE_500, name="!!d5_sub")
+
+        # Horizontal connecting recessed groove bar across middle
+        groove = add_shape(sl, 1.25, 3.84, 10.83, 0.16, MSO_SHAPE.ROUNDED_RECTANGLE,
+                           fill=RGBColor(0xE0, 0xE5, 0xE9), radius=0.5, name="!!d5_groove")
+        add_inner_shadow(groove, blur_pt=5, dist_pt=2, alpha_pct=35, hex_color="90A4AE", dir_deg=45)
+
+        for i, (num, title, sub, ico) in enumerate(items):
+            elev = elevated_flags[i]
+            cx = xs[i]
+            cy = 3.60 if elev else 4.24
+
+            # Dual opposite shadow trick for Elevated:
+            # Back layer A casts crisp WHITE highlight top-left (dir=225)
+            # Back layer B casts cool gray shadow bottom-right (dir=45)
+            hi = add_shape(sl, cx - diam / 2, cy - diam / 2, diam, diam,
+                           MSO_SHAPE.OVAL, fill=base,
+                           alpha_pct=100 if elev else 0, name=f"!!d5_hi{i}")
+            if elev:
+                add_outer_shadow(hi, blur_pt=18, dist_pt=9, alpha_pct=92,
+                                 hex_color="FFFFFF", dir_deg=225)
+            else:
+                # Subtle rim glow ring underneath inset socket
+                add_outer_shadow(hi, blur_pt=6, dist_pt=3, alpha_pct=70,
+                                 hex_color="FFFFFF", dir_deg=45)
+
+            sh_disc = add_shape(sl, cx - diam / 2, cy - diam / 2, diam, diam,
+                                MSO_SHAPE.OVAL, fill=base if elev else base_inset,
+                                line=WHITE if elev else RGBColor(0xD3, 0xDA, 0xE0),
+                                line_pt=1.0, line_alpha_pct=75 if elev else 100,
+                                name=f"!!d5_disc{i}")
+            if elev:
+                add_outer_shadow(sh_disc, blur_pt=20, dist_pt=10, alpha_pct=48,
+                                 hex_color="90A4AE", dir_deg=45)
+            else:
+                add_inner_shadow(sh_disc, blur_pt=16, dist_pt=8, alpha_pct=58,
+                                 hex_color="78909C", dir_deg=45)
+
+            # Inner tactile ring inside inset state for unmistakable depth contrast
+            add_shape(sl, cx - diam * 0.36, cy - diam * 0.36, diam * 0.72, diam * 0.72,
+                      MSO_SHAPE.OVAL, fill=None,
+                      line=magenta if not elev else RGBColor(0xCF, 0xD8, 0xDC),
+                      line_pt=1.6 if not elev else 0.75,
+                      line_alpha_pct=55 if not elev else 40,
+                      name=f"!!d5_ring{i}")
+
+            add_oval_icon_glyph(sl, cx, cy - 0.04, ico,
+                                magenta if elev else SLATE_600,
+                                size=0.52, prefix=f"!!d5_ico{i}")
+
+            # Magenta numbered pill perched on top rim
+            pill = add_pill_label(sl, cx - 0.28, cy - diam / 2 - 0.14, 0.56, 0.36,
+                                  num, fill=magenta if elev else SLATE_800,
+                                  text_color=WHITE, size=11, name=f"!!d5_pill{i}")
+            add_outer_shadow(pill, blur_pt=8, dist_pt=3, alpha_pct=25,
+                             hex_color="0F172A", dir_deg=90)
+
+            # State badge pill + caption neatly aligned along bottom row
+            add_pill_label(sl, cx - 0.62, 5.62, 1.24, 0.30,
+                           "ELEVATED" if elev else "INSET",
+                           fill=magenta if elev else RGBColor(0xD5, 0xDC, 0xE2),
+                           text_color=WHITE if elev else SLATE_600,
+                           size=8, char_spacing=1, name=f"!!d5_st{i}")
+            add_text(sl, cx - 0.90, 6.02, 1.80, 0.34, title,
+                     size=13, color=SLATE_800, bold=True, align=PP_ALIGN.CENTER,
+                     char_spacing=1, name=f"!!d5_lbl{i}")
+            add_text(sl, cx - 0.90, 6.34, 1.80, 0.28, sub,
+                     size=10, color=SLATE_500, align=PP_ALIGN.CENTER,
+                     name=f"!!d5_dsub{i}")
+
+        add_scene_tag(sl, "SAME-BASE #ECEFF1  |  DUAL SHADOWS + INNERSHDW  |  MORPH 0.95S",
+                      x=0.72, y=7.02, color=SLATE_500)
+
+        if s_idx == 0:
+            inject_cut(sl, adv_ms=1400, fade_ms=250)
+        else:
+            inject_morph(sl, duration_ms=950, adv_ms=1400)
 
 
-def build_slide_06_parallax_splitcrop(slide) -> None:
-    add_header(slide, 6, "06  •  PARALLAX & SPLIT-CROP MOTION",
-               "3-Layer Cutout Parallax & Split-Crop Title Reveal",
-               "Z-Order Depth Illusion (Remove Background + Clouds) & Broadcast Split-Crop Title Motion", GOLD)
+# ===========================================================================
+# DEMO 6 (Slides 15-17): Hanging Pendulum Cards with Floor Reflections
+# ===========================================================================
+def build_demo6_hanging_frames(prs: Presentation) -> None:
+    """Crisp white gallery wall with metallic top rail, pins 1..5, strings, tags & reflections."""
+    blank = prs.slide_layouts[6]
 
-    add_rect(slide, 0.55, 1.50, 5.95, 5.20, fill=CARD_BG, line=CYAN, line_pt=1.0, radius=0.07)
-    add_card_header(slide, 0.80, 1.64, 5.45, "1) 3-Layer Cutout Parallax + Clouds", "DEPTH STACK",
-                    title_color=CYAN_SOFT, tag_color=TEXT_MUTED, title_size=12.0, tag_size=8.2)
-    add_text_box(slide, 0.80, 1.98, 5.45, 0.28, "Z-Order Stack (Back → Front)  •  1.0× / 1.6× / 2.2× Speed",
-                 font_size=9.5, color=TEXT_MUTED, align=PP_ALIGN.LEFT)
-
-    layers = [
-        ("Layer 4  —  4 PNG Clouds", "Fastest  •  4 Diagonal Angles (35–75% opacity)", VIOLET, 2.46, 0.90),
-        ("Layer 3  —  Cutout Subject", "2.2× Fast  •  Scale 100% → 114%", GOLD, 3.24, 0.94),
-        ("Layer 2  —  Hero Title Text", "1.6× Mid  •  Rises Behind Foreground Ridge", CYAN, 4.02, 0.92),
-        ("Layer 1  —  Full Original Photo", "1.0× Slow  •  Scale 100% → 106%", EMERALD, 4.80, 0.98),
+    cards = [
+        ("1", "HOOK",    "0.3s", "Stop scroll",  RGBColor(0xE6, 0x39, 0x46), "bolt"),
+        ("2", "CLARITY", "1 idea", "Per slide",  RGBColor(0x1D, 0x70, 0xB8), "compass"),
+        ("3", "RHYTHM",  "0.95s", "Ease curve",  RGBColor(0x0F, 0x9D, 0x58), "layers"),
+        ("4", "DEPTH",   "3D Z", "Layer stack",  RGBColor(0xD8, 0x25, 0x6A), "grid"),
+        ("5", "IMPACT",  "100%", "Recall rate",  RGBColor(0xF5, 0x9E, 0x0B), "star"),
     ]
-    for title_l, speed_en, col, ly, width_f in layers:
-        bar = add_rect(slide, 0.85, ly, 5.35 * width_f, 0.62, fill=CARD_BG_ALT, line=col, line_pt=1.1, radius=0.08)
-        add_shadow(bar, blur_pt=10, dist_pt=4, alpha_pct=38)
-        add_rect(slide, 0.85, ly + 0.08, 0.09, 0.46, fill=col, line=None, shape_type=MSO_SHAPE.RECTANGLE)
-        add_text_box(slide, 1.12, ly + 0.06, 4.80 * width_f, 0.28, title_l, font_size=10.5, color=TEXT_WHITE, bold=True)
-        add_text_box(slide, 1.12, ly + 0.32, 4.80 * width_f, 0.24, speed_en, font_size=8.9, color=col, align=PP_ALIGN.LEFT)
 
-    add_text_box(slide, 0.82, 5.66, 5.42, 0.84,
-                 "Golden Rule: Moving every layer by the same distance kills depth. Foreground cutouts must drift and scale faster than the background.\nPath: Picture Format > Remove Background > Transitions > Morph.",
-                 font_size=9.5, color=TEXT_LIGHT, align=PP_ALIGN.LEFT, line_spacing=1.28)
+    xs = [1.85, 4.26, 6.666, 9.07, 11.48]
+    rail_y = 1.24
+    card_w, card_h = 1.88, 2.02
+    floor_y = 5.95
 
-    add_rect(slide, 6.82, 1.50, 5.96, 5.20, fill=CARD_BG, line=GOLD, line_pt=1.0, radius=0.07)
-    add_card_header(slide, 7.08, 1.64, 5.44, "2) Split-Crop Title Reveal", "BROADCAST INTRO",
-                    title_color=GOLD_SOFT, tag_color=TEXT_MUTED, title_size=12.0, tag_size=8.2)
-    add_text_box(slide, 7.08, 1.98, 5.44, 0.28, "Slide 1 (0.00 s)  →  Auto-Advance After 0  →  Morph (1.00 s)",
-                 font_size=9.5, color=TEXT_MUTED, align=PP_ALIGN.LEFT)
-
-    add_rect(slide, 7.12, 2.48, 5.36, 1.12, fill=BG_DEEPER, line=BORDER, radius=0.06)
-    add_badge(slide, 7.28, 2.60, 1.65, 0.26, "STATE 1  •  0.00 s", bg=CARD_BG_ALT, border=CYAN, fg=CYAN_SOFT, font_size=8.2)
-    add_rect(slide, 7.75, 3.06, 4.10, 0.055, fill=GOLD, line=None, shape_type=MSO_SHAPE.RECTANGLE)
-    add_text_box(slide, 7.28, 3.22, 5.04, 0.28, "Line Fly In (Bounce End, 1.00 s)  •  Title & Sub cropped hidden",
-                 font_size=9.0, color=TEXT_MUTED, align=PP_ALIGN.CENTER)
-
-    add_rect(slide, 9.60, 3.68, 0.40, 0.30, fill=GOLD, line=None, shape_type=MSO_SHAPE.DOWN_ARROW)
-
-    add_rect(slide, 7.12, 4.06, 5.36, 1.48, fill=BG_DEEPER, line=GOLD, line_pt=1.0, radius=0.06)
-    add_badge(slide, 7.28, 4.18, 1.85, 0.26, "STATE 2  •  MORPH 1.00 s", bg=GOLD_DARK, border=GOLD, fg=GOLD_SOFT, font_size=8.2)
-    add_text_box(slide, 7.30, 4.44, 5.00, 0.38, "▲   TITLE UNFOLDS UP   ▲", font_size=15, color=TEXT_WHITE,
-                 bold=True, align=PP_ALIGN.CENTER)
-    add_rect(slide, 7.75, 4.86, 4.10, 0.055, fill=GOLD, line=None, shape_type=MSO_SHAPE.RECTANGLE)
-    add_text_box(slide, 7.30, 4.98, 5.00, 0.36, "▼   SUBTITLE UNFOLDS DOWN   ▼", font_size=11.5, color=CYAN_SOFT,
-                 bold=True, align=PP_ALIGN.CENTER)
-
-    add_text_box(slide, 7.08, 5.66, 5.44, 0.84,
-                 "Critical Step: PowerPoint cannot crop live editable text boxes. Copy text and Paste as Picture before cropping, and hide (never delete) the original text box in Selection Pane for future edits.",
-                 font_size=9.5, color=TEXT_LIGHT, align=PP_ALIGN.LEFT, line_spacing=1.28)
-
-    add_footer(slide, 6, "Tip: Uncheck 'On Mouse Click' and set 'After: 00:00.00' on Split-Crop intro slides")
-
-
-def build_slide_07_morph_waterfall(slide) -> None:
-    add_header(slide, 7, "07  •  TIMING & PHYSICS CHOREOGRAPHY",
-               "The !! Matching Rule, Waterfall & Bounce Timing",
-               "Pair Different Shapes via !! Prefix, Bouncy Motion Paths & Audio Bookmark Seamless Loop Hack", CYAN)
-
-    add_rect(slide, 0.55, 1.48, 12.23, 1.56, fill=CARD_BG, line=GOLD, line_pt=1.0, radius=0.07)
-    add_badge(slide, 0.78, 1.66, 2.35, 0.30, "SELECTION PANE  •  !! RULE", bg=GOLD_DARK, border=GOLD, fg=GOLD_SOFT, font_size=8.6)
-    c_src = add_rect(slide, 1.15, 2.08, 0.76, 0.76, fill=CYAN, line=TEXT_WHITE, line_pt=1.0, shape_type=MSO_SHAPE.OVAL)
-    add_glow(c_src, rad_pt=10, alpha_pct=35, hex_color="38BDF8")
-    add_text_box(slide, 2.02, 2.18, 1.80, 0.56, "Slide A\nName: !!badge", font_size=9.8, color=CYAN_SOFT, font_name=FONT_MONO, bold=True)
-    add_connector_arrow(slide, 3.85, 2.28, 0.92, 0.36, fill=GOLD)
-    add_text_box(slide, 3.70, 1.98, 1.22, 0.28, "0.80 s", font_size=9.5, color=GOLD_SOFT, bold=True, align=PP_ALIGN.CENTER)
-    c_dst = add_rect(slide, 4.95, 2.14, 2.15, 0.64, fill=GOLD, line=TEXT_WHITE, line_pt=1.0, radius=0.45)
-    add_glow(c_dst, rad_pt=10, alpha_pct=35, hex_color="F59E0B")
-    add_text_box(slide, 5.10, 2.14, 1.85, 0.64, "!!badge", font_size=12, color=BG_DARK, bold=True, font_name=FONT_MONO,
-                 align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-    add_text_box(slide, 7.38, 1.66, 5.12, 1.22,
-                 "Smart !! Matching Rule (Selection Pane):\nPrefix two different shapes with the exact same unique name (e.g., !!badge) on both slides to force PowerPoint to morph geometry smoothly instead of cross-fading.\nEnforce strict 1:1 uniqueness per slide; prefer Objects or Words mode for cursive scripts.",
-                 font_size=9.8, color=TEXT_LIGHT, align=PP_ALIGN.LEFT, line_spacing=1.28)
-
-    add_rect(slide, 0.55, 3.28, 6.45, 3.45, fill=CARD_BG, line=BORDER, radius=0.07)
-    add_card_header(slide, 0.80, 3.42, 5.95, "Waterfall Delay Formula", "i × 0.12 s / 0.20 s",
-                    title_color=TEXT_WHITE, tag_color=CYAN_SOFT, title_size=12.0, tag_size=9.4)
-    for ti, lbl in enumerate(["0.0s", "0.4s", "0.8s", "1.2s", "1.6s"]):
-        tx = 2.05 + ti * 1.12
-        add_text_box(slide, tx - 0.25, 3.82, 0.55, 0.24, lbl, font_size=8.8, color=TEXT_DIM, align=PP_ALIGN.CENTER, font_name=FONT_MONO)
-        add_rect(slide, tx, 4.08, 0.012, 1.85, fill=BORDER_SOFT, line=None, shape_type=MSO_SHAPE.RECTANGLE)
-
-    for bi, (lbl, dly, dur, col, meta) in enumerate([
-        ("Card 1", 0.0, 0.90, CYAN, "Delay 0.00 s"),
-        ("Card 2", 0.20, 0.90, GOLD, "Delay 0.20 s"),
-        ("Card 3", 0.40, 0.90, EMERALD, "Delay 0.40 s"),
-        ("Card 4", 0.60, 0.90, VIOLET, "Delay 0.60 s"),
-    ]):
-        by = 4.18 + bi * 0.46
-        add_text_box(slide, 0.82, by, 1.10, 0.32, lbl, font_size=10, color=TEXT_LIGHT, bold=True, anchor=MSO_ANCHOR.MIDDLE)
-        bx = 2.05 + dly * 2.80
-        bw = dur * 2.80
-        add_rect(slide, bx, by + 0.02, bw, 0.30, fill=col, line=None, radius=0.25, alpha_pct=90)
-        add_text_box(slide, bx + 0.12, by + 0.02, bw - 0.24, 0.30, meta, font_size=8.5, color=BG_DARK,
-                     bold=True, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-
-    add_badge(slide, 0.82, 6.12, 5.90, 0.38, "Bouncy Path: Reverse Path  •  Drag ONLY Red Dot  •  Bounce End 0.20–0.40 s",
-              bg=CARD_BG_ALT, border=GOLD, fg=GOLD_SOFT, font_size=8.3)
-
-    add_rect(slide, 7.28, 3.28, 5.50, 3.45, fill=CARD_BG_ALT, line=EMERALD, line_pt=1.0, radius=0.07)
-    add_text_box(slide, 7.54, 3.42, 4.98, 0.32, "Audio Bookmark Seamless Loop Hack",
-                 font_size=12.6, color=EMERALD, bold=True, align=PP_ALIGN.LEFT)
-    add_text_box(slide, 7.54, 3.74, 4.98, 0.24, "Zero-drift multi-step synchronized loops",
-                 font_size=9.2, color=TEXT_MUTED, align=PP_ALIGN.LEFT)
-
-    loop_steps = [
-        ("5.0 s Animation  +  2.0 s Pause  =  7.0 s Silent Audio", FONT_MONO, CYAN_SOFT),
-        ("1.  Insert silent audio file (.wav / .mp3).", FONT_UI, TEXT_LIGHT),
-        ("2.  Playback: Loop until Stopped + Hide During Show.", FONT_UI, TEXT_LIGHT),
-        ("3.  Add Bookmark at 00:00.00 (Bookmark 1).", FONT_UI, TEXT_LIGHT),
-        ("4.  Select all steps -> Trigger > On Bookmark 1.", FONT_UI, TEXT_LIGHT),
+    # String drop lengths + subtle pendulum swing tilt angle per slide
+    heights_and_tilts = [
+        # Slide 15: retracted high near rail
+        [(0.34, 0.0), (0.34, 0.0), (0.34, 0.0), (0.34, 0.0), (0.34, 0.0)],
+        # Slide 16: staggered pendulum drop!
+        [(1.72, -3.0), (0.86, 2.5), (2.28, -2.0), (1.28, 3.0), (1.96, -2.5)],
+        # Slide 17: alternating swing/retract return!
+        [(0.96, 2.8), (2.06, -2.8), (1.02, 2.2), (2.22, -2.2), (0.88, 2.5)],
     ]
-    tb = slide.shapes.add_textbox(Inches(7.54), Inches(4.12), Inches(4.98), Inches(2.15))
-    tf = tb.text_frame
-    tf.word_wrap = True
-    for idx, (txt, fn, col) in enumerate(loop_steps):
-        p = tf.paragraphs[0] if idx == 0 else tf.add_paragraph()
-        style_paragraph(p, txt, font_size=9.4 if idx == 0 else 10.4, color=col, bold=(idx == 0),
-                        font_name=fn, align=PP_ALIGN.LEFT, line_spacing=1.28, space_after=8)
 
-    add_badge(slide, 7.54, 6.12, 4.98, 0.38, "Fixes Repeat desync on multi-step sequences!",
-              bg=BG_DARK, border=EMERALD, fg=EMERALD, font_size=8.8)
-
-    add_footer(slide, 7, "Constraint: Smooth Start + Smooth End must not exceed total Duration")
-
-
-def build_slide_08_glass_donut(slide) -> None:
-    add_header(slide, 8, "08  •  MODERN UI & KPI DONUTS",
-               "Glassmorphism, Neumorphism & 270° Donut KPIs",
-               "Frosted-Glass Edge Treatment, Floating Soft-UI Cards & Formula-Driven Spinning KPI Rings", GOLD)
-
-    add_rect(slide, 0.55, 1.50, 12.23, 2.72, fill=CARD_BG, line=BORDER, radius=0.07)
-    add_text_box(slide, 0.85, 1.62, 11.63, 0.32,
-                 "Spin Angle = 360° × %   |   Emphasis > Spin  •  Duration 1.00 s  •  Smooth End 0.75 s",
-                 font_size=11, color=GOLD_SOFT, bold=True, align=PP_ALIGN.CENTER)
-
-    for dx, dy, pct, col, lbl, formula in [
-        (2.75, 3.00, 75, GOLD, "75%", "270° = 360 × 0.75"),
-        (6.66, 3.00, 85, CYAN, "85%", "306° = 360 × 0.85"),
-        (10.58, 3.00, 50, EMERALD, "50%", "180° = 360 × 0.50"),
-    ]:
-        add_donut_arc(slide, dx, dy, 1.72, pct, col, track_color=SLATE_MID, thickness_ratio=0.17,
-                      label_text=lbl, sublabel_text="COMPLETE")
-        add_badge(slide, dx - 1.05, 3.92, 2.10, 0.28, formula, bg=BG_DARK, border=col, fg=col, font_size=8.4, font_name=FONT_MONO)
-
-    # Left: High-contrast frosted Glassmorphism card over glowing orbs
-    add_rect(slide, 0.55, 4.48, 5.95, 2.26, fill=CARD_BG_ALT, line=BORDER, radius=0.07)
-    g_orb1 = add_rect(slide, 0.72, 4.66, 1.55, 1.55, fill=CYAN, line=None, shape_type=MSO_SHAPE.OVAL, alpha_pct=72)
-    add_glow(g_orb1, rad_pt=20, alpha_pct=48, hex_color="38BDF8")
-    g_orb2 = add_rect(slide, 4.74, 5.02, 1.48, 1.48, fill=GOLD, line=None, shape_type=MSO_SHAPE.OVAL, alpha_pct=65)
-    add_glow(g_orb2, rad_pt=18, alpha_pct=44, hex_color="F59E0B")
-    glass = add_rect(slide, 1.25, 4.78, 4.55, 1.66, fill=BG_DARK, line=TEXT_WHITE, line_pt=1.35,
-                     radius=0.10, alpha_pct=74, line_alpha_pct=55)
-    add_shadow(glass, blur_pt=18, dist_pt=6, alpha_pct=44)
-    add_card_header(slide, 1.48, 4.92, 4.08, "Glassmorphism Card", "FROSTED UI",
-                    title_color=TEXT_WHITE, tag_color=CYAN_SOFT, title_size=12.6, tag_size=8.2)
-    add_text_box(slide, 1.48, 5.30, 4.08, 0.56,
-                 "Artistic Effects > Blur (100%) + Merge Shapes > Intersect\nInner White Shadow  •  1 pt White Border (20% transp.)",
-                 font_size=9.1, color=TEXT_WHITE, align=PP_ALIGN.LEFT, line_spacing=1.24)
-    add_text_box(slide, 1.48, 5.92, 4.08, 0.34,
-                 "Ideal for hero headlines, KPI overlays & modern dividers.",
-                 font_size=9.4, color=CYAN_SOFT, bold=True, align=PP_ALIGN.LEFT, line_spacing=1.18)
-
-    # Right: Floating Neumorphic Card
-    add_rect(slide, 6.82, 4.48, 5.96, 2.26, fill=CARD_BG, line=BORDER, radius=0.07)
-    neu = add_rect(slide, 7.22, 4.80, 5.16, 1.62, fill=CARD_BG_ALT, line=CYAN, line_pt=0.9, radius=0.11)
-    add_shadow(neu, blur_pt=20, dist_pt=8, alpha_pct=52, hex_color="020617", dir_deg=45)
-    add_badge(slide, 7.46, 4.98, 1.88, 0.28, "AUTO-REVERSE: ON", bg=BG_DARK, border=EMERALD, fg=EMERALD, font_size=8.2)
-    add_text_box(slide, 9.46, 4.95, 2.68, 0.32, "Floating Neumorphic",
-                 font_size=12.6, color=TEXT_WHITE, bold=True, align=PP_ALIGN.RIGHT)
-    add_text_box(slide, 7.46, 5.34, 4.68, 0.54,
-                 "Motion Path > Lines (Down)  •  2.00 s  •  Smooth Start/End 1.00 s\nRepeat: Until End of Slide  •  Delays: 0.2 / 0.4 / 0.8 s",
-                 font_size=9.1, color=CYAN_SOFT, align=PP_ALIGN.LEFT, line_spacing=1.24)
-    add_text_box(slide, 7.46, 5.94, 4.68, 0.32,
-                 "Result: Gentle staggered levitation keeps slides alive effortlessly.",
-                 font_size=9.4, color=TEXT_LIGHT, align=PP_ALIGN.LEFT, line_spacing=1.18)
-
-    add_footer(slide, 8, "Always leave Auto-reverse checked on floating loops to prevent abrupt snap-back")
-
-
-def build_slide_09_interactive(slide) -> None:
-    add_header(slide, 9, "09  •  INTERACTIVE & GAMIFICATION",
-               "Interactive Decks: Slide Zoom & Sidebar UI",
-               "Collapsible Website-Style Sidebar Mockup, Prezi-Style Zoom Hubs & Quiz Feedback Architecture", EMERALD)
-
-    add_rect(slide, 0.55, 1.50, 6.65, 5.22, fill=BG_DEEPER, line=EMERALD, line_pt=1.1, radius=0.07)
-    add_rect(slide, 0.55, 1.50, 6.65, 0.42, fill=CARD_BG_ALT, line=None, shape_type=MSO_SHAPE.RECTANGLE)
-    for di, dc in enumerate([ROSE, GOLD, EMERALD]):
-        add_rect(slide, 0.78 + di * 0.24, 1.64, 0.13, 0.13, fill=dc, line=None, shape_type=MSO_SHAPE.OVAL)
-    add_text_box(slide, 1.65, 1.54, 4.80, 0.34, "Interactive Deck  •  Sidebar Navigation Mockup",
-                 font_size=9.5, color=TEXT_MUTED, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-
-    add_rect(slide, 0.72, 2.08, 1.92, 4.44, fill=CARD_BG, line=BORDER, radius=0.05)
-    for ni, (ntxt, ncol, is_active) in enumerate([
-        ("Home Hub", GOLD, True),
-        ("Overview", CYAN_SOFT, False),
-        ("3D Motion", TEXT_LIGHT, False),
-        ("Morph Lab", TEXT_LIGHT, False),
-        ("Power BI", TEXT_LIGHT, False),
-        ("Live Quiz", EMERALD, False),
-    ]):
-        ny = 2.24 + ni * 0.66
-        add_rect(slide, 0.84, ny, 1.68, 0.48,
-                 fill=CARD_BG_ALT if is_active else BG_DARK,
-                 line=GOLD if is_active else BORDER_SOFT, line_pt=0.8, radius=0.14)
-        add_text_box(slide, 0.90, ny, 1.54, 0.48, ntxt, font_size=10.2, color=ncol,
-                     bold=is_active, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-
-    for zi, (zen, zsub, zcol) in enumerate([
-        ("Section 1", "Design", CYAN),
-        ("Section 2", "3D Motion", GOLD),
-        ("Section 3", "Interactive", EMERALD),
-        ("Section 4", "Analytics", VIOLET),
-    ]):
-        zx = 2.86 + (zi % 2) * 2.12
-        zy = 2.24 + (zi // 2) * 1.48
-        zt = add_rect(slide, zx, zy, 1.96, 1.30, fill=CARD_BG, line=zcol, line_pt=1.0, radius=0.07)
-        add_shadow(zt, blur_pt=10, dist_pt=3, alpha_pct=38)
-        add_badge(slide, zx + 0.14, zy + 0.14, 1.05, 0.25, zen, bg=BG_DARK, border=zcol, fg=zcol, font_size=8.2)
-        add_text_box(slide, zx + 0.14, zy + 0.56, 1.68, 0.48, zsub, font_size=15, color=TEXT_WHITE,
-                     bold=True, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-
-    add_rect(slide, 2.86, 5.26, 4.08, 1.24, fill=CARD_BG_ALT, line=EMERALD, line_pt=0.9, radius=0.06)
-    add_text_box(slide, 3.04, 5.38, 3.72, 0.30, "Trigger > On Click of [Menu Icon]",
-                 font_size=9.5, color=EMERALD, bold=True, align=PP_ALIGN.LEFT)
-    add_text_box(slide, 3.04, 5.72, 3.72, 0.68,
-                 "Slide the navigation drawer smoothly left/right on icon click, paired with Morph to auto-collapse on section jumps.",
-                 font_size=9.5, color=TEXT_LIGHT, align=PP_ALIGN.LEFT, line_spacing=1.24)
-
-    for ri, (title_t, spec_en, body_en, col) in enumerate([
-        ("Infinite & Slide Zoom",
-         "Insert > Zoom > Summary Zoom  •  After: 00:01.00",
-         "Uncheck 'On Mouse Click' on intermediate bridge slides to drive seamless automated dives.", CYAN),
-        ("Quiz Triggers & Safety Lock",
-         "Emphasis > Fill Color  •  Hyperlink Background",
-         "Link full-slide background shapes back to the question slide to prevent accidental click-through.", GOLD),
-        ("Spinning Wheel & 3D Dice",
-         "Pie Chart + Spin Trigger  •  6 Stacked Dice Models",
-         "Use equal-value pie charts with Spin triggers, or stack six oriented 3D dice models for live games.", VIOLET),
-    ]):
-        ry = 1.50 + ri * 1.80
-        add_rect(slide, 7.50, ry, 5.28, 1.62, fill=CARD_BG, line=BORDER, radius=0.07)
-        add_rect(slide, 7.50, ry + 0.16, 0.065, 1.30, fill=col, line=None, shape_type=MSO_SHAPE.RECTANGLE)
-        add_card_header(slide, 7.72, ry + 0.14, 4.86, title_t, "PATTERN",
-                        title_color=TEXT_WHITE, tag_color=col, title_size=12.4, tag_size=8.0)
-        add_text_box(slide, 7.72, ry + 0.56, 4.86, 0.30, spec_en, font_size=8.8, color=col,
-                     align=PP_ALIGN.LEFT, font_name=FONT_MONO)
-        add_text_box(slide, 7.72, ry + 0.92, 4.86, 0.58, body_en, font_size=9.8, color=TEXT_LIGHT,
-                     align=PP_ALIGN.LEFT, line_spacing=1.24)
-
-    add_footer(slide, 9, "Hyperlink backgrounds on branching slides to guarantee zero accidental skips")
-
-
-def build_slide_10_ai_automation(slide) -> None:
-    add_header(slide, 10, "10  •  AI & OOXML AUTOMATION",
-               "AI Presentation & OOXML Automation Pipeline",
-               "End-to-End Pipeline: Deep Research & SCQA → Gamma & Napkin AI → python-pptx OOXML → PNG QA", VIOLET)
-
-    pipe = [
-        ("01", "Research", "Deep Analysis\nClaude SCQA", CYAN),
-        ("02", "Draft", "Gamma AI\nCopilot", VIOLET),
-        ("03", "Visuals", "Napkin AI\nVector Art", GOLD),
-        ("04", "Code", "python-pptx\n+ OOXML Morph", EMERALD),
-        ("05", "Verify", "COM PNG\nVisual QA", ROSE),
+    subtitles = [
+        "Stage 1 of 3 — All 5 rounded cards start retracted high along the brushed steel rail.",
+        "Stage 2 of 3 — Strings extend to staggered pendulum heights with live floor reflections.",
+        "Stage 3 of 3 — Alternating cards swing and retract into an opposing wave rhythm.",
     ]
-    pw = 2.18
-    for i, (num, en_t, sub, col) in enumerate(pipe):
-        px = 0.55 + i * (pw + 0.332)
-        c = add_rect(slide, px, 1.54, pw, 1.44, fill=CARD_BG, line=col, line_pt=1.1, radius=0.07)
-        add_shadow(c, blur_pt=10, dist_pt=4, alpha_pct=36)
-        add_badge(slide, px + 0.14, 1.66, 0.48, 0.26, num, bg=BG_DARK, border=col, fg=col, font_size=8.4)
-        add_text_box(slide, px + 0.68, 1.62, pw - 0.82, 0.34, en_t, font_size=13.5, color=TEXT_WHITE, bold=True, align=PP_ALIGN.RIGHT)
-        add_text_box(slide, px + 0.14, 2.08, pw - 0.28, 0.72, sub, font_size=11, color=col, bold=True, align=PP_ALIGN.CENTER, line_spacing=1.22, anchor=MSO_ANCHOR.MIDDLE)
-        if i < len(pipe) - 1:
-            add_connector_arrow(slide, px + pw + 0.05, 2.14, 0.24, 0.24, fill=col)
 
-    add_rect(slide, 0.55, 3.26, 7.10, 3.46, fill=BG_DEEPER, line=CYAN, line_pt=1.0, radius=0.07)
-    add_rect(slide, 0.55, 3.26, 7.10, 0.40, fill=CARD_BG_ALT, line=None, shape_type=MSO_SHAPE.RECTANGLE)
-    for di, dc in enumerate([ROSE, GOLD, EMERALD]):
-        add_rect(slide, 0.78 + di * 0.22, 3.40, 0.12, 0.12, fill=dc, line=None, shape_type=MSO_SHAPE.OVAL)
-    add_text_box(slide, 1.55, 3.29, 5.80, 0.34, "inject_morph_ooxml.py  •  python-pptx",
-                 font_size=9.5, color=CYAN_SOFT, font_name=FONT_MONO, anchor=MSO_ANCHOR.MIDDLE)
+    for s_idx, state in enumerate(heights_and_tilts):
+        sl = prs.slides.add_slide(blank)
+        set_bg_solid(sl, WHITE)
 
-    code_txt = (
-        '<mc:AlternateContent xmlns:mc=".../markup-compatibility/2006"\n'
-        '    xmlns:p=".../presentationml/2006/main"\n'
-        '    xmlns:p159=".../office/powerpoint/2015/09/main">\n'
-        '  <mc:Choice Requires="p159">\n'
-        '    <p:transition spd="med" p14:dur="900">\n'
-        '      <p159:morph option="byObject"/>\n'
-        '    </p:transition>\n'
-        '  </mc:Choice>\n'
-        '  <mc:Fallback><p:transition><p:fade/></p:transition></mc:Fallback>\n'
-        '</mc:AlternateContent>'
-    )
-    add_text_box(slide, 0.80, 3.82, 6.60, 2.70, code_txt, font_size=10.3, color=GOLD_SOFT,
-                 font_name=FONT_MONO, line_spacing=1.34)
+        # Ultra-subtle floor reflection plane gradient near bottom
+        add_shape(sl, 0, floor_y, SLIDE_W_IN, SLIDE_H_IN - floor_y, MSO_SHAPE.RECTANGLE,
+                  fill=RGBColor(0xF4, 0xF6, 0xF8), name="!!d6_floor")
+        add_shape(sl, 0, floor_y, SLIDE_W_IN, 0.015, MSO_SHAPE.RECTANGLE,
+                  fill=RGBColor(0xE2, 0xE8, 0xF0), name="!!d6_horizon")
 
-    add_rect(slide, 7.92, 3.26, 4.86, 3.46, fill=CARD_BG, line=BORDER, line_pt=0.9, radius=0.07)
-    add_rect(slide, 8.10, 3.26, 4.50, 0.055, fill=VIOLET, line=None, shape_type=MSO_SHAPE.RECTANGLE)
-    add_badge(slide, 8.12, 3.44, 1.45, 0.28, "AUTOMATION", bg=CARD_BG_ALT, border=VIOLET, fg=VIOLET, font_size=8.4)
-    add_text_box(slide, 8.12, 3.84, 4.46, 0.34, "Why This Pipeline Wins",
-                 font_size=13.5, color=TEXT_WHITE, bold=True, align=PP_ALIGN.LEFT)
-    add_text_box(slide, 8.12, 4.26, 4.46, 2.26,
-                 "•  Generates crisp executive SCQA narratives with zero fluff.\n"
-                 "•  Converts raw notes into editable native PowerPoint diagrams.\n"
-                 "•  Produces high-precision isometric visuals for complex systems.\n"
-                 "•  Injects real OOXML Morph transitions and clean Segoe UI styling.\n"
-                 "•  Runs automated PowerPoint COM PNG export for visual QA.",
-                 font_size=10.2, color=TEXT_LIGHT, align=PP_ALIGN.LEFT, line_spacing=1.34)
+        # Editorial header
+        add_text(sl, 0.65, 0.30, 5.5, 0.38, "HANGING PENDULUM CARDS",
+                 size=17, color=SLATE_900, bold=True, char_spacing=2, name="!!d6_title")
+        add_text(sl, 6.20, 0.36, 6.50, 0.30, subtitles[s_idx],
+                 size=10.5, color=SLATE_500, align=PP_ALIGN.RIGHT, name="!!d6_sub")
 
-    add_footer(slide, 10, "Place <mc:AlternateContent> after <p:clrMapOvr> and before <p:timing> for zero repair errors")
+        # Horizontal metallic top rail
+        rail = add_shape(sl, 0.72, rail_y, 11.89, 0.14, MSO_SHAPE.ROUNDED_RECTANGLE,
+                         fill=SLATE_300, radius=0.5, name="!!d6_rail")
+        set_linear_gradient(rail, RGBColor(0xE2, 0xE8, 0xF0), RGBColor(0x94, 0xA3, 0xB8),
+                            angle_deg=90.0)
+        add_outer_shadow(rail, blur_pt=6, dist_pt=2, alpha_pct=18, hex_color="0F172A", dir_deg=90)
+        # End caps
+        for ei, ex in enumerate((0.64, 12.56)):
+            add_shape(sl, ex, rail_y - 0.06, 0.16, 0.26, MSO_SHAPE.ROUNDED_RECTANGLE,
+                      fill=SLATE_600, radius=0.35, name=f"!!d6_cap{ei}")
 
+        # Draw each hanging string, card, floor reflection, and top pin
+        for i, (num, title, kpi, cap, clr, ico) in enumerate(cards):
+            cx = xs[i]
+            str_len, tilt = state[i]
+            card_top = rail_y + 0.12 + str_len
+            card_cy = card_top + card_h / 2.0
 
-def build_slide_11_powerbi_dax(slide) -> None:
-    add_header(slide, 11, "11  •  POWER BI STAR SCHEMA & DAX",
-               "Power BI Star Schema & Production DAX",
-               "Clean 1-to-Many Star Schema Modeling, Dedicated _Measures Table & Core Time Intelligence", CYAN)
+            # Vertical string
+            add_shape(sl, cx - 0.014, rail_y + 0.10, 0.028, str_len + 0.18,
+                      MSO_SHAPE.RECTANGLE, fill=RGBColor(0x94, 0xA3, 0xB8),
+                      name=f"!!d6_str{i}")
 
-    add_rect(slide, 0.55, 1.50, 6.35, 5.20, fill=CARD_BG, line=CYAN, line_pt=1.0, radius=0.07)
-    add_text_box(slide, 0.80, 1.64, 5.85, 0.34, "Star Schema  •  1 → *  (Single Direction)",
-                 font_size=12, color=CYAN_SOFT, bold=True, align=PP_ALIGN.LEFT)
+            # Floor reflection (brighter & closer when card drops nearer the floor!)
+            dist_to_floor = max(0.0, floor_y - (card_top + card_h))
+            refl_alpha = int(max(7, min(26, 28 - dist_to_floor * 7.5)))
+            refl_h = max(0.32, 0.92 - dist_to_floor * 0.18)
+            refl_y = floor_y + 0.08 + dist_to_floor * 0.08
+            refl = add_shape(sl, cx - card_w / 2, refl_y, card_w, refl_h,
+                             MSO_SHAPE.ROUNDED_RECTANGLE, fill=clr,
+                             alpha_pct=refl_alpha, radius=0.14, name=f"!!d6_refl{i}")
+            add_soft_edge(refl, rad_pt=5)
 
-    # Clean orthogonal 1 -> * connectors ONLY for Dim_Date, Dim_Product, Dim_Customer
-    add_rect(slide, 2.82, 2.70, 0.35, 0.032, fill=CYAN, line=None, shape_type=MSO_SHAPE.RECTANGLE)
-    add_rect(slide, 3.14, 2.70, 0.032, 0.72, fill=CYAN, line=None, shape_type=MSO_SHAPE.RECTANGLE)
+            # Vibrant rounded-square hanging card
+            hcard = add_shape(sl, cx - card_w / 2, card_cy - card_h / 2, card_w, card_h,
+                              MSO_SHAPE.ROUNDED_RECTANGLE, fill=clr, radius=0.16,
+                              rot_deg=tilt, name=f"!!d6_card{i}")
+            add_outer_shadow(hcard, blur_pt=16, dist_pt=6, alpha_pct=22,
+                             hex_color="0F172A", dir_deg=90)
+            # Punch hole grommet at top center of card
+            add_shape(sl, cx - 0.09, card_top + 0.12, 0.18, 0.18,
+                      MSO_SHAPE.OVAL, fill=WHITE, name=f"!!d6_hole{i}")
+            add_oval_icon_glyph(sl, cx, card_cy - 0.36, ico, WHITE,
+                                size=0.40, prefix=f"!!d6_ico{i}")
+            add_text(sl, cx - 0.80, card_cy - 0.04, 1.60, 0.44, kpi,
+                     size=22, color=WHITE, bold=True, align=PP_ALIGN.CENTER,
+                     name=f"!!d6_kpi{i}")
+            add_text(sl, cx - 0.80, card_cy + 0.36, 1.60, 0.28, title,
+                     size=10, color=WHITE, bold=True, align=PP_ALIGN.CENTER,
+                     char_spacing=2, name=f"!!d6_lbl{i}")
+            add_text(sl, cx - 0.80, card_cy + 0.62, 1.60, 0.24, cap,
+                     size=8.8, color=WHITE, align=PP_ALIGN.CENTER, name=f"!!d6_captxt{i}")
 
-    add_rect(slide, 4.31, 2.70, 0.31, 0.032, fill=EMERALD, line=None, shape_type=MSO_SHAPE.RECTANGLE)
-    add_rect(slide, 4.31, 2.70, 0.032, 0.72, fill=EMERALD, line=None, shape_type=MSO_SHAPE.RECTANGLE)
+            # Colored mounting pin perched right on top rail (drawn on top!)
+            pin = add_shape(sl, cx - 0.22, rail_y - 0.15, 0.44, 0.44,
+                            MSO_SHAPE.OVAL, fill=clr, line=WHITE, line_pt=2.2,
+                            name=f"!!d6_pin{i}")
+            add_outer_shadow(pin, blur_pt=6, dist_pt=2, alpha_pct=20,
+                             hex_color="0F172A", dir_deg=90)
+            add_text(sl, cx - 0.22, rail_y - 0.15, 0.44, 0.44, num,
+                     size=11, color=WHITE, bold=True, align=PP_ALIGN.CENTER,
+                     anchor=MSO_ANCHOR.MIDDLE, name=f"!!d6_pnum{i}")
 
-    add_rect(slide, 2.82, 5.40, 0.35, 0.032, fill=VIOLET, line=None, shape_type=MSO_SHAPE.RECTANGLE)
-    add_rect(slide, 3.14, 4.57, 0.032, 0.86, fill=VIOLET, line=None, shape_type=MSO_SHAPE.RECTANGLE)
+        add_scene_tag(sl, "STAGGERED STRINGS + FLOOR REFLECTIONS  |  MORPH 0.95S",
+                      x=0.65, y=7.06, color=SLATE_500)
 
-    for lx, ly, ltxt, lcol in [
-        (2.86, 2.42, "1", CYAN), (3.22, 3.12, "*", CYAN),
-        (4.36, 2.42, "1", EMERALD), (4.06, 3.12, "*", EMERALD),
-        (2.86, 5.46, "1", VIOLET), (3.22, 4.62, "*", VIOLET),
-    ]:
-        add_text_box(slide, lx, ly, 0.24, 0.24, ltxt, font_size=9.5, color=lcol, bold=True, align=PP_ALIGN.CENTER)
-
-    fact = add_rect(slide, 2.68, 3.42, 2.10, 1.15, fill=GOLD_DARK, line=GOLD, line_pt=1.5, radius=0.08)
-    add_shadow(fact, blur_pt=14, dist_pt=4, alpha_pct=45)
-    add_text_box(slide, 2.76, 3.52, 1.94, 0.34, "Fact_Sales", font_size=13, color=GOLD_SOFT, bold=True, align=PP_ALIGN.CENTER)
-    add_text_box(slide, 2.76, 3.88, 1.94, 0.60, "OrderID • DateKey\nProductKey • SalesAmt",
-                 font_size=9.0, color=TEXT_WHITE, align=PP_ALIGN.CENTER, font_name=FONT_MONO)
-
-    for dx, dy, dn, df, dcol, dashed in [
-        (0.80, 2.25, "Dim_Date", "Date • Year • Month", CYAN, False),
-        (4.62, 2.25, "Dim_Product", "SKU • Category", EMERALD, False),
-        (0.80, 4.95, "Dim_Customer", "Segment • Region", VIOLET, False),
-        (4.62, 4.95, "_Measures (No Join)", "Standalone DAX Folder", ROSE, True),
-    ]:
-        dshp = add_rect(slide, dx, dy, 2.02, 0.92, fill=CARD_BG_ALT, line=dcol, line_pt=1.1, radius=0.08)
-        if dashed:
-            ln = dshp._element.spPr.find(f"{{{A_NS}}}ln")
-            if ln is not None:
-                pd = etree.SubElement(ln, f"{{{A_NS}}}prstDash")
-                pd.set("val", "dash")
-        add_text_box(slide, dx + 0.08, dy + 0.12, 1.86, 0.32, dn, font_size=10.6 if dashed else 11.5,
-                     color=dcol, bold=True, align=PP_ALIGN.CENTER, word_wrap=False)
-        add_text_box(slide, dx + 0.08, dy + 0.46, 1.86, 0.34, df, font_size=8.4 if dashed else 8.8,
-                     color=TEXT_LIGHT, align=PP_ALIGN.CENTER, font_name=FONT_MONO)
-
-    add_badge(slide, 0.80, 6.12, 5.85, 0.36, "Avoid: Flat Wide Tables  •  Fact-to-Fact Joins  •  Bi-Directional Filters",
-              bg=BG_DARK, border=ROSE, fg=ROSE, font_size=8.6)
-
-    add_rect(slide, 7.18, 1.50, 5.60, 5.20, fill=BG_DEEPER, line=GOLD, line_pt=1.0, radius=0.07)
-    add_card_header(slide, 7.45, 1.66, 5.06, "Production DAX Patterns", "MEASURES",
-                    title_color=GOLD_SOFT, tag_color=CYAN_SOFT, title_size=12.0, tag_size=8.4)
-    for di, (lbl, code, col) in enumerate([
-        ("Total Revenue (SUMX Iterator)", "Total Sales = SUMX( Fact_Sales, [Qty] * [Price] )", CYAN),
-        ("Context Filter (CALCULATE)", "High Margin = CALCULATE( [Total Sales], Dim_Product[Margin] > 0.3 )", GOLD),
-        ("YoY Time Intelligence", "Sales YoY % = VAR py = CALCULATE([Total Sales],\n    SAMEPERIODLASTYEAR(Dim_Date[Date]))\n  RETURN DIVIDE([Total Sales] - py, py)", EMERALD),
-        ("KPI Tiering (SWITCH TRUE)", 'Status = SWITCH( TRUE(),\n    [Sales YoY %] >= 0.15, "Grow",\n    [Sales YoY %] >= 0, "Hold", "Risk" )', VIOLET),
-    ]):
-        by = 2.12 + di * 1.12
-        add_rect(slide, 7.42, by, 5.12, 0.98, fill=CARD_BG, line=BORDER, radius=0.06)
-        add_rect(slide, 7.42, by + 0.14, 0.06, 0.70, fill=col, line=None, shape_type=MSO_SHAPE.RECTANGLE)
-        add_text_box(slide, 7.62, by + 0.06, 4.76, 0.24, lbl, font_size=9.2, color=col, bold=True)
-        add_text_box(slide, 7.62, by + 0.30, 4.76, 0.62, code, font_size=8.6, color=TEXT_WHITE,
-                     font_name=FONT_MONO, line_spacing=1.18)
-
-    add_footer(slide, 11, "Disable Auto Date/Time in large models and set numeric IDs to 'Don't summarize'")
+        if s_idx == 0:
+            inject_cut(sl, adv_ms=1400, fade_ms=250)
+        else:
+            inject_morph(sl, duration_ms=950, adv_ms=1400)
 
 
-def build_slide_12_powerbi_ux(slide) -> None:
-    add_header(slide, 12, "12  •  POWER BI MODERN UX & AI VISUALS",
-               "Modern Power BI UX: Bookmarks & AI Visuals",
-               "App-Like Slicer Drawers, Field Parameters, Liquid Glass Backgrounds & Key Influencers / Decomposition Tree", GOLD)
+# ===========================================================================
+# DEMO 7 (Slides 18-19): Segmented Speedometer Ratio Gauges
+# ===========================================================================
+def build_demo7_ratio_gauges(prs: Presentation) -> None:
+    """Editorial slate-charcoal #121418 studio with 3 segmented 180° arcs & counterweight needles."""
+    blank = prs.slide_layouts[6]
+    charcoal = RGBColor(0x12, 0x14, 0x18)
+    muted_seg = RGBColor(0x27, 0x2B, 0x33)
+    hairline = RGBColor(0x2D, 0x33, 0x3E)
 
-    add_rect(slide, 0.55, 1.50, 12.23, 5.22, fill=BG_DEEPER, line=BORDER, line_pt=1.2, radius=0.07)
-    add_rect(slide, 0.75, 1.70, 11.83, 0.54, fill=CARD_BG_ALT, line=BORDER, radius=0.08)
-    add_badge(slide, 0.92, 1.82, 1.68, 0.30, "Filters  [Bookmark]", bg=GOLD_DARK, border=GOLD, fg=GOLD_SOFT, font_size=8.4)
-    add_badge(slide, 2.74, 1.82, 1.55, 0.30, "Revenue  |  Profit", bg=CYAN_DARK, border=CYAN, fg=CYAN_SOFT, font_size=8.4)
-    add_text_box(slide, 7.10, 1.74, 5.26, 0.44, "Executive Performance Dashboard — Modern Layout", font_size=12.4, color=TEXT_WHITE,
-                 bold=True, align=PP_ALIGN.RIGHT, anchor=MSO_ANCHOR.MIDDLE)
-
-    for ki, (kl, kv, kd, kc) in enumerate([
-        ("Total Revenue", "$4.82M", "+18.4%", EMERALD),
-        ("Gross Margin", "34.2%", "+2.1 pt", CYAN),
-        ("New Customers", "1,290", "+12.8%", GOLD),
-        ("Retention Rate", "91.5%", "Target ✓", VIOLET),
-    ]):
-        kx = 0.75 + ki * 2.99
-        add_rect(slide, kx, 2.40, 2.82, 1.06, fill=CARD_BG, line=kc, line_pt=0.9, radius=0.08)
-        add_text_box(slide, kx + 0.16, 2.48, 2.50, 0.26, kl, font_size=9.8, color=TEXT_MUTED, bold=True, align=PP_ALIGN.LEFT)
-        add_text_box(slide, kx + 0.16, 2.76, 1.65, 0.46, kv, font_size=21, color=TEXT_WHITE, bold=True)
-        add_badge(slide, kx + 1.82, 2.84, 0.86, 0.30, kd, bg=BG_DARK, border=kc, fg=kc, font_size=8.2)
-
-    add_rect(slide, 0.75, 3.64, 3.25, 2.86, fill=CARD_BG, line=GOLD, line_pt=0.9, radius=0.07)
-    add_card_header(slide, 0.95, 3.74, 2.85, "Bookmarks", "FILTER DRAWER",
-                    title_color=GOLD_SOFT, tag_color=TEXT_MUTED, title_size=11.4, tag_size=7.8)
-    for fi, ftxt in enumerate(["Year:  2024 – 2026", "Region:  EMEA / NA", "Channel:  Direct + Partner", "Field Param:  Metric Switch"]):
-        add_rect(slide, 0.95, 4.18 + fi * 0.48, 2.85, 0.36, fill=CARD_BG_ALT, line=BORDER, radius=0.14)
-        add_text_box(slide, 1.08, 4.18 + fi * 0.48, 2.60, 0.36, ftxt, font_size=9.1, color=TEXT_LIGHT, anchor=MSO_ANCHOR.MIDDLE)
-    add_text_box(slide, 0.95, 6.12, 2.85, 0.28, "Selection Pane + Eye Toggle", font_size=8.5, color=TEXT_MUTED, align=PP_ALIGN.CENTER)
-
-    add_rect(slide, 4.22, 3.64, 4.30, 2.86, fill=CARD_BG, line=CYAN, line_pt=0.9, radius=0.07)
-    add_card_header(slide, 4.42, 3.74, 3.90, "Decomposition Tree", "AI SPLIT",
-                    title_color=CYAN_SOFT, tag_color=TEXT_MUTED, title_size=11.4, tag_size=7.8)
-    add_rect(slide, 4.48, 4.86, 1.15, 0.46, fill=CYAN, line=None, radius=0.12)
-    add_text_box(slide, 4.48, 4.86, 1.15, 0.46, "Sales\n100%", font_size=8.5, color=BG_DARK, bold=True, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-    for bl, bw, by, bc in [("Enterprise", 1.85, 4.24, EMERALD), ("SMB", 1.32, 4.86, GOLD), ("Retail", 0.88, 5.48, VIOLET)]:
-        add_rect(slide, 5.65, by + 0.21, 0.34, 0.03, fill=BORDER, line=None, shape_type=MSO_SHAPE.RECTANGLE)
-        add_rect(slide, 6.00, by, bw, 0.44, fill=bc, line=None, radius=0.14)
-        add_text_box(slide, 6.10, by, bw - 0.16, 0.44, bl, font_size=9.2, color=BG_DARK, bold=True, anchor=MSO_ANCHOR.MIDDLE)
-    add_text_box(slide, 4.42, 6.12, 3.90, 0.28, "AI Split: High Value  •  Low Value", font_size=8.5, color=TEXT_MUTED, align=PP_ALIGN.CENTER)
-
-    add_rect(slide, 8.74, 3.64, 3.84, 2.86, fill=CARD_BG, line=VIOLET, line_pt=0.9, radius=0.07)
-    add_card_header(slide, 8.94, 3.74, 3.44, "Key Influencers", "ROOT CAUSE",
-                    title_color=VIOLET, tag_color=TEXT_MUTED, title_size=11.4, tag_size=7.8)
-    for ii, (mult, txt, col) in enumerate([
-        ("2.8×", "Discount < 10% lifts margin", EMERALD),
-        ("2.1×", "Direct rep closes faster", CYAN),
-        ("1.7×", "Q4 promo drives volume", GOLD),
-    ]):
-        iy = 4.22 + ii * 0.62
-        add_rect(slide, 8.94, iy, 3.44, 0.50, fill=CARD_BG_ALT, line=col, line_pt=0.8, radius=0.14)
-        add_badge(slide, 9.06, iy + 0.11, 0.66, 0.28, mult, bg=BG_DARK, border=col, fg=col, font_size=8.8)
-        add_text_box(slide, 9.80, iy + 0.06, 2.48, 0.38, txt, font_size=9.2, color=TEXT_LIGHT, anchor=MSO_ANCHOR.MIDDLE)
-    add_text_box(slide, 8.94, 6.12, 3.44, 0.28, "Build backgrounds in PPT / Figma + TMDL", font_size=8.5, color=TEXT_MUTED, align=PP_ALIGN.CENTER)
-
-    add_footer(slide, 12, "Declutter visuals: 1 KPI focus per card, soft gridlines, consistent 2-color accent rule")
-
-
-def build_slide_13_reports_workshops(slide) -> None:
-    add_header(slide, 13, "13  •  EXECUTIVE REPORTS & WORKSHOPS",
-               "Executive Reports, Storytelling & Workshops",
-               "Structured 7-Step & 5C Audit Frameworks, 3-Step Data Storytelling & 15-Minute Micro-Workshop Split", ROSE)
-
-    add_rect(slide, 0.55, 1.48, 12.23, 1.56, fill=CARD_BG, line=BORDER, radius=0.07)
-    add_card_header(slide, 0.80, 1.60, 11.73, "7-Step Executive Report Workflow", "STRUCTURED WRITING",
-                    title_color=GOLD_SOFT, tag_color=CYAN_SOFT, title_size=12.2, tag_size=8.4)
-    for si, (sn, sen, sub_en) in enumerate([
-        ("1", "Objective", "Define Goal"),
-        ("2", "Audience", "Stakeholders"),
-        ("3", "Data", "Gather Proof"),
-        ("4", "Structure", "Pyramid Flow"),
-        ("5", "Draft", "Crisp Prose"),
-        ("6", "Visuals", "Clean Charts"),
-        ("7", "Polish", "Audit & Edit"),
-    ]):
-        sx = 0.82 + si * 1.72
-        sc = GOLD if si in (0, 3, 6) else CYAN
-        add_rect(slide, sx, 2.02, 1.46, 0.82, fill=CARD_BG_ALT, line=sc, line_pt=1.0, radius=0.10)
-        add_text_box(slide, sx + 0.06, 2.07, 1.34, 0.22, sn, font_size=9.5, color=sc, bold=True, align=PP_ALIGN.CENTER)
-        add_text_box(slide, sx + 0.06, 2.28, 1.34, 0.28, sen, font_size=11.0, color=TEXT_WHITE, bold=True, align=PP_ALIGN.CENTER)
-        add_text_box(slide, sx + 0.06, 2.54, 1.34, 0.22, sub_en, font_size=8.0, color=TEXT_MUTED, align=PP_ALIGN.CENTER)
-        if si < 6:
-            add_connector_arrow(slide, sx + 1.49, 2.34, 0.20, 0.18, fill=sc)
-
-    add_rect(slide, 0.55, 3.26, 6.45, 1.92, fill=CARD_BG, line=CYAN, line_pt=1.0, radius=0.07)
-    add_card_header(slide, 0.80, 3.38, 5.95, "5C Audit Observation Framework", "IIA STANDARD 2400",
-                    title_color=CYAN_SOFT, tag_color=TEXT_MUTED, title_size=11.6, tag_size=8.0)
-    for ci, (cen, csub, cc) in enumerate([
-        ("Criteria", "Policy Rule", CYAN),
-        ("Condition", "Observed Gap", GOLD),
-        ("Cause", "Root Reason", ROSE),
-        ("Consequence", "Risk Impact", VIOLET),
-        ("Corrective", "Action Plan", EMERALD),
-    ]):
-        cx = 0.78 + ci * 1.22
-        add_rect(slide, cx, 3.84, 1.12, 1.12, fill=CARD_BG_ALT, line=cc, line_pt=1.0, radius=0.10)
-        add_text_box(slide, cx + 0.04, 3.98, 1.04, 0.30, cen, font_size=10.5, color=TEXT_WHITE, bold=True, align=PP_ALIGN.CENTER)
-        add_text_box(slide, cx + 0.04, 4.30, 1.04, 0.26, csub, font_size=7.9, color=cc, align=PP_ALIGN.CENTER)
-        add_badge(slide, cx + 0.36, 4.62, 0.40, 0.22, "C", bg=BG_DARK, border=cc, fg=cc, font_size=7.8)
-
-    add_rect(slide, 7.28, 3.26, 5.50, 1.92, fill=CARD_BG, line=GOLD, line_pt=1.0, radius=0.07)
-    add_card_header(slide, 7.52, 3.38, 5.00, "3-Step Data Storytelling", "NARRATIVE ARC",
-                    title_color=GOLD_SOFT, tag_color=TEXT_MUTED, title_size=11.6, tag_size=8.0)
-    for si, (en_lbl, en_txt, col) in enumerate([
-        ("1. Plot / Context", "What is happening now, and why does it matter?", CYAN_SOFT),
-        ("2. Twist / Insight", "Expose the root driver with one highlighted visual.", GOLD_SOFT),
-        ("3. Ending / Action", "Deliver one decision, owner, date & target KPI.", EMERALD),
-    ]):
-        sy = 3.84 + si * 0.42
-        add_text_box(slide, 7.52, sy, 1.42, 0.32, en_lbl, font_size=9.4, color=col, bold=True, align=PP_ALIGN.LEFT)
-        add_text_box(slide, 8.98, sy, 3.56, 0.32, en_txt, font_size=9.3, color=TEXT_LIGHT, align=PP_ALIGN.LEFT)
-
-    add_rect(slide, 0.55, 5.40, 12.23, 1.32, fill=CARD_BG_ALT, line=EMERALD, line_pt=1.0, radius=0.07)
-    add_text_box(slide, 0.80, 5.52, 11.73, 0.30,
-                 "15-Minute Micro-Workshop  •  OKR Alignment  •  Excel Pivot & 1-Page Print",
-                 font_size=11.5, color=EMERALD, bold=True, align=PP_ALIGN.CENTER)
-
-    mx = 0.80
-    for slbl, sw, scol in [
-        ("3 min  •  Hook", 2.34, ROSE),
-        ("6 min  •  Live Build / Exercise", 4.68, CYAN),
-        ("4 min  •  Share & Feedback", 3.12, GOLD),
-        ("2 min  •  Action", 1.59, EMERALD),
-    ]:
-        add_rect(slide, mx, 5.96, sw - 0.06, 0.52, fill=scol, line=None, radius=0.14)
-        add_text_box(slide, mx + 0.06, 5.96, sw - 0.18, 0.52, slbl, font_size=10, color=BG_DARK,
-                     bold=True, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-        mx += sw
-
-    add_footer(slide, 13, "Includes Excel Pivot Dashboards, Slicers, MegaStat & 100% Stacked Activity Trackers")
-
-
-def build_slide_14_quickstart(slide) -> None:
-    add_header(slide, 14, "14  •  QUICK-START & 24-SKILL MAP",
-               "Quick-Start: Install All 24 Skills in Seconds",
-               "Install All 24 English AI Agent Skills into Antigravity, Claude Code or Codex in One Command", GOLD)
-
-    add_rect(slide, 0.55, 1.48, 12.23, 2.08, fill=BG_DEEPER, line=GOLD, line_pt=1.2, radius=0.07)
-    add_rect(slide, 0.55, 1.48, 12.23, 0.36, fill=CARD_BG_ALT, line=None, shape_type=MSO_SHAPE.RECTANGLE)
-    for di, dc in enumerate([ROSE, GOLD, EMERALD]):
-        add_rect(slide, 0.78 + di * 0.22, 1.60, 0.12, 0.12, fill=dc, line=None, shape_type=MSO_SHAPE.OVAL)
-    add_text_box(slide, 1.55, 1.49, 10.95, 0.34, "Quick Install  •  PowerShell & Bash  (Installs All 24 Skills Dynamically)",
-                 font_size=9.5, color=GOLD_SOFT, font_name=FONT_MONO, anchor=MSO_ANCHOR.MIDDLE)
-
-    cmds = (
-        "# Clone the open-source 24-skill hub\n"
-        "git clone https://github.com/hossam2003gad-lgtm/power-skills-hub.git\n\n"
-        "# Windows (PowerShell) — installs all 24 skills into ~/.gemini/config/skills/\n"
-        ".\\scripts\\install-skills.ps1   # add -DryRun to preview, -Force to overwrite\n\n"
-        "# macOS / Linux (Bash)\n"
-        "./scripts/install-skills.sh --target ~/.gemini/config/skills"
-    )
-    add_text_box(slide, 0.82, 1.94, 11.70, 1.52, cmds, font_size=9.5, color=CYAN_SOFT,
-                 font_name=FONT_MONO, line_spacing=1.10)
-
-    quick = [
-        ("Domain 1  —  Design & UI (6 Skills)", "Ribbon • Master • SCQA • Glass • Charts", CYAN),
-        ("Domain 2  —  3D & Morph (5 Skills)", "5× 3D • !! Morph • Parallax • Showcase", GOLD),
-        ("Domain 3  —  Interactive & Games (3 Skills)", "Zoom • Sidebar • Quizzes • Wheel", EMERALD),
-        ("Domain 4  —  AI & Automation (2 Skills)", "Gamma • python-pptx • OOXML • VBA", VIOLET),
-        ("Domain 5  —  Power BI & DAX (4 Skills)", "ETL • Star Schema • DAX • AI Visuals", CYAN),
-        ("Domain 6  —  Reports & Excel (4 Skills)", "7-Step • 5C • Workshops • Pivot", ROSE),
+    gauges = [
+        dict(label="CONVERSION",  target_pct=85, color=RGBColor(0xE6, 0x39, 0x46), sub="Funnel completion"),
+        dict(label="EFFICIENCY",  target_pct=50, color=RGBColor(0x10, 0xB9, 0x81), sub="Cycle time ratio"),
+        dict(label="RETENTION",   target_pct=72, color=RGBColor(0xF5, 0x9E, 0x0B), sub="12-month renewal"),
     ]
-    for qi, (dom, tag, col) in enumerate(quick):
-        qx = 0.55 + (qi % 2) * 6.24
-        qy = 3.74 + (qi // 2) * 0.64
-        add_rect(slide, qx, qy, 5.98, 0.54, fill=CARD_BG, line=BORDER, radius=0.10)
-        add_rect(slide, qx, qy + 0.08, 0.07, 0.38, fill=col, line=None, shape_type=MSO_SHAPE.RECTANGLE)
-        add_text_box(slide, qx + 0.20, qy, 3.20, 0.54, dom, font_size=9.6, color=TEXT_WHITE,
-                     bold=True, anchor=MSO_ANCHOR.MIDDLE)
-        add_badge(slide, qx + 3.44, qy + 0.12, 2.40, 0.30, tag, bg=BG_DARK, border=col, fg=col, font_size=7.8)
 
-    cta = add_rect(slide, 0.55, 5.82, 12.23, 0.90, fill=CARD_BG_ALT, line=GOLD, line_pt=1.2, radius=0.08)
-    add_shadow(cta, blur_pt=16, dist_pt=4, alpha_pct=42)
-    add_text_box(slide, 0.85, 5.90, 7.60, 0.74,
-                 "Turn every slide deck and report into an executive experience.",
-                 font_size=18.0, color=TEXT_WHITE, bold=True, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.MIDDLE)
-    add_badge(slide, 8.70, 6.03, 3.80, 0.46, "MIT License  •  docs/guides/  •  templates/",
-              bg=GOLD, border=GOLD_SOFT, fg=BG_DARK, font_size=9.6, bold=True)
+    g_xs = [2.62, 6.666, 10.71]
+    g_cy = 4.58
+    outer_r = 1.66
+    thick_ratio = 0.165  # ring thickness
 
-    add_footer(slide, 14, "Thank you  •  github.com/hossam2003gad-lgtm/power-skills-hub")
+    for s_idx, is_final in enumerate([False, True]):
+        sl = prs.slides.add_slide(blank)
+        set_bg_solid(sl, charcoal)
+
+        # Clean editorial masthead & hairline rule (NOT SaaS boxes!)
+        add_text(sl, 0.72, 0.56, 8.8, 0.28, "DEMO 07  /  PRECISION INSTRUMENT GAUGES",
+                 size=9, color=SLATE_400, bold=True, font_name=FONT_MONO,
+                 char_spacing=2, name="!!d7_eye")
+        add_text(sl, 0.70, 0.88, 9.5, 0.60, "Performance Ratio Gauges",
+                 size=34, color=WHITE, bold=True, name="!!d7_title")
+        add_text(sl, 9.20, 1.04, 3.45, 0.36,
+                 "0% CALIBRATION" if not is_final else "LIVE READOUT — MORPH 1.0S",
+                 size=9.5, color=RGBColor(0xF5, 0x9E, 0x0B) if is_final else SLATE_400,
+                 bold=True, align=PP_ALIGN.RIGHT, font_name=FONT_MONO,
+                 char_spacing=1, name="!!d7_status")
+        add_shape(sl, 0.72, 1.66, 11.89, 0.014, MSO_SHAPE.RECTANGLE,
+                  fill=hairline, name="!!d7_rule")
+
+        # Vertical hairline dividers between gauges
+        for dx in (4.64, 8.69):
+            add_shape(sl, dx, 2.25, 0.012, 3.95, MSO_SHAPE.RECTANGLE,
+                      fill=hairline, name=f"!!d7_div{int(dx)}")
+
+        for gi, g in enumerate(gauges):
+            cx = g_xs[gi]
+            pct = g["target_pct"] if is_final else 0
+
+            # 6 discrete 180-degree arc segments spanning West (180°) -> North (270°) -> East (360°/0°)
+            seg_span = 26.5
+            seg_gap = 4.2
+            for si in range(6):
+                start_deg = 180.0 + si * (seg_span + seg_gap)
+                end_deg = start_deg + seg_span
+                seg_threshold = (si + 0.5) * (100.0 / 6.0)
+                lit = is_final and (pct >= seg_threshold - 2.0)
+                clr = g["color"] if lit else muted_seg
+                wedge = add_block_arc_xml(sl, cx, g_cy, outer_r,
+                                          start_deg=start_deg, end_deg=end_deg,
+                                          thickness_ratio=thick_ratio,
+                                          fill=clr, name=f"!!d7_g{gi}_s{si}",
+                                          alpha_pct=100 if lit else 90)
+                if lit:
+                    spPr = wedge.find(f"{{{P_NS}}}spPr")
+                    eff = spPr.find(f"{{{A_NS}}}effectLst")
+                    gl = etree.SubElement(eff, f"{{{A_NS}}}glow")
+                    gl.set("rad", str(int(6 * EMU_PER_PT)))
+                    sc = etree.SubElement(gl, f"{{{A_NS}}}srgbClr")
+                    sc.set("val", rgb_hex(g["color"]))
+                    sa = etree.SubElement(sc, f"{{{A_NS}}}alpha")
+                    sa.set("val", "28000")
+
+            # Subtle inner dial tick ring
+            add_block_arc_xml(sl, cx, g_cy, outer_r - 0.62,
+                              start_deg=180.0, end_deg=0.0,
+                              thickness_ratio=0.015,
+                              fill=hairline, name=f"!!d7_g{gi}_inarc")
+
+            # 0% and 100% micro labels
+            add_text(sl, cx - outer_r - 0.14, g_cy + 0.08, 0.52, 0.24, "0%",
+                     size=8.5, color=SLATE_500, font_name=FONT_MONO,
+                     align=PP_ALIGN.CENTER, name=f"!!d7_g{gi}_z")
+            add_text(sl, cx + outer_r - 0.38, g_cy + 0.08, 0.56, 0.24, "100%",
+                     size=8.5, color=SLATE_500, font_name=FONT_MONO,
+                     align=PP_ALIGN.CENTER, name=f"!!d7_g{gi}_h")
+
+            # COUNTERWEIGHT-PIVOTED NEEDLE TRICK:
+            # Built as a symmetric horizontal bar centered strictly on (cx, g_cy).
+            # Left half = visible pointed colored needle; Right half = INVISIBLE counterweight!
+            # Rotating the shape by `pct/100 * 180°` sweeps around (cx, g_cy) with ZERO wobble!
+            needle_len = 2.66  # half = 1.33" pointing left at rot=0°
+            rot_deg = (pct / 100.0) * 180.0
+
+            # Outer symmetric transparent bounding bar? Instead, PowerPoint rotates each shape
+            # around its own center! So we place a full-diameter horizontal custom triangle+counterweight
+            # path inside `<a:custGeom>` whose centroid/bbox center IS strictly (cx, g_cy)!
+            # Left tip at x=0, hub at x=500, invisible counterweight ends at x=1000!
+            needle_cmds = [
+                ("M", 0, 500),
+                ("L", 500, 442),
+                ("L", 500, 558),
+                ("Z",),
+            ]
+            # Use a single polygon extending from 0 to 1000 with tiny tail so bbox = [0..1000], center = 500!
+            # Using zero-height hairline on right keeps right tail practically invisible!
+            n_sp = add_custom_bezier_shape(
+                sl, cx - needle_len / 2.0, g_cy - 0.095, needle_len, 0.19,
+                1000, 1000,
+                [
+                    ("M", 0, 500),
+                    ("L", 500, 180),
+                    ("L", 522, 500),
+                    ("L", 1000, 500),
+                    ("L", 522, 500),
+                    ("L", 500, 820),
+                    ("Z",),
+                ],
+                fill=g["color"], name=f"!!d7_needle{gi}"
+            )
+            xfrm = n_sp.find(f"{{{P_NS}}}spPr/{{{A_NS}}}xfrm")
+            xfrm.set("rot", _pos_angle(rot_deg))
+
+            # Center metallic pivot hub (drawn above needle!)
+            hub = add_shape(sl, cx - 0.20, g_cy - 0.20, 0.40, 0.40,
+                            MSO_SHAPE.OVAL, fill=charcoal, line=g["color"], line_pt=3.2,
+                            name=f"!!d7_hub{gi}")
+            add_outer_shadow(hub, blur_pt=10, dist_pt=2, alpha_pct=50,
+                             hex_color="000000", dir_deg=90)
+            add_shape(sl, cx - 0.07, g_cy - 0.07, 0.14, 0.14,
+                      MSO_SHAPE.OVAL, fill=WHITE, name=f"!!d7_hdot{gi}")
+
+            # Tabular KPI readout below hub
+            add_text(sl, cx - 1.35, g_cy + 0.44, 2.70, 0.72, f"{pct}%",
+                     size=44, color=WHITE if is_final else SLATE_500, bold=True,
+                     align=PP_ALIGN.CENTER, font_name=FONT_UI,
+                     name=f"!!d7_kpi{gi}")
+            add_text(sl, cx - 1.35, g_cy + 1.18, 2.70, 0.30, g["label"],
+                     size=11.5, color=g["color"], bold=True, align=PP_ALIGN.CENTER,
+                     char_spacing=2, name=f"!!d7_lbl{gi}")
+            add_text(sl, cx - 1.35, g_cy + 1.48, 2.70, 0.28, g["sub"],
+                     size=10, color=SLATE_400, align=PP_ALIGN.CENTER,
+                     name=f"!!d7_sub{gi}")
+
+        add_shape(sl, 0.72, 6.72, 11.89, 0.012, MSO_SHAPE.RECTANGLE,
+                  fill=hairline, name="!!d7_brule")
+        add_scene_tag(sl, "COUNTERWEIGHT PIVOT TRICK  |  ST_PositiveFixedAngle BLOCKARC  |  MORPH 1.0S",
+                      x=0.72, y=6.92, color=SLATE_400)
+
+        if s_idx == 0:
+            inject_cut(sl, adv_ms=1400, fade_ms=250)
+        else:
+            inject_morph(sl, duration_ms=1000, adv_ms=1400)
+
+
+# ===========================================================================
+# DEMO 8 (Slides 20-22): 3D Glass Liquid Tubes & 3D Editorial Flipping Cards
+# ===========================================================================
+def build_demo8_tubes_and_flip(prs: Presentation) -> None:
+    blank = prs.slide_layouts[6]
+
+    # --- Slides 20-21: 3D Glass Liquid Tubes ---
+    tubes = [
+        ("Q1", "GOLD",    85, RGBColor(0xF5, 0x9E, 0x0B), RGBColor(0xFC, 0xD3, 0x4D)),
+        ("Q2", "CRIMSON", 70, RGBColor(0xE1, 0x1D, 0x48), RGBColor(0xFB, 0x71, 0x85)),
+        ("Q3", "COBALT",  60, RGBColor(0x25, 0x63, 0xEB), RGBColor(0x60, 0xA5, 0xFA)),
+        ("Q4", "EMERALD", 45, RGBColor(0x10, 0xB9, 0x81), RGBColor(0x6E, 0xE7, 0xB7)),
+        ("Q5", "VIOLET",  90, RGBColor(0x7C, 0x3A, 0xED), RGBColor(0xC4, 0xB5, 0xFD)),
+    ]
+
+    xs = [1.98, 4.32, 6.666, 9.01, 11.35]
+    tube_w = 1.12
+    tube_h = 3.72
+    tube_top = 2.02
+    tube_bot = tube_top + tube_h
+    oval_h = 0.28
+
+    for s_idx, is_filled in enumerate([False, True]):
+        sl = prs.slides.add_slide(blank)
+        set_bg_gradient(sl, RGBColor(0xEE, 0xF2, 0xF6), RGBColor(0xCB, 0xD5, 0xE1), angle_deg=90.0)
+
+        # Studio horizon plane
+        add_shape(sl, 0, 5.82, SLIDE_W_IN, 1.68, MSO_SHAPE.RECTANGLE,
+                  fill=RGBColor(0xD8, 0xE0, 0xE8), name="!!d8_floor")
+
+        add_pill_label(sl, 0.72, 0.44, 2.85, 0.32, "DEMO 08 / 3D GLASS TUBES",
+                       fill=RGBColor(0x0F, 0x76, 0x6E), text_color=WHITE, size=8.2,
+                       name="!!d8_badge")
+        add_text(sl, 0.70, 0.84, 8.8, 0.56, "3D Translucent Liquid Cylinders",
+                 size=30, color=SLATE_900, bold=True, name="!!d8_title")
+        add_text(sl, 9.20, 0.98, 3.45, 0.32,
+                 "BASELINE 12%" if not is_filled else "TARGET LEVELS — MORPH 1.0S",
+                 size=9.5, color=RGBColor(0x0F, 0x76, 0x6E), bold=True,
+                 align=PP_ALIGN.RIGHT, font_name=FONT_MONO, name="!!d8_state")
+
+        for i, (q_lbl, c_name, target_pct, col, col_hi) in enumerate(tubes):
+            cx = xs[i]
+            pct = target_pct if is_filled else 12
+            liq_h = max(0.32, (tube_h - 0.14) * (pct / 100.0))
+            liq_top = tube_bot - liq_h
+
+            # Soft studio floor shadow under pedestal
+            sh_base = add_shape(sl, cx - 0.86, 5.96, 1.72, 0.34, MSO_SHAPE.OVAL,
+                                fill=SLATE_600, alpha_pct=22, name=f"!!d8_fsh{i}")
+            add_soft_edge(sh_base, rad_pt=9)
+
+            # Metallic Teal Pedestal base (2 stacked ellipses + cylinder ring)
+            ped_low = add_shape(sl, cx - 0.72, 5.66, 1.44, 0.44, MSO_SHAPE.CAN,
+                                fill=RGBColor(0x0D, 0x5C, 0x56), name=f"!!d8_ped_low{i}")
+            set_linear_gradient(ped_low, RGBColor(0x0B, 0x4F, 0x4A), RGBColor(0x14, 0xB8, 0xA6),
+                                angle_deg=0.0, mid_color=RGBColor(0x0F, 0x76, 0x6E), mid_pos=50000)
+            add_shape(sl, cx - 0.72, 5.60, 1.44, 0.24, MSO_SHAPE.OVAL,
+                      fill=RGBColor(0x2D, 0xD4, 0xBF), alpha_pct=75, name=f"!!d8_ped_top{i}")
+
+            # Back translucent glass tube shell
+            back_glass = add_shape(sl, cx - tube_w / 2, tube_top, tube_w, tube_h,
+                                   MSO_SHAPE.ROUNDED_RECTANGLE, fill=WHITE,
+                                   line=WHITE, line_pt=1.2, alpha_pct=28,
+                                   line_alpha_pct=85, radius=0.08, name=f"!!d8_glass{i}")
+
+            # Inner glowing liquid column (morphs smoothly in height!)
+            liq = add_shape(sl, cx - (tube_w - 0.14) / 2, liq_top, tube_w - 0.14, liq_h,
+                            MSO_SHAPE.RECTANGLE, fill=col, name=f"!!d8_liquid{i}")
+            set_linear_gradient(liq, col, col_hi, angle_deg=0.0,
+                                mid_color=col, mid_pos=68000, alpha1=92, alpha2=96, mid_alpha=95)
+            # Liquid bottom meniscus oval
+            add_shape(sl, cx - (tube_w - 0.14) / 2, tube_bot - oval_h / 2 + 0.02,
+                      tube_w - 0.14, oval_h - 0.04, MSO_SHAPE.OVAL, fill=col,
+                      alpha_pct=96, name=f"!!d8_lbot{i}")
+            # Liquid floating TOP meniscus oval (rides liquid top!)
+            add_shape(sl, cx - (tube_w - 0.14) / 2, liq_top - oval_h / 2,
+                      tube_w - 0.14, oval_h, MSO_SHAPE.OVAL, fill=col_hi,
+                      line=WHITE, line_pt=1.0, line_alpha_pct=65, name=f"!!d8_meniscus{i}")
+
+            # Specular vertical white glass reflection streak (in FRONT of liquid!)
+            add_shape(sl, cx - tube_w / 2 + 0.11, tube_top + 0.22, 0.15, tube_h - 0.42,
+                      MSO_SHAPE.ROUNDED_RECTANGLE, fill=WHITE, alpha_pct=44,
+                      radius=0.5, name=f"!!d8_specL{i}")
+            add_shape(sl, cx + tube_w / 2 - 0.18, tube_top + 0.36, 0.06, tube_h - 0.68,
+                      MSO_SHAPE.ROUNDED_RECTANGLE, fill=WHITE, alpha_pct=30,
+                      radius=0.5, name=f"!!d8_specR{i}")
+
+            # Crisp glass rim ellipse at top of cylinder
+            add_shape(sl, cx - tube_w / 2, tube_top - oval_h / 2, tube_w, oval_h,
+                      MSO_SHAPE.OVAL, fill=WHITE, line=WHITE, line_pt=1.8,
+                      alpha_pct=22, line_alpha_pct=95, name=f"!!d8_rim{i}")
+
+            # Floating percentage readout above tube
+            add_text(sl, cx - 0.72, 1.46 if is_filled else 1.56, 1.44, 0.44,
+                     f"{pct}%", size=24, color=col if is_filled else SLATE_500,
+                     bold=True, align=PP_ALIGN.CENTER, name=f"!!d8_pct{i}")
+
+            # Pedestal label below
+            add_text(sl, cx - 0.75, 6.26, 1.50, 0.28, f"{q_lbl}  ·  {c_name}",
+                     size=9.5, color=SLATE_800, bold=True, align=PP_ALIGN.CENTER,
+                     font_name=FONT_MONO, char_spacing=1, name=f"!!d8_lbl{i}")
+
+        add_scene_tag(sl, "BACK GLASS -> LIQUID -> MENISCUS -> SPECULAR HIGHLIGHT  |  MORPH 1.0S",
+                      x=0.72, y=7.02, color=SLATE_500)
+
+        if s_idx == 0:
+            inject_cut(sl, adv_ms=1400, fade_ms=250)
+        else:
+            inject_morph(sl, duration_ms=1000, adv_ms=1400)
+
+    # --- Slide 22: Editorial Magazine Grid with 3D-Tilted Flipped Center Card ---
+    sl22 = prs.slides.add_slide(blank)
+    paper = RGBColor(0xF4, 0xF3, 0xEE)
+    terracotta = RGBColor(0xC2, 0x41, 0x0C)
+    ink = RGBColor(0x18, 0x18, 0x1B)
+    stone = RGBColor(0x57, 0x53, 0x4E)
+    set_bg_solid(sl22, paper)
+
+    # Minimalist editorial magazine masthead
+    add_text(sl22, 0.72, 0.42, 6.8, 0.26, "ISSUE 08  /  EDITORIAL PERSPECTIVE SHOWCASE",
+             size=9, color=terracotta, bold=True, font_name=FONT_MONO, char_spacing=2)
+    add_text(sl22, 8.20, 0.42, 4.41, 0.26, "3D CARD FLIP  ·  <a:scene3d>",
+             size=9, color=stone, bold=True, align=PP_ALIGN.RIGHT, font_name=FONT_MONO)
+    add_shape(sl22, 0.72, 0.76, 11.89, 0.018, MSO_SHAPE.RECTANGLE, fill=ink)
+    add_text(sl22, 0.72, 0.88, 10.0, 0.68, "Three-Dimensional Editorial Cards",
+             size=36, color=ink, bold=True)
+    add_shape(sl22, 0.72, 1.66, 11.89, 0.012, MSO_SHAPE.RECTANGLE, fill=RGBColor(0xD6, 0xD3, 0xD1))
+
+    card_w, card_h = 3.60, 4.55
+    card_y = 2.02
+    c_xs = [0.72, 4.866, 9.01]
+
+    # Left Front Card (Crisp Paper + Hairline Black Border)
+    c1 = add_shape(sl22, c_xs[0], card_y, card_w, card_h, MSO_SHAPE.RECTANGLE,
+                   fill=WHITE, line=ink, line_pt=1.25, name="ed_card_left")
+    add_text(sl22, c_xs[0] + 0.32, card_y + 0.34, 2.96, 0.26, "01 / STRATEGY",
+             size=9, color=terracotta, bold=True, font_name=FONT_MONO, char_spacing=2)
+    add_shape(sl22, c_xs[0] + 0.32, card_y + 0.68, 0.56, 0.04, MSO_SHAPE.RECTANGLE, fill=terracotta)
+    add_text(sl22, c_xs[0] + 0.32, card_y + 0.90, 2.96, 0.54, "Narrative Arc",
+             size=24, color=ink, bold=True)
+    # Minimalist geometric architectural mark
+    add_shape(sl22, c_xs[0] + 0.32, card_y + 1.66, 1.15, 1.15, MSO_SHAPE.OVAL,
+              fill=paper, line=ink, line_pt=1.2)
+    add_shape(sl22, c_xs[0] + 0.74, card_y + 1.66, 1.15, 1.15, MSO_SHAPE.OVAL,
+              fill=terracotta, alpha_pct=85)
+    add_text(sl22, c_xs[0] + 0.32, card_y + 3.04, 2.96, 0.86,
+             "Every transition serves a visual point — zero gimmicks, crisp pacing, and clean spatial hierarchy.",
+             size=11.5, color=stone, line_spacing=1.35)
+    add_shape(sl22, c_xs[0] + 0.32, card_y + 4.00, 2.96, 0.012, MSO_SHAPE.RECTANGLE,
+              fill=RGBColor(0xD6, 0xD3, 0xD1))
+    add_text(sl22, c_xs[0] + 0.32, card_y + 4.12, 2.96, 0.26, "FRONT FACE  ·  0° FLAT",
+             size=8.2, color=stone, bold=True, font_name=FONT_MONO, char_spacing=1)
+
+    # Center Flipped Card (3D-Tilted Dark Charcoal with real OOXML <a:scene3d> perspective!)
+    c2_bg = add_shape(sl22, c_xs[1] - 0.06, card_y + 0.14, card_w + 0.12, card_h - 0.12,
+                      MSO_SHAPE.RECTANGLE, fill=RGBColor(0xD6, 0xD3, 0xD1), alpha_pct=45,
+                      name="ed_card_shadow")
+    add_soft_edge(c2_bg, rad_pt=14)
+
+    c2 = add_shape(sl22, c_xs[1], card_y - 0.10, card_w, card_h, MSO_SHAPE.RECTANGLE,
+                   fill=ink, line=terracotta, line_pt=1.5, name="ed_card_flip3d")
+    add_3d_perspective(c2, rot_x_deg=6.0, rot_y_deg=-15.0, rot_z_deg=1.2,
+                       depth_pt=14.0, depth_hex="C2410C", bevel_prst="angle")
+    add_outer_shadow(c2, blur_pt=24, dist_pt=12, alpha_pct=28, hex_color="18181B", dir_deg=70)
+
+    # Content angled softly to match the flipped card's editorial face
+    fx = c_xs[1] + 0.36
+    fy = card_y + 0.24
+    add_pill_label(sl22, fx, fy, 1.98, 0.30, "FLIPPED BACK FACE",
+                   fill=terracotta, text_color=WHITE, size=8, char_spacing=1)
+    add_text(sl22, fx, fy + 0.48, 2.86, 0.56, "Motion Specs",
+             size=24, color=WHITE, bold=True)
+    spec_rows = [
+        ("FRAME RATE",   "60 FPS"),
+        ("MORPH EASE",   "0.85 – 1.00s"),
+        ("OOXML ENGINE", "p159:morph"),
+        ("EXTERNAL GFX", "Zero Required"),
+    ]
+    for ri, (sk, sv) in enumerate(spec_rows):
+        ry = fy + 1.24 + ri * 0.58
+        add_shape(sl22, fx, ry + 0.42, 2.84, 0.012, MSO_SHAPE.RECTANGLE,
+                  fill=RGBColor(0x3F, 0x3F, 0x46))
+        add_text(sl22, fx, ry + 0.08, 1.48, 0.28, sk,
+                 size=8.2, color=SLATE_400, bold=True, font_name=FONT_MONO, char_spacing=1)
+        add_text(sl22, fx + 1.40, ry + 0.06, 1.44, 0.30, sv,
+                 size=11.5, color=WHITE, bold=True, align=PP_ALIGN.RIGHT, font_name=FONT_MONO)
+
+    add_pill_label(sl22, fx, fy + 3.68, 2.84, 0.40, "PERSPECTIVE: X=6°  Y=-15°",
+                   fill=RGBColor(0x27, 0x27, 0x2A), text_color=RGBColor(0xFD, 0xBA, 0x74),
+                   size=8.5, line=terracotta, line_pt=0.8)
+
+    # Right Front Card (Crisp Paper + Hairline Black Border)
+    c3 = add_shape(sl22, c_xs[2], card_y, card_w, card_h, MSO_SHAPE.RECTANGLE,
+                   fill=WHITE, line=ink, line_pt=1.25, name="ed_card_right")
+    add_text(sl22, c_xs[2] + 0.32, card_y + 0.34, 2.96, 0.26, "03 / DELIVERY",
+             size=9, color=terracotta, bold=True, font_name=FONT_MONO, char_spacing=2)
+    add_shape(sl22, c_xs[2] + 0.32, card_y + 0.68, 0.56, 0.04, MSO_SHAPE.RECTANGLE, fill=terracotta)
+    add_text(sl22, c_xs[2] + 0.32, card_y + 0.90, 2.96, 0.54, "Executive Polish",
+             size=24, color=ink, bold=True)
+    # Minimalist geometric triple bar mark
+    for bi, (bw, bc) in enumerate([(1.48, ink), (1.02, terracotta), (1.76, RGBColor(0xD6, 0xD3, 0xD1))]):
+        add_shape(sl22, c_xs[2] + 0.32, card_y + 1.82 + bi * 0.32, bw, 0.20,
+                  MSO_SHAPE.RECTANGLE, fill=bc)
+    add_text(sl22, c_xs[2] + 0.32, card_y + 3.04, 2.96, 0.86,
+             "Rebuilt from native vector shapes and valid OOXML — crisp on any screen, projector, or export.",
+             size=11.5, color=stone, line_spacing=1.35)
+    add_shape(sl22, c_xs[2] + 0.32, card_y + 4.00, 2.96, 0.012, MSO_SHAPE.RECTANGLE,
+              fill=RGBColor(0xD6, 0xD3, 0xD1))
+    add_text(sl22, c_xs[2] + 0.32, card_y + 4.12, 2.96, 0.26, "FRONT FACE  ·  0° FLAT",
+             size=8.2, color=stone, bold=True, font_name=FONT_MONO, char_spacing=1)
+
+    add_shape(sl22, 0.72, 6.84, 11.89, 0.012, MSO_SHAPE.RECTANGLE, fill=RGBColor(0xD6, 0xD3, 0xD1))
+    add_text(sl22, 0.72, 6.96, 11.89, 0.28,
+             "POWER SKILLS HUB  ·  22-SLIDE LIVE MORPH & 3D MOTION SHOWCASE  ·  PURE ENGLISH LTR",
+             size=8.2, color=stone, bold=True, font_name=FONT_MONO,
+             align=PP_ALIGN.CENTER, char_spacing=2)
+
+    inject_cut(sl22, adv_ms=1400, fade_ms=400)
 
 
 # ---------------------------------------------------------------------------
-# Main Builder
+# Entry Point
 # ---------------------------------------------------------------------------
 def build_deck(output_path: Path) -> Path:
     prs = Presentation()
     prs.slide_width = SLIDE_W
     prs.slide_height = SLIDE_H
-    blank_layout = prs.slide_layouts[6]
 
-    builders = [
-        (build_slide_01_hero, 800),
-        (build_slide_02_overview, 900),
-        (build_slide_03_ribbon, 850),
-        (build_slide_04_simple_3d, 1100),
-        (build_slide_05_camera_orbit, 1400),
-        (build_slide_06_parallax_splitcrop, 1200),
-        (build_slide_07_morph_waterfall, 950),
-        (build_slide_08_glass_donut, 1000),
-        (build_slide_09_interactive, 900),
-        (build_slide_10_ai_automation, 950),
-        (build_slide_11_powerbi_dax, 900),
-        (build_slide_12_powerbi_ux, 950),
-        (build_slide_13_reports_workshops, 900),
-        (build_slide_14_quickstart, 1000),
-    ]
-
-    for idx, (fn, dur_ms) in enumerate(builders, start=1):
-        slide = prs.slides.add_slide(blank_layout)
-        fn(slide)
-        if idx >= 2:
-            inject_morph_transition(slide, option="byObject", duration_ms=dur_ms)
+    build_demo1_liquid_sidebar(prs)      # Slides  1 -  3
+    build_demo2_accordion_tabs(prs)      # Slides  4 -  6
+    build_demo3_sliding_drawers(prs)     # Slides  7 -  9
+    build_demo4_orbit_carousel(prs)      # Slides 10 - 12
+    build_demo5_neumorphic_motion(prs)   # Slides 13 - 14
+    build_demo6_hanging_frames(prs)      # Slides 15 - 17
+    build_demo7_ratio_gauges(prs)        # Slides 18 - 19
+    build_demo8_tubes_and_flip(prs)      # Slides 20 - 22
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     prs.save(str(output_path))
@@ -1391,12 +2036,16 @@ def build_deck(output_path: Path) -> Path:
 
 
 def main() -> None:
-    default_out = Path(__file__).resolve().parents[3] / "templates" / "Power_Skills_3D_Motion_Showcase.pptx"
-    parser = argparse.ArgumentParser(description="Build the 14-slide 3D Motion Showcase PPTX deck.")
-    parser.add_argument("--output", type=Path, default=default_out, help="Target output PPTX path.")
+    default_out = (
+        Path(__file__).resolve().parents[3]
+        / "templates"
+        / "Power_Skills_3D_Motion_Showcase.pptx"
+    )
+    parser = argparse.ArgumentParser(description="Build the 22-slide human-crafted animated PPTX showcase.")
+    parser.add_argument("--output", type=Path, default=default_out, help="Destination .pptx path")
     args = parser.parse_args()
     out = build_deck(args.output.resolve())
-    print(f"Generated {TOTAL_SLIDES}-slide showcase deck: {out} ({out.stat().st_size:,} bytes)")
+    print(f"Generated: {out}")
 
 
 if __name__ == "__main__":

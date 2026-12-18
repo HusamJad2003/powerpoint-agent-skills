@@ -90,7 +90,105 @@ $$\text{Spin Angle} = 360^\circ \times \text{Target Percentage}$$
 
 ---
 
-## 6. Granular Chart Animations (3 Executive Methods)
+## 6. 3D Perspective Orbiting Circular Agenda (Parametric Ring Math)
+
+Arranges 4–6 agenda items along a foreshortened 3D oval orbit around a central hero icon/badge—rotating smoothly between slides with foreground enlargement and rear depth dimming.
+
+### Parametric Ellipse Coordinates Formula
+For a 16:9 canvas centered at `(cx = 16.9 cm, cy = 10.2 cm)` with horizontal semi-axis **`a = 9.0 cm`** and foreshortened vertical semi-axis **`b = 2.75 cm`** (`~3.3:1` perspective tilt ratio):
+
+$$x(\theta) = c_x + a \cos(\theta), \qquad y(\theta) = c_y + b \sin(\theta)$$
+
+*(Where `θ = 90°` is **Front-Center Closest**, `θ = 270°` is **Back-Center Farthest**, `θ = 0°` is **Right**, and `θ = 180°` is **Left**.)*
+
+| Orbit Position (6-Node Example) | Angle `θ` | `x` (cm) | `y` (cm) | Scale | Opacity / Color | Z-Order Layer |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Node 1 — Active Front** | **`90°`** | `16.9` | `12.95` | **`115%`** | `100%` (`#38BDF8` accent, Glow `16 pt`) | **Front** (in front of hero!) |
+| **Node 2 — Front-Right** | `30°` | `24.69` | `11.58` | `90%` | `85%` (`#1E293B`) | Mid-Front |
+| **Node 3 — Back-Right** | `330°` | `24.69` | `8.83` | `72%` | `55%` (dimmed `#334155`) | **Back** (behind hero!) |
+| **Node 4 — Rear Center** | **`270°`** | `16.9` | `7.45` | **`62%`** | `40%` (subtle `#475569`) | **Back** (behind hero!) |
+| **Node 5 — Back-Left** | `210°` | `9.11` | `8.83` | `72%` | `55%` (dimmed `#334155`) | **Back** (behind hero!) |
+| **Node 6 — Front-Left** | `150°` | `9.11` | `11.58` | `90%` | `85%` (`#1E293B`) | Mid-Front |
+
+### Exact Z-Order Stack (Back → Front)
+```text
+[Layer 5 — Front]   Front Orbit Half-Arc (!!orbit_front) + Front Nodes (θ between 0° and 180°)
+[Layer 4 — Mid-Hi]  Central Hero Object / Glowing Sphere / 3D Badge (!!orbit_center)
+[Layer 3 — Mid]     Back Orbit Half-Arc (!!orbit_back) + Back Nodes (θ between 180° and 360°)
+[Layer 2 — Low]     Soft Ambient Pedestal Glow beneath !!orbit_center (#0284C7, Soft Edges 38 pt)
+[Layer 1 — Back]    Deep Studio Canvas (#060B17 radial to #0F172A)
+```
+
+### Step-by-Step Build & Step-Orbit Morph
+1. Draw a thin `Oval` (`18.0 cm × 5.5 cm`, `No Fill`, `1.5 pt` stroke `#38BDF8`, `45%` transp.). Duplicate or slice it cleanly across the horizontal centerline (`y = 10.2 cm`) with **`Shape Format > Merge Shapes > Fragment`** into **`!!orbit_back`** and **`!!orbit_front`**.
+2. Place `!!orbit_center` cleanly between those two arcs in **`Selection Pane`** (`Alt + F10`).
+3. Create 6 identical circular/pill node groups (`Ctrl + G` icon + badge title) and name them **`!!node_1`**..**`!!node_6`**. Position each at its exact `(x, y)` coordinate and depth scale above; set crisp shadow (`Angle: 90°, Dist: 8 pt, Blur: 16 pt, Transp: 60%`) only on front-row nodes.
+4. **Duplicate Slide (`Ctrl + D`) per Agenda Topic:**
+   - Shift every node **one slot clockwise** (Node 2 moves to `90°` Front-Center `115%` scale + `Bring to Front`; Node 1 shrinks to `90%` Front-Left; Node 4 pushes behind center).
+   - Swap the active topic headline banner cleanly from off-canvas right.
+   - *(Tip: Because PowerPoint interpolates straight-line motion between Morph slides, keep step increments at `60°` for 6 nodes or `72°` for 5 nodes so every node hugs the oval rim closely!)*
+5. Apply **`Transitions > Morph`** (`option="byObject"`, `Duration: 0.90 s`) across all agenda slides.
+
+- **Expected Live Motion Outcome:**
+  - *What rotates/moves out:* The previously highlighted front badge recedes gracefully leftward into smaller scale and dimmed opacity behind the core while the next badge swings forward and blooms to `115%` with bright cyan glow.
+  - *What stays locked:* The split elliptical orbit track and central glowing emblem stay fixed while depth occlusion flips seamlessly from back to front.
+  - *What returns:* Stepping backward reverses every node counter-clockwise along the exact same elliptical slots.
+
+---
+
+## 7. Rolling Wheel Journey Mechanic (Continuous Spin + Moving Road + Passing Signs)
+
+Creates an endlessly smooth side-scrolling journey scene—zero wheel skidding, zero awkward motion easing pauses!
+
+### Palette & Geometry Specs
+- **Sky Canvas:** `#E0F2FE` → `#F8FAFC` linear top-to-bottom gradient (or dusk `#0F172A` → `#1E3A8A`).
+- **Distant Skyline / Hills (`0.3×` parallax):** `#CBD5E1` (or `#1E293B`), `No Outline`.
+- **Asphalt Road Strip:** Full-width `Rectangle` (`33.867 cm × 3.2 cm`), `#1E293B`, `No Outline`, anchored at bottom edge (`Y = 15.85 cm`).
+- **Scrolling Dashed Lane Line:** Straight horizontal `Line` (`Width: 68 cm` = `2×` slide width!), `Weight: 5 pt`, **`Dash Type: Long Dash`**, Color `#FACC15` (amber) or `#F8FAFC`, centered vertically inside asphalt.
+- **Wheel Rig (`1:1` Perfect Circle!):** Outer Tire `Oval` (`3.2 cm × 3.2 cm`, `#0F172A`), Inner Rim (`2.0 cm × 2.0 cm`, `#94A3B8`), plus **4 crisp spokes** (crossed rectangles/lines) — **must** group all spokes + tire together (`Ctrl + G`) and name **`!!wheel_front`** / **`!!wheel_rear`**.
+
+### No-Skid Speed Sync Formula
+To ensure the rolling tire matches the road speed realistically without sliding on ice:
+$$v_{\text{road}} = \frac{\pi \cdot D_{\text{wheel}}}{T_{\text{spin}}}$$
+- **Example:** Tire diameter `D = 3.2 cm` → circumference `π × D ≈ 10.05 cm`.
+- If **`Spin` Duration `T = 1.00 s`** (`360°` clockwise), the road dashes and foreground road signs **must** travel **`10.05 cm/s`** (e.g., **`30.15 cm`** across a `3.00 s` linear travel cycle!).
+
+### Exact Z-Order Stack (Back → Front)
+```text
+[Layer 6 — Front]   Foreground Milestone Road Signs (1.0× linear speed, right→left)
+[Layer 5 — Mid-Hi]  Vehicle Chassis Group (subtle 0.10 cm vertical bump loop, No Spin!)
+[Layer 4 — Mid]     Rolling Wheels (!!wheel_rear, !!wheel_front — continuous 360° Spin!)
+[Layer 3 — Mid-Lo]  Moving Dashed Lane Strip (1.0× linear right→left) + Asphalt Base
+[Layer 2 — Low]     Mid-Ground Trees / Lamp Posts (0.65× linear right→left)
+[Layer 1 — Back]    Distant Skyline / Hills (0.30× linear right→left) + Sky Gradient
+```
+
+### Step-by-Step Build (Seamless Constant-Speed Rig)
+1. **Lock Wheels (`Spin` Continuous):**
+   - Select **`!!wheel_front`** and **`!!wheel_rear`** → **`Animations > Emphasis > Spin`**.
+   - `Effect Options`: **`360° Clockwise`**, **`Smooth Start: 0.00 s`**, **`Smooth End: 0.00 s`** *(critical—easing causes stutter!)*.
+   - `Timing`: `Start: With Previous`, `Duration: 1.00 s`, **`Repeat: Until End of Slide`**.
+2. **Animate Chassis Suspension Bounce (Separate Object!):**
+   - Group body separately from wheels (`!!car_body`). Apply **`Animations > Motion Paths > Lines (Up, 0.12 cm)`**, `Duration: 0.45 s`, `Smooth Start/End: 0.20 s`, **`Auto-reverse: Checked`**, `Repeat: Until End of Slide`.
+3. **Animate Moving Dashed Road (`Linear Motion Path`):**
+   - Align the `68 cm` dashed line flush along the left edge (`X = 0 cm`, extending off-canvas right to `X = 68 cm`).
+   - Apply **`Animations > Motion Paths > Lines (Left)`**. Drag its **red endpoint dot** precisely **`30.15 cm` left** (or exactly one full repeating dash-period multiple so loop snap is invisible!).
+   - **`Effect Options`**: **`Smooth Start: 0.00 s`**, **`Smooth End: 0.00 s`** *(100% linear!)*.
+   - **`Timing`**: `Start: With Previous`, `Duration: 3.00 s`, **`Repeat: Until End of Slide`**.
+4. **Animate Passing Road Signs & Parallax Hills:**
+   - Place Milestone Sign 1 off-canvas **right** (`X = 35 cm`) with its vertical post anchored to the asphalt top edge.
+   - Apply **`Motion Paths > Lines (Left)`**, drag red endpoint dot past off-canvas **left** (`X = -5 cm`, total travel `40 cm` → `Duration = 40 / 10.05 ≈ 3.98 s` to match road speed!). Set **`Smooth Start/End: 0.00 s`**, `Start: With Previous`, **`Repeat: Until End of Slide`**.
+   - Apply slower linear paths to mid-ground trees (`~6.0 s`) and distant hills (`~13.0 s`) for authentic parallax speed separation.
+   - *(Multi-Stop Story Variant: instead of infinite looping, put each milestone sign in the frame center across consecutive slides using **`Transitions > Morph` (`1.20 s`)** and spin the wheels **`+360°`** per slide!)*
+
+- **Expected Live Motion Outcome:**
+  - *What rotates:* Both spoked wheels turn continuously at constant velocity without lurching while the vehicle chassis absorbs subtle micro-suspension bounce.
+  - *What moves out/across:* Yellow asphalt dashes and foreground milestone road signs sweep past from right to left at exact matching tire speed, while trees and distant hills lag behind in layered parallax.
+  - *What returns:* On multi-slide Morph stops, stepping backward rewinds road signs rightward and spins wheels counter-clockwise back to the prior milestone.
+
+---
+
+## 8. Granular Chart Animations (3 Executive Methods)
 
 ### Method A: Native Granular Sequence
 1. Select chart -> **`Animations > Wipe (From Bottom)`** or **`Appear`**.

@@ -14,7 +14,7 @@ description: >-
 
 Replace robotic slide animations with organic physics, synchronized infinite loops, mathematically exact KPI rings, and executive-ready progressive chart narration.
 
-Read [timing-physics-and-chart-animations.md](./references/timing-physics-and-chart-animations.md) for full easing formulas, the silent Audio Bookmark loop build, masked text entrances, animated timelines, and Excel helper-series chart recipes.
+Read [timing-physics-and-chart-animations.md](./references/timing-physics-and-chart-animations.md) for full easing formulas, the silent Audio Bookmark loop build, 3D Perspective Orbiting Circular Agenda ring math, Rolling Wheel + moving dashed road + passing road-signs journey rig, masked text entrances, animated timelines, and Excel helper-series chart recipes.
 
 ## Quick Physics & Timing Table
 
@@ -27,6 +27,8 @@ Read [timing-physics-and-chart-animations.md](./references/timing-physics-and-ch
 | **Floating Neumorphic Loop** | `Motion Paths > Lines (Down)` | `2.00 s`, `Smooth Start/End: 1.00 s`, **`Auto-reverse: ON`**, `Repeat` |
 | **270° Donut KPI Ring** | `Emphasis > Spin` | Angle = `360 × %` (`75% = 270°`), `1.00 s`, `Smooth End: 0.75 s` |
 | **Multi-Step Seamless Loop** | **Audio Bookmark Hack** | Silent audio = sequence + pause, `Loop until Stopped`, `Trigger > On Bookmark 1` |
+| **3D Orbiting Agenda Ring** | Parametric ellipse + Z-split front/back | `x=cx+a·cos(θ)`, `y=cy+b·sin(θ)`, Front `115%` / Back `62%` |
+| **Rolling Wheel Journey Rig** | Linear dashed road + synced wheel `Spin` | `v = π·D / T`, `Smooth Start/End = 0` on road & signs |
 | **Progressive Chart Story** | `Wipe` / `Appear` + `Effect Options` | `By Series` or `By Category`; Axes `With Previous`, Series `On Click` |
 
 ## Official Easing Rule (`Animation Pane > Double-Click Effect > Effect Tab`)
