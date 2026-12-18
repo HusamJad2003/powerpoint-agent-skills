@@ -1,0 +1,104 @@
+# Merge Shapes, Text Masking & Custom-Shaped Placeholders
+
+> Every command uses `English UI | الواجهة العربية` with exact selection order, font/border specs, and the **Expected Visual Result | النتيجة البصرية المتوقعة**.
+
+---
+
+## 1. The 5 `Merge Shapes | دمج الأشكال` Operators
+
+**Click Path:** Select 2+ objects (`Shift + Click` or `Ctrl + Click`) → `Shape Format > Merge Shapes | تنسيق الشكل > دمج الأشكال`
+
+| Operator (EN / AR) | Visual Operation | Classic Use Case |
+| :--- | :--- | :--- |
+| **`Union` \| اتحاد** | Combines paths into one single outer silhouette with zero inner seams | Merging hexagon clusters or compound badge silhouettes |
+| **`Combine` \| ضم** | Merges shapes while **erasing overlapping interiors** into transparent holes | **Text Masking** cutouts revealing underlying photography |
+| **`Fragment` \| تجزئة** | Splits every overlapping intersection into independent clickable polygons | Custom segmented infographics, sliced typography, badge cutouts |
+| **`Intersect` \| تقاطع** | Retains **only** the shared overlapping area and deletes exterior overhangs | **Custom Picture Placeholders** & frosted circular lenses |
+| **`Subtract` \| طرح** | Punches the **2nd** shape out of the **1st** shape like a cookie cutter | Clean half-circles, notched cards, hollow rings, letter cutouts |
+
+> **Golden Rule:** The **1st object selected** always dictates the surviving object's fill, outline, effects, and placeholder behavior.
+
+---
+
+## 2. Text Masking Cutout Cover Slide (قص النصوص لإظهار الخلفية)
+
+Creates a magazine-editorial welcome or section slide where bold hollow letterforms expose a full-bleed photo or sweeping background image underneath.
+
+### Step-by-Step Recipe
+1. Insert a high-res `16:9` background photo (`Picture Format > Crop > Aspect Ratio > 16:9`). *(Optional kinetic reveal: place a second wide PNG/photo off-canvas and add `Motion Path > Lines > Left`, Duration `6.0 s`.)*
+2. Draw a full-slide rectangle covering the canvas (`No Outline`). *(Optional organic curve: Right-click rectangle → **`Edit Points | تحرير النقاط`** and pull corner/tangent Bezier handles into a gentle wave.)*
+3. Insert a Text Box with thick heavy display typography:
+   - Example A: `Futura Extra Black Condensed`, **`260 pt`**
+   - Example B: `Impact` (or ultra-bold sans-serif), **`Character Spacing > Very Loose`** (`20 pt` expanded for companion subtitles)
+   - Align strictly **`Align Center`** + **`Align Middle`**.
+4. **Spellcheck NOW** — once merged, text becomes non-editable vector geometry.
+5. **Select Overlay FIRST → Hold `Shift` → Select Text Box SECOND.**
+6. Click `Shape Format > Merge Shapes > Combine` (or `Subtract`) | `تنسيق الشكل > دمج الأشكال > ضم (أو طرح)`.
+7. Apply final fill color (e.g., solid Black or light slate), set `No Outline`, and add a subtle `Outer Shadow` (`Blur: 10–15 pt`) for floating depth above the image.
+
+- **Expected Visual Result:** Crisp vector letters act as transparent windows slicing cleanly into the photo beneath—with optional sweeping background motion behind them.
+- **Common Mistake:** Selecting the text box first—deletes the overlay rectangle completely.
+
+---
+
+## 3. Unified Photo Fill Across Multiple Shapes (تعبئة موحدة بصورة واحدة)
+
+### Option A: Single Merged Silhouette Window
+1. Copy the hero photo to your clipboard (`Ctrl+C`).
+2. Select all panel shapes (e.g., 4 diagonal bars or 3 hexagons) → `Merge Shapes > Union | اتحاد`.
+3. Open `Format Shape > Fill > Picture or texture fill > Clipboard | تعبئة صورة أو مادة > الحافظة`.
+4. Refine cropping/scale via `Picture Format > Crop`.
+
+### Option B: Independent Panels Sharing One Seamless Photo (`Tile Offset`)
+1. Copy the hero image (`Ctrl+C`).
+2. Right-click each separate panel → `Format Shape > Fill > Picture or texture fill > Clipboard`.
+3. Check **`Tile picture as texture | تجانب الصورة كمادة`** and adjust **`Offset X`** / **`Offset Y`** (e.g., `-50%`) so adjacent shapes expose matching contiguous segments of the exact same photo.
+- **Expected Visual Result:** A single sharp panoramic photo flows seamlessly across separated geometric panels without duplicating or distorting inside each shape.
+
+---
+
+## 4. Custom-Shaped Image Placeholders in Slide Master (عناصر نائبة للصور بأشكال مخصصة)
+
+Eliminates repetitive manual cropping for team bios, portfolios, and product catalogs.
+
+### Step-by-Step Recipe
+1. On a normal slide, draw and align your desired silhouette shapes (e.g., hexagon cluster, rounded vertical trio, arched grid), select all, and copy (`Ctrl+C`).
+2. Open `View > Slide Master | عرض > الشكل الرئيسي للشرائح`.
+3. Right-click a Blank layout → **`Duplicate Layout`** (or **`Insert Layout`**) → paste shapes (`Ctrl+V`).
+4. Select all pasted shapes → `Shape Format > Merge Shapes > Union | اتحاد` (produces **one** unified silhouette).
+5. Click `Slide Master > Insert Placeholder > Picture | إدراج عنصر نائب > صورة` and draw a rectangle **larger than** the silhouette.
+6. Right-click the Picture Placeholder → **`Send to Back | إرسال إلى الخلفية`**.
+7. **Critical Selection Order:** Click the **Picture Placeholder FIRST**, hold **`Shift`**, click the **combined custom shape SECOND**.
+8. Click `Shape Format > Merge Shapes > Intersect | تقاطع`.
+9. *(Optional Polaroid Frame Polish):* Add `Shape Effects > Shadow > Offset: Center` (`Blur: 20 pt`, `Transparency: 80%`) and set outline **`Join Type: Miter`** for sharp crisp corners.
+10. Rename the layout, click `Close Master View`, apply it on a normal slide, and click the center picture icon to drop any photo (adjust framing anytime via `Picture Format > Crop`).
+
+- **Expected Visual Result:** Clicking a single icon inside a hexagon grid automatically masks, scales, and clips any photo into the custom vector silhouette.
+- **Quick One-Off Alternative (No Slide Master):** Draw any shape (e.g., heart, diamond) → `Shape Fill > Picture | تعبئة الشكل > صورة` → refine with `Picture Format > Crop`.
+
+---
+
+## 5. Fast Vector Geometry & Cutout Tricks
+
+### Half-Circles & Segmented Rings
+- Draw a perfect circle (`Shift + Drag`) + overlapping rectangle → select **circle FIRST, rectangle SECOND** → **`Merge Shapes > Subtract`** for razor-clean semicircles.
+- For separated pie/ring segments: convert a `SmartArt > Cycle > Basic Pie` to shapes (`Ctrl+Shift+G` twice), remove outlines, draw a center circle, and `Subtract` from each slice individually.
+
+### Overlapped Letter-by-Letter Hero Text
+1. Set a solid or radial-gradient slide background.
+2. Insert a text box with a **single letter** (e.g., `W`), font **`League Spartan Black`**, **`150 pt`**, White, centered.
+3. Duplicate (`Ctrl+D`) for every letter, slightly overlapping adjacent glyphs.
+4. Open **`Selection Pane` (`Alt+F10`)**, rename each layer by letter, and reorder top-to-bottom to weave overlapping depth.
+5. Add subtle `Outer Shadow` (`Blur: 12 pt`, `Transparency: 60%`) to separate stacked letters crisply.
+
+### Instant Foreground Subject Cutout (`Remove Background`)
+- **Click Path:** `Picture Format > Remove Background | تنسيق الصورة > إزالة الخلفية`
+- Purple/magenta overlay marks areas to remove. Refine edges with **`Mark Areas to Keep`** and **`Mark Areas to Remove`**, then click **`Keep Changes`**.
+- **Layer Sandwich Recipe:** `[Full Background Photo]` → `[Large Title Text]` → `[Cutout Foreground Copy]` → title glides naturally **behind** mountains, buildings, or speakers!
+
+---
+
+## 6. Official Microsoft Support References
+- [Draw a picture by combining and merging shapes](https://support.microsoft.com/en-us/office/draw-a-picture-by-combining-and-merging-shapes-64935455-1208-4f8b-b22c-a2c0e062b938)
+- [Crop a picture to fit in a shape](https://support.microsoft.com/en-us/office/crop-a-picture-to-fit-in-a-shape-85484869-7bf1-41ce-b8fb-b73752abd69c)
+- [Remove the background of a picture in Office](https://support.microsoft.com/en-us/office/remove-the-background-of-a-picture-in-office-cc6168df-fdf0-4b4e-b22f-d2b09f43af8f)

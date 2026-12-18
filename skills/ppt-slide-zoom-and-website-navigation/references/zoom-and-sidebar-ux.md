@@ -1,0 +1,145 @@
+# Zoom Dashboards, Collapsible Sidebars & Website-Style Navigation UX
+
+> All Ribbon click paths follow `English UI | الواجهة العربية` with exact timing values, failure-mode guards, and the **expected visual result** of every technique.
+
+---
+
+## 1. Clickable Hyperlinks, ScreenTips & Invisible Action Buttons
+
+### Internal Slide Links & PDF Portability
+- **Click Path:** `Insert > Link | إدراج > ارتباط` (Shortcut: **`Ctrl + K`**) → **`Place in This Document | مكان في هذا المستند`** → choose target slide.
+- **Hover Guidance (`ScreenTip`):** Click **`ScreenTip... | تلميح الشاشة...`** (top-right inside the Insert Hyperlink dialog) and enter a concise tooltip (e.g., `"Jump to Q3 Financials | الانتقال إلى مالية الربع الثالث"`).
+- **PDF Preservation:** Internal slide hyperlinks survive `File > Export > Create PDF/XPS | ملف > تصدير > إنشاء PDF`—making them ideal for clickable executive read-ahead PDFs and digital brochures.
+- **Expected Visual Result:** Hovering in Slide Show displays the tooltip; clicking jumps instantly to the target slide in both `.pptx` and exported `.pdf`.
+
+### Built-In Action Buttons & `Action Settings`
+- **Click Path:** `Insert > Shapes > Action Buttons | إدراج > أشكال > أزرار الإجراءات` (bottom of Shapes gallery: Home, Back, Forward, Return, Information, Help, Custom).
+- **Configuration Dialog:** `Insert > Action | إدراج > إجراء` opens **`Action Settings`** with two tabs:
+  - **`Mouse Click | نقر بالماوس`** — works across desktop, web, projectors, tablets, and touchscreens.
+  - **`Mouse Over | تمرير الماوس`** — desktop cursor hover only (*never* rely on this for touch devices).
+- **Global Home Button via Slide Master:** Place a Home Action Button once on the top parent slide in `View > Slide Master | عرض > الشكل الرئيسي للشرائح`. If it disappears on a child layout, uncheck **`Hide Background Graphics | إخفاء رسومات الخلفية`**.
+
+### The Invisible Action Button Overlay (Fixes Grouped `Icon + Text`)
+> **PowerPoint Limitation:** PowerPoint disables hyperlinks on **Grouped** objects (`Icon + Text`), and linking raw text turns letters underlined and recolored.
+
+1. Keep your icon and label cleanly grouped (`Ctrl + G`)—do *not* link the group or letters.
+2. Go to `Insert > Shapes > Action Buttons > Action Button: Custom | زر إجراء: مخصص` (or draw a plain rectangle).
+3. Draw it covering the entire card/button surface (*both* icon and text).
+4. In `Action Settings` (or `Ctrl + K`), choose `Hyperlink to: Slide... | ارتباط تشعبي إلى: شريحة...`.
+5. Make it invisible via **`Format Shape > Fill > Solid Fill`** → **`Transparency: 100%`** *(more reliable for mouse hit-testing across all PowerPoint versions than `No Fill`)* + **`Shape Outline > No Outline | بدون مخطط تفصيلي`**.
+- **Expected Visual Result:** Clicking anywhere inside the button tile—not just exact letter strokes—triggers navigation smoothly with zero underlines or theme-color shifts.
+
+### Safety Lock (Preventing Stray Clicks)
+- Select menu/hub/branching slides → `Transitions > Timing | انتقالات > التوقيت` → **uncheck `On Mouse Click | عند النقر بالماوس`**.
+- On detail/feedback slides without `Return to Zoom`, hyperlink the full background shape back to the Menu slide (or `Last Slide Viewed`).
+- **Expected Visual Result:** Clicking empty space never accidentally advances linearly into hidden or out-of-order slides.
+
+---
+
+## 2. Zoom Dashboards: Summary, Section, Slide & Infinite Zoom
+
+Requires **PowerPoint 2019, 2021, or Microsoft 365**.
+
+### Comparison of the 3 Native Zoom Types
+| Zoom Type | Click Path (EN \| AR) | What It Generates | Best Use Case |
+| :--- | :--- | :--- | :--- |
+| **Summary Zoom (تكبير/تصغير الملخص)** | `Insert > Zoom > Summary Zoom \| إدراج > تكبير/تصغير > تكبير/تصغير الملخص` | Creates a new hub slide filled with live thumbnail tiles for selected sections (resize container width for 2-col vs. 4-col grid) | Executive dashboards, agenda hubs, interactive Q&A |
+| **Section Zoom (تكبير/تصغير المقطع)** | `Insert > Zoom > Section Zoom \| تكبير/تصغير المقطع` | Inserts a live thumbnail targeting a PowerPoint **Section** (`Home > Section > Add Section`) | Prezi-style chapter navigation inside an existing slide |
+| **Slide Zoom (تكبير/تصغير الشريحة)** | `Insert > Zoom > Slide Zoom \| تكبير/تصغير الشريحة` | Inserts a clickable thumbnail for **one** specific slide (can swap thumbnail for a custom icon) | Guide maps, newspaper/document zoom, deep-dive callouts |
+
+### Essential `Zoom` Contextual Tab Settings
+Select any inserted Zoom thumbnail to open **`Zoom | تكبير/تصغير`**:
+1. **`Return to Zoom | العودة إلى التكبير/التصغير`:**
+   - **CHECK** for hub-and-spoke Q&A decks so clicking at the end of a slide/section zooms smoothly *back* to your hub.
+   - **UNCHECK** if a section flows linearly into subsequent chapters—and add a corner Return button (`Hyperlink to: First Slide`).
+2. **`Zoom Border > No Outline | حدود التكبير/التصغير > بدون مخطط تفصيلي`:** Always remove the default gray frame.
+3. **`Zoom Effects > Reflection > None`:** Remove dated default reflections.
+4. **`Zoom Background | خلفية التكبير/التصغير`:** Drops the target slide's rectangular background so shapes/cards float transparently on your hub.
+5. **`Change Image | تغيير الصورة`:** Replaces the miniature slide preview with a clean transparent PNG icon (e.g., map pin or numbered badge) while keeping the cinematic camera zoom intact.
+6. **`Zoom Transition | انتقال التكبير/التصغير`:** Keep enabled for smooth camera curves. *(Optional 3D flair: apply a `Parallel` 3D rotation preset + subtle X-rotation to the thumbnail.)*
+
+### Recipe A: Prezi-Style Interactive Guide Map
+1. Design Slide 1 as an illustrated map, floorplan, or diagram with numbered circular pins.
+2. Insert a `Slide Zoom` (`Insert > Zoom > Slide Zoom`) for each destination slide.
+3. Replace each thumbnail via `Zoom > Change Image` with a clean icon fitting inside its pin; set `Zoom Border > No Outline`.
+4. Check **`Return to Zoom`** (or place a `Back` button linking to Slide 1 on each destination slide).
+- **Expected Visual Result:** Clicking any map pin swoops the camera directly into that destination slide and pulls cleanly back out to the overview map afterward.
+
+### Recipe B: Newspaper / Document Region Zoom
+1. Place the full document/dashboard overview graphic on Slide 1.
+2. Insert `Slide Zoom` targeting the enlarged readable article/callout slide.
+3. Scale the thumbnail directly over its matching region on the overview graphic.
+4. Apply `Zoom > Zoom Effects > Inner Shadow` and `No Outline`.
+- **Expected Visual Result:** Clicking a dense region dives seamlessly into a crisp full-screen readable view without building complex crop animations.
+
+### Recipe C: Infinite Zoom Effect (الزووم اللانهائي)
+1. Prepare **Slide A** (wide scene containing a small target frame) and **Slide B** (same scene massively scaled up so the target frame fills the screen, containing the next nested scene inside).
+2. Apply **`Transitions > Morph | انتقالات > تحول تدريجي`** on Slide B.
+3. On the **intermediate transition slide**, go to `Transitions > Timing > Advance Slide`:
+   - **Uncheck** `On Mouse Click | عند النقر بالماوس`
+   - **Check** `After: 00:00.00` (or `00:01.00` for a 1-second pause before diving deeper).
+- **Expected Visual Result:** A continuous, self-advancing nested zoom dive that pulls viewers seamlessly through layered scenes with zero mid-flight stalling.
+- **Common Mistake:** Leaving `On Mouse Click` enabled on the intermediate slide, which freezes the infinite zoom halfway.
+
+---
+
+## 3. Persistent Interactive Navigation Menu (Morph Icon Bar)
+
+App-like side panel or bottom dock where clicking any icon glides an active highlight pill smoothly to that section.
+
+1. **Create Panel:** Draw a Rounded Rectangle (`No Outline`, subtle soft shadow) and add icons (`Insert > Icons | إدراج > أيقونات`).
+2. **Distribute Evenly:** Select all icons → `Graphics Format > Align > Distribute Horizontally` (or `Vertically`) | `تنسيق الرسوم > محاذاة > توزيع أفقي/عمودي`.
+3. **Define Active vs. Inactive States:**
+   - Place a colored indicator pill/circle behind Icon 1 (`Send to Back`).
+   - Active Icon: **White, `0%` transparency**.
+   - Inactive Icons: **Gray, `75%–80%` transparency**.
+4. **LINK BEFORE DUPLICATING (Saves `N × N` Edits):**
+   - Select each icon (or its invisible 100% transparent overlay), press **`Ctrl + K`**, pick `Place in This Document`, and map Icon 1 → Slide 1, Icon 2 → Slide 2, …, Icon N → Slide N.
+5. **Duplicate Slides:** Press `Ctrl + Shift + D` once per menu item. On each slide, slide the indicator circle behind that slide's active icon and swap transparency (`0%` active / `75%` inactive).
+6. **Optional Off-Canvas Slide-In:** Place a preview copy of Slide 2's content block just off-canvas on Slide 1 so it glides onto stage simultaneously with the indicator pill.
+7. **Apply Morph:** Select all menu slides → `Transitions > Morph | تحويل تدريجي` (`Duration: 0.50 s`).
+- **Expected Visual Result:** Clicking any icon glides the active indicator pill fluidly across the dock while swapping slide content—feeling like a native web app.
+
+---
+
+## 4. Collapsible Website-Style Sidebar Menu (القائمة الجانبية القابلة للطي)
+
+Choose **Method A (Sliding Drawer)** for modern horizontal glide or **Method B (Fade Toggle)** for crisp overlay navigation.
+
+### Method A: Sliding Drawer (`Motion Paths + Morph`)
+1. Design the sidebar panel in its **closed/hidden** position just off the left edge (extend slightly beyond top/bottom edges so outer borders vanish in Slide Show). Link every menu button (`Ctrl + K > Place in This Document`) to its target slide.
+2. Open `Selection Pane` (`Alt + F10`) and rename the hamburger toggle icon (e.g., `Menu_Toggle`).
+3. Select the sidebar group → `Animations > Add Animation > Motion Paths > Lines` (**Direction: `Right`**). Hold **`Shift`** and drag the **red endpoint dot** horizontally to the open resting position.
+4. Select the sidebar group again → **`Add Animation`** > `Motion Paths > Lines` (**Direction: `Left`**). Drag its **green start dot** to match the exact end of animation 1, and its **red endpoint dot** back to the hidden origin (hold `Shift` for zero vertical drift).
+5. In `Animation Pane`, set **both** animations to `Animations > Trigger > On Click of > [Menu_Toggle] | حركات > مشغل > عند النقر فوق`.
+6. Copy/paste the finished sidebar onto all target slides, and apply **`Transitions > Morph`** on target slides so clicking a link smoothly dismisses the drawer as navigation occurs.
+
+### Method B: Instant Fade Toggle Sidebar
+1. Place a vertical semi-transparent rectangle (`90%` transparency) flush against the top, bottom, and left edges.
+2. Rename the menu toggle icon to `button` in `Selection Pane` (`Alt + F10`).
+3. Group all menu item labels & icons (`Ctrl + G`) and link each individual item inside the group via `Insert > Action > Hyperlink to: Slide...` *(or use invisible overlay rectangles covering each row)*.
+4. Select the menu group → add **`Exit > Fade`** (Click 1), then click **`Animations > Add Animation > Entrance > Fade`** (Click 2).
+5. In `Animation Pane`, assign **both** animations to **`Trigger > On Click of: button`**.
+- **Expected Visual Result:** Clicking the hamburger icon smoothly slides or fades open a full-height website navigation drawer on any slide; clicking again collapses it cleanly without advancing the deck.
+- **Common Mistake:** Animating individual text labels separately instead of grouping them first, which causes items to desynchronize. Also avoid triggering close on Slide Click instead of `Menu_Toggle`.
+
+---
+
+## 5. Mouse-Over Hover Zoom Cards (التكبير عند تمرير الماوس)
+
+Expands cards, previews specs, or reveals callouts *purely by moving the cursor*—zero clicks required.
+
+1. **Slide 1 (Resting Hub):** Arrange 3–4 cards side by side. Open `Selection Pane` (`Alt + F10`) and name layers clearly (`Cover 1`, `Cover 2`, `Cover 3`, `BG_Reset`).
+2. **Duplicate States:** Press `Ctrl + Shift + D` once per card (Slides 2, 3, 4).
+   - On Slide 2, enlarge/elevate Card 1 and reveal its details while dimming/shrinking Cards 2 & 3 slightly.
+   - Repeat for Card 2 on Slide 3, Card 3 on Slide 4.
+3. **Wire Hover Covers (Slide 1):**
+   - Place a **100% transparent solid-fill rectangle** (`No Outline`) over each card.
+   - Select Cover 1 → `Insert > Action > Mouse Over` tab → **`Hyperlink to: Slide 2`**. Repeat for Covers 2 & 3 → Slides 3 & 4.
+4. **Wire Background Reset Trigger (CRITICAL):**
+   - On Slides 2, 3, and 4, place an invisible full-slide frame sitting *behind* the active card (or select the background photo).
+   - Apply `Insert > Action > Mouse Over` → **`Hyperlink to: Slide 1`** (or `Previous Slide`).
+   - Copy/paste the hover covers for the *other* cards across Slides 2–4 so sweeping directly from Card 1 to Card 2 transitions seamlessly.
+5. **Apply Morph:** Select Slides 1–4 → `Transitions > Morph | تحويل تدريجي` (`Duration: 0.50 s`).
+- **Expected Visual Result:** Gliding the cursor across any card smoothly inflates/reveals it; moving the cursor off the card automatically returns the hub to its balanced resting layout.
+- **Device Warning:** `Mouse Over` **does not trigger on tablets, iPads, or touchscreens**—always duplicate a `Mouse Click` version for mobile or touch-kiosk deployments.
