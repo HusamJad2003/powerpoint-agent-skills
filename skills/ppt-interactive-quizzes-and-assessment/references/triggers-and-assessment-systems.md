@@ -124,3 +124,19 @@ Turn any image, term, or KPI card into a clickable reveal/hide flashcard.
    - *Tip:* Duplicate dedicated `Correct`/`Wrong` pages *per question* in Canva so each `Try Again` link returns cleanly to its exact source question (Canva lacks PowerPoint's `Last Slide Viewed`).
 5. Click **`Present`** (top-right) and test every branch path before sharing the view link.
 - **Expected Visual Result:** A smooth, linkable web-hosted branching quiz or decision game accessible from any browser without installing PowerPoint.
+
+---
+
+## 6. Signature Gamified Quiz Patterns & Classroom Templates
+
+- **"Choose Your Door" 4-Door `Slide Zoom` Game (*SAHL*):**
+  1. **Build sub-slides FIRST** (`Blank`, `Format Background > Apply to All`, open-door image, Eyedropper-matched bevel rounded-rect answers, `Selection Pane` names: `Correct Answer` / `Wrong Answer`).
+  2. Wire `Fill Color` (Green/Red) + checkmark `Appear` (`With Previous`) + custom audio (`Effect Options > Sound > Other Sound`) triggered `On click of [Button]`.
+  3. Duplicate ×3 (4 doors, shuffle answer positions).
+  4. Build **Hub Slide** at top: drag all 4 sub-slides onto it (`Slide Zoom`), click **`Zoom > Change Image`** → closed-door PNGs, **`Zoom Border > No Outline`**, **`Align > Distribute Horizontally`**.
+- **Character Theme Quiz (`Font Color` Triggers + Reward GIF):**
+  - Uncheck **`Transitions > On Mouse Click`** on all slides; add intro audio (`Hide During Show`, `Start: Automatically`).
+  - Overlay `No Fill / No Outline` trigger zones over signs, animate **`Font Color`** (Green/Red) + custom audio, add **`Exit > Disappear/Fade` (`After Previous`)** on character + **`Add Animation`** revealing a celebratory GIF reward + dedicated `Next` arrow button!
+- **3D Treasure Island Map-Piece Quiz (`Engez PPT` Pattern):** Leave locked intro slides (`1–3`) untouched; customize questions (`5–7`); bind wrong-answer **`Random Bars`** + sound trigger; to expand, **duplicate Slide 7** (not earlier slides!) and increment the map-piece counter (`3` → `4`).
+- **Hide Shape on Click (Self-Trigger):** Apply `Exit > Fade/Disappear` → **`Trigger > On Click of: [Same Shape Name]`** — instant reveal tiles without extra layers.
+- **External Free Game Packs (`Enable Editing`):** Always click **`Enable Editing`** out of Protected View before replacing template placeholder questions, and test 1 full question flow in `Shift+F5`!

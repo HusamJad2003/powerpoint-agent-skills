@@ -1,0 +1,150 @@
+# Linked Excel Charts, Data-Driven Timelines, Speedometer & Batch `python-pptx` Pipelines
+
+> Pure **PowerPoint ↔ Excel chart integration** recipes — zero standalone Excel spreadsheet tutorials.
+
+---
+
+## 1. Live Linked Highlighted Chart (`Top-3` Helper Series + `By Series`)
+
+Keeps quarterly numbers refreshable **and** lets you narrate baseline context before spotlighting winning bars (*Leila Gharani*).
+
+1. **Source Chart Setup (before pasting into PowerPoint):**
+   - Format the primary series in neutral **Gray** (`#CBD5E1` or `#94A3B8`).
+   - Add a **2nd helper series** isolating only Top-3 values (e.g., formula returning the value when `>= LARGE(range, 3)`, otherwise blank/`NA()`), colored in your **Brand Accent** (`#0EA5E9` / `#D8256A`).
+   - Set **`Series Overlap = 100%`** so highlighted bars sit flush directly over matching gray bars.
+2. **Paste Linked into PowerPoint:**
+   - Copy chart (`Ctrl+C`) → in PowerPoint click **`Home > Paste` dropdown**:
+     - **`Use Destination Theme & Link Data`** *(recommended — auto-matches Slide Master palette!)*, **OR**
+     - **`Keep Source Formatting & Link Data`**.
+   - *(Note: On shared decks, manage/update/break links via **`File > Info > Edit Links to Files`**.)*
+3. **Animate Sequentially:**
+   - Apply **`Animations > Wipe`** or **`Fade`** (`Appear` for strict consulting decks).
+   - Open **`Animation Pane`** → **`Effect Options > Sequence > By Series`**.
+   - Set **Chart Frame / Axes** to **`With Previous`**, gray baseline series to **`After Previous`**, and highlighted Top-3 accent series to **`On Click`**.
+- **Expected Result:** Empty axes appear first → gray context bars land → on your cue, the Top-3 winning bars animate sharply on top.
+
+---
+
+## 2. Maintainable Data-Driven Timelines (PowerPoint Linked Charts)
+
+Better than fragile manual rectangles whenever project dates shift frequently (*storytelling with data*).
+
+### Method A: Bar-Chart Gantt Timeline
+1. `Insert > Chart > Bar > Stacked Bar` (or `Horizontal Bar`).
+2. Inside the linked chart sheet, create **`Task`**, **`Start Date`**, and **`Duration`** (or `End Date`) columns — insert **blank spacer rows** to visually group workstreams.
+3. Make the `Start Date` bar series **`No Fill` / `No Outline`**, tighten **`Gap Width`** (e.g., `40%–60%`), reverse category order (`Format Axis > Categories in reverse order`) so Phase 1 sits at the top.
+
+### Method B: Milestone Line Chart (Auto-Staggered Labels!)
+1. `Insert > Chart > Line with Markers`.
+2. Inside the linked chart sheet, add 4 columns:
+   - **`Labels`** (milestone description)
+   - **`Distance from Line`** (**alternate `+` and `-` values**, e.g., `+2, -2, +3, -3`, to automatically stagger labels cleanly above and below the baseline!)
+   - **`Baseline`** (`0` across all points)
+   - **`Baseline Label`** (year/quarter text)
+3. Delete the chart legend, format the `Baseline` line clean/flat, add `Data Labels` pulling from `Labels` (`Value From Cells`), and hide numeric helper values.
+
+---
+
+## 3. Full HD Animated Speedometer Gauge + Scrolling Digit Strips
+
+Builds a `75%` live-animated `180°` speedometer with counterweighted needle, scrolling numeric readout (`7` + `5`), clickable reveal button, and delayed insight bubble (*One Skill PPT*).
+
+### Exact Specs
+- **Slide Size:** **`67.73 cm × 38.10 cm`** (Full HD widescreen precision).
+- **Headline / Digits Font:** **`Montserrat ExtraBold` (`125 pt`)** & **`Montserrat SemiBold` (`88 pt`)**.
+
+### Step-by-Step Build
+1. **Pie Chart Arc:** `Insert > Chart > Pie` → visible target row = `75`, remaining row = `25` (plus `100` invisible bottom half = `200` total, or bottom-mask method). Set **`Format Data Series > Angle of first slice: 90°`**. Apply **`Animations > Emphasis > Spin`** (**`180°`**, **`Smooth End: 1.00 s`**).
+2. **Bottom Half Mask (`chart cover`):** Draw a `Donut` shape + top-half `Rectangle` → **`Merge Shapes > Subtract`** → solid slide-background fill (`No Outline`), placed over the lower half to expose a clean `180°` speedometer arch.
+3. **Counterweighted Needle Assembly:** Group `[Pointer Arrow + Center Small Circle + Invisible Centered Large Circle (No Fill, No Line)]` (**`Ctrl+G`**) so the pivot sits **dead center**. Rotate to starting `0%` angle with **`Alt + Left Arrow`**.
+   - Copy the chart's `Spin` via **`Animation Painter`** (`Alt+Shift+C`).
+   - Change to **`Start: With Previous`**, **`Smooth Start: 0.75 s`**, **`Custom Angle = 180° × Target %`** (`75%` → **`135°`**).
+4. **Scrolling Digit Strips (`7` and `5`):**
+   - Column 1 (`tens`): vertical text box `1` through `9` (`88 pt Montserrat SemiBold`).
+   - Column 2 (`ones`): vertical text box `0` through `9` + `0`.
+   - Apply **`Animations > Motion Paths > Lines > Up`** (`1.00 s`, **`Smooth End: 1.00 s`**, `With Previous`), pulling red endpoint until **`7`** and **`5`** land dead-on inside the center readout window.
+   - Mask overflow above and below the readout window using background-matching **`No Outline`** rectangles.
+5. **Interactive Button & Delayed Bubble:**
+   - Stack `premium color` over `premium` button shape → apply **`Shape > Out`** (`1.00 s`, `Trigger: On click of premium`).
+   - Add **`Basic Zoom`** (`With Previous`, **`Delay: 1.30 s`**, `Duration: 0.50 s`) on the commentary callout bubble.
+
+---
+
+## 4. Equal-Slice Pie Chart Labels (`Value From Cells`)
+
+Whenever using a linked Pie Chart for equal-slice visuals (e.g., 10–12 segment wheels or category rings):
+- Right-click slice → **`Add Data Labels > Format Data Labels`**:
+  - Check **`Value From Cells`** → select the label range.
+  - **Uncheck `Value`** *(prevents printing `20` or `1` beside every name!)*.
+
+---
+
+## 5. Copilot `@PowerPoint` & `@create interactive slide` (Zero-Code Cloud Excel)
+
+1. Save your multi-tab `.xlsx` workbook (e.g., `FY26 report`) to **OneDrive / SharePoint** *(local-only offline files fail!)*.
+2. **Full Deck Generation:** On `microsoft365.com` → Copilot → type **`@PowerPoint`** + **`/`** to attach the workbook → answer audience/focus/length prompts → select theme (e.g., `Horizon`).
+3. **Interactive Filterable Chart Slide:** Open PowerPoint Copilot (`... > Manage plugins and skills` → verify **`create interactive slide`** is enabled) → type **`@`** → choose **`create interactive slide`** → click `+` to attach cloud Excel → select **`Clean and minimal`** or **`Chart with Key Takeaways`** → **`Confirm`**.
+   - Generated interactive slides remain **clickable and filterable for viewers on any PowerPoint version**!
+
+---
+
+## 6. Bulk `140+` Chart Slide Generation in `~3 Seconds` (`python-pptx` + `pandas`)
+
+When producing dozens/hundreds of standardized survey or KPI chart slides (*Analythical by Stephen Tracy*), **always inspect hidden template indices FIRST**.
+
+### Step 1: Structure `data.xlsx` (Recommended 6 Columns)
+| `Question ID` | `Slide Title` | `Chart Type` | `Chart Layout` (idx) | `Category` | `Value` |
+| :--- | :--- | :--- | :---: | :--- | ---: |
+| `Q01` | `NPS jumped 14 pts in Q4` | `COLUMN_CLUSTERED` | `2` | `EMEA` | `68` |
+
+### Step 2: `PPT Debug` Placeholder-Index Inspector (Run First!)
+```python
+from pptx import Presentation
+
+prs = Presentation("template.pptx")
+for layout_idx, layout in enumerate(prs.slide_layouts):
+    print(f"=== Layout [{layout_idx}]: {layout.name} ===")
+    for ph in layout.placeholders:
+        print(f"   placeholder idx={ph.placeholder_format.idx} | "
+              f"type={ph.placeholder_format.type} | name='{ph.name}'")
+```
+*(Run in VS Code/terminal — PowerPoint's UI never displays these zero-based integers!)*
+
+### Step 3: Batch Generate Native Editable Charts
+```python
+import pandas as pd
+from pptx import Presentation
+from pptx.chart.data import CategoryChartData
+from pptx.enum.chart import XL_CHART_TYPE
+from pptx.util import Inches
+
+CHART_MAP = {
+    "COLUMN_CLUSTERED": XL_CHART_TYPE.COLUMN_CLUSTERED,
+    "BAR_CLUSTERED": XL_CHART_TYPE.BAR_CLUSTERED,
+    "LINE_MARKERS": XL_CHART_TYPE.LINE_MARKERS,
+}
+
+df = pd.read_excel("data.xlsx")
+prs = Presentation("template.pptx")  # Branded Slide Master, 0 blank slides needed
+
+for qid, grp in df.groupby("Question ID", sort=False):
+    layout_idx = int(grp["Chart Layout"].iloc[0])      # From PPT Debug output
+    chart_key = str(grp["Chart Type"].iloc[0]).strip()
+    title_text = str(grp["Slide Title"].iloc[0])
+
+    slide = prs.slides.add_slide(prs.slide_layouts[layout_idx])
+    slide.shapes.title.text = title_text
+
+    data = CategoryChartData()
+    data.categories = grp["Category"].astype(str).tolist()
+    data.add_series("Score", grp["Value"].tolist())
+
+    slide.shapes.add_chart(
+        CHART_MAP[chart_key],
+        Inches(0.9), Inches(1.8), Inches(11.5), Inches(4.8), data
+    )
+
+prs.save("output_presentation.pptx")
+```
+- **Caveat:** Do **not** mix batch `python-pptx` generation with bespoke narrative slides — reserve it for standardized recurring report sections, then append custom cover/executive summary slides manually or via a separate template master.
+- **Note on Grouped Shapes:** `python-pptx` does **not** expose text inside grouped shapes (`shape.has_text_frame` skips `GroupShape` children) unless you recursively inspect `group.shapes`.

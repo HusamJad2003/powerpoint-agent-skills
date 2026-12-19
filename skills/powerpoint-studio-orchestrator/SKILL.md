@@ -6,16 +6,16 @@ description: >-
   language on visual aesthetic, brand palette, typography, LTR/RTL/CJK/BiDi
   script rules, motion and 3D choreography, interactivity, and deliverables —
   locks a confirmed Creative & Technical Brief, then routes and coordinates the
-  exact sequence of the 16 specialist PowerPoint skills.
+  exact sequence of the 22 specialist PowerPoint skills.
 ---
 
 # PowerPoint Studio Orchestrator
 
-The flagship **intake, creative direction, and routing hub** for all **16 granular specialist PowerPoint skills** in **PowerPoint Agent Skills** (`powerpoint-agent-skills`).
+The flagship **intake, creative direction, and routing hub** for all **22 granular specialist PowerPoint skills** in **PowerPoint Agent Skills** (`powerpoint-agent-skills`).
 
 Use this skill first whenever a request spans **multiple PowerPoint skills**, starts with a **broad or vague creative goal**, requires **unified visual + motion + language direction**, or needs an executive deck, 3D Morph showcase, interactive hub, or automated `.pptx` pipeline engineered from scratch.
 
-> Grounded in [`UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md`](../../docs/guides/UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md) and the [`17-Skill Architecture Matrix`](../../docs/guides/SKILLS_ARCHITECTURE_MATRIX.md).
+> Grounded in [`UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md`](../../docs/guides/UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md) and the [`23-Skill Architecture Matrix`](../../docs/guides/SKILLS_ARCHITECTURE_MATRIX.md).
 
 ## Included References
 
@@ -65,17 +65,19 @@ Before activating specialist skills, emit the structured **Creative & Technical 
 
 ---
 
-## Multi-Skill Routing Matrix (1 Orchestrator → 16 Specialists Across 4 Domains)
+## Multi-Skill Routing Matrix (1 Orchestrator → 22 Specialists Across 5 Domains)
 
 | Domain | Deliverable Archetype | Primary Specialist Sequence |
 | --- | --- | --- |
 | **1. Core Design & Craft** | Executive / Board Presentation | `ppt-consulting-slides-and-scqa` → `ppt-slide-master-and-brand-themes` → `ppt-glassmorphism-neumorphism-and-lighting` → `ppt-data-charts-and-infographics` |
 | **1. Core Design & Craft** | Custom Cutouts & UI Click-Paths | `ppt-merge-shapes-and-image-masking` + `ppt-ribbon-buttons-and-shortcuts` |
-| **2. 3D Motion Graphics & Animations** | Live Morph & 3D Showcase | `ppt-morph-transition-mastery` → `ppt-simple-3d-motion-graphics` → `ppt-motion-paths-and-looping-animations` → `ppt-parallax-and-infinite-zoom` → `ppt-3d-showcase-deck-generator` |
+| **2. 3D Motion, Typography & Multimedia** | Live Morph & 3D Showcase | `ppt-morph-transition-mastery` → `ppt-simple-3d-motion-graphics` → `ppt-motion-paths-and-looping-animations` → `ppt-parallax-and-infinite-zoom` → `ppt-3d-showcase-deck-generator` |
+| **2. 3D Motion, Typography & Multimedia** | Kinetic Titles, Video-in-Text & MP4 | `ppt-creative-typography-and-kinetic-text` + `ppt-multimedia-video-and-mp4-export` |
 | **3. Interactive Decks & Games** | Interactive Hub, Quiz or Game | `ppt-slide-zoom-and-website-navigation` → `ppt-interactive-quizzes-and-assessment` and/or `ppt-spinning-wheel-and-3d-games` |
-| **4. AI & Code Automation** | Programmatic / AI-Assisted Deck | `ppt-python-ooxml-and-vba-automation` + `ppt-ai-presentation-pipelines` (+ `ppt-ribbon-buttons-and-shortcuts` for manual desktop polish) |
+| **4. AI, Linked Data & Code Automation** | Programmatic, Linked Charts & AI Deck | `ppt-excel-linked-charts-and-batch-decks` + `ppt-python-ooxml-and-vba-automation` + `ppt-ai-presentation-pipelines` (+ `ppt-ribbon-buttons-and-shortcuts` for manual desktop polish) |
+| **5. Delivery, Strategy Decks & Mobile** | Pitch Deck, Company Profile, Live Talk & Mobile | `ppt-pitch-decks-and-company-profiles` → `ppt-presenter-delivery-and-speaker-notes` + `ppt-mobile-tablet-and-web-decks` |
 
-> **Full 16-Skill Rule:** Pass the confirmed brief verbatim to each routed skill and instruct it to skip duplicate intake questions while still enforcing its domain Craft & Verification Gate.
+> **Full 22-Skill Rule:** Pass the confirmed brief verbatim to each routed skill and instruct it to skip duplicate intake questions while still enforcing its domain Craft & Verification Gate.
 
 ---
 

@@ -240,3 +240,21 @@ def inject_morph(slide, option: str = "byObject", duration_ms: int = 900) -> Non
     idx = (list(sld).index(clr) + 1) if clr is not None else len(sld)
     sld.insert(idx, ac_el)
 ```
+
+---
+
+## 10. Bonus Morph Archetypes, Diagnostics & Anti-Glitch Rules
+
+- **The 6 Core Morph Mechanics (*Mix Slides*):**
+  1. **Move / Position** · 2. **Stretch** (drag rectangle top-middle handle to build bar charts!) · 3. **Scale Carousel** (center icon enlarged, outer icons off-canvas) · 4. **Rotate** · 5. **SVG Color Shift** (`Shape Fill` on converted SVG map countries!) · 6. **Descending-Distance Staggered Text** (split paragraphs into separate line boxes placed off-canvas at descending distances!).
+- **5 Signature Morph Archetypes (*Slides by Sander*):** Animated Cards (stack → fan out) · Animated Tabs (left rail → expanded columns → collapse) · Non-Linear Image Highlights · Multi-Layer Parallax · **Full-Deck Continuous Theme Morph** (keep one anchor object like a plane gliding across every slide — use a clean **buffer duplicate slide** with `Transition: None` to reset its side without awkward mid-screen jumps!).
+- **Product / Burger Fan-Out Reveal:** Stack rotated ingredient PNGs hidden behind the hero object on Slide 1; fan them outward around center on Slide 2 with white-stroked oversized background text (`Transparency = 0` on Slide 1).
+- **Shrinking-Circle Callout Zoom:** Draw a circle over a target metric on Slide 2; duplicate backward to Slide 1, zoom out (`Ctrl+Scroll Wheel`), **`Shift`-scale the circle larger than the entire slide** so it shrinks smoothly down onto the target KPI under `Morph`!
+- **Seamless Reverse Playback:** Pressing **Previous / Back** during Slide Show plays every Morph transition cleanly in reverse — zero extra Motion Paths needed!
+- **Off-Slide `100%` Transparency Text Slide-In:** Copy Slide 2's text onto Slide 1 slightly off-canvas with **`Transparency: 100%`** for silky fade+glide entry alongside 3D Morphs.
+- **Anti-Glitch Rules:**
+  - **Shape-Crop Consistency:** Never swap a sharp rectangle for a rounded rectangle across slides — keep the *same* image/shape and use **`Picture Format > Crop > Crop to Shape`**!
+  - **Consistent Grouping & Layer Order:** Never group items (`Ctrl+G`) on Slide 2 while leaving them ungrouped on Slide 1.
+  - **Video Pause Gotcha:** Looping background videos **pause briefly during a Morph transition** and resume once Morph finishes.
+  - **Selection Pane Lock/Hide Toggles:** Lock finished base layers and hide clutter layers while staging off-canvas Morph pairs.
+  - **Morph Options Check:** Always pick `byObject` or `byWord` for **RTL cursive / Indic / Thai** scripts — **never** `byChar`!

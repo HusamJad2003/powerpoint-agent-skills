@@ -106,3 +106,21 @@ Two proven approaches—choose **Stacked Trigger Roll** for an instant single-sl
 2. Duplicate Slide 1 (`Ctrl + Shift + D`) 5 times; on each slide, spin the die along X/Y/Z axes to a new angle landing cleanly on another face (`2`–`6`) and optionally shift it slightly right/left across the board.
 3. Apply **`Transitions > Morph`** (`Duration: 0.50–0.75 s`) across all slides.
 - **Expected Visual Result:** Each click sends the 3D die physically tumbling through space with realistic lighting and landing cleanly on the new face.
+
+---
+
+## 6. Additional Wheel, Trigger & Dice Precision Specs
+
+- **Custom Fragmented `4.5"` Shape Wheel (Zero Excel!):**
+  1. `4.5"` `Oval` (`No Outline`, `Align Center/Middle`).
+  2. `0.01"` wide `Rectangle` (`No Outline`, `Align Center/Middle`), `Ctrl+D` + **`Alt + Right Arrow`** rotated into 12 radial dividers.
+  3. Select all → **`Shape Format > Merge Shapes > Fragment`**, copy the 12 slices to a clean slide, `Ctrl+G` → align → `Ungroup` → color each slice individually.
+  4. Angle text labels **inward toward the center** so names remain legible regardless of stopping angle!
+- **10-Slice Pie-Chart Wheel + Wingdings Center Button:** Use `10` equal rows + labels `1–10`, right-click → **`Format Data Labels`**: check **`Value From Cells`** and **uncheck `Value`** *(prevents printing raw weight values next to every name!)*. Add a **Wingdings** Play/Pause glyph inside the center circle trigger!
+- **Live Pie-Chart `Spin` vs. `Paste as Picture` Trade-Off:**
+  - *Best default:* **`Paste as Picture`** (guarantees zero geometric center wobble!).
+  - *Editable alternative:* Keep live Pie Chart (`Style 12`, `3 pt` outline), wire **`Spin` (`1.0 s Fast`, `Until Next Click`)** + **`Add Animation > Appear`** on the exact same trigger button — fast roster edits, slightly verify label bounding box stays centered.
+- **Spin Sound Effect:** Attach a short `.wav` wheel-tick/spin sound inside `Effect Options > Sound` for live workshop energy.
+- **Invisible 6-Zone 3D Dice Trigger Specs:** Create 6 numbered trigger rectangles (**`1.8" × 1.3"`**), wire each to `Appear` (`0.5 s` + sound) on its matching face (`dice 1..6`) and `Disappear` (`With Previous`) on the other 5, then set fill + text transparency to **`100%`** over the stacked die!
+- **3D Flashlight Spot Game:** Full-slide black cover rectangle + `.glb` flashlight (`CGTrader.com`) + radial gradient spotlight mask revealing hidden clues on click.
+- **More No-Code Web Alternatives:** **`AhaSlides`** (`Quiz and Game > Spinner Wheel`, up to **30+ live phone entries**, `< 20` chars, `Update Wheel`), **`Wordwall`**, **`Wheel of Names`**, and **Canva Mobile `Apps > Wheel`** (one name per line — see [`ppt-mobile-tablet-and-web-decks`](../../ppt-mobile-tablet-and-web-decks/SKILL.md)).

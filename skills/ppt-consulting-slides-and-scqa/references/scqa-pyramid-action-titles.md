@@ -90,3 +90,32 @@ Divide every `16:9` content slide into two zones:
 2. Review with your stakeholder *before* building polished slides.
 3. For specialized consulting charts (waterfall bridges, Marimekko, Gantt timelines), strategy teams often pair structured data tables with the **`think-cell`** PowerPoint Ribbon add-in.
 4. Close with a peer review checking **only** Horizontal Flow, Vertical Flow, and `"So What?"` clarity.
+5. **Ex-BCG Mindset:** Treat slides as a visual communication aid, **never** a script crutch — you should be able to deliver every core takeaway without reading the slide verbatim.
+
+---
+
+## 6. Empirical Benchmarks (1,000 McKinsey Slides) & Panel Slides
+
+From analyzing **1,000 real McKinsey slides** (*Analyst Academy*):
+- **Average Action Title:** **`14` words** (`2–3` lines, declarative conclusion).
+- **Chart Presence:** **`71.4%`** of slides contain a chart (**`~80%`** incl. frameworks); **`59%`** of chart slides (`42.9%` of all slides) contain **1 single chart**; **`72%`** include callout annotations.
+- **Chart Mix:** **`40%`** Bar/Column · **`15.9%`** Line · **`10.8%`** Waterfall bridges.
+- **Top 5 Layouts:** Chart + Bullets Split (**`18.7%`**) · Two-Column Comparison (**`12.1%`**) · Table Slide (**`10.4%`**) · Single-Chart Hero · Visual Framework/Process.
+
+### Action Title Synthesis Rules (The 3 Rules)
+1. **Focus on the "So What?"** — one core implication, never a list of everything on the chart.
+2. **Be Specific & Strictly Evidence-Bound** — claim *only* what the slide body proves (include derived calculations like `"60% spent abroad"` — *Bain* pattern — or cumulative totals like `"$33B / $238B cumulative loss"` — *McKinsey* pattern).
+3. **Keep It Short & Punchy** — trim filler until executives absorb it in under 3 seconds.
+
+### Multi-Panel Slides & Consistency Discipline
+- **Panel Slides:** Combine 2–3 side-by-side panels under one Action Title — either uniform chart types (*McKinsey Cloud Agility*: fastest band consistently darkest across all 3 charts) or mixed chart types (*BCG Dallas*: standard + 100% stacked + grouped column linked by **identical category color encoding**!).
+- **Consistency Rule (*Firm Learning*):** Recurring entities/channels (e.g., LinkedIn, Instagram, YouTube) must keep the **exact same order and color** across every slide.
+- **Word-First Dot-Dash Drafting:** Draft the entire Dot-Dash storyline on **1 page in a document** before opening PowerPoint so logical contradictions between Slide 3 and Slide 19 jump out immediately.
+- **Explore vs. Explain & Visual Restraint (*storytelling with data* / *Christine Jiang*):**
+  - *Visualization* shows *what* happened; *Storytelling* explains *why* and *what to do*.
+  - Separate **exploratory** analysis from **explanatory** presentation slides.
+  - **Avoid Pie Charts** (obscure trends/comparisons) and **avoid raw data tables in live talks** (high cognitive load — synthesize into bars, lines, waterfalls, or 1-takeaway callouts).
+- **AI-Assisted SCR Check:** You may draft an initial SCR storyline with an LLM by specifying each section's exact content — always audit every causal link and verify derived math manually before building slides.
+- **Rapid Grid Shortcut:** Use **`Ctrl + Shift + Drag`** + **`F4`** (repeat last action) to lay out aligned multi-column consulting grids in seconds.
+
+> For investor pitch arcs, company profiles, and Template OS setup, see [`ppt-pitch-decks-and-company-profiles`](../../ppt-pitch-decks-and-company-profiles/SKILL.md).

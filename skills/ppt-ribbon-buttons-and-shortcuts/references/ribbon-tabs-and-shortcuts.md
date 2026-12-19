@@ -135,6 +135,21 @@ Other key groups: `Edit Shape > Edit Points`, **`Eyedropper`**, `Align / Distrib
 | `Shift+Drag` | Constrain axis or ratio | Locks horizontal/vertical drag or aspect ratio |
 | `Ctrl+Shift+Drag` | Duplicate along straight axis | Rapid evenly aligned grid duplication |
 | `Alt+F8` / `Alt+F11` | Macros dialog / VBA Editor | Opens Macro runner or Visual Basic IDE |
+| `Alt+4` | Open Format Shape pane | Fast jump straight to fill, shadow & 3D controls |
+| `F4` | Repeat last formatting action | Rapidly stamps fills, alignments, or styles across grids |
+| `Alt+Left` / `Alt+Right` | Rotate object incrementally | Precision stepping for wheels, gauges & radial dividers |
+| `Home > Replace > Replace Fonts` | Global font swap | Replaces an old font family across every slide in 1 click |
+| `View > Guides` (right-click) | `Add Vertical / Horizontal Guide` | Locks exact margin & column alignment guides |
+| `Right-click > New > Microsoft PowerPoint Presentation` | Quick-create in folder | Saves `.pptx` directly inside target project directory |
+
+### Version Fixes, Productivity Add-ins & Platform Shortcuts
+- **PowerPoint 2010 `Merge Shapes` Missing Fix:** `File > Options > Customize Ribbon` → create a custom group on `Home` → add `Union`, `Combine`, `Fragment`, `Intersect`, `Subtract` from **`Commands Not in the Ribbon`** / **`All Commands`**.
+- **Close Panes for Canvas Space:** Close **`Selection Pane`** and **`Format Picture`** before opening **`Animation Pane`** so overlapping layers stay clear while adjusting timelines.
+- **File & Canvas Hygiene:** `File > Info > Protect Presentation > Encrypt with Password` · `Design > Slide Size > Custom` → **`Ensure Fit`** when shrinking `16:9` → `A4` (*never* `Maximize` — clips text!) · Full HD canvas: **`67.73 × 38.10 cm`** · `Pin` frequent files on Start/Recent screen.
+- **Picture AI Erase (M365 Copilot):** `Picture Format > Edit Picture > Erase` → brush unwanted object → `Erase > Save`.
+- **Pro Power-User Add-ins:** **`BrightSlide`** (`1.5 cm` outer safe margins, `12`-column layout guides) · **`Slideroom`** (`Corporate Design Check`, `Replace Color`, `Replace Text`).
+- **Companion Live Shortcuts:** **`PowerPoint.new`** (browser quick-start) · **Gamma Present Mode:** `Ctrl+Enter` present, `Esc` exit, **`S`** Spotlight (`Up/Down`), **`E`** live Edit.
+- **Bilingual UI Tip:** When following tutorials across Arabic/English PowerPoint UIs, keep canonical English Ribbon paths anchored alongside localized tab names so shortcut mappings never break.
 
 ### Text Formatting & Slide Show Delivery
 | Shortcut | Action | Expected Visual Result |

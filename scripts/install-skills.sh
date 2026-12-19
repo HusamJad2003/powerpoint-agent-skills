@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # powerpoint-agent-skills Installer (Bash)
-# Dynamically discovers and installs all skill folders under ./skills/ into a target directory.
+# Dynamically discovers and installs all 23 PowerPoint skill folders under ./skills/ into a target directory.
 
 TARGET_DIR="${HOME}/.gemini/config/skills"
 DRY_RUN=0

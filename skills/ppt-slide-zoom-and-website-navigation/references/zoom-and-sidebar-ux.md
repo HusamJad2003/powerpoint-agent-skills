@@ -143,3 +143,19 @@ Expands cards, previews specs, or reveals callouts *purely by moving the cursor*
 5. **Apply Morph:** Select Slides 1–4 → `Transitions > Morph` (`Duration: 0.50 s`).
 - **Expected Visual Result:** Gliding the cursor across any card smoothly inflates/reveals it; moving the cursor off the card automatically returns the hub to its balanced resting layout.
 - **Device Warning:** `Mouse Over` **does not trigger on tablets, iPads, or touchscreens**—always duplicate a `Mouse Click` version for mobile or touch-kiosk deployments.
+
+---
+
+## 6. Signature Creative `Slide Zoom` & Kiosk Navigation Recipes
+
+- **Corkboard / Bulletin Board Hub (*Gemo Edits*):** Build 5 content slides first → blank hub slide → cropped white wall BG (`Send to Back`) + centered corkboard image → `Insert > Zoom > Slide Zoom` (all 5) → tilt thumbnails gently to mimic pinned index cards.
+- **Framed Angled Photo Gallery (`15°` / `30°`, *Dr. Saeed Faal*):** Lock BG photo → frame (`Drop Shadow: Distance 7`) + `16:9` cropped photo (`Height: 2.4"`, `Ctrl+G`, rotate `15°/30°`) → foreground camera/lens PNG (`Drop Shadow: Transp 10%, Blur 75 pt, Dist 60 pt`, **`Bring to Front`**) → insert `Slide Zoom` (`Height: 2.4"`, rotate `15°`, align inside frame, keep camera PNG in front!).
+- **Horizontal Carousel Scrolling `Slide Zoom` (*One Skill PPT*):** Duotone-styled photos (`duotone.shapefactory.co`) + `Slide Zoom` row with `No Outline` + **`Return to Zoom` + `Reflection` toggled individually on each Zoom object** (PowerPoint cannot bulk-toggle them!) + Left/Right arrow hyperlinks (`Next/Previous Slide`) + `Morph`.
+- **Connected `Section Zoom` Roadmap:** 2-slide sections → `Zoom Background` transparent bubbles → white **`7 pt` dashed lines** (**`Cap type: Round`**, **`Join type: Round`**, **`Dash type: Dashed`**!) + `110%` `Auto-Reverse` `Grow/Shrink` backdrop photo.
+- **Interactive Q1–Q4 Scrolling Timeline:** Wide timeline table across masked viewport (Slides 9–12, shifted left per quarter) + Q1–Q4 hyperlinks placed **once on `Slide Master`** + **`Morph 2.0 s`** + nested `Slide Zoom` task drill-downs.
+- **3D-Rotated `Slide Zoom` Gallery:** Apply **`Format Picture/Object > 3-D Rotation`** onto `Slide Zoom` thumbnails over sub-slides featuring `Split` (`With Previous`, `2.00 s`).
+- **Interactive Dropdown Menu + Kiosk Lock:** Wire dropdown items (`Ctrl+K`) → **`Slide Show > Set Up Slide Show > Browsed at a kiosk (full screen)`** *(faster than unchecking `On Mouse Click` on every slide!)*.
+- **Invisible Custom-Icon Zoom Trigger:** Save a transparent slide-sized rectangle as PNG → select Zoom thumbnail → **`Zoom Tools > Change Image`**!
+- **No-Blue-Underline Text Link Trick:** Right-click the **text box border** (or overlay a `100%` transparent rectangle) — never highlight raw text characters when attaching `Insert > Link`!
+- **`Button 1` Tactile Press Feedback:** Pair `Basic Zoom` exit on `Section Zoom` with `Grow/Shrink` **`90%`** (`0.10 s`, `Smooth Start/End`, `Auto-reverse`) on the toggle button itself, plus a closing `Motion Path: Line` (`0.70 s`, max `Smooth End`) terminating at button center (*never* reversed!).
+- **Mouse-Over `!!Card` Morph Rule:** Always prefix hovered card shapes with `!!` (`!!Card1`, `!!Card2`) so resizing/recoloring across hover slides morphs seamlessly instead of cross-fading.

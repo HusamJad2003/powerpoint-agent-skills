@@ -136,3 +136,37 @@
 | **Julius AI (1.2 Max)** | Upload academic papers or CSV data tables → specify slide count & visual tone → export **`.pptx`** | Strong choice for **fully editable native charts** and zero watermarks. |
 | **AnyGen** | Prompt research topic → auto-searches live web stats + generates visuals → exports **`.pptx` + source citation sheet** | Always spot-check cited source URLs in the bundled citation sheet before publishing. |
 | **Google Gemini Canvas** | Draft outline → enable **Canvas** → preview interactive browser slides | Exports **HTML only** (use for live web demos, not native `.pptx` delivery). |
+
+---
+
+## 10. 2026 Extended AI Tool Directory & Head-to-Head Benchmarks
+
+> Synthesized from cross-tool tests across consulting, academic, and multilingual Arabic/English decks.
+
+| Tool / Platform | Exact Setup / Key Feature | `.pptx` Editability | Critical Tip / Gotcha |
+| :--- | :--- | :---: | :--- |
+| **GLM 4.7 (`chat.z.ai`)** | Upload source PDFs/Excel + specify slide count, audience, hex palette & structure | **Editable `.pptx`** | Strong free/fast alternative for structured editable decks |
+| **Perceptis / Perceptus** | `Slidekick` (single slide), **`Slide Library` (73 layouts)**, `Knowledge Base`, **`Complete Deck`** (up to `30` slides) | **Editable `.pptx`!** | **Turn `Auto-Approved Storyline` OFF** to audit Action Titles first! Specify what to keep unchanged during edits |
+| **Decki** | Consulting/finance-grade density modeled on McKinsey/BCG/Bain layouts | **Editable `.pptx`** | Outperforms Gamma for board/finance chart density |
+| **Skywork AI** | `Fast` / `Deep` / `Lighten` modes + **`Nano Banana Pro`** model (`1,000–1,400` trial credits) | **Editable `.pptx`** (separate text + image layers) | Attach reference files/URLs for source grounding |
+| **AIPPT (`Generate Dynamic Slide`)** | Arabic / Egyptian dialect / English, `Imagen 4` or `Flux Context Ultra Free`, ref PDF upload | Editable cards / `.pptx` | Always upload a reference PDF for curriculum/report accuracy |
+| **Kimi.ai (`K2` Model)** | Switch dropdown **`K1.5 → K2`** → attach PDF/Word/Excel/PPTX → click **`Slides`** | **Editable `.pptx`** + embedded fonts | Always toggle **`Embedded Fonts`** + **`Adaptive Mode`** for Arabic |
+| **Gamma 3.0 / 5 Updates** | **`Agent Mode`**, **Gamma API**, `Classic` (editable blocks) vs `Studio` (single graphic/card), **`Traditional 16:9`** vs `Fluid`, `---` card separator, **Per-Slide Analytics**, `Reset Styling` | `.pptx` / `.pdf` / LinkedIn selected cards | In Present mode: **`S`** = Spotlight, **`E`** = Live Edit. **Delete `---` junk intros** when pasting scripts! |
+| **Microsoft 365 Copilot (2026)** | Model switcher (`Claude Opus 5`, `GPT-5.6`, `Auto`), **Brand Kits** (`+ > Select a Brand`), **Recorded Skills**, **`@create interactive slide`**, **Copilot Notebooks** | **Native `.pptx`** + editable Excel charts | Specify **audience + presentation duration** in prompt! **Known bug:** Desktop PPT *"Create from file"* frequently fails on PDFs — outline externally first. `Picture Format > Edit Picture > Erase` removes photo clutter |
+| **Claude (`Sonnet 4.6` / Desktop / MCP)** | Free **`Sonnet 4.6`** + PDF upload (**compress `>31 MB` via `PI7 PDF Tool`**!); **Photo-of-Paper-Sketch → Native PPTX Shapes**; **Higgsfield MCP** (`Allowed Websites` whitelist + `GPT 2.6 2K` + `Slide Zoom Prompt Builder`) | **Native `.pptx`** (or `index.html`) | Account-level system prompts can be ignored inside PPT plugin — attach a **Markdown `.md` Skill file** enforcing Action Titles & rules! |
+| **Gemini Thinking + Canvas → Slides** | Draft outline in **`Thinking`** mode first → enable **`Tools > Canvas`** → **`Export to Slides`** | Google Slides / HTML | If images show watermarks in Google Slides, use **`Insert > Image > Generate image`** to replace! |
+| **ChatGPT Add-in + Canvas** | `Insert > Add-ins > ChatGPT for PowerPoint` (`Topic / Text / YouTube / File`, **`Build / Update / Understand / Polish`**); Web **`Canvas` + Web Search** → *"Export as PowerPoint"* | **Native `.pptx`** shapes | Older desktop Office blocking add-in? Run **free in PowerPoint Online**! |
+| **PopAI** | **`7–255` slides**, density (`Bullet/Normal/Detailed`), roles (`Teacher/Student/Business`), `Standard` / `GPT-4`, Chrome ext | Web / `.pptx` / `.pdf` | Pair with uploaded reference deck for accuracy |
+| **NotebookLM (2026 Notes)** | `Discover sources` + **Style-DNA 2-Prompt Pipeline** (`Conversational Goal`); ask explicitly for code-generated editable PPTX | Static image PPTX (default) w/ watermark | When patching Arabic text over static exports, **`GE SS Text Light`** often matches NotebookLM's rendered font |
+| **SlidesGo Free Arabic** | Leave Language on **`Auto`** (up to `14` slides free) → **`Templates > Apply remaining pages`** to extend free | Web / PDF → `iLovePDF` `.pptx` | **Write `Text to Image` prompts in English ONLY** (Arabic rejected!) |
+| **Sendsteps / Plus AI / Tome** | Sendsteps (live classroom Q&A), Plus AI (existing Slides/PPT), Tome (web-hosted story) | Mixed | Pick per audience interactivity vs `.pptx` mandate |
+
+### 2026 Benchmark: 3 Academic Papers → 12-Slide Deck (*Gurru Tech Solutions*)
+- **Google Gemini Canvas:** Basic visuals, **HTML only** (no `.pptx`/`.pdf`).
+- **NotebookLM:** High visual quality, exports `.pptx`/`.pdf`, **static image slides + watermark** (small edits regenerate the whole slide).
+- **Julius AI (`1.2 Max`) — Editability Winner:** Built-in templates, Drive/OneDrive link, **100% editable native `.pptx` text + data charts, zero watermarks**.
+
+### Anti-Hallucination & Data-Budget Rules
+- Never paste **thousands of raw CSV/JSON rows** into an LLM slide/chart prompt (for `Plotly.js` HTML decks, pass **1 sample JSON row** schema only!).
+- Never trust AI-calculated chart callout numbers or citations without cross-checking source documents (audit AnyGen's exported citation sheet!).
+- Always specify **audience, presentation duration, language, and tone** inside Copilot/Gamma/Kimi/Perceptis prompts.

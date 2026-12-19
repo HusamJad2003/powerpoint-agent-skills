@@ -174,3 +174,21 @@ PowerPoint's **`Spin`** and **`Teeter`** animations always rotate around the **c
 
 ### Image Direct Opacity (No Wrapper Shape Needed)
 - Select any photo → `Picture Format > Transparency` → adjust directly from **`0%` to `95%`** for delicate watermarks, texture washes, or background fade layers.
+
+---
+
+## 6. Bonus Lighting, Blur & Soft-UI Surface Presets
+
+- **Alternate Cool Porcelain Neumorphic Base (`#E7E8ED`):** Works alongside `#ECEFF1` (`Format Background > Solid Fill > More Colors > RGB Sliders > #E7E8ED`) for bluish-gray soft-extruded circular controls. *(Never use pure `#FFFFFF` or `#000000` — dual shadows vanish!)*
+- **Card-Level Quick Frosted Glass (No Slide BG Needed):** Duplicate hero photo (`Ctrl+D`), resize smaller centered, apply **`Artistic Effects > Blur`** + **`Corrections > Brighter`**, then **`Picture Format > Crop > Crop to Shape > Rounded Rectangle`** (tune corner radius via yellow handle).
+- **Textured Grain + Ambient Outer Glow:** Add `Artistic Effects > Film Grain` + max Saturation & Temperature behind frosted lenses; duplicate base slide image, apply max **Blur (`100`)**, and **`Send to Back`** for an ambient halo behind the canvas.
+- **Glowing Warm Gradient Backdrop (`40 pt` Soft Edges):**
+  1. Full-slide Rectangle (`No Outline`), `Gradient Fill`, **`Angle: 90°`**, Stop 1 **`RGB(255, 175, 0)`** → Stop 2 **`RGB(255, 205, 0)`**.
+  2. Corner **Oval** overlapped with **Rectangle** → **`Merge Shapes > Subtract`**, `No Outline`, yellow gradient, **`Effects > Soft Edges: 40 pt`**.
+  3. `Ctrl+Drag` duplicate to opposite corner, rotate, shift fill to Orange, tune transparency.
+- **Semi-Transparent Hanging Glass Ovals (`2.4"`):** `Oval` (`2.4" × 2.4"`, `Shift+Drag`), `Linear Gradient` **2 stops** (`20%` and `25%` transparency), paired with hanging pins using **`Shadow > Inside Top Left`**.
+- **Pure-Black `70%` Photo Wash & `-30%` White-Text Scrim:**
+  - Set `Format Background > #000000` + photo **`Transparency: 70%`** — crisp white typography reads vividly with **zero extra scrim shape**!
+  - Or darken bright photography via `Picture Format > Corrections > Brightness: -30%` (or `-50%` for scrolling parallax backdrops).
+- **Bar Chart Soft-Shadow Card Spec:** Light-gray backing card with **`Transparency: 50%`**, **`Size: 100%`**, **`Blur: 47 pt`**, **`Angle: 70°`**, **`Distance: 4 pt`**.
+- **Spotlight / Flashlight Reveal Mask:** Full-slide black rectangle paired with a transparent radial-gradient spotlight mask (and optional `.glb` flashlight model from `CGTrader.com`) to illuminate specific infographic zones on click.

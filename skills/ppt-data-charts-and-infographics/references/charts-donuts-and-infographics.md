@@ -191,3 +191,35 @@ Turns boring vertical column charts into 3–5 luminous glass laboratory cylinde
    | **Text Callout Group** | `Float In` | `Float Down` | `With Previous` | `0.50 s` | `0.00 s` |
 3. **Multi-Slide Scrolling Roadmap:** Pair consecutive timeline slides with **`Transitions > Push (From Right)`** — or stage the next event off-canvas to the right and apply **`Transitions > Morph`**.
 - **Expected Visual Result:** Each milestone unfolds smoothly in a rhythmic wave with one single click instead of 12 awkward clicks.
+
+---
+
+## 8. Bonus Infographics: Waffle Chart, 3D Stepped Ladder, Radial Spokes & Hanging Ribbons
+
+### A. 100-Icon Waffle Chart (Pictogram — 2-Click Alignment!)
+1. Insert 1 icon (`Insert > Icons`), duplicate horizontally to **`10`** → `Graphics Format > Align > Distribute Horizontally`.
+2. **Group the row (`Ctrl+G`)**, duplicate vertically **9 times** → `Align > Distribute Vertically` → group all 100 (`Ctrl+G`).
+3. Color target % icons (e.g., **`35`**) in brand **Accent** and remaining `65` in neutral white/gray (never a competing bright hue!). Copy timing via **`Animation Painter`**.
+
+### B. 3D Stepped Ladder Infographic (`Oblique: Top Left`)
+1. `Insert > Shapes > Rectangle` (`No Outline`, Width **`8"`**, Height **`1.25"`**).
+2. `Ctrl+D` upward 4 times decreasing width by **`1"`** per step (`7"`, `6"`, `5"`, `4"`).
+3. **CRITICAL:** Group **all 5 steps (`Ctrl+G`) BEFORE** applying **`Format Shape > Effects > 3-D Rotation > Oblique: Top Left`** so perspective angles stay unified!
+
+### C. Fragmented Circle-Cutout Hub + Morph Zoom-Out
+1. Align 2 concentric circles + rectangle (`Align Center`, `Align Middle`) → **`Merge Shapes > Fragment`**, delete outer scrap, apply gradient fill to ring + white center circle with shadow.
+2. Carve rounded-rect arm end-caps with circles via `Fragment`, group (`Ctrl+G`), `Send to Back`.
+3. Duplicate slide → enlarge center circle on Slide 1 → apply **`Transitions > Morph`** on Slide 2 for a hub zoom-out reveal.
+
+### D. Hollow Circle + `Union` Radial Spokes (`155°` Spin + `Object Color`)
+1. `Circle: Hollow` (`Ctrl+Shift`, thin rim via yellow handle) + thin rotated spoke rectangles (`Ctrl+D` + `Shift`-rotate) → select spokes (**deselect Hollow Circle**) → `Merge Shapes > Union`.
+2. Hub: **`Animations > Spin`** (`On Click`, **`1.25 s`**, **`155° Clockwise`**).
+3. Nodes 1–5: **`Add Animation > Emphasis > Object Color`** (`Start: With Previous`, **`0.25 s`**, staggered sequentially).
+
+### E. 4-Step Gradient Square Badges & 3D Hanging Ribbon Infographics
+- **4-Step Card:** Uniform gradient-filled squares with drop shadow + distinct colored oval step badges (`01–04`); never use 4 clashing card backgrounds.
+- **3D Hanging Ribbons:** Gradient slide BG + `No Outline` rectangles rotated via **`3-D Rotation`** preset + shadow, emerging sequentially from a hanging rod.
+- **2-Row Auto-Updating Doughnut Sheet:** Row 1 = `Visible` (e.g., `75`), Row 2 = `=100-B2` (invisible track), cover inactive arc with `9 cm × 9 cm` `Partial Circle` if desired.
+- **Chart Restraint (*storytelling with data*):** Avoid Pie charts & raw multi-row data tables in live briefings; avoid clicking `By Element` across 20 bars. Use Top-Rounded-Corner Bars behind a `No Outline` baseline mask + **`50%` transp., `47 pt` blur, `70°` angle, `4 pt` dist.** card shadow.
+
+> For **live-linked Excel charts**, **Bar Gantt**, **Milestone Line Charts**, **Full HD Speedometer + Scrolling Digit Strips**, and **`python-pptx` 140-slide batch chart automation**, see [`ppt-excel-linked-charts-and-batch-decks`](../../ppt-excel-linked-charts-and-batch-decks/SKILL.md).

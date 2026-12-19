@@ -3,13 +3,15 @@ name: ppt-ai-presentation-pipelines
 description: >-
   Orchestrates end-to-end AI presentation workflows separating deep research and
   structured storylining from visual rendering. Covers the 3-step Deep Research
-  + LLM + Gamma pipeline, Microsoft Copilot (@PowerPoint, Custom Skills, Design
-  Ideas, interactive slides), ChatGPT (PowerPoint Add-in, Canva Connector,
-  ClassPoint, AIPRM), Claude (Connectors, HTML Slides, .md style guides), Canva
-  Magic Design, Kimi Slides (Arabic RTL), PopAI, Napkin AI editable .pptx
-  diagrams, Nano Banana 2 2K infographics, and Word-for-the-Web 1-click export.
-  Use when choosing AI slide tools, building Arabic or English decks rapidly, or
-  turning raw notes and sketches into editable PowerPoint slides.
+  + LLM + Gamma 3.0/5 pipeline, Microsoft Copilot (@PowerPoint, Brand Kits,
+  Recorded Skills, @create interactive slide, Design Ideas), ChatGPT (Add-in,
+  Canvas, Canva Connector, ClassPoint, AIPRM), Claude (Sonnet 4.6 + PDF,
+  Higgsfield MCP, Connectors, HTML Slides, .md style guides), GLM 4.7, Perceptis,
+  Decki, Skywork AI (Nano Banana Pro), AIPPT, Canva Magic Design, Kimi K2
+  Slides (Arabic RTL), PopAI, Grok AI VBA, Julius AI, AnyGen, NotebookLM,
+  Napkin AI editable .pptx diagrams, Nano Banana 2 2K infographics, and
+  Word-for-the-Web 1-click export. Use when choosing AI slide tools, building
+  Arabic or English decks rapidly, or turning raw notes into editable slides.
 ---
 
 # PowerPoint AI Presentation Pipelines

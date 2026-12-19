@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Install all 17 PowerPoint AI Agent Skills from powerpoint-agent-skills into a local skills directory.
+    Install all 23 PowerPoint AI Agent Skills from powerpoint-agent-skills into a local skills directory.
 
 .DESCRIPTION
     Dynamically discovers every skill folder under ./skills/ (containing SKILL.md)

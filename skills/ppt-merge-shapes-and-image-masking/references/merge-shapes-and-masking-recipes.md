@@ -102,3 +102,19 @@ Eliminates repetitive manual cropping for team bios, portfolios, and product cat
 - [Draw a picture by combining and merging shapes](https://support.microsoft.com/en-us/office/draw-a-picture-by-combining-and-merging-shapes-64935455-1208-4f8b-b22c-a2c0e062b938)
 - [Crop a picture to fit in a shape](https://support.microsoft.com/en-us/office/crop-a-picture-to-fit-in-a-shape-85484869-7bf1-41ce-b8fb-b73752abd69c)
 - [Remove the background of a picture in Office](https://support.microsoft.com/en-us/office/remove-the-background-of-a-picture-in-office-cc6168df-fdf0-4b4e-b22f-d2b09f43af8f)
+
+---
+
+## 7. Extra Vector Masking, Photo Compositing & Cutout Recipes
+
+- **Text Cutout + Moving Curtain / Zoom-Through Morph:**
+  - *Curtain Sweep:* `Rectangle` (white, `No Outline`) + `WELCOME` (`Very Loose`) / subtitle (`20 pt` spacing) → **rect FIRST, text SECOND** → `Merge Shapes > Subtract` + `Shadow > Offset Center`. Behind it: Picture 1 (`16:9` `Send to Back`) + Picture 2 & black curtain off-canvas animated with **`Motion Path > Lines > Left` (`6.0 s`)**!
+  - *Rome Zoom-Through Morph:* `Montserrat Black` (`200+ pt`) subtracted from beige-white overlay over full photo → duplicate slide, enlarge cutout hugely until the entire slide fits **inside** a letter gap → **`Transitions > Morph`** → follow with **`Push (From Bottom, ~2.0 s)`** *(reversing back zooms cleanly out!)*.
+- **SVG Logo → Editable Native Shapes:** Download vector logos (e.g., `vectorlogo.com`) → `Insert > Pictures` → **`Graphics Format > Convert to Shape`** → double-click and delete unwanted white background pieces → **`Ctrl+G`** re-group.
+- **8-Segment Circle Infographic (`Fragment`):** Perfect circle (`Shift+Drag`) + thin black centered rectangle duplicated/rotated to split 8 wedges → select all → **`Merge Shapes > Fragment`**.
+- **Color-Matched Organic `Curve` Blobs:** `Insert > Shapes > Curve` → click points and **close back onto the start vertex** (mandatory for solid fill!) → remove outline → tune transparency; pair with palettes from `colorhunt.co` via `Eyedropper`.
+- **Glossy White Sheen Overlay:** Duplicate a diagram shape piece, fill **White**, align over one edge, and dial up **Transparency** (`65–85%`) for crisp sculpted highlight depth.
+- **Photo Compositing (Zero Photoshop):** Drag foreground photo onto a `16:9` base photo — PowerPoint's **live semi-transparency mid-drag** lets you align horizon lines and vanishing points precisely!
+- **JPEG Logo → Transparent PNG & Group-to-PNG:** Use `Picture Format > Color > Set Transparent Color` (or `Remove Background`) → right-click → **`Save as Picture...`** strictly as **`.png`** *(never `.jpg`!)*. Works identically on `Ctrl+G` grouped vector cards!
+- **Wave Intro Overlay (`Edit Points`):** Draw a `Rectangle` → right-click → `Edit Points` → `Add Point` on edge → right-click vertex → **`Smooth Point`** → pull curve smoothly; duplicate matching backing wave (`Send to Back`) snapped to anchor vertices.
+- **PowerPoint 2010 Missing `Merge Shapes` Fix:** `File > Options > Customize Ribbon` → new custom group on `Home` → add commands from `Commands Not in the Ribbon`.

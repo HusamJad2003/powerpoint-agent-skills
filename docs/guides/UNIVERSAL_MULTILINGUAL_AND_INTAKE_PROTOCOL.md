@@ -1,6 +1,6 @@
 # Universal Multilingual Execution, Interactive Intake & Craft Protocol
 
-Engineering specification governing all **17 PowerPoint AI Agent Skills** in **`powerpoint-agent-skills`** (`1` Master Studio Orchestrator + `16` Granular `ppt-*` Specialist Skills).
+Engineering specification governing all **23 PowerPoint AI Agent Skills** in **`powerpoint-agent-skills`** (`1` Master Studio Orchestrator + `22` Granular `ppt-*` Specialist Skills).
 
 This protocol establishes three non-negotiable guarantees across every presentation, 3D motion graphic, Morph choreography, interactive deck, game, and OOXML/VBA automation script:
 
@@ -153,5 +153,5 @@ Before declaring any deliverable complete, run the verification checks matching 
 ## 4. Cross-Skill Routing Contract
 
 - **Single focused request?** Activate the single matching `ppt-*` specialist skill directly; it runs its own compact 5–6 question intake and Craft Gate.
-- **Multi-domain or ambiguous creative request?** Route first through **[`powerpoint-studio-orchestrator`](../../skills/powerpoint-studio-orchestrator/SKILL.md)** (Skill #17). It conducts the Master Creative Brief interview once, locks a unified visual, language, and motion contract, and passes that confirmed brief to each specialist skill so none re-ask duplicate questions.
-- See the **[17-Skill Architecture Matrix](SKILLS_ARCHITECTURE_MATRIX.md)** for the full routing table across all 4 PowerPoint domains.
+- **Multi-domain or ambiguous creative request?** Route first through **[`powerpoint-studio-orchestrator`](../../skills/powerpoint-studio-orchestrator/SKILL.md)** (Skill #23). It conducts the Master Creative Brief interview once, locks a unified visual, language, and motion contract, and passes that confirmed brief to each specialist skill so none re-ask duplicate questions.
+- See the **[23-Skill Architecture Matrix](SKILLS_ARCHITECTURE_MATRIX.md)** for the full routing table across all 5 PowerPoint domains.

@@ -75,3 +75,22 @@
    - **`Use Destination Theme`** *(Preferred)*: Automatically maps incoming colors/fonts to your master and prevents duplicate Slide Masters.
    - **`Keep Source Formatting`** *(Avoid unless necessary)*: Spawns an extra Slide Master inside your file, bloating size and polluting color pickers.
 4. **Built-In Icon Libraries:** Check template tail slides for cohesive icon packs—recolor imported SVG icons to a single neutral/white tone for instant harmony.
+5. **Convert Existing Slide to Master Template:** Strip sample text off a reference slide first → `Ctrl+A` → `Ctrl+C` → open `View > Slide Master` → select **top parent Master Slide** → **Paste** shapes/backgrounds globally before adding clean `Insert Placeholder` zones.
+6. **Deleting In-Use Default Layouts:** PowerPoint blocks deleting any layout currently used by a slide — close Master View, switch or delete the slide using it, return to `View > Slide Master`, then delete unneeded layouts. Disable Slide Numbers on Cover/Blank layouts via `Insert > Header & Footer` (uncheck `Slide number` → `Apply` to that layout).
+
+---
+
+## 5. Advanced Governance: Template OS, Grid Systems & Master Motion
+
+- **Template OS Architecture (`.pptx` / `.pptm`):** Organize master production files into 3 PowerPoint **Sections** (`Home > Section > Add Section`):
+  - **`Tools`** — precision layout grids, safe-margin overlays, color swatches, utility macros.
+  - **`Components`** — pre-built cards, KPI strips, panel layouts, icon banks.
+  - **`Animation Library`** — reusable `Animation Painter` donors for batch-applying waterfall delays.
+- **Precision Margin & Column Grid:** Use **`1.5 cm` outer safe margins** with **`12` vertical columns** (e.g., via `View > Guides` or the **`BrightSlide`** add-in). Set **`0 cm`** internal text box margins (`Format Shape > Text Options > Text Box`) for exact guide snapping.
+- **Slide-Master-Embedded Animations:** Apply transitions (`Transitions > Fade > Apply to All`) and subtle placeholder animations (e.g., `Fly In` on a Picture Placeholder border, or **bullet dimming**: `Fade (By 1st Level Paragraphs)` + **`After Animation`: light gray**) directly on child layouts so every new slide inherits motion automatically.
+- **Corporate Design Audit Add-in (`Slideroom`):** Run **`Corporate Design Check`** → **`Replace Color`** / **`Replace Text`** to enforce approved brand tokens (e.g., `Space Grotesk`) across legacy decks.
+- **Global Font Swap (Native):** `Home > Replace > Replace Fonts` replaces outdated font families across all slides in one click.
+- **Additional Curated Font Pairings:** `Bahnschrift` / `Franklin Gothic Medium Condensed` (compact Action Titles) · `Tucson MT Rockwell` / `Rockwell` · `Constantia` / `Franklin Gothic Book` · `Space Grotesk`.
+- **Palette Sourcing:** Build harmonious palettes via **Adobe Color** (Split Complementary), **`coolors.co`**, **`colorhunt.co`**, or **Pinterest** (`"presentation design [topic]"`) — paste swatch screenshot off-canvas for fast `Eyedropper` sampling. Use **`duotone.shapefactory.co`** for unified brand-tinted photography.
+- **Arabic / RTL Placeholder Fix:** Default English template placeholders occasionally misalign in RTL decks — delete misaligned default boxes and insert fresh text boxes/shapes with explicit `rtl="1"` / right align.
+- **Security & Distribution:** Encrypt sensitive master templates via `File > Info > Protect Presentation > Encrypt with Password`, or save playback-only decks as **`.ppsx`**.

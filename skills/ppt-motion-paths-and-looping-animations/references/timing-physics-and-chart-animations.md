@@ -208,3 +208,20 @@ $$v_{\text{road}} = \frac{\pi \cdot D_{\text{wheel}}}{T_{\text{spin}}}$$
 1. Build a temporary reference stack of `10` guide rectangles (`0.85 cm` height each = `8.5 cm` total = `100%`).
 2. Slide A: bars at `0%` behind a background-colored baseline mask (`No Outline`), labels matched to background.
 3. Slide B: Shift-drag bars to exact snapped heights (`90%`, `55%`, `40%`), restore label colors, apply **`Morph (1.25 s)`**.
+
+---
+
+## 9. Extra Micro-Loops, Kinetic Recipes & Timing Presets
+
+- **Rapid `0.10 s` Mechanical Vibration Loop:** Emphasis wobble/shake, **`Duration: 0.10 s`**, `Start: With Previous`, `Repeat: Until End of Slide` *(turns slow wobble into crisp process-diagram buzz — never leave default `2.0 s`!)*.
+- **Seamless Edge-to-Edge Motion Path Loop:** `Motion Paths > Line (Right)`, **`Duration: 5.0 s`**, **`Smooth Start: 0.0 s`**, **`Smooth End: 0.0 s`**, red endpoint dragged off-slide right, `Repeat: Until End of Slide` over full-screen BG.
+- **Gentle Sticker Sway:** `Spin`, **`0.50 s`**, **`45°`**, **`Auto-reverse: ON`**, `Smooth Start/End: 0.25 s`.
+- **Floating Image Dual-Loop:** `Fade` (`With Previous`, `0.5 s`) + **`Motion Paths > Shapes > Circle`** (`With Previous`, `6.0 s`) + **`Spin`** (`With Previous`, `3.0 s`, **`5°` CW**, `Smooth Start/End: 1.0 s`, `Auto-reverse: ON`, `Repeat: Until End of Slide`).
+- **Tactile `90%` Button Press Feedback:** `Grow/Shrink` **`90%`**, `Smooth Start/End: 0.10 s`, **`Auto-reverse: ON`** — mimics a physical UI key click on open/close!
+- **Ken Burns Slow Photo Zoom (`110%`):** `Grow/Shrink` **`110%`**, **`Smooth End`**, `Start: With Previous` (subtle, never jarring `150%`!).
+- **Uniform `1.25 s` Stacked Line Reveals:** Align cards off-canvas → `Motion Paths > Lines (Right)`, **`Duration: 1.25 s`** across elements 1–4 for clean rhythmic slide-ins.
+- **Spoked Vector Bicycle Wheel:** `Hollow Circle` (thin rim via yellow handle) + duplicate inner hub + thin white spoke rectangles (`Ctrl+D` + **`Shift`-rotate** evenly) → `Appear` (`With Previous`) + `Motion Path: Line (Right, 0.75 s, After Previous)`.
+- **Off-Screen Story Character Rule:** **NEVER** apply **`Appear`** to characters parked outside slide boundaries — use **`Motion Paths`** or **`Fly In`**!
+- **Mobile/Desktop Pill Toggle Timing:** Circle `Line (Right, 1.0 s)` + Pill `Wipe (From Left, 1.0 s, With Previous)` + Text `Wipe (From Left, 1.0 s, Delay: 0.50 s)`.
+- **Scrolling 15-Column Grid Backdrop:** Slide-height rectangle aligned left → duplicate **14 times (`15` columns total)** → animate continuous horizontal scroll.
+- **Soft-Landing `Fly In`:** `From Top`, `With Previous`, **`2.00 s`**, **`Smooth End: Maximum`**.

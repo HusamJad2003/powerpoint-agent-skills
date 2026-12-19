@@ -140,3 +140,19 @@ flowchart LR
   - *What rushes out/past:* The camera hurtles straight toward planet Earth until the continent fills the lens, bursts right through dense layered cloud banks parting smoothly to all 4 corners, and settles calmly onto a tilted `#F5EFE0` vintage destination postcard suspended over a warm textured backdrop.
   - *What rotates/straightens:* Advancing to Slide 4 rotates the tilted `-3°` postcard flush to `0°` while zooming deep into the framed photograph itself.
   - *What returns:* Stepping backward smoothly reverses the dive back out through the clouds into deep space around Earth.
+
+---
+
+## 5. Additional Parallax & Infinite Zoom Patterns
+
+- **Lazy Scroll & Sticky Scroll Parallax (*The Office Lab*):**
+  - *Pre-requisite:* Group all foreground content per slide (`Ctrl+G`) and keep a movable backdrop (add text shadow for readability). Build normal slides **first** — adding parallax *afterward* lets you turn off Morph anytime without breaking the deck!
+  - **Lazy Scroll (Horizontal/Vertical):** Copy Slide 2's group onto Slide 1 (right/bottom edge), push Slide 2's text farther out so it travels faster, copy Slide 1 onto Slide 2 (left/top, `Send to Back`), hide half of Slide 2's BG off-edge. **Middle slides hold 3 states** (current slide, previous on left, next on right!).
+  - **Sticky Scroll:** Keep backgrounds locked stationary while overlapping cropped windows reveal sequentially under `Morph`.
+- **3-Level Morph Parallax (*Slides by Sander*):** **Level 1** overlay reveal (copy Slide 1 BG to Slide 2, drag up *less* than foreground) → **Level 2** multi-slide vertical scroll → **Level 3** dark-tinted mountain cutouts parting & reversing back to a closing slide.
+- **Differential-Scale `5.00 s` Parallax:** Crop background skyline slightly smaller on Slide 1; on Slide 2 scale midground/foreground (walls, trees) larger with **`Ctrl+Shift`** (center scaling!) while background stays slower; move train/vehicle off-canvas across the frame; **`Transitions > Morph` (`5.00 s`)**, exit via `Transitions > Push`.
+- **Universal Motion-Path Parallax (Non-Morph / Older PowerPoint!):** Oversized BG + off-left logo + centered subject → **`Motion Path: Line`** (`Shift`-drag red endpoint horizontally; short travel on BG, full-width on logo, opposite `Left` on subject) — set **all** to **`Start: With Previous`**.
+- **Photoshop Pre-Split Option:** Expand image borders using **`Generative Fill`** + isolate foreground subjects with **`Object Selection Tool`**, export transparent PNG layers (BG / mid / subject / FG) — inspired by web `ParallaxLayer` `factor` speed multipliers.
+- **Wood-Desk Postcard Frame Specs (*Luis Urrutia*):** Dark wood desk BG → centered `Rectangle` with **`13 pt` pure White border** (`Line Width: 13 pt`) + paper texture via **`Fill > Picture or texture fill > Clipboard`** + **`Freestyle Script`** title → nest `Slide Zoom` / `Morph` dive.
+- **Infinite Zoom with Auto-Advancing Intro Video:** Slide 1 full-bleed zoom-in `.mp4` (`Start: Automatically`, **`On Mouse Click` UNCHECKED**, **`After:`** = exact video length) → dives seamlessly into Slide 2 map/paper frame with nested **`Slide Zoom` (`Zoom Border > No Outline`)**.
+- **70% Transparent Crop-Pan Reveal:** Pure black BG + photo at **`70%` transparency** cropped 1/4 below edge → Slide 2 pans the **Crop window** up to reveal the hidden quarter while shifting text/clouds upward under `Morph`.

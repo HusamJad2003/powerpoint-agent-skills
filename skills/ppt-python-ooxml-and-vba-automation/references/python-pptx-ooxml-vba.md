@@ -244,6 +244,21 @@ Sub BatchExportPngAndPdf()
 End Sub
 ```
 - **Macro Security Hygiene:** Save finished deliverables as standard **`.pptx`** (macros stripped) for safe email/client distribution; retain `.pptm` only as your internal generator workbook.
+- **Complete-Code AI VBA Prompt (Grok AI / ChatGPT — Zero Python):**
+  > *"Generate VBA code for a PowerPoint presentation with 10 slides about [Topic], include full content for each slide, no placeholders."*
+  - Enable `Developer` tab if hidden (`File > Options > Customize Ribbon > Developer`) → `Alt + F11` → `Insert > Module` → paste the **entire** `Sub ... End Sub` block → press `F5`. *(Only run VBA from trusted sources; partial pastes throw compile errors!)*
+
+---
+
+## 5B. Bulk Data-Driven Chart Decks, `marimo`, `7-Zip` `.glb` Fix & HTML Dashboards
+
+- **Bulk `140+` Chart Slides in `~3 Seconds` (`python-pptx` + `pandas`):** Run a **`PPT Debug`** script first to print hidden zero-based `layout_idx` and `placeholder_idx` values from `template.pptx`, then populate charts from a 6-column `data.xlsx`! *(Full runnable scripts in [`ppt-excel-linked-charts-and-batch-decks`](../../ppt-excel-linked-charts-and-batch-decks/SKILL.md).)*
+- **Grouped Shapes Gotcha (`python-pptx`):** `shape.has_text_frame` skips text nested inside **`GroupShape`** containers — recursively walk `shape.shapes` whenever auditing/updating grouped slides!
+- **Database/API-to-Deck Pattern:** Pull structured records (e.g., CSV, SQL, or scientific APIs like UniProt IDs), generate high-DPI plots, and inject directly into a branded `Presentation("template.pptx")` Slide Master (keep normal slides empty in `template.pptx`!).
+- **Interactive Python + SQL Slide Mode (`marimo`):** Replace static STEM/data decks with **`marimo` notebooks** running live Python/SQL cells, interactive sliders, searchable DataFrame widgets, minimap, and built-in speaker notes.
+- **Gamma API Pipelines:** Use Gamma's **API** / **Agent Mode** when automating recurring research-to-styled-deck workflows outside Python OOXML.
+- **`Plotly.js` Offline HTML Dashboard Deck Rule:** When prompting an LLM to emit a standalone interactive `Plotly.js` HTML presentation/dashboard, paste **ONLY 1 sample JSON row** to define schema — **never** paste thousands of raw CSV/JSON rows!
+- **`7-Zip` Custom `.glb` Lighting Cleanup:** If a custom Vectary/Sketchfab `.glb` renders over-bright in PowerPoint, close PowerPoint → open `.pptx` via **`7-Zip`** → locate and adjust/remove the **4 extra default lights** PowerPoint injects into the slide/3D XML.
 
 ---
 

@@ -262,4 +262,37 @@ flowchart LR
 ```
 
 - **Buffer Slide Reset Trick:** Insert an invisible duplicate slide with `Transitions > None` (`After: 00:00.00`) whenever you need to reset a 3D model's angle without an awkward cross-screen spin.
-- **Circular Text Around a 3D Globe:** `Shape Format > Text Effects > Transform > Circle`, match `Width = Height` (e.g., `12×12 cm`), expand **Character Spacing** with ` --- ` separators, and rotate slightly across Morph slides.
+- **Circular Text Around a 3D Globe:** `Shape Format > Text Effects > Transform > Circle`, match `Width = Height` (e.g., `12×12 cm`), expand **Character Spacing** with ` --- ` separators, and rotate slightly (`90°`) across Morph slides.
+
+---
+
+## 12. Advanced 3D Recipes: Laptop Emission `.glb`, Window Doors, Page Flip & Photo Cube
+
+### A. Custom-Screen 3D Laptop (`Vectary` `.glb` + `7-Zip` Lighting Fix)
+1. **Quick 2D Alternative:** Draw rectangle over laptop photo → insert screenshot → `Shift`-select photo then rectangle → `Merge Shapes > Intersect` (or Picture Placeholder).
+2. **True 3D Laptop Screen Asset:** Set `Design > Slide Size` to **`2560 × 1600 px`**, crop screenshot `16:9`, **`Save As > PNG (Just This One)`**.
+3. **Bake Emission Texture:** Open `vectary.com > Workspaces` → load laptop 3D model → select `Screen` → upload PNG to **`Emission`** texture → export **`.glb`**.
+4. **Animate in PowerPoint:** `Insert > 3D Models > This Device` → **`Animations > Turntable`** (`Continuous`, **`5.0 s`**, `Smooth Start/End: 2.0 s`). *(Also works with hinged opening Morph: keyboard `Y-Rotation 270° → 290°`, screen `0°` over `2.0 s`.)*
+5. **Fix Over-Bright 3D Glare (`7-Zip` XML Cleanup):** Close PowerPoint → open `.pptx` archive in **`7-Zip`** → locate and adjust/remove the **4 extra default lights** PowerPoint injects around custom `.glb` models.
+- **CRITICAL GOTCHA:** **NEVER group (`Ctrl+G`) a 2D image onto a 3D model** — PowerPoint flattens it and strips all 3D rotation!
+
+### B. Opening 3D Perspective Window Doors (`Morph`)
+1. `Blank` slide + Gradient BG. Build window pane (`Frame`, `No Outline`, centered `Rectangle` `Ctrl+G`, semi-transparent glass `Send to Back` → `Ctrl+G`). Duplicate, `No Fill` pane, duplicate again → **`Rotate > Flip Horizontal`** for the right door.
+2. Apply **`Bevel > Cross`**, **`3-D Format > Depth: 15 pt`**, **`3-D Rotation > Perspective: Perspective Front`**.
+3. Duplicate slide → set each door's **`X Rotation` to `100°–110°`** to swing outward revealing a cropped background photo (`Send to Back`) → apply **`Transitions > Morph`**.
+
+### C. Realistic 3D Book Page Flip (`Alt+4`)
+1. Name layers in `Selection Pane` (`BG`, `the book`, page group); Slide 1 = `Fade`, Slide 2 = `Morph`.
+2. On Slide 2, select page group → press **`Alt+4`** → `Effects > 3-D Rotation` → set **`Perspective: 60`** **FIRST**, then **`X Rotation: 180°`**.
+
+### D. 3D Photo Cube (`Off Axis 1` Presets)
+1. Crop 3 photos to **`1:1`** square (`3.23" × 3.23"`).
+2. `Picture Format > Picture Effects > 3-D Rotation`: **`Off Axis 1 Left`**, **`Off Axis 1 Right`**, **`Off Axis 1 Top`**.
+3. Align edges cleanly → `Ctrl+G` group → add Bevel. Place `3.23" × 3.23"` base rectangle (`Send to Back`) with **`Perspective Lower Right`** shadow (**`Transp: 65%, Size: 120%, Blur: 9 pt, Angle: 140°, Dist: 108 pt`**).
+
+### E. Custom 3D Key, Astronaut Walk-Out & Sourcing Rules
+- **3D Key:** 2 circles + rect + teeth → `Subtract`/`Union` → gold gradient (`No Outline`) → Top/Bottom Bevel + `3-D Rotation` → increment angle across `Morph` slides.
+- **Astronaut Photo Walk-Out (`Scene 4`):** Insert cropped Moon surface inside a gallery frame PNG → `Insert > 3D Models > From Online Sources > All Animated 3D Models` → select **`3D Model > Scenes > Scene 4`** (forward walk emerging out of the frame!).
+- **Starry Space BG & Solar System:** Set starfield via `Format Background > Clipboard`; hide upcoming planets tiny & `Send to Back`; layer ambient background video (`Start: Automatically`) + bottom black 2-stop gradient scrim **behind** (`Bring to Front` on the 3D model!).
+- **Free 3D Asset Sources:** **`sketchfab.com`** (4K `.glb`), **`CGTrader.com`** (free account for specialized props like flashlights), **SketchUp**, and built-in **Stock 3D Models**.
+- **2 Critical Slide Show Rules:** (1) **Live mouse spinning does NOT work during Slide Show** — pre-choreograph angles via duplicated slides + `Morph`! (2) Keep **only one active 3D model per Morph sequence**; paste secondary static angles via `Ctrl+X/V > Paste as Picture`. Also **delete entrance animations** on 3D models before Morphing (they conflict!).
