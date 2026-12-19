@@ -1,5 +1,6 @@
 # Video & media binaries
 *.mp4
+!docs/assets/videos/powerpoint_3d_motion_reel.mp4
 *.mkv
 *.mov
 *.avi
