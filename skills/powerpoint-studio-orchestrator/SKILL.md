@@ -18,7 +18,7 @@ Intake, creative direction, and routing hub for all **25 specialist PowerPoint s
 - **D1 Core Design (9):** `color-theory-and-palettes` → `typography-and-font-pairing` → `layout-grids-and-visual-hierarchy` → `consulting-slides` → `slide-master` → `glassmorphism` → `data-charts` (+ `merge-shapes`, `ribbon-buttons`).
 - **D2 Motion & Video:** `morph` → `simple-3d` → `motion-paths` → `parallax` → `3d-showcase-deck-generator` (+ `creative-typography`, `multimedia-video`).
 - **D3 Interactive & Games:** `slide-zoom` → `interactive-quizzes` / `spinning-wheel-and-3d-games`.
-- **D4 AI, Data & Code:** `excel-linked-charts` + `python-ooxml-vba` + `ai-presentation-pipelines`.
+- **D4 AI, Data & Code:** `excel-linked-charts` + `python-ooxml-vba` + `ai-presentation-pipelines` + `vba-macros-and-micro-interactions` *(v7.2 add-on #27)*.
 - **D5 Delivery & Pitch:** `pitch-decks` → `presenter-delivery` + `mobile-tablet-and-web-decks`.
 
 ## Core Locks & Guards
