@@ -21,6 +21,7 @@ Strictly **PowerPoint-Excel chart integration** — live links, Top-N overlays, 
 
 ## Full Reference
 - [linked-charts-and-batch-automation.md](./references/linked-charts-and-batch-automation.md) — Linking, Gantt, speedometer, `PPT Debug`, batch code & archived skill guide.
+- [google-slides-parity-and-api.md](./references/google-slides-parity-and-api.md) — Google Slides API `batchUpdate`, linked Sheets charts, RTL shaping & [`SlidesFromSheets.gs`](../../templates/google_slides_bridge/SlidesFromSheets.gs).
 
 ## Connected Sibling Repositories
 - **Excel (`28` skills):** [`excel-agent-skills`](https://github.com/HusamJad2003/excel-agent-skills) — source KPI workbooks, charts, GL tie-outs & Google Sheets (`Code.gs`).
