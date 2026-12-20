@@ -1,18 +1,16 @@
 ---
 name: ppt-creative-typography-and-kinetic-text
 description: >-
-  Engineers broadcast-grade PowerPoint typography and kinetic text animations:
-  masked text entrances, typewriter and Cyber Text (Swivel by letter), dual-direction
-  neon glow titles, Arcade flicker fades, fill-plus-outline Glitch titles,
-  multi-column kerning hacks, Split-Crop line reveals, pencil-scribble drawing
-  animations, overlapped letter-by-letter hero covers, circular 3D globe text,
-  and corporate/editorial font pairing systems. Use when designing hero title
-  slides, motion-graphic text intros, or precision typography inside PowerPoint.
+  Broadcast PowerPoint typography and kinetic text: masked entrances,
+  typewriter/Cyber Swivel, dual-direction neon, Arcade flicker, Glitch fill+outline,
+  Split-Crop reveals, overlapped covers, circular 3D text, font pairings.
 ---
 
 # PowerPoint Creative Typography & Kinetic Text
 
 Turn flat text boxes into **motion-graphics-grade hero typography** directly inside Microsoft PowerPoint — zero After Effects required — while enforcing strict **script-safe animation rules** for LTR, RTL, CJK, and Indic decks.
+
+---
 
 ## When to Use This Skill
 - Building high-impact cover slides, section dividers, or motion-graphic intro titles.
@@ -21,28 +19,12 @@ Turn flat text boxes into **motion-graphics-grade hero typography** directly ins
 - Faking precise **kerning/tracking** via the multi-column Text Box hack or wrapping **circular text** around a 3D globe.
 - Choosing clean **display + body font pairings** and exact line/character spacing presets.
 
+---
+
 ## Progressive Disclosure Reference
 - [Kinetic Typography, Masks, Glow Titles & Kerning Recipes](./references/kinetic-text-and-typography-recipes.md) — Exact fonts, `pt` sizes, shadow blur/size percentages, `Bounce End` values, `Repeat` counts, Z-order masks, pencil-tip pivot grouping, and font-pairing matrix.
 
-## Universal Language & Script Execution
-- **Mirrors User Language:** Conduct discovery and build slide text natively in any language worldwide (LTR, RTL, CJK, Indic, BiDi).
-- **CRITICAL — Cursive & Abugida Safety:**
-  - **Arabic, Persian, Urdu (RTL cursive) & Indic / Thai abugidas:** **NEVER** apply `Animate text: By letter` or `Morph: Characters` (`byChar`) — PowerPoint splits connected glyphs and breaks ligatures/diacritics. Use **`By word`**, **`All at once`**, **Masked `Fly In`**, or **`Wipe` (`From Right` for RTL, `From Left` for LTR)** instead.
-  - **Latin, Cyrillic, Greek (LTR non-cursive):** `By letter` (`0.03 s` Typewriter, `10%` delay `Swivel`) and `byChar` Morph are fully safe.
-  - **CJK (Chinese, Japanese, Korean):** Populate `<a:ea>` font slots, use `1.35x–1.55x` line spacing on body copy, and avoid extreme `20 pt` character tracking on dense phrases.
-- **Canonical UI Paths:** Always keep English Ribbon paths in backticks (`Font > Character Spacing`, `Effect Options > Animate text`) and note localized equivalents only if asked.
-
-## Mandatory Interactive Discovery Interview (Ask Before Building)
-Before designing a hero title or kinetic text sequence, ask these **5–6 compact questions** in the user's language:
-1. **Text role & slide context:** Cover slide, section divider, video intro, quote callout, or CV/kinetic showcase? Share exact headline + subtitle copy. *(Default: 16:9 cover/divider slide)*
-2. **Visual effect style:** Clean masked reveal, Split-Crop line reveal, Typewriter / Cyber `Swivel`, Neon Glow / Arcade Flicker, Glitch Fill+Outline, Overlapped Letters, Circular 3D text, or Scribble draw? *(Default: Split-Crop line reveal for corporate; Dual-direction Neon or Masked `Fly In` for showcase)*
-3. **Typography & pairing:** Corporate brand fonts, or curated pairing (e.g., `Avenir Next` + `Darker Grotesque`, `Montserrat Black` + `ExtraLight`, `Raleway ExtraBold`, `League Spartan Black`)? *(Default: script-safe modern sans pairing)*
-4. **Language, script & direction:** Target language and writing system (LTR / RTL / CJK / Indic / BiDi)? *(Default: match user prompt language; auto-lock safe animation mode)*
-5. **Color palette & background:** Dark studio backdrop (`#000000` / `#0B1220`), light minimal canvas, or photo background? Exact accent hex? *(Default: high-contrast dark canvas for glow/neon; clean light canvas for corporate)*
-6. **Timing & output:** Click-triggered live talk, auto-playing video intro (`After: 00:00.00`), or looping kiosk? Export `.pptx` only or also `.mp4`/`.gif`? *(Default: auto-play `0.5–1.5 s` crisp timing, `.pptx`)*
-
-- **Fast-Track Rule:** If the user writes **`"use recommended defaults"`**, echo defaults in 4 lines and build immediately.
-- **Pre-Build Confirmation Brief:** Confirm exact font, `pt` size, letter/line spacing, color/glow hex, mask Z-order, script-safe animation mode, and timing before building.
+---
 
 ## Quick Kinetic Typography Selector
 | Effect | Font & Size Preset | Key Animation / Mechanic | Safe for RTL Cursive? |
@@ -59,15 +41,7 @@ Before designing a hero title or kinetic text sequence, ask these **5–6 compac
 | **Pencil Scribble Draw** | `Draw` tab freeform ink | `Wipe` / `Motion Path` + pencil grouped w/ invisible tip circle pivot | **Yes** |
 | **Circular 3D Globe Text** | `Poppins ExtraBold` + `---` | `Text Effects > Transform > Circle`, equal W/H, rotate `90°` w/ Morph | **LTR only** |
 
-## Craft & Verification Gate
-- **Anti-AI-Slop Standard:** Ban default `Calibri`/`Times New Roman` cover text, stretched aspect-ratio letters, `WordArt` heavy 3D bevels on body copy, thin script fonts during fast intro reveals, and visible borders on masking rectangles.
-- **Post-Build Verification Checklist:**
-  1. Spellcheck **before** running `Merge Shapes` or `Paste as Picture` (keep editable source text hidden in `Selection Pane`!).
-  2. Verify zero `Shape Outline` leaks on background-matched mask rectangles.
-  3. Confirm `Animate text: By letter` / `byChar` is **never** applied to cursive RTL or Indic/Thai runs.
-  4. Verify `Start: With Previous` pairing on dual-layer (`fill` + `outline` or dual-direction neon) text layers so both move identically.
-  5. Test playback with `Shift+F5` for flicker smoothness, letter spacing, and zero clipping at edges.
-- **Multi-Skill Handoff:** Combine with cutout reveals via [`ppt-merge-shapes-and-image-masking`](../ppt-merge-shapes-and-image-masking/SKILL.md), video-in-text via [`ppt-multimedia-video-and-mp4-export`](../ppt-multimedia-video-and-mp4-export/SKILL.md), or full deck direction via [`powerpoint-studio-orchestrator`](../powerpoint-studio-orchestrator/SKILL.md).
+---
 
 ## ALWAYS DO / NEVER DO
 
@@ -84,3 +58,13 @@ Before designing a hero title or kinetic text sequence, ask these **5–6 compac
 - **NEVER** leave a thin border (`Shape Outline`) on a masking rectangle hiding kinetic text.
 - **NEVER** apply heavy 3D `WordArt` effects to dense body paragraphs.
 - **NEVER** use thin calligraphic script fonts for fast kinetic intro reveals (they become illegible mid-motion).
+
+---
+
+## Protocol & Verification Gate
+
+Follow [`UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md`](../../docs/guides/UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md) for multilingual execution, 2-round intake (Fast-Track skip + Pre-Build Brief), and Anti-AI-Slop rules.
+
+- **Intake focus:** Confirm (1) text role/copy, (2) effect (Masked, Split-Crop, Typewriter/Cyber `Swivel`, Neon, Arcade, Glitch, Overlapped, Circular 3D, Scribble), (3) font pairing, (4) language/script, (5) dark (`#000000`/`#0B1220`) vs. light canvas + accent HEX, (6) trigger/timing (`0.5–1.5 s`, `After: 00:00.00`) & `.pptx`/`.mp4`/`.gif`.
+- **CRITICAL cursive/abugida guard:** **NEVER** apply `Animate text: By letter` or `Morph: Characters` (`byChar`) to Arabic/Persian/Urdu or Indic/Thai — use `By word`, `All at once`, Masked `Fly In`, or `Wipe` (`From Right` RTL / `From Left` LTR). Latin/Cyrillic/Greek allow `0.03 s` Typewriter & `10%` delay `Swivel`; CJK needs `<a:ea>` + `1.35–1.55×` line height (skip extreme `20 pt` tracking).
+- **Verify:** Spellcheck *before* `Merge Shapes`/`Paste as Picture` (keep hidden editable backup in `Selection Pane`), zero mask `Shape Outline` leaks, `Start: With Previous` on dual layers, and `Shift+F5` playback check. Pair with [`ppt-merge-shapes-and-image-masking`](../ppt-merge-shapes-and-image-masking/SKILL.md), [`ppt-multimedia-video-and-mp4-export`](../ppt-multimedia-video-and-mp4-export/SKILL.md), or [`powerpoint-studio-orchestrator`](../powerpoint-studio-orchestrator/SKILL.md).

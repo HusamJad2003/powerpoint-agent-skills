@@ -1,17 +1,16 @@
 ---
 name: ppt-spinning-wheel-and-3d-games
 description: >-
-  Builds interactive spinning wheels, gamified menus, rotating cards, and 3D
-  dice games inside PowerPoint — including zero-wobble DIY Pie-Chart Wheels of
-  Fortune, custom-shape wheels, 8-slice spinning navigation menus with ungrouped
-  hamburger icons, 3D flipping photo cards with Morph, 6-layer 3D rotating dice,
-  and ClassPoint / web classroom spin wheels. Use for workshops, raffles,
-  icebreakers, classroom gamification, and creative interactive decks.
+  Interactive PowerPoint spinning wheels and games: zero-wobble Pie-Chart Wheels of
+  Fortune, custom vector wheels, 8-slice Morph menus, 3D flipping cards, 6-layer
+  rotating dice, ClassPoint and web wheels.
 ---
 
 # PowerPoint Spinning Wheel & 3D Games
 
 Gamify workshops, trainings, classrooms, and interactive portfolios with **zero-wobble spinning wheels**, **8-slice rotating navigation menus**, **3D flipping cards**, and **3D tumbling dice**—built natively in PowerPoint (plus instant add-in/web options).
+
+---
 
 ## When to Use This Skill
 - Creating a **DIY Wheel of Fortune / Random Name Picker** with 12+ equal slices that starts and stops unpredictably on click.
@@ -20,29 +19,12 @@ Gamify workshops, trainings, classrooms, and interactive portfolios with **zero-
 - Adding **interactive 3D rotating dice** (`1–6` stacked 3D models or Morph tumbling roll) for board games and icebreakers.
 - Launching an instant **ClassPoint** classroom spin wheel (with Stars, Auto Pick, Emoji Cards) or **AhaSlides / Wheel of Names** fallback for 30+ live phone entries.
 
+---
+
 ## Progressive Disclosure Reference
 - [Spinning Wheels, 8-Slice Menus, 3D Cards & Rotating Dice Recipes](./references/wheel-dice-and-cards.md) — Step-by-step builds with official English Ribbon paths, exact timings/angles, wobble-fix instructions, custom shapes method, and ClassPoint/web alternatives.
 
-## Universal Language & Script Execution
-Design spinning wheels, gamified menus, flipping cards, and 3D dice natively in **any language and script worldwide**:
-- **RTL Scripts (Arabic, Hebrew, Persian, Urdu):** Mirror the 8-slice spinning menu pointer/reading order (so active slices rotate naturally into the RTL reading position), right-align flip-card back descriptions and bios (`rtl="1"`), use complex-script fonts, and avoid **`Morph: Characters`** on cursive RTL card headings (use **`Objects`** or **`Words`**).
-- **CJK, Indic, Cyrillic, Greek & Southeast Asian Scripts:** Check radial legibility of every slice label *before* flattening native Pie Charts (`Ctrl + X` → `Paste as Picture`)—use concise labels, clean sans fonts, and slightly smaller radial font sizes to prevent clipping of tall diacritics (Arabic/Devanagari/Thai) or dense CJK characters.
-- **BiDi & Cross-Locale Consistency:** Keep internal **`Selection Pane`** trigger IDs in clean ASCII (`Btn_Spin`, `Wheel_Pic`, `Anchor`, `Btn_Roll`, `dice 1..6`) so animations remain intact across localized PowerPoint versions, while localizing all visible labels (`SPIN`/`STOP`, `ROLL`, slice entries, dice challenges, card specs, numerals). Show canonical **English Ribbon paths** alongside the user's localized UI labels.
-
-## Mandatory Interactive Discovery Interview (Ask Before Building)
-Before constructing any wheel, rotating menu, flip card, or 3D dice deck, run a concise **single-round discovery interview** (max 6 questions, in the user's language) with recommended defaults:
-
-| # | Question | Recommended Default |
-| :--- | :--- | :--- |
-| 1 | **Gamification mechanic?** (offline Pie-Chart spin wheel, custom-shape vector wheel, 8-slice spinning Morph menu, 3D flipping photo/bio cards, 6-layer 3D rotating dice, ClassPoint Name Picker, or web AhaSlides/Wheel of Names) | Pie-Chart Wheel of Fortune (flattened as Picture) for offline raffles |
-| 2 | **Entries, slices, or card count?** (exact participant names/topics, 8 menu labels, dice challenge prompts, or card front/back fields; equal vs. weighted odds) | 8–12 equal-value slices (`1` in Column B for exact symmetry) |
-| 3 | **Motion physics & controls?** (fast anti-gaming `0.50 s` spin + manual click brake, `1.00 s` Morph menu rotation, `2.00 s` 180° flip, backward/forward Q&A Morph) | `0.50 s` continuous `Spin` (`Until Next Click`) + same-trigger `Appear` brake |
-| 4 | **Delivery environment & crowd size?** (offline laptop presenter, Windows desktop ClassPoint + Stars, or 30+ live phone participants) | Offline desktop PowerPoint (`Shift + F5`); suggest web wheel for 30+ live entries |
-| 5 | **Visual aesthetic, 3D depth & palette?** (editorial light studio cards, bold matte-pastel game wheel, monochrome + 1 accent, brand hex codes, shadow/bevel preference) | Studio light canvas + harmonious 3–4 tone alternating palette + crisp top pointer |
-| 6 | **Language, script direction & fonts?** (language(s), LTR/RTL/CJK/BiDi, localized `SPIN`/`ROLL`/`FLIP` labels, numeral format, display/body font stack) | Match user's prompt language with native legible fonts sized inside each slice |
-
-- **Fast-Track Rule:** If the user says **`"use recommended defaults"`** (or supplies exact slices/mechanic upfront), proceed directly after echoing your chosen defaults in 3 lines.
-- **Pre-Build Confirmation Brief:** Confirm the exact mechanic, slice/card count, timing & brake stack, palette, delivery environment, and language/script formatting before assembling the slide.
+---
 
 ## Quick Gamification Selector
 | Deliverable | Best Technique | Critical Setting | Expected Visual Result |
@@ -55,6 +37,8 @@ Before constructing any wheel, rotating menu, flip card, or 3D dice deck, run a 
 | Team bio / spec card reveal | 3D Flipping Photo Card | `180°` 3D rotation + size scale + `Morph 2.00 s` | Card pops forward & flips 180° to reveal details on back |
 | Board game / icebreaker roll | 3D Rotating Dice | 6 stacked `dice 1..6` + `0.50 s` `ROLL` trigger | Snappy tumbling cycle landing cleanly on faces 1–6 |
 
+---
+
 ## Core Build Workflow
 1. **Center & Flatten Before Spinning:** Always convert live native Pie Charts to a static **Picture** (`Ctrl + X` → `Paste as Picture`) so text label widths never shift the rotation center.
 2. **Rename Trigger Elements First:** Open `Selection Pane` (`Alt + F10`) and name `Btn_Spin`, `Anchor`, `Wheel_Pic`, `Btn_Roll`, `dice 1..6` before adding animations.
@@ -62,15 +46,7 @@ Before constructing any wheel, rotating menu, flip card, or 3D dice deck, run a 
 4. **Lock Slide Advance:** Disable `Transitions > Timing > Advance Slide > On Mouse Click` on wheel/dice slides so missed clicks never skip ahead.
 5. **Test Rotation & Centering (`Shift + F5`):** Run at least 5 consecutive start/stop clicks to verify zero wobble, unpredictable stops, and clean alignment with the top pointer triangle.
 
-## Craft & Verification Gate
-- **Anti-AI-Slop Standard:** Ban raw rainbow default pie charts, off-center wobbling spins, generic dark-navy neon-ring wheels, muddy 3D bevels, unreadable upside-down micro-labels, and jarring mismatched clip art. Maintain cohesive palette harmony, crisp pointer-to-slice contrast, clean studio shadows, and legible radial typography.
-- **Post-Build Verification Checklist:**
-  1. Confirm live Pie Charts were **Cut & Pasted as Picture** and run **5+ consecutive `Shift + F5` start/stop clicks** checking zero wobble, unpredictable stopping angles, and clean top-pointer alignment.
-  2. Verify the brake effect (`Entrance > Appear`) coexists with `Emphasis > Spin` under the **exact same Trigger** (stacked via **`Animations > Add Animation`**).
-  3. Confirm **`Advance Slide > On Mouse Click`** is disabled on wheel/dice slides so missed clicks never advance the deck.
-  4. For 3D flipping cards, verify **`Transitions > Morph`** is applied to **both** slides so forward and backward Q&A navigation reverses cleanly.
-  5. Inspect dice face cycling (`dice 1..6`), shadow overlap, and radial text legibility/script shaping at full-screen projection resolution.
-- **Multi-Skill Handoff:** When gamified slides sit inside a broader branded deck with custom Slide Masters, zoom hubs, quiz scoring, or Python-generated slides, coordinate via [powerpoint-studio-orchestrator](../powerpoint-studio-orchestrator/SKILL.md).
+---
 
 ## ALWAYS DO / NEVER DO
 
@@ -88,3 +64,13 @@ Before constructing any wheel, rotating menu, flip card, or 3D dice deck, run a 
 - **NEVER** forget `Repeat: Until Next Click`—without it, the wheel stops rigidly after a single 360° turn.
 - **NEVER** use the main Animations gallery to add `Appear` on top of `Spin`—it overwrites and deletes the `Spin` animation.
 - **NEVER** leave ClassPoint running in PowerPoint Online—install the Windows desktop add-in.
+
+---
+
+## Protocol & Verification Gate
+
+Follow [`UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md`](../../docs/guides/UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md) for multilingual execution, 2-round intake (Fast-Track skip + Pre-Build Brief), and Anti-AI-Slop rules.
+
+- **Intake focus:** Confirm (1) mechanic (Pie-Chart Wheel, vector wheel, 8-slice Morph menu, 3D flip cards, 6-layer dice, ClassPoint Name Picker, web wheel for `30+` live users), (2) entries/`8–12` equal slices (`1` in Col B), (3) `0.50 s` `Spin` + brake / `1.00 s` Morph menu / `2.00 s` 180° flip, (4) offline desktop vs. ClassPoint/web, (5) 3–4 tone alternating palette + top pointer, (6) language/RTL/localized `SPIN`/`ROLL`/`FLIP`.
+- **RTL & ASCII IDs:** Mirror 8-slice menu reading/pointer order, right-align flip-card backs (`rtl="1"`), check radial label clearance *before* `Paste as Picture`, keep `Selection Pane` IDs ASCII (`Btn_Spin`, `Wheel_Pic`, `Anchor`, `Btn_Roll`, `dice 1..6`), zero `byChar` on cursive headings.
+- **Verify:** Pie chart flattened via `Cut > Paste as Picture`, `5+` `Shift+F5` spin/stop clicks (zero wobble), brake `Appear` shares exact Trigger with `Spin` (`Add Animation`), `Advance Slide > On Mouse Click` off, bidirectional `Morph` on both flip slides, `dice 1..6` cycling & projection readability. Coordinate via [`powerpoint-studio-orchestrator`](../powerpoint-studio-orchestrator/SKILL.md).

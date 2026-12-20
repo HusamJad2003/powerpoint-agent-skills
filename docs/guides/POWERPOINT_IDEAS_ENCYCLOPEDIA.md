@@ -3,6 +3,8 @@
 Complete, deduplicated catalog of every pure-PowerPoint idea, recipe, shortcut, Morph mechanic, 3D workflow, interactive game, AI pipeline, and delivery rule extracted across **Notebooks 1–5** and mapped directly to the **23 skills** inside this repository.
 
 > **Transparency & Purity Note:** Raw NotebookLM exports span `1,213` declared slots across all Office apps, yielding **`222` unique canonical PowerPoint entries** and **`378` distinct named PowerPoint techniques** (we explicitly reject inflated `2,000+` claims). Standalone Excel-only, Power BI, DAX, Power Query, MegaStat, Word-report, and unrelated non-PowerPoint topics are strictly excluded. Only PowerPoint-linked Excel charts belong here. (`IDEA-0288` is kept solely as a mobile drawer UX reference inspiring PowerPoint's Morph drawer.)
+>
+> **2026 Expansion Pack (`+46` New Ideas → `268` Total Curated Entries):** See [`NEW_IDEAS_EXPANSION_2026.md`](NEW_IDEAS_EXPANSION_2026.md) for the exact `MoidpS7oop0` (`1.4M` views) teardown, **15 standout videos** from **PowerPoint World (`@powerpointworld_official`)**, **25 uncataloged gems** from the local `673`-URL archive, **6 modern 2025/2026 UI & M365 techniques** (`Bento Grid Morph`, `Liquid Glass 2.0`, `3D Exploded View`, `Cameo Morph`, `Copilot Narrative Builder`, `Speaker Coach`), and a **Rust / Rattle / RTK** token-efficiency comparison.
 
 ## 1. Distribution Across the 5 Domains
 

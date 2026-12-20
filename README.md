@@ -1,47 +1,82 @@
 # PowerPoint Agent Skills — 23 AI Skills Distilled from 8+ Years of PowerPoint Craft
 
-**An open-source, pure-English library of 23 standalone PowerPoint AI Agent Skills (`1` Master Studio Orchestrator + `22` Granular `ppt-*` Specialist Skills) across 5 domains** — distilled from **over 8 years of hands-on PowerPoint learning, design, and production work** across executive consulting decks, 3D motion graphics, live Morph choreography, kinetic typography, multimedia/MP4 video, interactive games, linked Excel charts, automation, and live delivery.
+**An open-source, pure-English library of 23 standalone PowerPoint AI Agent Skills (`1` Master Studio Orchestrator + `22` Granular `ppt-*` Specialist Skills) across 5 domains** — distilled from **over 8 years of hands-on PowerPoint learning, design, and production work**, backed by **`288` curated PowerPoint ideas** (`222` canonical NB1–NB5 entries / `378` techniques + `66` verified 2026 expansion entries).
 
-> **Engineered for Antigravity, Claude Code, OpenAI Codex, Cursor, GitHub Copilot, and any `SKILL.md`-compatible agent** — **works natively in any language worldwide**, **interviews you before building**, and keeps startup context ultra-lean (**`~3,594` est. discovery tokens** for all 23 skills).
+> **Engineered for Antigravity, Claude Code, OpenAI Codex, Cursor, GitHub Copilot, and any `SKILL.md`-compatible agent** — **works natively in any language worldwide**, supports **Portable Swarm Mode** (with or without `/swarm`), builds **Gamma-style visual cards & smart diagrams**, and cuts idle startup context to **`~1,615` est. tokens (`-55.1%`)**.
 
 [![23 PowerPoint Skills](https://img.shields.io/badge/PowerPoint%20Skills-23%20(1%20Orchestrator%20%2B%2022)-0EA5E9?style=flat-square)](#complete-23-powerpoint-skills-catalog)
-[![8+ Years Craft](https://img.shields.io/badge/Craft%20Distillation-8%2B%20Years%20Hands--On-0F766E?style=flat-square)](#origin--craft--over-8-years-of-powerpoint-practice)
+[![Mandatory EN Guide PDF](https://img.shields.io/badge/Mandatory%20Guide%20PDF-English%20Manual%20Included-059669?style=flat-square)](#mandatory-english-usage-guide-pdf)
+[![288 Curated Ideas](https://img.shields.io/badge/Curated%20Ideas-288%20(222%20%2B%2066%20Expansion)-0F766E?style=flat-square)](#origin--craft--over-8-years-of-powerpoint-practice)
 [![Works in Any Language](https://img.shields.io/badge/Works%20in%20Any%20Language-LTR%20%C2%B7%20RTL%20%C2%B7%20CJK%20%C2%B7%20BiDi-10B981?style=flat-square)](#works-in-any-language--interactive-design--motion-discovery)
-[![8 Live PowerPoint GIFs + MP4 Reel](https://img.shields.io/badge/8%20Live%20GIFs%20%2B%20MP4-22--Slide%20Morph%20Deck-D8256A?style=flat-square)](#live-animated-powerpoint-motion-gallery)
-[![Startup Tokens](https://img.shields.io/badge/Startup%20Discovery-~3.6K%20est.%20tokens-64748B?style=flat-square)](docs/guides/TOKEN_BUDGET_AND_BENCHMARKS.md)
+[![Startup Tokens](https://img.shields.io/badge/Startup%20Tokens-~1.6K%20est.%20(-55%25)-64748B?style=flat-square)](docs/guides/TOKEN_BUDGET_AND_BENCHMARKS.md)
+[![Portable Swarm](https://img.shields.io/badge/Portable%20Swarm-Mode%20A%20%2F%20Mode%20B-4F46E5?style=flat-square)](docs/guides/PORTABLE_SWARM_PROTOCOL.md)
 [![MIT License](https://img.shields.io/badge/License-MIT-64748B?style=flat-square)](LICENSE)
+
+---
+
+## Mandatory English Usage Guide PDF
+
+> **REQUIRED CORE DELIVERABLE:** **[`docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf`](docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf)** is a **mandatory companion manual** included whenever these 23 skills are cloned, copied, downloaded, or installed.
+>
+> - **Automatic enforcement:** Both [`scripts/install-skills.ps1`](scripts/install-skills.ps1) and [`scripts/install-skills.sh`](scripts/install-skills.sh) automatically copy the PDF beside the installed skill folders (no opt-out flag by default), validate the `%PDF-` header and file size (`>10 KB`), and fail loudly if missing or corrupted.
+> - **Direct HTTPS fallback (for AI agents or partial installs):** [`https://raw.githubusercontent.com/hossam2003gad-lgtm/powerpoint-agent-skills/main/docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf`](https://raw.githubusercontent.com/hossam2003gad-lgtm/powerpoint-agent-skills/main/docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf)
+> - **Agent policy file:** See [`AGENTS.md`](AGENTS.md) (`308` est. tokens — `<350` target) for machine-readable instructions enforced across Antigravity, Claude Code, Codex, Cursor, and GitHub Copilot.
 
 ---
 
 ## Origin & Craft — Over 8 Years of PowerPoint Practice
 
-This repository is the structured distillation of **more than 8 years of hands-on PowerPoint learning, experimentation, slide engineering, and real-world presentation work** — turning hard-won habits, exact numeric parameters, Ribbon paths, Morph rules, Arabic/English BiDi fixes, and repeatable studio systems into **23 modular, machine-executable `SKILL.md` skills** backed by **`222` cataloged entries / `378` distinct named PowerPoint techniques**.
+This repository distills **more than 8 years of hands-on PowerPoint learning, experimentation, slide engineering, and production work** into **23 modular, machine-executable `SKILL.md` skills** backed by **`288` curated PowerPoint ideas**:
+- **`222` canonical NB1–NB5 entries / `378` distinct named techniques** ([`POWERPOINT_IDEAS_ENCYCLOPEDIA.md`](docs/guides/POWERPOINT_IDEAS_ENCYCLOPEDIA.md)).
+- **`+66` verified 2026 expansion entries (`EXP-001`–`EXP-066`)** ([`NEW_IDEAS_EXPANSION_2026.md`](docs/guides/NEW_IDEAS_EXPANSION_2026.md)): PowerPoint World (`MoidpS7oop0` teardown + 15 ideas), 25 uncataloged gems from our `673`-URL archive, 6 modern 2025/2026 patterns (Bento Grid Morph, Liquid Glass 2.0, Exploded 3D, Cameo Morph, Copilot Agent Mode, Speaker Coach), and **Infology (`@Infology1`)** `eatU9qXO9lQ` AiPPT Arabic structured prompting teardown + 8 standout ideas (`EXP-047`–`EXP-054`).
+- **8 deeply inspected 2025/2026 videos + 22-video Slide Zoom playlist (`EXP-055`–`EXP-066`):** One Skill PPT (`NZWyn-APYRU`, `RN3SQIMPmu4` + [22-video Slide Zoom playlist](https://www.youtube.com/playlist?list=PLASwOwyy8SvKV-Ws7i4nR1_m7dch21bcr)), Presentation Tutor (`cpJHJoen1uQ`), Luis Urrutia (`T3gf6MlkcbE`, `aQlTPUvVH5E`), decktator (`QZq3iaq7Q_8`), Trubon (`q42eSHnOAJ4`), and Tiny Skills (`R7OEfXxjd_0`) — covering click-proof video loops, 3D Moon Morph, Figma rounded-hexagon zooms, mouse-over pill navigation, and triangle-mosaic posters.
 
-Instead of vague one-line prompts that produce generic templates, every skill encodes:
-- **Exact official Microsoft 365 Ribbon click paths**, shortcuts, and XML/code snippets.
-- **Calibrated geometry, colors, shadows, angles, and timing curves** tested against real PowerPoint quirks.
-- **Explicit `ALWAYS DO` / `NEVER DO` failure-mode guards** that stop agents from making rookie mistakes (like `byChar` Morph on cursive Arabic, `Maximize` shrinking `16:9 → A4`, or grouping 2D images onto `.glb` 3D models).
+Every skill encodes **exact official Microsoft 365 Ribbon click paths**, calibrated geometry/colors/shadows/timing curves, and explicit **`ALWAYS DO` / `NEVER DO` failure-mode guards** (such as banning `byChar` Morph on cursive Arabic, `Maximize` shrinking `16:9 -> A4`, or grouping 2D images onto `.glb` 3D models).
 
 ---
 
-## 5-Domain Architecture & Progressive Disclosure Budget
+## 5-Domain Architecture & Before/After Token Savings
 
 ![5-Domain Architecture: 1 Master Orchestrator + 22 Specialist Skills](docs/assets/overview/architecture_5_domains.png)
 *Architecture diagram generated programmatically via Python Pillow (not a PowerPoint slide render). See [`docs/guides/SKILLS_ARCHITECTURE_MATRIX.md`](docs/guides/SKILLS_ARCHITECTURE_MATRIX.md) for end-to-end workflows.*
 
-### Estimated Token Footprint (Transparent Dual-Metric Report)
-![Estimated Token Footprint Across All 23 Skills](docs/assets/overview/token_budget_breakdown.png)
-*Chart generated programmatically via Python Pillow (`chars/4` conservative ceiling). Full `chars/4` **and** `words×1.33` breakdown in [`docs/guides/TOKEN_BUDGET_AND_BENCHMARKS.md`](docs/guides/TOKEN_BUDGET_AND_BENCHMARKS.md).*
+### Before vs. After Token Optimization (Zero Feature Loss)
+![Before vs. After Estimated Token Footprint Across All 23 Skills](docs/assets/overview/token_budget_breakdown.png)
+*Chart generated programmatically via Python Pillow (`chars/4` conservative ceiling). Full per-skill Before/After tables in [`docs/guides/TOKEN_BUDGET_AND_BENCHMARKS.md`](docs/guides/TOKEN_BUDGET_AND_BENCHMARKS.md).*
 
-| Scenario | What Loads Into Context | Est. Tokens (`chars/4`) | Est. Tokens (`words×1.33`) |
-| :--- | :--- | ---: | ---: |
-| **Session Startup (Idle)** | All `23` YAML frontmatter headers only | **`3,594`** | `2,325` |
-| **Avg 1-Skill Full Load** | Startup + 1 avg `SKILL.md` + `references/` | **`9,068`** | `6,543` |
-| **3-Skill Executive Deck** | Orchestrator + `scqa` + `data-charts` + `presenter-delivery` | **`22,293`** | `17,340` |
-| **Full Markdown Library** | All `23` `SKILL.md` + `24` `references/*.md` (excl. `.py` script) | **`129,500`** | `99,341` |
-| **Full Repo Incl. Generator Script** | Markdown + `generate_showcase_deck.py` (`25,312` code est.) | **`154,812`** | `112,369` |
+| Scenario | What Loads Into Context | Before -> After (`chars/4`) | Δ (`chars/4`) | Before -> After (`words×1.33`) | Δ (`words×1.33`) |
+| :--- | :--- | ---: | ---: | ---: | ---: |
+| **Session Startup (Idle)** | All `23` YAML frontmatter headers | **`3,594 -> 1,615`** | **`-55.1%`** | **`2,325 -> 991`** | **`-57.4%`** |
+| **Avg 1-Skill Light Load** | All-23 startup + 1 avg `SKILL.md` body | **`5,797 -> 3,028`** | **`-47.8%`** | `3,955 -> 2,030` | `-48.7%` |
+| **Avg 1-Skill Full Load** | All-23 startup + 1 avg `SKILL.md` + `references/` | **`9,068 -> 6,299`** | **`-30.5%`** | `6,543 -> 4,618` | `-29.4%` |
+| **4-Skill Executive Deck** | All-23 startup + Orch + `scqa` + `data-charts` + `delivery` | **`25,288 -> 19,957`** | **`-21.1%`** | `19,275 -> 15,398` | `-20.1%` |
+| **4-Skill 3D Morph Deck** | All-23 startup + Orch + `morph` + `simple-3d` + `typography` | **`29,889 -> 24,489`** | **`-18.1%`** | `22,978 -> 19,107` | `-16.8%` |
+| **All 23 `SKILL.md` Bodies** | Sum of `SKILL.md` bodies (excl. frontmatter) | **`50,670 -> 32,494`** | **`-35.9%`** | `37,492 -> 23,906` | `-36.2%` |
+| **Markdown Library (All 23)** | All `23` `SKILL.md` + `24` `references/*.md` | **`129,500 -> 109,345`** | **`-15.6%`** | `99,341 -> 84,421` | `-15.0%` |
+| **Full Repo Incl. `.py` Script** | Markdown + `generate_showcase_deck.py` (`25,312` `c/4`) | **`154,812 -> 134,657`** | **`-13.0%`** | `112,369 -> 97,449` | `-13.3%` |
 
-*(No external BPE tokenizer is assumed installed; both estimators are transparently disclosed and reproducible from disk.)*
+*(No external BPE tokenizer is assumed installed; both estimators are transparently disclosed and reproducible from disk. Companion `AGENTS.md` = `308` `c/4` / `165` `w×1.33`. All `references/*` and `scripts/*` files remain 100% untouched.)*
+
+### Engineering Note: Rust vs. Rattle vs. RTK for Token Consumption
+- **Markdown `SKILL.md` (Keep!):** Best universal format across Antigravity, Claude Code, Codex, Cursor, and Copilot — **`1,615` est. tokens** idle across all 23 skills (`-55.1%`).
+- **Rust CLI (Path-Addressed, e.g., `OfficeCLI` style):** Best future speed/token upgrade during *execution* (`50–85%` fewer tool/XML tokens vs. pasting raw OOXML).
+- **RTK (`Rust Token Killer`) CLI Proxy:** Great optional companion for coding/QA sessions (`60–90%` savings on noisy shell outputs — *not* on `SKILL.md` prose).
+- **Anthropic's Rattle (`anthropics/rattle`):** Do **not** use for PowerPoint skills — formal verification proofs *increase* tokens and it is an unmaintained systems-code research preview.
+
+---
+
+## Portable Swarm Mode & Gamma-Style Visual Cards
+
+### Portable Swarm Mode (Works With or Without `/swarm`)
+Follow **[`docs/guides/PORTABLE_SWARM_PROTOCOL.md`](docs/guides/PORTABLE_SWARM_PROTOCOL.md)** on *any* AI tool:
+- **Mode A — Native Parallel Swarm:** When `/swarm` or subagents exist, run strict file-ownership isolation across `brief-architect`, `deck-builder`, `visual-assets`, and an independent `qa-verifier`.
+- **Mode B — Sequential Role-Pass Swarm (Single-Agent Tools):** On ChatGPT, Codex, Copilot, standard Cursor, or single-session CLIs, step sequentially through **5 explicit roles** (`1. Strategist/Brief Lock` -> `2. Visual & Gamma Layout Architect` -> `3. Motion/3D/Interactive Engineer` -> `4. Data/Charts/Automation Specialist` -> `5. Cold-Eye Independent QA Verifier`) using a compact **6-line handoff state block (`<150` est. tokens)** and one targeted fix pass.
+
+### Gamma-Style Visual Cards & Smart Diagrams (Native PowerPoint)
+Follow **[`docs/guides/GAMMA_STYLE_DIAGRAMS.md`](docs/guides/GAMMA_STYLE_DIAGRAMS.md)** to replace dark-navy bullet walls with crisp, editable native shapes:
+- **Surface tokens (`16:9`):** `12–16 pt` rounded corners, `0.22"–0.28"` gutters, soft `#0F172A` `@ 8%` shadows, `>= 30%` open whitespace, `>= 4.5:1` contrast, and 3 light/editorial palettes (`Swiss Crisp White`, `Warm Editorial Paper`, `Sage Studio Soft`).
+- **7 ready layouts & 6 vector diagrams:** Fluid card grids, Split `40/60`, pastel KPI hero tiles, horizontal process ribbons, Bento stat mosaics, plus editable Flowcharts, Pyramids, Cycles, Funnels, Hub-and-Spoke, and Comparison Matrices.
+- **Exact Arabic RTL mirroring:** `x_rtl = 13.333 - x_ltr - shape_width`, swapped Split/Bento polarity, right-to-left ribbons, `<a:cs>` shaping, and a copy-ready `python-pptx` `add_gamma_card()` helper.
 
 ---
 
@@ -89,70 +124,75 @@ Every skill is authored in canonical English for universal portability and unamb
 
 | Resource | Description |
 | :--- | :--- |
+| **[Mandatory English Guide PDF (`REQUIRED`)](docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf)** | End-to-end human & AI usage manual enforced beside every install ([HTTPS fallback](https://raw.githubusercontent.com/hossam2003gad-lgtm/powerpoint-agent-skills/main/docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf)) |
+| **[`AGENTS.md` (Rule File — `308` est. tok)](AGENTS.md)** | Ultra-lean machine-readable instructions for Antigravity, Claude Code, Codex, Cursor & Copilot |
 | **[Master Studio Orchestrator (`Skill #23`)](skills/powerpoint-studio-orchestrator/SKILL.md)** | Flagship Creative Brief, motion choreography & any-language router coordinating all 22 `ppt-*` specialist skills |
-| **[PowerPoint Ideas Encyclopedia (`222` Entries / `378` Techniques)](docs/guides/POWERPOINT_IDEAS_ENCYCLOPEDIA.md)** | Deduplicated pure-PowerPoint catalog spanning NB1–NB5, mapped directly to exact `ppt-*` skills, difficulty & use cases |
-| **[Token Budget & Context Benchmarks](docs/guides/TOKEN_BUDGET_AND_BENCHMARKS.md)** | Full 23-skill `chars/4` & `words×1.33` token tables, progressive disclosure scenarios & reproducible measurement script |
+| **[Portable Swarm Protocol](docs/guides/PORTABLE_SWARM_PROTOCOL.md)** | Mode A parallel swarm + Mode B 5-role sequential swarm (works even without `/swarm`) + `<150`-token handoffs |
+| **[Gamma-Style Visual Cards & Smart Diagrams](docs/guides/GAMMA_STYLE_DIAGRAMS.md)** | Native rounded cards, split `40/60`, pastel KPIs, Bento mosaics, 6 vector diagrams & Arabic RTL mirroring |
+| **[2026 Ideas Expansion (`+66` -> `288` Total)](docs/guides/NEW_IDEAS_EXPANSION_2026.md)** | `MoidpS7oop0` (`EXP-001`–`015`), 673-URL gems (`016`–`040`), 2026 UI patterns (`041`–`046`), Infology `eatU9qXO9lQ` (`047`–`054`), 8 inspected 2025/2026 videos + 22-video Slide Zoom playlist (`055`–`066`), plus Rust/Rattle/RTK analysis |
+| **[PowerPoint Ideas Encyclopedia (`222` Entries / `378` Techniques)](docs/guides/POWERPOINT_IDEAS_ENCYCLOPEDIA.md)** | Deduplicated pure-PowerPoint NB1–NB5 catalog mapped directly to exact `ppt-*` skills, difficulty & use cases |
+| **[Token Budget & Before/After Benchmarks](docs/guides/TOKEN_BUDGET_AND_BENCHMARKS.md)** | Full 23-skill Before/After `chars/4` & `words×1.33` tables, progressive disclosure scenarios & reproduction script |
 | **[Objective Ecosystem Comparison](docs/guides/ECOSYSTEM_COMPARISON.md)** | Verified side-by-side comparison vs. `anthropics/skills`, `iOfficeAI/OfficeCLI`, `hugohe3/ppt-master`, `jiandong01/pptx-skills`, `Brusdeylins/ppt-skill`, `pptx-posters` & `geekfujiwara` |
-| **[GitHub Publishing Checklist](docs/guides/GITHUB_PUBLISHING_CHECKLIST.md)** | Repo description, topics/tags, social preview note, pre-push verification & exact manual `git push` commands |
 | **[23-Skill Architecture Matrix](docs/guides/SKILLS_ARCHITECTURE_MATRIX.md)** | End-to-end 5-domain PowerPoint workflows & quick-lookup decision table |
 | **[Universal Multilingual & Intake Protocol](docs/guides/UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md)** | Engineering spec for LTR/RTL/CJK/BiDi PowerPoint execution, discovery interviews & Anti-AI-Slop Craft Gate |
 | **[22-Slide Animated Showcase Deck (`.pptx`)](templates/PowerPoint_3D_Motion_Showcase.pptx)** | Ready-to-run `16:9` presentation with 8 studio-crafted Morph sequences & 13 genuine `p159:morph` transitions |
 | **[3D Motion Graphics & Visual Results Guide](docs/guides/3D_MOTION_GRAPHICS_AND_RESULTS.md)** | All 8 live GIFs paired with step-by-step mechanical recipes, layer stacks & timing formulas |
 | **[Complete PowerPoint Ribbon Buttons Reference](docs/guides/COMPLETE_RIBBON_BUTTONS_REFERENCE.md)** | Button-by-button guide across all 9 core Ribbon tabs, contextual panes & 44+ keyboard shortcuts |
+| **[GitHub Publishing Checklist](docs/guides/GITHUB_PUBLISHING_CHECKLIST.md)** | Repo description, topics/tags, social preview note, pre-push verification & exact manual `git push` commands |
 | **[Official Documentation Research (`docs/research/`)](docs/research/)** | [GitHub Skills Ecosystem](docs/research/github-skills-ecosystem.md) · [PowerPoint UI Buttons](docs/research/microsoft-powerpoint-ui-buttons.md) · [3D & Morph Motion](docs/research/microsoft-powerpoint-3d-morph-motion.md) |
 
 ---
 
 ## Complete 23 PowerPoint Skills Catalog
 
-> Token column = **Total estimated tokens (`chars / 4`)** including `SKILL.md` + `references/` (+ `scripts/` where noted). See **[Token Budget & Benchmarks](docs/guides/TOKEN_BUDGET_AND_BENCHMARKS.md)** for full `Discovery` vs `Body` vs `References` and `words×1.33` columns.
+> Token column = **After-optimization total estimated tokens (`chars / 4`)** including slimmed `SKILL.md` + untouched `references/` (+ `scripts/` where noted). See **[Token Budget & Benchmarks](docs/guides/TOKEN_BUDGET_AND_BENCHMARKS.md)** for full Before -> After, `Discovery` vs `Body` vs `References`, and `words×1.33` columns.
 
 ### Flagship Studio Orchestrator (`1 Skill`)
 | # | Skill | Est. Tok | Expert Summary (Problem · Techniques · Deliverable · Pairing) |
 | :-: | :--- | ---: | :--- |
-| **23** | [`powerpoint-studio-orchestrator`](skills/powerpoint-studio-orchestrator/SKILL.md) | `~6,467` | **Eliminates scattered multi-skill decks.** Runs one 2-round creative & script-direction interview (LTR/RTL/CJK/BiDi, palette, motion physics), locks a single Creative Brief, and routes any subset of the 22 specialists without re-asking questions. *Refs:* [Brief](skills/powerpoint-studio-orchestrator/references/master-creative-brief-interview.md) · [Languages](skills/powerpoint-studio-orchestrator/references/global-language-typography-matrix.md) |
+| **23** | [`powerpoint-studio-orchestrator`](skills/powerpoint-studio-orchestrator/SKILL.md) | `~5,332` | **Eliminates scattered multi-skill decks.** Runs one 2-round creative & script-direction interview (LTR/RTL/CJK/BiDi, palette, motion physics), locks a single Creative Brief, routes all 22 specialists, and links Portable Swarm Mode + mandatory Guide PDF. *Refs:* [Brief](skills/powerpoint-studio-orchestrator/references/master-creative-brief-interview.md) · [Languages](skills/powerpoint-studio-orchestrator/references/global-language-typography-matrix.md) |
 
 ### Domain 1: Core Design & Craft (`6 Skills`)
 | # | Skill | Est. Tok | Expert Summary (Problem · Techniques · Deliverable · Pairing) |
 | :-: | :--- | ---: | :--- |
-| **1** | [`ppt-ribbon-buttons-and-shortcuts`](skills/ppt-ribbon-buttons-and-shortcuts/SKILL.md) | `~6,003` | **Eliminates menu hunting & legacy UI surprises.** Official M365 click paths, `Alt+4`, `F4`, `Replace Fonts`, `Alt+Left/Right`, `BrightSlide`/`Slideroom` notes, AI Erase, and the PowerPoint 2010 missing `Merge Shapes` fix. *Pair:* `merge-shapes` · [Ref](skills/ppt-ribbon-buttons-and-shortcuts/references/ribbon-tabs-and-shortcuts.md) |
-| **2** | [`ppt-slide-master-and-brand-themes`](skills/ppt-slide-master-and-brand-themes/SKILL.md) | `~4,537` | **Stops per-slide formatting drift.** Parent/child Master hierarchy, 12-slot themes (`Hyperlink` sync), `Template OS` sections, Master-embedded motion, `1.5 cm`/12-col grids, `Set as Default Shape/Text Box`, Arabic placeholder fix & `ColorHunt`/`Coolors`/`duotone`. *Pair:* `pitch-decks` · [Ref](skills/ppt-slide-master-and-brand-themes/references/master-layouts-and-tokens.md) |
-| **3** | [`ppt-consulting-slides-and-scqa`](skills/ppt-consulting-slides-and-scqa/SKILL.md) | `~4,283` | **Turns raw data dumps into board-ready arguments.** `SCQA`/`SCR`, Pyramid/MECE, empirical 1,000 McKinsey slide stats (`14-word` titles, `71.4%` charts), Panel Slides, 3 Action Title rules, Avoid Pie/Tables, Word-first Dot-Dash & bullet dimming. *Pair:* `data-charts` · [Ref](skills/ppt-consulting-slides-and-scqa/references/scqa-pyramid-action-titles.md) |
-| **4** | [`ppt-merge-shapes-and-image-masking`](skills/ppt-merge-shapes-and-image-masking/SKILL.md) | `~4,818` | **Replaces Photoshop for geometric cutouts.** All 5 `Merge Shapes` ops, selection-order laws, text masking & `Rome` zoom-through, `SVG Convert to Shape`, 8-segment `Fragment`, `Curve` blobs, live drag-transparency compositing & `Set Transparent Color`. *Pair:* `multimedia-video` · [Ref](skills/ppt-merge-shapes-and-image-masking/references/merge-shapes-and-masking-recipes.md) |
-| **5** | [`ppt-glassmorphism-neumorphism-and-lighting`](skills/ppt-glassmorphism-neumorphism-and-lighting/SKILL.md) | `~6,775` | **Fixes flat, lifeless slide surfaces.** Dynamic `Slide background fill` frosted glass, frosted Morph lenses, dual-shadow `#ECEFF1`/`#E7E8ED` Neumorphism, `40 pt` Soft Edges warm glows, `2.4"` tinted ovals, `70%` black wash, `47 pt` blur cards & hanging plaques. *Pair:* `morph` · [Ref](skills/ppt-glassmorphism-neumorphism-and-lighting/references/glass-neumorphism-and-shadows.md) |
-| **6** | [`ppt-data-charts-and-infographics`](skills/ppt-data-charts-and-infographics/SKILL.md) | `~7,265` | **Replaces cluttered slides with calibrated visuals.** 100-icon waffle charts, `360×%` donuts, mirror-counterweight ratio gauges, 3D glass liquid tubes, `0.85 cm` Morph bars, 3D stepped ladders (`Oblique: Top Left`), `155°` spoke hubs & hanging ribbons. *Pair:* `excel-linked-charts` · [Ref](skills/ppt-data-charts-and-infographics/references/charts-donuts-and-infographics.md) |
+| **1** | [`ppt-ribbon-buttons-and-shortcuts`](skills/ppt-ribbon-buttons-and-shortcuts/SKILL.md) | `~5,259` | **Eliminates menu hunting & legacy UI surprises.** Official M365 click paths, `Alt+4`, `F4`, `Replace Fonts`, `Alt+Left/Right`, `BrightSlide`/`Slideroom` notes, AI Erase, and the PowerPoint 2010 missing `Merge Shapes` fix. *Pair:* `merge-shapes` · [Ref](skills/ppt-ribbon-buttons-and-shortcuts/references/ribbon-tabs-and-shortcuts.md) |
+| **2** | [`ppt-slide-master-and-brand-themes`](skills/ppt-slide-master-and-brand-themes/SKILL.md) | `~3,668` | **Stops per-slide formatting drift.** Parent/child Master hierarchy, 12-slot themes (`Hyperlink` sync), `Template OS` sections, Master-embedded motion, `1.5 cm`/12-col grids, `Set as Default Shape/Text Box`, Arabic placeholder fix & `ColorHunt`/`Coolors`/`duotone`. *Pair:* `pitch-decks` · [Ref](skills/ppt-slide-master-and-brand-themes/references/master-layouts-and-tokens.md) |
+| **3** | [`ppt-consulting-slides-and-scqa`](skills/ppt-consulting-slides-and-scqa/SKILL.md) | `~3,357` | **Turns raw data dumps into board-ready arguments.** `SCQA`/`SCR`, Pyramid/MECE, empirical 1,000 McKinsey slide stats (`14-word` titles, `71.4%` charts), Panel Slides, 3 Action Title rules, Avoid Pie/Tables, Word-first Dot-Dash & bullet dimming. *Pair:* `data-charts` · [Ref](skills/ppt-consulting-slides-and-scqa/references/scqa-pyramid-action-titles.md) |
+| **4** | [`ppt-merge-shapes-and-image-masking`](skills/ppt-merge-shapes-and-image-masking/SKILL.md) | `~3,910` | **Replaces Photoshop for geometric cutouts.** All 5 `Merge Shapes` ops, selection-order laws, text masking & `Rome` zoom-through, `SVG Convert to Shape`, 8-segment `Fragment`, `Curve` blobs, live drag-transparency compositing & `Set Transparent Color`. *Pair:* `multimedia-video` · [Ref](skills/ppt-merge-shapes-and-image-masking/references/merge-shapes-and-masking-recipes.md) |
+| **5** | [`ppt-glassmorphism-neumorphism-and-lighting`](skills/ppt-glassmorphism-neumorphism-and-lighting/SKILL.md) | `~5,849` | **Fixes flat, lifeless slide surfaces.** Dynamic `Slide background fill` frosted glass, frosted Morph lenses, dual-shadow `#ECEFF1`/`#E7E8ED` Neumorphism, `40 pt` Soft Edges warm glows, `2.4"` tinted ovals, `70%` black wash, `47 pt` blur cards & hanging plaques. *Pair:* `morph` · [Ref](skills/ppt-glassmorphism-neumorphism-and-lighting/references/glass-neumorphism-and-shadows.md) |
+| **6** | [`ppt-data-charts-and-infographics`](skills/ppt-data-charts-and-infographics/SKILL.md) | `~6,329` | **Replaces cluttered slides with calibrated visuals.** 100-icon waffle charts, `360×%` donuts, mirror-counterweight ratio gauges, 3D glass liquid tubes, `0.85 cm` Morph bars, 3D stepped ladders, `155°` spoke hubs, hanging ribbons & Gamma-style visual cards. *Pair:* `excel-linked-charts` · [Ref](skills/ppt-data-charts-and-infographics/references/charts-donuts-and-infographics.md) |
 
 ### Domain 2: 3D Motion, Typography & Multimedia (`7 Skills`)
 | # | Skill | Est. Tok | Expert Summary (Problem · Techniques · Deliverable · Pairing) |
 | :-: | :--- | ---: | :--- |
-| **7** | [`ppt-simple-3d-motion-graphics`](skills/ppt-simple-3d-motion-graphics/SKILL.md) | `~8,233` | **Delivers 3D product motion with zero Blender.** `.glb` sourcing (`Sketchfab`/`CGTrader`), 5 native 3D animations, **Vectary** 3D laptop (`2560×1600`) + **`7-Zip` 4-light glare fix**, `100°–110°` window doors, `Perspective 60` page flips, `3.23"` photo cubes & `Scene 4` walk-out. *Pair:* `morph` · [Ref](skills/ppt-simple-3d-motion-graphics/references/native-3d-and-depth-tricks.md) |
-| **8** | [`ppt-morph-transition-mastery`](skills/ppt-morph-transition-mastery/SKILL.md) | `~7,249` | **Replaces jarring cuts with physics-honest glides.** `A→B→C` keyframing, `!!` matching, 6 Morph mechanics, 5 archetypes, liquid-wave sidebar (`Edit Points`), accordion folder tabs, Z-order sliding drawers, shrinking-circle zoom, buffer resets & `[MS-PPTX]` XML. *Pair:* `simple-3d` · [Ref](skills/ppt-morph-transition-mastery/references/morph-rules-and-choreography.md) |
-| **9** | [`ppt-parallax-and-infinite-zoom`](skills/ppt-parallax-and-infinite-zoom/SKILL.md) | `~5,728` | **Builds After Effects-style openers natively.** Mountain cutout sandwich, **Lazy/Sticky Scroll** parallax, `5.0 s` diff-scale (`Ctrl+Shift`), universal motion-path parallax (non-Morph PPT!), Split-Crop, `13 pt` postcards & intro-video Infinite Zoom. *Pair:* `multimedia-video` · [Ref](skills/ppt-parallax-and-infinite-zoom/references/parallax-and-split-crop-recipes.md) |
-| **10** | [`ppt-motion-paths-and-looping-animations`](skills/ppt-motion-paths-and-looping-animations/SKILL.md) | `~6,585` | **Eliminates stiff robotic entrances & drifting loops.** `Bounce End` (`8 s`/`7.33 s`), waterfall formulas, 3D ellipse orbit math, rolling-wheel road sync, `0.1 s` vibration, `90%` button press, `110%` Ken Burns, bicycle spokes & **Audio Bookmark** loops. *Pair:* `3d-showcase-deck` · [Ref](skills/ppt-motion-paths-and-looping-animations/references/timing-physics-and-chart-animations.md) |
-| **11** | [`ppt-3d-showcase-deck-generator`](skills/ppt-3d-showcase-deck-generator/SKILL.md) | `~30,042`* | **Generates live 22-slide proof decks in code.** Runs `generate_showcase_deck.py` emitting 13 native `<p159:morph>` transitions & 8 looping GIFs. *(`*`Markdown is `~4,730` est. tok; Python script is `~25,312` invoked via shell!)* *Pair:* `python-ooxml` · [Ref](skills/ppt-3d-showcase-deck-generator/references/visual-results-explained.md) · [Script](skills/ppt-3d-showcase-deck-generator/scripts/generate_showcase_deck.py) |
-| **12** | [`ppt-creative-typography-and-kinetic-text`](skills/ppt-creative-typography-and-kinetic-text/SKILL.md) | `~4,936` | **Turns flat headlines into broadcast motion titles.** Typewriter (`0.03 s`), Cyber `Swivel`, dual-direction Neon Glow (`Raleway ExtraBold 200 pt`), Arcade flicker (`Repeat: 12`), Glitch fill+outline, multi-column kerning, Split-Crop (`Avenir 115 pt`), pencil-tip pivot & cursive RTL `By letter` ban. *Pair:* `morph` · [Ref](skills/ppt-creative-typography-and-kinetic-text/references/kinetic-text-and-typography-recipes.md) |
-| **13** | [`ppt-multimedia-video-and-mp4-export`](skills/ppt-multimedia-video-and-mp4-export/SKILL.md) | `~4,459` | **Solves video cutouts, transparent assets & MP4 export.** **Video-in-Text**, letterbox intros (`2.0 s`/`3.0 s`), intro video → `Slide Zoom`, mockup crop video, `Trim Video`, `Lordicon` GIFs, JPEG→PNG logos, off-screen `Motion Path` rule, `MP4`/`PPSX`, `67.73×38.10 cm` & `Ensure Fit` A4. *Pair:* `merge-shapes` · [Ref](skills/ppt-multimedia-video-and-mp4-export/references/multimedia-video-and-export-recipes.md) |
+| **7** | [`ppt-simple-3d-motion-graphics`](skills/ppt-simple-3d-motion-graphics/SKILL.md) | `~7,314` | **Delivers 3D product motion with zero Blender.** `.glb` sourcing (`Sketchfab`/`CGTrader`), 5 native 3D animations, **Vectary** 3D laptop (`2560×1600`) + **`7-Zip` 4-light glare fix**, `100°–110°` window doors, `Perspective 60` page flips, `3.23"` photo cubes & `Scene 4` walk-out. *Pair:* `morph` · [Ref](skills/ppt-simple-3d-motion-graphics/references/native-3d-and-depth-tricks.md) |
+| **8** | [`ppt-morph-transition-mastery`](skills/ppt-morph-transition-mastery/SKILL.md) | `~6,314` | **Replaces jarring cuts with physics-honest glides.** `A->B->C` keyframing, `!!` matching, 6 Morph mechanics, 5 archetypes, liquid-wave sidebar (`Edit Points`), accordion folder tabs, Z-order sliding drawers, shrinking-circle zoom, buffer resets & `[MS-PPTX]` XML. *Pair:* `simple-3d` · [Ref](skills/ppt-morph-transition-mastery/references/morph-rules-and-choreography.md) |
+| **9** | [`ppt-parallax-and-infinite-zoom`](skills/ppt-parallax-and-infinite-zoom/SKILL.md) | `~4,876` | **Builds After Effects-style openers natively.** Mountain cutout sandwich, **Lazy/Sticky Scroll** parallax, `5.0 s` diff-scale (`Ctrl+Shift`), universal motion-path parallax (non-Morph PPT!), Split-Crop, `13 pt` postcards & intro-video Infinite Zoom. *Pair:* `multimedia-video` · [Ref](skills/ppt-parallax-and-infinite-zoom/references/parallax-and-split-crop-recipes.md) |
+| **10** | [`ppt-motion-paths-and-looping-animations`](skills/ppt-motion-paths-and-looping-animations/SKILL.md) | `~5,647` | **Eliminates stiff robotic entrances & drifting loops.** `Bounce End` (`8 s`/`7.33 s`), waterfall formulas, 3D ellipse orbit math, rolling-wheel road sync, `0.1 s` vibration, `90%` button press, `110%` Ken Burns, bicycle spokes & **Audio Bookmark** loops. *Pair:* `3d-showcase-deck` · [Ref](skills/ppt-motion-paths-and-looping-animations/references/timing-physics-and-chart-animations.md) |
+| **11** | [`ppt-3d-showcase-deck-generator`](skills/ppt-3d-showcase-deck-generator/SKILL.md) | `~29,096`* | **Generates live 22-slide proof decks in code.** Runs `generate_showcase_deck.py` emitting 13 native `<p159:morph>` transitions & 8 looping GIFs. *(`*`Markdown is `~3,784` est. tok; Python script is `~25,312` invoked via shell!)* *Pair:* `python-ooxml` · [Ref](skills/ppt-3d-showcase-deck-generator/references/visual-results-explained.md) · [Script](skills/ppt-3d-showcase-deck-generator/scripts/generate_showcase_deck.py) |
+| **12** | [`ppt-creative-typography-and-kinetic-text`](skills/ppt-creative-typography-and-kinetic-text/SKILL.md) | `~4,200` | **Turns flat headlines into broadcast motion titles.** Typewriter (`0.03 s`), Cyber `Swivel`, dual-direction Neon Glow (`Raleway ExtraBold 200 pt`), Arcade flicker (`Repeat: 12`), Glitch fill+outline, multi-column kerning, Split-Crop (`Avenir 115 pt`), pencil-tip pivot & cursive RTL `By letter` ban. *Pair:* `morph` · [Ref](skills/ppt-creative-typography-and-kinetic-text/references/kinetic-text-and-typography-recipes.md) |
+| **13** | [`ppt-multimedia-video-and-mp4-export`](skills/ppt-multimedia-video-and-mp4-export/SKILL.md) | `~3,714` | **Solves video cutouts, transparent assets & MP4 export.** **Video-in-Text**, letterbox intros (`2.0 s`/`3.0 s`), intro video -> `Slide Zoom`, mockup crop video, `Trim Video`, `Lordicon` GIFs, JPEG->PNG logos, off-screen `Motion Path` rule, `MP4`/`PPSX`, `67.73×38.10 cm` & `Ensure Fit` A4. *Pair:* `merge-shapes` · [Ref](skills/ppt-multimedia-video-and-mp4-export/references/multimedia-video-and-export-recipes.md) |
 
 ### Domain 3: Interactive Decks & Games (`3 Skills`)
 | # | Skill | Est. Tok | Expert Summary (Problem · Techniques · Deliverable · Pairing) |
 | :-: | :--- | ---: | :--- |
-| **14** | [`ppt-slide-zoom-and-website-navigation`](skills/ppt-slide-zoom-and-website-navigation/SKILL.md) | `~6,515` | **Converts linear decks into app-like hubs.** Summary/Section/Slide Zoom, corkboard & `15°/30°` gallery zooms, duotone scrolling carousel, `7 pt` roadmap hubs, Q1–Q4 Master tabs, kiosk dropdowns, collapsible sidebars, border-only link trick & `Hover Zoom`. *Pair:* `mobile-tablet` · [Ref](skills/ppt-slide-zoom-and-website-navigation/references/zoom-and-sidebar-ux.md) |
-| **15** | [`ppt-interactive-quizzes-and-assessment`](skills/ppt-interactive-quizzes-and-assessment/SKILL.md) | `~5,853` | **Prevents spoilers & passive workshops.** Trigger color feedback, locked `Next` buttons, `Last Slide Viewed` branching, 4-door Zoom & Treasure Island games, `-100%` silhouette reveals, self-trigger hide, ClassPoint CSV leaderboards & Canva branching. *Pair:* `spinning-wheel` · [Ref](skills/ppt-interactive-quizzes-and-assessment/references/triggers-and-assessment-systems.md) |
-| **16** | [`ppt-spinning-wheel-and-3d-games`](skills/ppt-spinning-wheel-and-3d-games/SKILL.md) | `~5,688` | **Eliminates wobbly, riggable randomizers.** `0.5 s` Pie-Picture + `Appear` brake wheel, `4.5"` fragmented shape wheel (zero Excel), `Value From Cells`, Wingdings center button, 8-slice rotating menu, `1.8"×1.3"` 6-layer 3D dice, flashlight clues & AhaSlides/ClassPoint. *Pair:* `interactive-quizzes` · [Ref](skills/ppt-spinning-wheel-and-3d-games/references/wheel-dice-and-cards.md) |
+| **14** | [`ppt-slide-zoom-and-website-navigation`](skills/ppt-slide-zoom-and-website-navigation/SKILL.md) | `~5,555` | **Converts linear decks into app-like hubs.** Summary/Section/Slide Zoom, corkboard & `15°/30°` gallery zooms, duotone scrolling carousel, `7 pt` roadmap hubs, Q1–Q4 Master tabs, kiosk dropdowns, collapsible sidebars, border-only link trick & `Hover Zoom`. *Pair:* `mobile-tablet` · [Ref](skills/ppt-slide-zoom-and-website-navigation/references/zoom-and-sidebar-ux.md) |
+| **15** | [`ppt-interactive-quizzes-and-assessment`](skills/ppt-interactive-quizzes-and-assessment/SKILL.md) | `~4,855` | **Prevents spoilers & passive workshops.** Trigger color feedback, locked `Next` buttons, `Last Slide Viewed` branching, 4-door Zoom & Treasure Island games, `-100%` silhouette reveals, self-trigger hide, ClassPoint CSV leaderboards & Canva branching. *Pair:* `spinning-wheel` · [Ref](skills/ppt-interactive-quizzes-and-assessment/references/triggers-and-assessment-systems.md) |
+| **16** | [`ppt-spinning-wheel-and-3d-games`](skills/ppt-spinning-wheel-and-3d-games/SKILL.md) | `~4,741` | **Eliminates wobbly, riggable randomizers.** `0.5 s` Pie-Picture + `Appear` brake wheel, `4.5"` fragmented shape wheel (zero Excel), `Value From Cells`, Wingdings center button, 8-slice rotating menu, `1.8"×1.3"` 6-layer 3D dice, flashlight clues & AhaSlides/ClassPoint. *Pair:* `interactive-quizzes` · [Ref](skills/ppt-spinning-wheel-and-3d-games/references/wheel-dice-and-cards.md) |
 
 ### Domain 4: AI, Linked Data & Code Automation (`3 Skills`)
 | # | Skill | Est. Tok | Expert Summary (Problem · Techniques · Deliverable · Pairing) |
 | :-: | :--- | ---: | :--- |
-| **17** | [`ppt-ai-presentation-pipelines`](skills/ppt-ai-presentation-pipelines/SKILL.md) | `~6,734` | **Separates research rigor from AI layout speed.** Deep Research + LLM + Gamma 3.0/5, Copilot Brand Kits/Skills, Claude `Sonnet 4.6`+`PI7`+Higgsfield MCP, **GLM 4.7**, Perceptis, Decki, Skywork (`Nano Banana Pro`), AIPPT, Kimi `K2`, PopAI, Julius AI, NotebookLM & Napkin `.pptx`. *Pair:* `python-ooxml` · [Ref](skills/ppt-ai-presentation-pipelines/references/ai-deck-workflows.md) |
-| **18** | [`ppt-python-ooxml-and-vba-automation`](skills/ppt-python-ooxml-and-vba-automation/SKILL.md) | `~6,264` | **Automates decks, OOXML Morph & RTL shaping.** `python-pptx` templates, `<p159:morph>`/`<a:scene3d>`, Arabic `rtl="1"`/`<a:cs>`/`<a:ea>`, `marimo` live SQL+Python slides, `GroupShape` gotcha, Grok/ChatGPT VBA prompt, 1-row `Plotly.js` rule & `7-Zip` `.glb` fix. *Pair:* `excel-linked-charts` · [Ref](skills/ppt-python-ooxml-and-vba-automation/references/python-pptx-ooxml-vba.md) |
-| **19** | [`ppt-excel-linked-charts-and-batch-decks`](skills/ppt-excel-linked-charts-and-batch-decks/SKILL.md) | `~4,482` | **Keeps KPI & survey decks permanently refreshable.** Live-linked Excel charts (`Use Destination Theme & Link Data`), Top-3 `LARGE`/`IF` helper (`By Series`, `100%` overlap), Bar Gantt & Milestone Line charts, Speedometer scrolling digits, Copilot cloud `.xlsx` & **`140+` batch `python-pptx` + `PPT Debug`**. *Pair:* `data-charts` · [Ref](skills/ppt-excel-linked-charts-and-batch-decks/references/linked-charts-and-batch-automation.md) |
+| **17** | [`ppt-ai-presentation-pipelines`](skills/ppt-ai-presentation-pipelines/SKILL.md) | `~5,727` | **Separates research rigor from AI layout speed.** Deep Research + LLM + Gamma 3.0/5 (plus native Gamma cards), Copilot Brand Kits/Skills, Claude `Sonnet 4.6`+`PI7`+Higgsfield MCP, **GLM 4.7**, Perceptis, Decki, Skywork, AiPPT, Kimi `K2`, PopAI, Julius AI, NotebookLM & Napkin `.pptx`. *Pair:* `python-ooxml` · [Ref](skills/ppt-ai-presentation-pipelines/references/ai-deck-workflows.md) |
+| **18** | [`ppt-python-ooxml-and-vba-automation`](skills/ppt-python-ooxml-and-vba-automation/SKILL.md) | `~5,313` | **Automates decks, OOXML Morph & RTL shaping.** `python-pptx` templates, `<p159:morph>`/`<a:scene3d>`, Arabic `rtl="1"`/`<a:cs>`/`<a:ea>`, `marimo` live SQL+Python slides, `GroupShape` gotcha, Grok/ChatGPT VBA prompt, 1-row `Plotly.js` rule & `7-Zip` `.glb` fix. *Pair:* `excel-linked-charts` · [Ref](skills/ppt-python-ooxml-and-vba-automation/references/python-pptx-ooxml-vba.md) |
+| **19** | [`ppt-excel-linked-charts-and-batch-decks`](skills/ppt-excel-linked-charts-and-batch-decks/SKILL.md) | `~3,735` | **Keeps KPI & survey decks permanently refreshable.** Live-linked Excel charts (`Use Destination Theme & Link Data`), Top-3 `LARGE`/`IF` helper (`By Series`, `100%` overlap), Bar Gantt & Milestone Line charts, Speedometer scrolling digits, Copilot cloud `.xlsx` & **`140+` batch `python-pptx` + `PPT Debug`**. *Pair:* `data-charts` · [Ref](skills/ppt-excel-linked-charts-and-batch-decks/references/linked-charts-and-batch-automation.md) |
 
 ### Domain 5: Delivery, Strategy Decks & Mobile (`3 Skills`)
 | # | Skill | Est. Tok | Expert Summary (Problem · Techniques · Deliverable · Pairing) |
 | :-: | :--- | ---: | :--- |
-| **20** | [`ppt-presenter-delivery-and-speaker-notes`](skills/ppt-presenter-delivery-and-speaker-notes/SKILL.md) | `~4,278` | **Prevents script-reading & flat openings.** 4-step prep, `5×5` rule, **`5-Second Silence`** + 5 hooks before self-intro, scannable Speaker Notes, `Presenter View` (`F5`, `Shift+F5`, `Alt+F5`, `B`/`W`, `<N>+Enter`, `Ctrl+P/L/E`), `ARCS` pacing, 5 demo checkpoints & Gamma `S`/`E`. *Pair:* `pitch-decks` · [Ref](skills/ppt-presenter-delivery-and-speaker-notes/references/delivery-hooks-and-presenter-view.md) |
-| **21** | [`ppt-pitch-decks-and-company-profiles`](skills/ppt-pitch-decks-and-company-profiles/SKILL.md) | `~4,272` | **Accelerates investor & corporate credentials decks.** 12-slide pitch & 10-slide company profile arcs, `Slide Sorter` pruning, `Use Destination Theme` master hygiene, full-screen Photo Placeholders, `7 pt` round-cap `Section Zoom` hub, `Template OS` & vetted template sources. *Pair:* `slide-master` · [Ref](skills/ppt-pitch-decks-and-company-profiles/references/pitch-decks-and-company-profiles.md) |
-| **22** | [`ppt-mobile-tablet-and-web-decks`](skills/ppt-mobile-tablet-and-web-decks/SKILL.md) | `~3,346` | **Fixes broken touch navigation & missing add-ins.** Phone PowerPoint parity + uniform top-row transitions, RTL-mirrored tablet fixed icon rails (zero drift, `>=1.5 cm` tap zones), Android/iPad pill toggles, **`PowerPoint.new`** free add-in fallback & Canva mobile `Apps > Wheel`. *Pair:* `slide-zoom` · [Ref](skills/ppt-mobile-tablet-and-web-decks/references/mobile-tablet-and-web-recipes.md) |
+| **20** | [`ppt-presenter-delivery-and-speaker-notes`](skills/ppt-presenter-delivery-and-speaker-notes/SKILL.md) | `~3,603` | **Prevents script-reading & flat openings.** 4-step prep, `5×5` rule, **`5-Second Silence`** + 5 hooks before self-intro, scannable Speaker Notes, `Presenter View` (`F5`, `Shift+F5`, `Alt+F5`, `B`/`W`, `<N>+Enter`, `Ctrl+P/L/E`), `ARCS` pacing, 5 demo checkpoints & Gamma `S`/`E`. *Pair:* `pitch-decks` · [Ref](skills/ppt-presenter-delivery-and-speaker-notes/references/delivery-hooks-and-presenter-view.md) |
+| **21** | [`ppt-pitch-decks-and-company-profiles`](skills/ppt-pitch-decks-and-company-profiles/SKILL.md) | `~3,547` | **Accelerates investor & corporate credentials decks.** 12-slide pitch & 10-slide company profile arcs, `Slide Sorter` pruning, `Use Destination Theme` master hygiene, full-screen Photo Placeholders, `7 pt` round-cap `Section Zoom` hub, `Template OS` & vetted template sources. *Pair:* `slide-master` · [Ref](skills/ppt-pitch-decks-and-company-profiles/references/pitch-decks-and-company-profiles.md) |
+| **22** | [`ppt-mobile-tablet-and-web-decks`](skills/ppt-mobile-tablet-and-web-decks/SKILL.md) | `~2,716` | **Fixes broken touch navigation & missing add-ins.** Phone PowerPoint parity + uniform top-row transitions, RTL-mirrored tablet fixed icon rails (zero drift, `>=1.5 cm` tap zones), Android/iPad pill toggles, **`PowerPoint.new`** free add-in fallback & Canva mobile `Apps > Wheel`. *Pair:* `slide-zoom` · [Ref](skills/ppt-mobile-tablet-and-web-decks/references/mobile-tablet-and-web-recipes.md) |
 
 ---
 
@@ -160,7 +200,7 @@ Every skill is authored in canonical English for universal portability and unamb
 
 | Repo / Skill | Count | Core Scope | Why Choose It |
 | :--- | :---: | :--- | :--- |
-| **`powerpoint-agent-skills` (This Repo)** | **23** | 5-domain pure PowerPoint studio (Design, 3D/Morph/Type/Video, Games, AI/Linked/Code, Delivery/Pitch/Mobile) + 8 live GIFs + 222-entry encyclopedia + LTR/RTL/CJK/BiDi | Complete end-to-end craft library with `~3.6K` startup tokens |
+| **`powerpoint-agent-skills` (This Repo)** | **23** | 5-domain pure PowerPoint studio + 8 live GIFs + **288 curated ideas** + Mandatory EN Guide PDF + Portable Swarm + Gamma visual cards + LTR/RTL/CJK/BiDi | Complete end-to-end craft library with **`~1.6K`** startup tokens (`-55.1%`) |
 | **`anthropics/skills` (`skills/pptx`)** | 1 | Official single `.pptx` read/create/XML-edit skill (`PptxGenJS`, `markitdown`) | Leanest official baseline |
 | **`iOfficeAI/OfficeCLI` (`morph-ppt`, `morph-ppt-3d`)** | 2 | `!!` Morph ghosting & `.glb` 3D camera paths | Focused OfficeCLI Morph add-on |
 | **`hugohe3/ppt-master`** | 1 | Editable `.pptx` generation & reconstruction | Single workflow generator |
@@ -173,7 +213,7 @@ Every skill is authored in canonical English for universal portability and unamb
 
 ---
 
-## Quick Install
+## Quick Install (Includes Mandatory English Guide PDF)
 
 ### 1) Clone the Repository
 ```bash
@@ -186,7 +226,7 @@ cd powerpoint-agent-skills
 # Preview without making changes (Dry-Run)
 .\scripts\install-skills.ps1 -DryRun
 
-# Antigravity (default target: ~/.gemini/config/skills)
+# Antigravity (default target: ~/.gemini/config/skills + mandatory EN Guide PDF)
 .\scripts\install-skills.ps1 -Force
 
 # Claude Code / OpenAI Codex / Cursor
@@ -204,6 +244,8 @@ chmod +x ./scripts/install-skills.sh
 ./scripts/install-skills.sh --target "${HOME}/.codex/skills" --force
 ./scripts/install-skills.sh --target "${HOME}/.cursor/skills" --force
 ```
+
+*(Both installers copy `docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf` — or download it automatically via HTTPS if absent locally — and validate `%PDF-` magic bytes + size `>10 KB` before succeeding.)*
 
 ---
 
@@ -225,6 +267,16 @@ chmod +x ./scripts/install-skills.sh
 pip install python-pptx==1.0.2
 python skills/ppt-3d-showcase-deck-generator/scripts/generate_showcase_deck.py
 ```
+
+---
+
+## Author & Contact
+
+**Husam Jad**
+- **Email:** [husam.jad@outlook.com](mailto:husam.jad@outlook.com)
+- **LinkedIn:** [linkedin.com/in/husam-j-566778413](https://www.linkedin.com/in/husam-j-566778413)
+- **GitHub:** [github.com/hossam2003gad-lgtm](https://github.com/hossam2003gad-lgtm)
+- **Portfolio:** [husam-jad-portfolio.vercel.app](https://husam-jad-portfolio.vercel.app)
 
 ---
 

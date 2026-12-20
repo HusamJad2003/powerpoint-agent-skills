@@ -1,18 +1,16 @@
 ---
 name: ppt-data-charts-and-infographics
 description: >-
-  Builds executive-ready and animated PowerPoint data charts, KPI rings, timelines,
-  and multi-step infographics: live linked highlighted charts (neutral gray
-  plus accent helper series), granular By Series/Category chart animations,
-  270-degree spinning donut counters, measured Morph bar-chart reveals, masked
-  Fly-In baseline bars, 3D folded ribbons, 3D staircase pie infographics, and
-  SmartArt-to-shape cycles. Use when turning raw metrics or bullet lists into
-  clear, persuasive visual charts and step-by-step infographics inside PowerPoint.
+  Editable PowerPoint data charts and animated infographics: Gray+1-Accent helper
+  series, By Series/Category reveals, 270-degree spinning donuts (360 × %), Morph
+  bars, masked Fly-In, 3D ribbons, staircase pies, timelines.
 ---
 
 # PowerPoint Data Charts & Animated Infographics
 
 Replace cluttered bullet lists and overwhelming static graphs with **story-focused native highlighted charts**, **measured Morph bars**, **exact-angle spinning KPI donuts**, and **custom ungrouped infographics**.
+
+---
 
 ## When to Use This Skill
 - Building native PowerPoint charts via the built-in Chart Data Editor so quarterly numbers refresh cleanly.
@@ -22,8 +20,13 @@ Replace cluttered bullet lists and overwhelming static graphs with **story-focus
 - Converting **SmartArt cycles** or **Pie/Donut charts** into custom **3D staircase** or **rotating wheel infographics**.
 - Creating animated horizontal **milestone timelines** and **3D folded ribbon** callouts.
 
+---
+
 ## Reference Guide
 - [Charts, 270° Donut Counters, Ratio Gauges, Glass Tubes & Infographic Recipes](./references/charts-donuts-and-infographics.md) — Step-by-step embedded chart datasheet highlighting, 3 chart animation methods, exact `360 × %` donut math, Ratio Counter segmented arc + hidden mirror counterweight needle pivot trick, 3D Glass Tube liquid fill chart, `0.85 cm` 10% Morph bar grid, masked Fly-In bars, 3D folded ribbons, SmartArt cycle ungrouping, 3D staircase pie charts, and timeline timing tables.
+- [Gamma-Style Visual Cards & Smart Diagrams](../../docs/guides/GAMMA_STYLE_DIAGRAMS.md) — Fluid `12–16 pt` rounded card grids, split `40/60`, pastel KPI tiles, Bento mosaics, 6 editable vector diagrams, and Arabic RTL mirroring.
+
+---
 
 ## Quick Chart & Infographic Selector
 | Need | Best Recipe | Key Math / Setting | Expected Visual Result |
@@ -38,10 +41,14 @@ Replace cluttered bullet lists and overwhelming static graphs with **story-focus
 | 3D visual process diagram | Staircase Pie Infographic | Paste Special EMF → Ungroup ×2 → `Isometric Top Up` | Layered extruded 3D slices with shadows & icons |
 | Horizontal roadmap | Animated Line Timeline | Line `Wipe` `0.50 s`, Circle `Zoom`, Text `Float In` | Milestones cascade sequentially left to right |
 
+---
+
 ## Core Chart Restraint Rules
 1. **Axes Before Data:** In live talks, let the X/Y axes and grid structure appear first (`With Previous`) so audiences orient before numbers land (`On Click`).
 2. **Gray + 1 Accent:** Keep context neutral gray and restrict bold accent color solely to the top insight series.
 3. **Never Flashy on Business Charts:** Stick strictly to **`Appear`**, subtle **`Fade`**, or **`Wipe`** on executive data charts—never `Bounce` or `Swivel`.
+
+---
 
 ## ALWAYS DO / NEVER DO
 
@@ -58,26 +65,12 @@ Replace cluttered bullet lists and overwhelming static graphs with **story-focus
 - **NEVER** leave a visible `Shape Outline` on a baseline-masking rectangle.
 - **NEVER** click a new effect in the main Animations gallery when layering effects—always use **`Add Animation`**.
 
-## Universal Language & Script Execution
-- **Multilingual data & labels:** Conduct discovery, author chart titles, callouts, axis labels, legends, and infographic steps natively in ANY language (LTR Latin/Cyrillic/Greek/Indic/Thai, RTL Arabic/Hebrew/Persian/Urdu, or CJK Chinese/Japanese/Korean).
-- **RTL chart & timeline mirroring:** For RTL decks, reverse horizontal **timelines, process cycles, and bar progression** to flow **right-to-left** (oldest/Step 1 on the right -> newest/final step on the left), mirror category axes where appropriate (`Values in reverse order` for horizontal layouts), keep `rtl="1"` and `algn="r"` on callouts, and isolate LTR formulas/tickers (`YoY +14.2%`, `Q4`) from Arabic/Hebrew prose so punctuation stays anchored.
-- **Locale-aware numbers, currencies & dates:** Apply exact regional thousands/decimal separators (`.` vs `,`), currency placement, percentage spacing, and calendar/fiscal-year labels. Keep consistent numeral systems across chart axes, KPI rings, and the embedded chart datasheet.
-- **Script-safe infographic typography:** Allocate extra label width/padding for expanding European languages and taller boxes for Arabic/Indic diacritics or CJK labels; use crisp sans fonts (`Segoe UI`, `Aptos`, `Dubai`, `Noto Sans`, CJK sans) and never use `Morph: Characters` on cursive labels.
-- **Dual UI paths:** Reference official English PowerPoint Ribbon commands (`Edit Data`, `Effect Options > By Series`) paired with localized UI terms when relevant.
+---
 
-## Mandatory Interactive Discovery Interview (Ask Before Building)
-Before building charts, KPI donuts, gauges, glass tubes, timelines, or infographics, ask these **6 concise questions** in the user's language (offering recommended defaults):
-1. **Metric & chart goal:** What exact data story are you proving (comparison, target %, capacity fill, trend over time, or 4–8 step process/cycle)? Share real numbers or confirm placeholder structure. *(Default: neutral-gray context + top-insight highlight chart)*
-2. **Visual format & aesthetic:** Native highlighted bar/column chart, `360 × %` spinning Donut KPI, segmented Ratio Gauge with counterweight needle, 3D Glass Tube liquid fill, SmartArt-to-shape cycle, 3D staircase pie, or horizontal timeline? *(Default: clean consulting Gray+1-Accent chart + 1 hero KPI ring)*
-3. **Color palette & brand HEX:** Canvas color (light clean vs. dark keynote), neutral baseline gray HEX, and 1 focal accent HEX (plus semantic status colors only if required)? *(Default: clean light canvas, `#CBD5E1`/`#64748B` grays, 1 deep brand accent)*
-4. **Target language, locale & script direction:** Language(s), LTR/RTL/CJK reading direction, currency/unit/decimal format, and fiscal period labels? *(Default: user's prompt language and standard regional format)*
-5. **Motion, direction & timing specs:** Static print-ready visual OR progressive reveal? Specify animation trigger (`On Click` vs `With Previous`), `By Series`/`By Category`, donut/needle target angle, Morph duration (`0.8–1.2 s`), and whether return/backward playback is needed. *(Default: subtle `Fade`/`Wipe`, axes first, `Smooth End` on KPI rings, zero `Bounce`)*
-6. **Data source & output format:** Editable embedded chart datasheet, native editable PowerPoint shapes, `python-pptx` automated build, or print/PDF export? *(Default: native editable PowerPoint charts and shapes)*
+## Protocol & Verification Gate
 
-- **Fast-Track Skip Rule:** If the user says `"use recommended defaults"`, proceed immediately with clean Gray+1-Accent defaults and label any sample figures clearly as `[SAMPLE]`.
-- **Pre-Build Confirmation Brief:** Confirm chart type, exact data math (e.g., `360 × %` donut angle, `180° × ratio` needle angle, `height ÷ 10` block unit), color palette, locale/direction, and animation choreography before building.
+Follow [`UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md`](../../docs/guides/UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md) for multilingual execution, 2-round intake (Fast-Track skip + Pre-Build Brief), and Anti-AI-Slop rules.
 
-## Anti-AI-Slop Craft & Verification Gate
-- **Ban flashy AI dashboard clichés:** Never wrap generic KPI percentages in dark-navy neon-cyan glowing rings, rainbow 3D pie explosions, bouncy business bar charts, fake unscaled bars that distort ratios, or cluttered 20-slice infographics.
-- **Post-build verification checks:** (1) **Math integrity:** Every bar height, `360 × %` donut spin angle, `180° × ratio` needle angle, and `10%` liquid block matches the underlying numbers exactly; (2) **Baseline & masking hygiene:** Zero visible `Shape Outline` on baseline masks, zero clipped axis labels, grouped icon+slice pairs (`Ctrl+G`); (3) **Editability integrity:** Native charts remain editable inside PowerPoint's built-in Chart Data Editor, not pasted as dead bitmaps; (4) **Restraint check:** Only `Appear`, `Fade`, or `Wipe` on executive charts (`By Series`/`By Category`, axes before data); (5) **Locale & contrast:** Every label passes contrast and matches target numeral/direction rules.
-- **Multi-skill handoff:** Pair with consulting Action Titles, Motion Paths, Glassmorphism, or automated `python-pptx` decks through [`../powerpoint-studio-orchestrator/SKILL.md`](../powerpoint-studio-orchestrator/SKILL.md).
+- **Intake focus:** Confirm (1) metric/story & real figures (`[SAMPLE]` if mock), (2) visual (Gray+1-Accent chart, `360 × %` donut, `180° × ratio` gauge, Glass Tube, SmartArt cycle, 3D staircase pie, timeline), (3) canvas/gray/1-accent HEX (`#CBD5E1`/`#64748B`), (4) locale/RTL/units, (5) trigger (`On Click`/`With Previous`), `By Series`/`By Category`, Morph `0.8–1.2 s`, `Smooth End`, zero `Bounce`, (6) editable chart/shapes/`python-pptx`/PDF.
+- **RTL charts & labels:** Reverse horizontal timelines/cycles/bar order (`Values in reverse order`) right→left, set `rtl="1"`/`algn="r"`, isolate LTR tickers (`YoY +14.2%`, `Q4`), add padding for expanding/diacritic scripts, never use `byChar` on cursive labels.
+- **Verify:** Exact math (`360 × %` donut, `180° × ratio` needle, `height ÷ 10` blocks), zero outline on baseline masks, grouped icon+slice (`Ctrl+G`), native editable Chart Data Editor (not dead bitmaps), restraint (`Appear`/`Fade`/`Wipe`, axes first), contrast/locale. Handoff via [`powerpoint-studio-orchestrator`](../powerpoint-studio-orchestrator/SKILL.md).
