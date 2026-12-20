@@ -3,7 +3,7 @@
 Rules for AI agents (`Antigravity`, `Claude Code`, `Codex`, `Cursor`, `GitHub Copilot`).
 
 ## Mandatory PDF Deliverable
-- `docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf` is **REQUIRED** with every install, copy, clone, or download of these 23 skills.
+- `docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf` is **REQUIRED** with every install, copy, clone, or download of these 26 skills (`1` orchestrator + `25` specialists).
 - Always place `PowerPoint_Agent_Skills_Complete_Guide_EN.pdf` beside the installed skill folders.
 - If missing locally, fetch via HTTPS: `https://raw.githubusercontent.com/HusamJad2003/powerpoint-agent-skills/main/docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf`
 - Validate `%PDF-` header and size `>10 KB`. Use `scripts/install-skills.ps1` or `scripts/install-skills.sh` (enforced automatically).

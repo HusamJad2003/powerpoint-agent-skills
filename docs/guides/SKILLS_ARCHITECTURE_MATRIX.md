@@ -1,18 +1,18 @@
-# 23-Skill PowerPoint Architecture Matrix
+# 26-Skill PowerPoint Architecture Matrix
 
-Complete map of all **23 standalone PowerPoint AI Agent Skills** — **`1` Master Studio Orchestrator + `22` Granular `ppt-*` Specialist Skills** across **5 PowerPoint domains** — connecting every presentation deliverable to the right intake brief, script/locale adaptation, and execution workflow.
+Complete map of all **26 standalone PowerPoint AI Agent Skills** — **`1` Master Studio Orchestrator + `25` Granular `ppt-*` Specialist Skills** across **5 PowerPoint domains** — connecting every presentation deliverable to the right intake brief, script/locale adaptation, and execution workflow.
 
 > **Universal Protocol:** Every skill follows [`UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md`](UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md): **works natively in any human language** (LTR / RTL / CJK / Indic / BiDi), runs a **mandatory 2-round max interactive discovery interview** before building (with a fast-track *"use recommended defaults"* option), and enforces an **Anti-AI-Slop Craft & Verification Gate**.
 
 ---
 
-## 1. Architecture Overview (1 Orchestrator + 5 PowerPoint Domains · 23 Standalone Skills)
+## 1. Architecture Overview (1 Orchestrator + 5 PowerPoint Domains · 26 Standalone Skills)
 
 ```mermaid
 flowchart TB
     ORCH["Skill #23: powerpoint-studio-orchestrator<br/>Master Creative Brief · Any-Language Intake · Motion Choreography"]
     PROTO["Universal Multilingual, Intake & Craft Protocol"]
-    D1["Domain 1: Core Design & Craft (6 Skills)"]
+    D1["Domain 1: Core Design & Craft (9 Skills)"]
     D2["Domain 2: 3D Motion, Typography & Multimedia (7 Skills)"]
     D3["Domain 3: Interactive Decks & Games (3 Skills)"]
     D4["Domain 4: AI, Linked Data & Code Automation (3 Skills)"]
@@ -43,13 +43,13 @@ flowchart TB
 
 | # | Skill Name (`skills/<name>/`) | Core Capability | Real-World Tasks / Use When |
 | :-: | :--- | :--- | :--- |
-| **23** | [`powerpoint-studio-orchestrator`](../../skills/powerpoint-studio-orchestrator/SKILL.md) | 2-round agency Creative Brief interview, global script/typography matrix, Entry -> Move -> Rotate -> Return motion choreography, locked brief handoff across all 22 `ppt-*` specialists | Broad requests, multi-skill presentations, bespoke brand/motion/language direction from scratch |
+| **23** | [`powerpoint-studio-orchestrator`](../../skills/powerpoint-studio-orchestrator/SKILL.md) | 2-round agency Creative Brief interview, global script/typography matrix, Entry -> Move -> Rotate -> Return motion choreography, locked brief handoff across all 25 `ppt-*` specialists | Broad requests, multi-skill presentations, bespoke brand/motion/language direction from scratch |
 
 ---
 
-## 4. Full 22-Skill Specialist Directory & Task Mapping
+## 4. Full 25-Skill Specialist Directory & Task Mapping
 
-### Domain 1 — Core Design & Craft (`6 Skills`)
+### Domain 1 — Core Design & Craft (`9 Skills`)
 | # | Skill Name (`skills/<name>/`) | Core Capability | Real-World Tasks / Use When |
 | :-: | :--- | :--- | :--- |
 | **1** | [`ppt-ribbon-buttons-and-shortcuts`](../../skills/ppt-ribbon-buttons-and-shortcuts/SKILL.md) | Complete Ribbon paths, panes, `Alt+4`/`F4`/`Replace Fonts`, 2010 `Merge Shapes` fix, `BrightSlide`/`Slideroom` notes & 48+ shortcuts | Fast navigation, exact click paths, keyboard productivity |
@@ -58,6 +58,9 @@ flowchart TB
 | **4** | [`ppt-merge-shapes-and-image-masking`](../../skills/ppt-merge-shapes-and-image-masking/SKILL.md) | All 5 `Merge Shapes` ops, text masking cutouts, `Rome` zoom-through, SVG `Convert to Shape`, photo compositing & custom image placeholders | Cutout titles, geometric hero crops, custom icon masks |
 | **5** | [`ppt-glassmorphism-neumorphism-and-lighting`](../../skills/ppt-glassmorphism-neumorphism-and-lighting/SKILL.md) | Glassmorphism (`Slide background fill` + blur), frosted lens, `#ECEFF1`/`#E7E8ED` dual-shadow Neumorphism, `40 pt` Soft Edges glows & hanging cards | Modern hero slides, tactile soft-UI panels, frosted overlays |
 | **6** | [`ppt-data-charts-and-infographics`](../../skills/ppt-data-charts-and-infographics/SKILL.md) | 100-icon waffle charts, 3D stepped ladders, `155°` spoke hubs, ratio gauges, 3D glass tubes, `270°` donuts & timelines | Clean KPI visuals, animated gauge & liquid-fill metrics |
+| **24** | [`ppt-color-theory-and-palettes`](../../skills/ppt-color-theory-and-palettes/SKILL.md) | 60-30-10 balance, 6 harmonies, 10 light/editorial WCAG-verified palettes, Okabe-Ito/Viridis colorblind-safe ramps, logo k-means extraction & 12-slot `<a:clrScheme>` XML | Building accessible brand palettes, fixing low contrast & chart readability |
+| **25** | [`ppt-typography-and-font-pairing`](../../skills/ppt-typography-and-font-pairing/SKILL.md) | 12 LTR/Arabic-RTL/CJK/Indic pairings, 4 modular `16:9` `pt` scales, leading/tracking/measure, embedding & `<a:latin>/<a:ea>/<a:cs>` XML (static editorial vs kinetic titles) | Crisp readable body & display type across scripts and devices |
+| **26** | [`ppt-layout-grids-and-visual-hierarchy`](../../skills/ppt-layout-grids-and-visual-hierarchy/SKILL.md) | Exact `16:9` 12/6/4/3-col `cm`/`in` grids, Golden Ratio/Thirds, 8 Bento layouts, `>=30–40%` whitespace, 5 hierarchy levers, RTL-mirrored F/Z flow & 10-pt clutter audit | Structuring balanced editorial/Bento slides with zero clutter |
 
 ### Domain 2 — 3D Motion, Typography & Multimedia (`7 Skills`)
 | # | Skill Name (`skills/<name>/`) | Core Capability | Real-World Tasks / Use When |
@@ -149,4 +152,7 @@ flowchart TB
 | "Write my Speaker Notes, opening hook, and Presenter View game plan" | `ppt-presenter-delivery-and-speaker-notes` | `ppt-consulting-slides-and-scqa` |
 | "Design a deck for iPad/phone presenting or PowerPoint.new browser use" | `ppt-mobile-tablet-and-web-decks` | `ppt-slide-zoom-and-website-navigation` |
 | "Pick the best AI slide tool (Gamma, Perceptis, GLM 4.7, Kimi, Copilot, Claude)" | `ppt-ai-presentation-pipelines` | `ppt-python-ooxml-and-vba-automation` |
+| "Pick a WCAG-accessible light/editorial color palette & Okabe-Ito chart colors" | `ppt-color-theory-and-palettes` | `ppt-slide-master-and-brand-themes` |
+| "Pair Display/Body fonts & modular pt scales for LTR, Arabic RTL, or CJK" | `ppt-typography-and-font-pairing` | `ppt-slide-master-and-brand-themes` |
+| "Fix cluttered slide spacing with a 12-col grid, Bento layout & RTL F/Z flow" | `ppt-layout-grids-and-visual-hierarchy` | `ppt-consulting-slides-and-scqa` |
 | "Generate a polished animated deck automatically from Python / OOXML / VBA" | `ppt-python-ooxml-and-vba-automation` | `ppt-3d-showcase-deck-generator` |

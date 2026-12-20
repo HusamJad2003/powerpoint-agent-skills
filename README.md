@@ -1,14 +1,14 @@
-# PowerPoint Agent Skills — 23 AI Skills Distilled from 8+ Years of PowerPoint Craft
+# PowerPoint Agent Skills — 26 AI Skills Distilled from 8+ Years of PowerPoint Craft
 
-**An open-source, pure-English library of 23 standalone PowerPoint AI Agent Skills (`1` Master Studio Orchestrator + `22` Granular `ppt-*` Specialist Skills) across 5 domains** — distilled from **over 8 years of hands-on PowerPoint learning, design, and production work**, backed by **`288` curated PowerPoint ideas** (`222` canonical NB1–NB5 entries / `378` techniques + `66` verified 2026 expansion entries).
+**An open-source, pure-English library of 26 standalone PowerPoint AI Agent Skills (`1` Master Studio Orchestrator + `25` Granular `ppt-*` Specialist Skills) across 5 domains** — distilled from **over 8 years of hands-on PowerPoint learning, design, and production work**, backed by **`288` curated PowerPoint ideas** (`222` canonical NB1–NB5 entries / `378` techniques + `66` verified 2026 expansion entries).
 
-> **Engineered for Antigravity, Claude Code, OpenAI Codex, Cursor, GitHub Copilot, and any `SKILL.md`-compatible agent** — **works natively in any language worldwide**, supports **Portable Swarm Mode** (with or without `/swarm`), builds **Gamma-style visual cards & smart diagrams**, and keeps **v7 Ultra-Lean** idle startup to **`863` est. tokens (`-76.0%`)** — or just **`39` tokens (`-98.9%`)** with `-Lean`!
+> **Engineered for Antigravity, Claude Code, OpenAI Codex, Cursor, GitHub Copilot, and any `SKILL.md`-compatible agent** — **works natively in any language worldwide**, supports **Portable Swarm Mode** (with or without `/swarm`), builds **Gamma-style visual cards & smart diagrams**, and keeps **v7.1 Ultra-Lean** idle startup across all 26 skills to **`984` est. tokens (`-72.6%`)** — or just **`39` tokens (`-98.9%`)** with `-Lean`!
 
-[![23 PowerPoint Skills](https://img.shields.io/badge/PowerPoint%20Skills-23%20(1%20Orchestrator%20%2B%2022)-0EA5E9?style=flat-square)](#complete-23-powerpoint-skills-catalog)
-[![Mandatory EN Guide PDF](https://img.shields.io/badge/Mandatory%20Guide%20PDF-English%20Manual%20Included-059669?style=flat-square)](#mandatory-english-usage-guide-pdf)
+[![26 PowerPoint Skills](https://img.shields.io/badge/PowerPoint%20Skills-26%20(1%20Orchestrator%20%2B%2025)-0EA5E9?style=flat-square)](#complete-26-powerpoint-skills-catalog)
+[![Mandatory EN Guide PDF](https://img.shields.io/badge/Mandatory%20Guide%20PDF-72p%20Light%20Illustrated-059669?style=flat-square)](#mandatory-english-usage-guide-pdf)
 [![288 Curated Ideas](https://img.shields.io/badge/Curated%20Ideas-288%20(222%20%2B%2066%20Expansion)-0F766E?style=flat-square)](#origin--craft--over-8-years-of-powerpoint-practice)
 [![Works in Any Language](https://img.shields.io/badge/Works%20in%20Any%20Language-LTR%20%C2%B7%20RTL%20%C2%B7%20CJK%20%C2%B7%20BiDi-10B981?style=flat-square)](#works-in-any-language--interactive-design--motion-discovery)
-[![Startup Tokens](https://img.shields.io/badge/Startup%20Tokens-863%20tok%20(-76%25)%20%7C%20-Lean%3A%2039-16A34A?style=flat-square)](docs/guides/TOKEN_BUDGET_AND_BENCHMARKS.md)
+[![Startup Tokens](https://img.shields.io/badge/Startup%20Tokens-984%20tok%20(-73%25)%20%7C%20-Lean%3A%2039-16A34A?style=flat-square)](docs/guides/TOKEN_BUDGET_AND_BENCHMARKS.md)
 [![Portable Swarm](https://img.shields.io/badge/Portable%20Swarm-Mode%20A%20%2F%20Mode%20B-4F46E5?style=flat-square)](docs/guides/PORTABLE_SWARM_PROTOCOL.md)
 [![MIT License](https://img.shields.io/badge/License-MIT-64748B?style=flat-square)](LICENSE)
 
@@ -16,17 +16,17 @@
 
 ## Mandatory English Usage Guide PDF
 
-> **REQUIRED CORE DELIVERABLE:** **[`docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf`](docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf)** (`39`-page text-first searchable interactive edition, `8.40 MB`) is a **mandatory companion manual** included whenever these 23 skills are cloned, copied, downloaded, or installed — containing **`32` visual idea previews (`8` live `.pptx` renders + `24` domain blueprints)**, **native selectable text architecture & token diagrams**, all **`288` curated ideas** (with English glosses), **`378` named techniques**, **5,000+ videos (~833 hrs) / 8+ years craft story**, **16-task real-world token costs**, and **clickable per-page navigation buttons** (`171` internal `LINK_GOTO` pills + `71` external links).
+> **REQUIRED CORE DELIVERABLE:** **[`docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf`](docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf)** (**`72`-page v7.1 Light & Illustrated Edition**, `10.02 MB`) is a **mandatory companion manual** included whenever these 26 skills are cloned, copied, downloaded, or installed — featuring a **bright daylight editorial theme** (zero heavy dark page backgrounds), **`288 / 288` individually illustrated pure-vector SVG idea cards** (`2×3`/page) + **`8` genuine live `1920×1080` `.pptx` renders**, **native selectable text architecture & token diagrams**, **`378` named techniques**, **5,000+ videos (~833 hrs) / 8+ years craft story**, **26-skill v7.1 token matrix**, and **`373` clickable `LINK_GOTO` nav pills** (`+ 71` external links, `22` bookmarks).
 >
 > - **Automatic enforcement:** Both [`scripts/install-skills.ps1`](scripts/install-skills.ps1) and [`scripts/install-skills.sh`](scripts/install-skills.sh) automatically copy the PDF beside the installed skill folders (no opt-out flag by default), validate the `%PDF-` header and file size (`>10 KB`), and fail loudly if missing or corrupted.
 > - **Direct HTTPS fallback (for AI agents or partial installs):** [`https://raw.githubusercontent.com/HusamJad2003/powerpoint-agent-skills/main/docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf`](https://raw.githubusercontent.com/HusamJad2003/powerpoint-agent-skills/main/docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf)
-> - **Agent policy file:** See [`AGENTS.md`](AGENTS.md) (`308` est. tokens — `<350` target) for machine-readable instructions enforced across Antigravity, Claude Code, Codex, Cursor, and GitHub Copilot.
+> - **Agent policy file:** See [`AGENTS.md`](AGENTS.md) (`316` est. tokens — `<350` target) for machine-readable instructions enforced across Antigravity, Claude Code, Codex, Cursor, and GitHub Copilot.
 
 ---
 
 ## Origin & Craft — Over 8 Years of PowerPoint Practice
 
-This repository distills **more than 8 years of hands-on PowerPoint learning, experimentation, slide engineering, and production work** into **23 modular, machine-executable `SKILL.md` skills** backed by **`288` curated PowerPoint ideas**:
+This repository distills **more than 8 years of hands-on PowerPoint learning, experimentation, slide engineering, and production work** into **26 modular, machine-executable `SKILL.md` skills** backed by **`288` curated PowerPoint ideas**:
 - **`222` canonical NB1–NB5 entries / `378` distinct named techniques** ([`POWERPOINT_IDEAS_ENCYCLOPEDIA.md`](docs/guides/POWERPOINT_IDEAS_ENCYCLOPEDIA.md)).
 - **`+66` verified 2026 expansion entries (`EXP-001`–`EXP-066`)** ([`NEW_IDEAS_EXPANSION_2026.md`](docs/guides/NEW_IDEAS_EXPANSION_2026.md)): PowerPoint World (`MoidpS7oop0` teardown + 15 ideas), 25 uncataloged gems from our `673`-URL archive, 6 modern 2025/2026 patterns (Bento Grid Morph, Liquid Glass 2.0, Exploded 3D, Cameo Morph, Copilot Agent Mode, Speaker Coach), and **Infology (`@Infology1`)** `eatU9qXO9lQ` AiPPT Arabic structured prompting teardown + 8 standout ideas (`EXP-047`–`EXP-054`).
 - **8 deeply inspected 2025/2026 videos + 22-video Slide Zoom playlist (`EXP-055`–`EXP-066`):** One Skill PPT (`NZWyn-APYRU`, `RN3SQIMPmu4` + [22-video Slide Zoom playlist](https://www.youtube.com/playlist?list=PLASwOwyy8SvKV-Ws7i4nR1_m7dch21bcr)), Presentation Tutor (`cpJHJoen1uQ`), Luis Urrutia (`T3gf6MlkcbE`, `aQlTPUvVH5E`), decktator (`QZq3iaq7Q_8`), Trubon (`q42eSHnOAJ4`), and Tiny Skills (`R7OEfXxjd_0`) — covering click-proof video loops, 3D Moon Morph, Figma rounded-hexagon zooms, mouse-over pill navigation, and triangle-mosaic posters.
@@ -35,30 +35,31 @@ Every skill encodes **exact official Microsoft 365 Ribbon click paths**, calibra
 
 ---
 
-## 5-Domain Architecture & v7 Ultra-Lean Token Savings
+## 5-Domain Architecture & v7.1 Ultra-Lean Token Savings
 
-![5-Domain Architecture: 1 Master Orchestrator + 22 Specialist Skills](docs/assets/overview/architecture_5_domains.png)
-*Architecture diagram generated programmatically via Python Pillow (not a PowerPoint slide render). See [`docs/guides/SKILLS_ARCHITECTURE_MATRIX.md`](docs/guides/SKILLS_ARCHITECTURE_MATRIX.md) for end-to-end workflows.*
+![5-Domain Architecture: 1 Master Orchestrator + 25 Specialist Skills](docs/assets/overview/architecture_5_domains.png)
+*Light editorial architecture diagram generated programmatically via Python Pillow (not a PowerPoint slide render). Green pills highlight the 3 new v7.1 Domain 1 craft skills. See [`docs/guides/SKILLS_ARCHITECTURE_MATRIX.md`](docs/guides/SKILLS_ARCHITECTURE_MATRIX.md) for end-to-end workflows.*
 
-### v4 -> v5 -> v7 Ultra-Lean Token Optimization (Zero Feature Loss)
-![v7 Ultra-Lean Startup and Active Token Footprint Across All 23 Skills](docs/assets/overview/token_budget_breakdown.png)
-*Chart generated programmatically via Python Pillow (`chars/4` conservative ceiling). Deep `references/*.md` hold verbatim archived specs (loaded on demand only), and `generate_showcase_deck.py` runs via shell (never pasted into context). Full tables in [`docs/guides/TOKEN_BUDGET_AND_BENCHMARKS.md`](docs/guides/TOKEN_BUDGET_AND_BENCHMARKS.md).*
+### v4 [23] -> v5 [23] -> v7.1 Ultra-Lean [26 Skills] (Zero Feature Loss)
+![v7.1 Ultra-Lean Startup and Active Token Footprint Across All 26 Skills](docs/assets/overview/token_budget_breakdown.png)
+*Light editorial chart generated programmatically via Python Pillow (`chars/4` conservative ceiling). Deep `references/*.md` (`27` files) hold full verbatim specs (loaded 1 at a time on demand), and `generate_showcase_deck.py` runs via shell. Full tables in [`docs/guides/TOKEN_BUDGET_AND_BENCHMARKS.md`](docs/guides/TOKEN_BUDGET_AND_BENCHMARKS.md).*
 
-| Layer / Scenario | Original (v4) `c/4` | v5 Slim `c/4` | **v7 Ultra-Lean `c/4`** | **Δ vs. v4** | **v7 `words×1.33`** |
+| Layer / Scenario | v4 Original (23) `c/4` | v5 Slim (23) `c/4` | **v7.1 Ultra-Lean (26) `c/4`** | **Δ vs. v4** | **v7.1 `words×1.33`** |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | **Startup (`-Lean` Orchestrator Only)** | `3,594` | `1,615` | **`39`** | **`-98.9%`** | **`23`** |
-| **Startup Discovery (All 23 YAML)** | `3,594` | `1,615` | **`863`** | **`-76.0%`** | **`491`** |
-| **All 23 `SKILL.md` Bodies** | `50,670` | `32,494` | **`8,496`** | **`-83.2%`** | **`5,505`** |
-| **Avg 1-Skill Active (`fm+body`)** | `2,359` | `1,483` | **`~407`** | **`-82.7%`** | **`~261`** |
-| **12-Slide Exec Deck (Lean Bodies)** | `12,399` | `6,881` | **`2,518`** | **`-79.7%`** | `1,546` |
-| **3D Morph Deck (Lean Bodies)** | `12,333` | `6,858` | **`2,494`** | **`-79.8%`** | `1,533` |
-| **On-Demand `references/` (incl. archives)** | `75,236` | `75,236` | **`108,335`** | *(loaded 1 at a time)* | `83,786` |
+| **Startup Discovery (All YAML Headers)** | `3,594` | `1,615` | **`984`** | **`-72.6%`** | **`555`** |
+| **All `SKILL.md` Bodies** | `50,670` | `32,494` | **`9,591`** | **`-81.1%`** | **`6,219`** |
+| **Avg 1-Skill Active (`fm+body`)** | `2,359` | `1,483` | **`~407`** | **`-82.8%`** | **`~261`** |
+| **All Active (`fm+body` sum)** | `54,264` | `34,109` | **`10,575`** | **`-80.5%`** | **`6,774`** |
+| **On-Demand `references/` (`27` files)** | `75,236` | `75,236` | **`116,566`** | *(loaded 1 at a time)* | `90,834` |
 | **Shell `scripts/*.py` (never pasted)** | `25,312` | `25,312` | **`25,312`** | `0.0%` | `13,028` |
+| **Full Markdown Library (`fm+body+refs`)** | `129,500` | `109,345` | **`127,141`** | **`-1.8%`** | `97,608` |
+| **Full Repo Incl. `.py` Script** | `154,812` | `134,657` | **`152,453`** | **`-1.5%`** | `110,636` |
 
-*(No external BPE tokenizer is assumed installed; both estimators are transparently disclosed and reproducible from disk. Companion `AGENTS.md` = `306` `c/4` / `165` `w×1.33`. Every prior `SKILL.md` detail was archived verbatim into its primary `references/*.md` under `<!-- ARCHIVED_FULL_SKILL_DETAILS_V7 -->` — **zero feature loss**!)*
+*(Even after adding **3 complete new Domain 1 craft skills**, startup discovery dropped `-72.6%` vs. v4 (`621,384` total bytes under `skills/`). Companion `AGENTS.md` = `316` `c/4`. Every prior `SKILL.md` detail was archived verbatim under `<!-- ARCHIVED_FULL_SKILL_DETAILS_V7 -->` — **zero feature loss**!)*
 
 ### Engineering Note: Rust vs. Rattle vs. RTK for Token Consumption
-- **Markdown `SKILL.md` (Keep!):** Best universal format across Antigravity, Claude Code, Codex, Cursor, and Copilot — **`863` est. tokens** idle across all 23 skills (`-76.0%`), or **`39` tokens** in `-Lean` mode (`-98.9%`)!
+- **Markdown `SKILL.md` (Keep!):** Best universal format across Antigravity, Claude Code, Codex, Cursor, and Copilot — **`984` est. tokens** idle across all 26 skills (`-72.6%`), or **`39` tokens** in `-Lean` mode (`-98.9%`)!
 - **Rust CLI (Path-Addressed, e.g., `OfficeCLI` style):** Best future speed/token upgrade during *execution* (`50–85%` fewer tool/XML tokens vs. pasting raw OOXML).
 - **RTK (`Rust Token Killer`) CLI Proxy:** Great optional companion for coding/QA sessions (`60–90%` savings on noisy shell outputs — *not* on `SKILL.md` prose).
 - **Anthropic's Rattle (`anthropics/rattle`):** Do **not** use for PowerPoint skills — formal verification proofs *increase* tokens and it is an unmaintained systems-code research preview.
@@ -113,7 +114,7 @@ Every skill is authored in canonical English for universal portability and unamb
 
 - **Universal Script & Locale Execution:** Native support across **LTR** (English, European, Cyrillic, Greek, Indic, Thai), **RTL** (Arabic, Hebrew, Persian, Urdu — `rtl="1"`, `algn="r"`, mirrored layouts/arrows/tablet rails, safe `byObject`/`byWord` Morph and zero `By letter` on cursive scripts), **CJK** (Chinese, Japanese, Korean — `<a:ea>` font slots, `1.35x–1.55x` line-height), and **BiDi** mixed technical prose, with locale-aware dates, currencies, and number separators.
 - **Interactive Discovery Interview (2-Round Max):** Asks **5–6 focused questions** (visual aesthetic, palette, typography, script direction, grid, **Entry -> Move -> Rotate/Flip -> Return** motion physics, interactivity, deliverables) with smart recommended defaults and a Pre-Build Confirmation Brief. Say **"use recommended defaults"** to fast-track.
-- **Start Multi-Skill Decks with Skill #23:** Invoke **[`powerpoint-studio-orchestrator`](skills/powerpoint-studio-orchestrator/SKILL.md)** once to lock one Creative & Technical Brief and route across all 22 specialists without duplicate questions.
+- **Start Multi-Skill Decks with Skill #23:** Invoke **[`powerpoint-studio-orchestrator`](skills/powerpoint-studio-orchestrator/SKILL.md)** once to lock one Creative & Technical Brief and route across all 25 specialists without duplicate questions.
 - **Anti-AI-Slop Craft Gate:** Explicitly bans generic dark-navy neon-border bullet walls in favor of studio art direction, physical motion honesty, and artifact verification.
 
 > Full specification: **[Universal Multilingual Execution, Interactive Intake & Craft Protocol](docs/guides/UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md)**.
@@ -124,16 +125,16 @@ Every skill is authored in canonical English for universal portability and unamb
 
 | Resource | Description |
 | :--- | :--- |
-| **[Mandatory English Guide PDF (`REQUIRED`)](docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf)** | **39-page text-first searchable interactive edition** (`8.40 MB`): **`32` visual idea previews** (`8` live `.pptx` + `24` domain blueprints), **native selectable text architecture/token diagrams**, all **288 ideas**, **378 techniques**, **5,000+ videos / ~833 hrs** craft story, **16-task token costs** & **`171` clickable nav pills** ([HTTPS fallback](https://raw.githubusercontent.com/HusamJad2003/powerpoint-agent-skills/main/docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf)) |
-| **[`AGENTS.md` (Rule File — `308` est. tok)](AGENTS.md)** | Ultra-lean machine-readable instructions for Antigravity, Claude Code, Codex, Cursor & Copilot |
-| **[Master Studio Orchestrator (`Skill #23`)](skills/powerpoint-studio-orchestrator/SKILL.md)** | Flagship Creative Brief, motion choreography & any-language router coordinating all 22 `ppt-*` specialist skills |
+| **[Mandatory English Guide PDF (`REQUIRED`)](docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf)** | **`72`-page v7.1 Light & Illustrated Edition** (`10.02 MB`): bright editorial theme, **`288 / 288` pure-vector SVG idea cards** + **`8` live `.pptx` renders**, native selectable text diagrams, **26 skills**, **378 techniques**, **5,000+ videos / ~833 hrs** story & **`373` clickable nav pills** ([HTTPS fallback](https://raw.githubusercontent.com/HusamJad2003/powerpoint-agent-skills/main/docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf)) |
+| **[`AGENTS.md` (Rule File — `316` est. tok)](AGENTS.md)** | Ultra-lean machine-readable instructions for Antigravity, Claude Code, Codex, Cursor & Copilot |
+| **[Master Studio Orchestrator (`Skill #23`)](skills/powerpoint-studio-orchestrator/SKILL.md)** | Flagship Creative Brief, motion choreography & any-language router coordinating all 25 `ppt-*` specialist skills |
 | **[Portable Swarm Protocol](docs/guides/PORTABLE_SWARM_PROTOCOL.md)** | Mode A parallel swarm + Mode B 5-role sequential swarm (works even without `/swarm`) + `<150`-token handoffs |
 | **[Gamma-Style Visual Cards & Smart Diagrams](docs/guides/GAMMA_STYLE_DIAGRAMS.md)** | Native rounded cards, split `40/60`, pastel KPIs, Bento mosaics, 6 vector diagrams & Arabic RTL mirroring |
 | **[2026 Ideas Expansion (`+66` -> `288` Total)](docs/guides/NEW_IDEAS_EXPANSION_2026.md)** | `MoidpS7oop0` (`EXP-001`–`015`), 673-URL gems (`016`–`040`), 2026 UI patterns (`041`–`046`), Infology `eatU9qXO9lQ` (`047`–`054`), 8 inspected 2025/2026 videos + 22-video Slide Zoom playlist (`055`–`066`), plus Rust/Rattle/RTK analysis |
 | **[PowerPoint Ideas Encyclopedia (`222` Entries / `378` Techniques)](docs/guides/POWERPOINT_IDEAS_ENCYCLOPEDIA.md)** | Deduplicated pure-PowerPoint NB1–NB5 catalog mapped directly to exact `ppt-*` skills, difficulty & use cases |
 | **[Token Budget & Before/After Benchmarks](docs/guides/TOKEN_BUDGET_AND_BENCHMARKS.md)** | Full 23-skill Before/After `chars/4` & `words×1.33` tables, progressive disclosure scenarios & reproduction script |
 | **[Objective Ecosystem Comparison](docs/guides/ECOSYSTEM_COMPARISON.md)** | Verified side-by-side comparison vs. `anthropics/skills`, `iOfficeAI/OfficeCLI`, `hugohe3/ppt-master`, `jiandong01/pptx-skills`, `Brusdeylins/ppt-skill`, `pptx-posters` & `geekfujiwara` |
-| **[23-Skill Architecture Matrix](docs/guides/SKILLS_ARCHITECTURE_MATRIX.md)** | End-to-end 5-domain PowerPoint workflows & quick-lookup decision table |
+| **[26-Skill Architecture Matrix](docs/guides/SKILLS_ARCHITECTURE_MATRIX.md)** | End-to-end 5-domain PowerPoint workflows & quick-lookup decision table |
 | **[Universal Multilingual & Intake Protocol](docs/guides/UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md)** | Engineering spec for LTR/RTL/CJK/BiDi PowerPoint execution, discovery interviews & Anti-AI-Slop Craft Gate |
 | **[22-Slide Animated Showcase Deck (`.pptx`)](templates/PowerPoint_3D_Motion_Showcase.pptx)** | Ready-to-run `16:9` presentation with 8 studio-crafted Morph sequences & 13 genuine `p159:morph` transitions |
 | **[3D Motion Graphics & Visual Results Guide](docs/guides/3D_MOTION_GRAPHICS_AND_RESULTS.md)** | All 8 live GIFs paired with step-by-step mechanical recipes, layer stacks & timing formulas |
@@ -143,16 +144,16 @@ Every skill is authored in canonical English for universal portability and unamb
 
 ---
 
-## Complete 23 PowerPoint Skills Catalog
+## Complete 26 PowerPoint Skills Catalog
 
-> **True Progressive Disclosure columns (`chars / 4` est. tokens):** **`Startup`** = YAML header indexed at IDE boot (**`863` total** across all 23, or **`39`** in `-Lean` mode) | **`Active`** = `Startup + SKILL.md` body loaded when invoked (**`~407` avg**). Deep `references/*.md` load *only* on demand for heavy XML/step-by-step specs, and `generate_showcase_deck.py` executes via shell (never pasted into chat). Full `v4 -> v5 -> v7` table in **[Token Budget & Benchmarks](docs/guides/TOKEN_BUDGET_AND_BENCHMARKS.md)**.
+> **True Progressive Disclosure columns (`chars / 4` est. tokens):** **`Startup`** = YAML header indexed at IDE boot (**`984` total** across all 26, or **`39`** in `-Lean` mode) | **`Active`** = `Startup + SKILL.md` body loaded when invoked (**`~407` avg**). Deep `references/*.md` (`27` files) load *only* on demand for heavy XML/step-by-step specs, and `generate_showcase_deck.py` executes via shell. Full `v4 -> v5 -> v7.1` table in **[Token Budget & Benchmarks](docs/guides/TOKEN_BUDGET_AND_BENCHMARKS.md)**.
 
 ### Flagship Studio Orchestrator (`1 Skill`)
 | # | Skill | Startup | Active | Expert Summary (Problem · Techniques · Deliverable · Pairing) |
 | :-: | :--- | ---: | ---: | :--- |
-| **23** | [`powerpoint-studio-orchestrator`](skills/powerpoint-studio-orchestrator/SKILL.md) | `39` | `621` | **Eliminates scattered multi-skill decks.** Runs one 2-round creative & script-direction interview (LTR/RTL/CJK/BiDi, palette, motion physics), locks a single Creative Brief, routes all 22 specialists, and links Portable Swarm Mode + mandatory Guide PDF. *Refs:* [Brief](skills/powerpoint-studio-orchestrator/references/master-creative-brief-interview.md) · [Languages](skills/powerpoint-studio-orchestrator/references/global-language-typography-matrix.md) |
+| **23** | [`powerpoint-studio-orchestrator`](skills/powerpoint-studio-orchestrator/SKILL.md) | `39` | `647` | **Eliminates scattered multi-skill decks.** Runs one 2-round creative & script-direction interview (LTR/RTL/CJK/BiDi, palette, motion physics), locks a single Creative Brief, routes all 25 specialists, and links Portable Swarm Mode + mandatory Guide PDF. *Refs:* [Brief](skills/powerpoint-studio-orchestrator/references/master-creative-brief-interview.md) · [Languages](skills/powerpoint-studio-orchestrator/references/global-language-typography-matrix.md) |
 
-### Domain 1: Core Design & Craft (`6 Skills`)
+### Domain 1: Core Design & Craft (`9 Skills` — `+3` New v7.1)
 | # | Skill | Startup | Active | Expert Summary (Problem · Techniques · Deliverable · Pairing) |
 | :-: | :--- | ---: | ---: | :--- |
 | **1** | [`ppt-ribbon-buttons-and-shortcuts`](skills/ppt-ribbon-buttons-and-shortcuts/SKILL.md) | `35` | `424` | **Eliminates menu hunting & legacy UI surprises.** Official M365 click paths, `Alt+4`, `F4`, `Replace Fonts`, `Alt+Left/Right`, `BrightSlide`/`Slideroom` notes, AI Erase, and the PowerPoint 2010 missing `Merge Shapes` fix. *Pair:* `merge-shapes` · [Ref](skills/ppt-ribbon-buttons-and-shortcuts/references/ribbon-tabs-and-shortcuts.md) |
@@ -161,6 +162,9 @@ Every skill is authored in canonical English for universal portability and unamb
 | **4** | [`ppt-merge-shapes-and-image-masking`](skills/ppt-merge-shapes-and-image-masking/SKILL.md) | `38` | `404` | **Replaces Photoshop for geometric cutouts.** All 5 `Merge Shapes` ops, selection-order laws, text masking & `Rome` zoom-through, `SVG Convert to Shape`, 8-segment `Fragment`, `Curve` blobs, live drag-transparency compositing & `Set Transparent Color`. *Pair:* `multimedia-video` · [Ref](skills/ppt-merge-shapes-and-image-masking/references/merge-shapes-and-masking-recipes.md) |
 | **5** | [`ppt-glassmorphism-neumorphism-and-lighting`](skills/ppt-glassmorphism-neumorphism-and-lighting/SKILL.md) | `39` | `393` | **Fixes flat, lifeless slide surfaces.** Dynamic `Slide background fill` frosted glass, frosted Morph lenses, dual-shadow `#ECEFF1`/`#E7E8ED` Neumorphism, `40 pt` Soft Edges warm glows, `2.4"` tinted ovals, `70%` black wash, `47 pt` blur cards & hanging plaques. *Pair:* `morph` · [Ref](skills/ppt-glassmorphism-neumorphism-and-lighting/references/glass-neumorphism-and-shadows.md) |
 | **6** | [`ppt-data-charts-and-infographics`](skills/ppt-data-charts-and-infographics/SKILL.md) | `36` | `410` | **Replaces cluttered slides with calibrated visuals.** 100-icon waffle charts, `360×%` donuts, mirror-counterweight ratio gauges, 3D glass liquid tubes, `0.85 cm` Morph bars, 3D stepped ladders, `155°` spoke hubs, hanging ribbons & Gamma-style visual cards. *Pair:* `excel-linked-charts` · [Ref](skills/ppt-data-charts-and-infographics/references/charts-donuts-and-infographics.md) |
+| **24** | [`ppt-color-theory-and-palettes`](skills/ppt-color-theory-and-palettes/SKILL.md) | `40` | `376` | **NEW v7.1 · Ends low-contrast & muddy decks.** 60-30-10 balance, 6 harmonies, 10 light/editorial WCAG-verified Hex palettes, luminance Python audit, Okabe-Ito/Viridis/Cividis colorblind-safe ramps, k-means logo extraction & 12-slot `<a:clrScheme>` XML. *Pair:* `slide-master` · [Ref](skills/ppt-color-theory-and-palettes/references/color-palettes-and-wcag.md) |
+| **25** | [`ppt-typography-and-font-pairing`](skills/ppt-typography-and-font-pairing/SKILL.md) | `40` | `420` | **NEW v7.1 · Stops unreadable & broken cross-script type.** 12 LTR/Arabic-RTL/CJK/Indic pairings, 4 modular `16:9` `pt` scales, leading/tracking/measure, font embedding traps & `<a:latin>/<a:ea>/<a:cs>` XML helper (distinct from animated kinetic type!). *Pair:* `slide-master` · [Ref](skills/ppt-typography-and-font-pairing/references/font-pairings-and-scales.md) |
+| **26** | [`ppt-layout-grids-and-visual-hierarchy`](skills/ppt-layout-grids-and-visual-hierarchy/SKILL.md) | `41` | `394` | **NEW v7.1 · Replaces cluttered walls with airy rhythm.** Exact `16:9` 12/6/4/3-col `cm`/`in` grids, Golden Ratio/Thirds/40-60 splits, 8 Bento layouts, `>=30–40%` whitespace, 5 hierarchy levers, RTL-mirrored F/Z flow, optical alignment & 10-pt clutter audit. *Pair:* `consulting-scqa` · [Ref](skills/ppt-layout-grids-and-visual-hierarchy/references/grids-whitespace-and-alignment.md) |
 
 ### Domain 2: 3D Motion, Typography & Multimedia (`7 Skills`)
 | # | Skill | Startup | Active | Expert Summary (Problem · Techniques · Deliverable · Pairing) |
@@ -200,7 +204,7 @@ Every skill is authored in canonical English for universal portability and unamb
 
 | Repo / Skill | Count | Core Scope | Why Choose It |
 | :--- | :---: | :--- | :--- |
-| **`powerpoint-agent-skills` (This Repo)** | **23** | 5-domain pure PowerPoint studio + 8 live GIFs + **288 curated ideas** + Mandatory EN Guide PDF + Portable Swarm + Gamma visual cards + LTR/RTL/CJK/BiDi | Complete end-to-end craft library with **`863`** startup tokens (`-76%`) or **`39`** in `-Lean` mode |
+| **`powerpoint-agent-skills` (This Repo)** | **26** | 5-domain pure PowerPoint studio + Color/Type/Grid craft + 8 live GIFs + **288 illustrated ideas** + Light EN Guide PDF + Portable Swarm + Gamma cards + LTR/RTL/CJK/BiDi | Complete end-to-end craft library with **`984`** startup tokens (`-73%`) or **`39`** in `-Lean` mode |
 | **`anthropics/skills` (`skills/pptx`)** | 1 | Official single `.pptx` read/create/XML-edit skill (`PptxGenJS`, `markitdown`) | Leanest official baseline |
 | **`iOfficeAI/OfficeCLI` (`morph-ppt`, `morph-ppt-3d`)** | 2 | `!!` Morph ghosting & `.glb` 3D camera paths | Focused OfficeCLI Morph add-on |
 | **`hugohe3/ppt-master`** | 1 | Editable `.pptx` generation & reconstruction | Single workflow generator |
@@ -226,10 +230,10 @@ cd powerpoint-agent-skills
 # Preview without making changes (Dry-Run)
 .\scripts\install-skills.ps1 -DryRun
 
-# Full install: all 23 ultra-lean skills (~863 startup est. tokens) + mandatory EN Guide PDF
+# Full install: all 26 ultra-lean skills (~984 startup est. tokens) + mandatory EN Guide PDF
 .\scripts\install-skills.ps1 -Force
 
-# -Lean install: ONLY orchestrator at top level (~39 startup est. tokens; 22 specialists nested!)
+# -Lean install: ONLY orchestrator at top level (~39 startup est. tokens; 25 specialists nested!)
 .\scripts\install-skills.ps1 -Lean -Force
 
 # Claude Code / OpenAI Codex / Cursor (add -Lean if you hit IDE skill caps!)
@@ -242,14 +246,14 @@ cd powerpoint-agent-skills
 ```bash
 chmod +x ./scripts/install-skills.sh
 ./scripts/install-skills.sh --dry-run
-./scripts/install-skills.sh --force               # Full 23 skills (~863 startup tokens)
+./scripts/install-skills.sh --force               # Full 26 skills (~984 startup tokens)
 ./scripts/install-skills.sh --lean --force        # Orchestrator only (~39 startup tokens)
 ./scripts/install-skills.sh --target "${HOME}/.claude/skills" --force
 ./scripts/install-skills.sh --target "${HOME}/.codex/skills" --lean --force
 ./scripts/install-skills.sh --target "${HOME}/.cursor/skills" --force
 ```
 
-*(**`-Lean` / `--lean`** nests all 22 specialist folders under `powerpoint-studio-orchestrator/specialists/` so IDEs with 100+ skills only index 1 header (`39` tokens) while the orchestrator loads specialists on demand. Both installers always copy/validate `PowerPoint_Agent_Skills_Complete_Guide_EN.pdf` — `%PDF-` header + `>10 KB` — with HTTPS fallback.)*
+*(**`-Lean` / `--lean`** nests all 25 specialist folders under `powerpoint-studio-orchestrator/specialists/` so IDEs with 100+ skills only index 1 header (`39` tokens) while the orchestrator loads specialists on demand. Both installers always copy/validate `PowerPoint_Agent_Skills_Complete_Guide_EN.pdf` — `%PDF-` header + `>10 KB` — with HTTPS fallback.)*
 
 ---
 

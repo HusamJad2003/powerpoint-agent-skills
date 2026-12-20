@@ -1,13 +1,13 @@
 ﻿<#
 .SYNOPSIS
-    Install PowerPoint AI Agent Skills (full 23-skill or -Lean single-orchestrator mode)
+    Install PowerPoint AI Agent Skills (full 26-skill or -Lean single-orchestrator mode)
     plus the mandatory English Guide PDF.
 
 .DESCRIPTION
-    Default mode installs all 23 ultra-lean skill folders (~863 startup est. tokens total)
+    Default mode installs all 26 ultra-lean skill folders (~984 startup est. tokens total)
     into TargetDir.
     With -Lean, installs ONLY powerpoint-studio-orchestrator (~39 startup est. tokens total)
-    and nests all 22 specialist folders under
+    and nests all 25 specialist folders under
     <TargetDir>\powerpoint-studio-orchestrator\specialists\ so the orchestrator can load
     them on demand — ideal for IDEs with tight skill-header token caps.
     Always installs and validates PowerPoint_Agent_Skills_Complete_Guide_EN.pdf beside the
@@ -18,7 +18,7 @@
 
 .PARAMETER Lean
     Ultra-lean install: exposes only powerpoint-studio-orchestrator (~39 startup tokens)
-    at the top level, placing all 22 specialist folders inside its specialists\ subfolder.
+    at the top level, placing all 25 specialist folders inside its specialists\ subfolder.
 
 .PARAMETER DryRun
     Show what would be installed without modifying the filesystem.
@@ -93,7 +93,7 @@ if ($DiscoveredDirs.Count -eq 0) {
 
 $ResolvedTarget = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($TargetDir)
 $DstPdf = Join-Path $ResolvedTarget $PdfFileName
-$InstallProfile = if ($Lean) { "LEAN (1 orchestrator + 22 nested specialists; ~39 startup est. tokens)" } else { "FULL (all $($DiscoveredDirs.Count) skills; ~863 startup est. tokens)" }
+$InstallProfile = if ($Lean) { "LEAN (1 orchestrator + $($DiscoveredDirs.Count - 1) nested specialists; ~39 startup est. tokens)" } else { "FULL (all $($DiscoveredDirs.Count) skills; ~984 startup est. tokens)" }
 
 Write-Host "powerpoint-agent-skills Installer" -ForegroundColor Cyan
 Write-Host "  Source     : $SkillsSource"
