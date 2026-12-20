@@ -21,3 +21,7 @@ Strictly **PowerPoint-Excel chart integration** — live links, Top-N overlays, 
 
 ## Full Reference
 - [linked-charts-and-batch-automation.md](./references/linked-charts-and-batch-automation.md) — Linking, Gantt, speedometer, `PPT Debug`, batch code & archived skill guide.
+
+## Connected Sibling Repositories
+- **Excel (`28` skills):** [`excel-agent-skills`](https://github.com/HusamJad2003/excel-agent-skills) — source KPI workbooks, charts, GL tie-outs & Google Sheets (`Code.gs`).
+- **Access & SharePoint (`12` skills):** [`access-agent-skills`](https://github.com/HusamJad2003/access-agent-skills) — multi-user DBs, `modPowerPointExportBridge.bas` (`{{TOKEN}}` deck updates) & SharePoint Lists.
