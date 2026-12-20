@@ -1,81 +1,82 @@
-# Token Budget & Context Benchmarks (Before vs. After Optimization — All 23 Skills)
+# Token Budget & Context Benchmarks (v4 Original -> v5 -> v7 Ultra-Lean)
 
-Measured directly across every file inside `skills/` (`23` `SKILL.md` files, `24` `references/*.md` files, and `1` Python showcase generator `scripts/generate_showcase_deck.py`): **`622,463` bytes -> `548,198` bytes (`-74,265` bytes, `-11.9%`)** with **zero feature loss** (all `references/*` and `scripts/*` untouched; every unique technique, Ribbon path, numeric parameter, XML snippet, and domain guard preserved).
+Measured directly across every file inside `skills/` (`23` `SKILL.md` files, `24` `references/*.md` files, and `1` Python showcase generator `scripts/generate_showcase_deck.py`): **`622,463` B (v4) -> `548,198` B (v5) -> `583,324` B (v7, `-6.3%`)** with **zero feature loss** (every prior `SKILL.md` detail was archived verbatim into its primary `references/*.md` file under `<!-- ARCHIVED_FULL_SKILL_DETAILS_V7 -->`, while `scripts/*` stayed untouched).
 
-> **Tokenizer Disclosure (Honest Measurement):** Because `tiktoken` / `transformers` are not assumed installed in minimal environments, this report publishes **two transparent, reproducible estimators** computed directly from UTF-8 source text:
-> - **`chars / 4` (ceiling)** — conservative upper bound widely used for Markdown + XML/code mixes (`math.ceil(len(x) / 4)`).
-> - **`words × 1.33` (ceiling)** — standard English prose estimator (`math.ceil(len(x.split()) * 1.33)` — undercounts dense code/XML punctuation, shown alongside `chars / 4` for full transparency).
-> - All numbers are explicitly **estimated tokens**, never claimed as model-specific exact BPE counts.
+> **Why True Progressive Disclosure Matters in IDEs:** IDEs with 100+ installed skills hit hard context caps (e.g., `20K` startup tokens) and silently exclude bloated skills. By separating **Startup (`fm`)** -> **Active (`fm+body`)** -> **On-Demand `references/`** -> **Shell `scripts/`**, v7 slashes startup tokens **`-76.0%`** (**`863`** tokens total for all 23 skills, or **`39`** tokens in `-Lean` mode!).
+>
+> **Tokenizer Disclosure:** Two transparent, reproducible UTF-8 estimators are reported (no `tiktoken` assumed): **`chars / 4`** (`math.ceil(len(x) / 4)`) and **`words × 1.33`** (`math.ceil(len(x.split()) * 1.33)`). All values are **estimated tokens**, never claimed as model-specific BPE counts.
 
-![Before vs. After Estimated Token Footprint Across All 23 Skills](../assets/overview/token_budget_breakdown.png)
+![v7 Ultra-Lean Token Footprint Across All 23 Skills](../assets/overview/token_budget_breakdown.png)
 *Chart generated programmatically via Python Pillow (`docs/assets/overview/token_budget_breakdown.png`, not a PowerPoint slide render).*
 
 ---
 
-## 1. Progressive Disclosure Context Cost (Before vs. After)
+## 1. Layer-by-Layer Context Progression (`v4` -> `v5` -> `v7 Ultra-Lean`)
 
-Tightened YAML frontmatter (`description:` distilled to crisp 23–29 word keyword-dense triggers) and deduplicated repeated boilerplate across all 23 `SKILL.md` files cut idle startup tokens by **`-55.1%`** (`chars/4`) / **`-57.4%`** (`words×1.33`) and cut `SKILL.md` body tokens by **`-35.9%`** (`chars/4`) / **`-36.2%`** (`words×1.33`).
+| Layer / Scenario | Original (v4) `c/4` | v5 Slim `c/4` | **v7 Ultra-Lean `c/4`** | **Δ vs. v4 (`c/4`)** | **v7 (`words×1.33`)** | **Δ vs. v4 (`w×1.33`)** |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| **Startup (`-Lean` Orchestrator Only)** | `3,594` | `1,615` | **`39`** | **`-98.9%`** | **`23`** | **`-99.0%`** |
+| **Startup Discovery (All 23 YAML)** | `3,594` | `1,615` | **`863`** | **`-76.0%`** | **`491`** | **`-78.9%`** |
+| **All 23 `SKILL.md` Bodies** | `50,670` | `32,494` | **`8,496`** | **`-83.2%`** | **`5,505`** | **`-85.3%`** |
+| **Avg 1-Skill Active (`fm+body`)** | `2,359` | `1,483` | **`407`** | **`-82.7%`** | **`261`** | **`-84.9%`** |
+| **All 23 Active (`fm+body` sum)** | `54,264` | `34,109` | **`9,359`** | **`-82.8%`** | **`5,996`** | **`-84.9%`** |
+| **On-Demand `references/` (Archive+Specs)** | `75,236` | `75,236` | **`108,335`** | `+44.0%` | `83,786` | `+40.8%` |
+| **Shell `scripts/*.py` (Never Pasted)** | `25,312` | `25,312` | **`25,312`** | `0.0%` | `13,028` | `0.0%` |
+| **Full Markdown Library (`fm+body+refs`)** | `129,500` | `109,345` | **`117,694`** | **`-9.1%`** | `89,782` | `-9.6%` |
+| **Full Repo Incl. `.py` Script** | `154,812` | `134,657` | **`143,006`** | **`-7.6%`** | `102,810` | `-8.5%` |
 
-| Loading Scenario | What Enters Context | Before -> After (`chars/4`) | Δ (`chars/4`) | Before -> After (`words×1.33`) | Δ (`words×1.33`) | Share of `200K` (After `c/4`) |
-| :--- | :--- | ---: | ---: | ---: | ---: | ---: |
-| **Session Startup (Idle)** | All `23` YAML frontmatter headers (`Discovery`) | **`3,594 -> 1,615`** | **`-55.1%`** | **`2,325 -> 991`** | **`-57.4%`** | **`0.8%`** |
-| **Avg 1-Skill Light Load** | All-23 startup + 1 avg `SKILL.md` body (`2,203 -> 1,413`) | **`5,797 -> 3,028`** | **`-47.8%`** | `3,955 -> 2,030` | `-48.7%` | **`1.5%`** |
-| **Avg 1-Skill Full Load** | All-23 startup + 1 avg `SKILL.md` + avg `references/` (`3,271`) | **`9,068 -> 6,299`** | **`-30.5%`** | `6,543 -> 4,618` | `-29.4%` | **`3.1%`** |
-| **4-Skill Executive Deck** | All-23 startup + Orchestrator + `scqa` + `data-charts` + `presenter-delivery` | **`25,288 -> 19,957`** | **`-21.1%`** | `19,275 -> 15,398` | `-20.1%` | **`10.0%`** |
-| **4-Skill 3D Morph Deck** | All-23 startup + Orchestrator + `morph` + `simple-3d` + `creative-typography` | **`29,889 -> 24,489`** | **`-18.1%`** | `22,978 -> 19,107` | `-16.8%` | **`12.2%`** |
-| **All 23 `SKILL.md` Bodies** | Sum of body content (excl. YAML frontmatter) | **`50,670 -> 32,494`** | **`-35.9%`** | `37,492 -> 23,906` | `-36.2%` | *(never all at once)* |
-| **Markdown Library (All 23)** | All `23` `SKILL.md` + `24` `references/*.md` (excl. `.py` script) | **`129,500 -> 109,345`** | **`-15.6%`** | `99,341 -> 84,421` | `-15.0%` | `54.7%` |
-| **Full Repo Incl. Script** | All Markdown **+** `generate_showcase_deck.py` (`25,312` `c/4`) | **`154,812 -> 134,657`** | **`-13.0%`** | `112,369 -> 97,449` | `-13.3%` | `67.3%` |
+*(Note: On-demand `references/` grew from `75,236` -> `108,335` because every unique detail from the v5 `SKILL.md` bodies was archived verbatim into `references/*.md` so zero techniques were lost. Agents load only 1 target reference file when implementing a complex recipe — never all 24 at once!)*
 
-*(4-skill combo accounting note: totals above include the **entire 23-skill startup frontmatter** plus the full `body + references/` of all 4 loaded skills, correcting an earlier baseline omission that omitted idle frontmatter. Code note: `generate_showcase_deck.py` is punctuation-rich Python OOXML code — `25,312` `chars/4` vs `13,028` `words×1.33` — invoked via shell, never pasted into context.)*
+### Real-World Action Token Costs (v7 Ultra-Lean, `chars/4` incl. All-23 Startup)
 
-### Companion Control & Guide Files (Loaded Only When Needed)
+| User Action | What Enters Context | **v7 `c/4`** | `w×1.33` |
+| :--- | :--- | ---: | ---: |
+| **Idle Startup (`-Lean` flag)** | `powerpoint-studio-orchestrator` YAML only (22 specialists nested) | **`39`** | `23` |
+| **Idle Startup (All 23 Skills)** | All 23 YAML headers (`avg ~38` / skill, max `41`) | **`863`** | `491` |
+| **Ribbon / Shortcut Lookup** | Startup + `ppt-ribbon-buttons-and-shortcuts` body | **`1,252`** | `756` |
+| **1-Slide SCQA Rewrite** | Startup + `ppt-consulting-slides-and-scqa` body | **`1,215`** | `714` |
+| **22-Slide Showcase (Shell Run)** | Startup + `ppt-3d-showcase-deck-generator` body (`.py` runs via shell) | **`1,246`** | `735` |
+| **Video-in-Text + MP4 Export** | Startup + `merge-shapes` + `multimedia-video` bodies | **`1,579`** | `968` |
+| **Spinning Wheel + Quiz** | Startup + `interactive-quizzes` + `spinning-wheel` bodies | **`1,584`** | `977` |
+| **140+ Batch Excel Charts** | Startup + `excel-linked-charts` + `python-ooxml` bodies | **`1,587`** | `960` |
+| **12-Slide Exec Deck (Lean Bodies)** | Startup + Orch + `scqa` + `data-charts` + `delivery` bodies | **`2,518`** | `1,546` |
+| **3D Morph Deck (Lean Bodies)** | Startup + Orch + `morph` + `simple-3d` + `typography` bodies | **`2,494`** | `1,533` |
+| **Arabic RTL Pitch Deck** | Startup + Orch + `pitch-decks` + `slide-master` + RTL protocol | **`3,566`** | `2,331` |
+| **Gamma Card Deck** | Startup + Orch + `data-charts` + `GAMMA_STYLE_DIAGRAMS.md` | **`3,621`** | `2,469` |
+| **Portable Swarm Mode B (5 Roles)** | Startup + Orch + `PORTABLE_SWARM_PROTOCOL.md` + `scqa` + `data-charts` | **`3,758`** | `2,542` |
 
-| File | Bytes | Est. Tokens (`chars/4`) | Est. Tokens (`words×1.33`) | Purpose |
-| :--- | ---: | ---: | ---: | :--- |
-| **`AGENTS.md`** | `1,232` | **`308`** | `165` | Mandatory PDF rule + agent routing guard (`<350` tok target) |
-| **`docs/guides/PORTABLE_SWARM_PROTOCOL.md`** | `6,284` | **`1,563`** | `1,119` | Mode A parallel + Mode B 5-role sequential swarm (`<150`-tok handoffs) |
-| **`docs/guides/GAMMA_STYLE_DIAGRAMS.md`** | `8,153` | **`2,013`** | `1,671` | Native rounded cards, Bento KPIs, vector diagrams & RTL mirroring |
+*(Companion control files loaded on demand: `AGENTS.md` = **`306`** `c/4` / `165` `w×1.33` (`1,226` B); `PORTABLE_SWARM_PROTOCOL.md` = `1,563` `c/4` (`6,284` B); `GAMMA_STYLE_DIAGRAMS.md` = `2,013` `c/4` (`8,153` B).)*
 
 ---
 
-## 2. Full 23-Skill Before vs. After Token Table
+## 2. Full 23-Skill Table — Separating Startup, Active, On-Demand & Shell
 
-| # | Skill | After Tier | Discovery (`c/4`) | `SKILL.md` Body (`c/4`) | `references/` | `scripts/` | Total `chars/4` (B -> A) | Total `words×1.33` (B -> A) |
-| :-: | :--- | :---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | `powerpoint-studio-orchestrator` | Standard | `126 -> 71` | `2,271 -> 1,191` | `4,070` | `0` | **`6,467 -> 5,332`** (`-17.6%`) | `4,913 -> 4,025` (`-18.1%`) |
-| 2 | `ppt-ribbon-buttons-and-shortcuts` | Standard | `146 -> 68` | `2,052 -> 1,386` | `3,805` | `0` | **`6,003 -> 5,259`** (`-12.4%`) | `4,727 -> 4,185` (`-11.5%`) |
-| 3 | `ppt-slide-master-and-brand-themes` | Light | `139 -> 69` | `2,080 -> 1,281` | `2,318` | `0` | **`4,537 -> 3,668`** (`-19.2%`) | `3,437 -> 2,802` (`-18.5%`) |
-| 4 | `ppt-consulting-slides-and-scqa` | Ultra-Light | `145 -> 67` | `2,034 -> 1,186` | `2,104` | `0` | **`4,283 -> 3,357`** (`-21.6%`) | `3,182 -> 2,514` (`-21.0%`) |
-| 5 | `ppt-merge-shapes-and-image-masking` | Light | `148 -> 70` | `2,156 -> 1,326` | `2,514` | `0` | **`4,818 -> 3,910`** (`-18.8%`) | `3,580 -> 2,952` (`-17.5%`) |
-| 6 | `ppt-glassmorphism-neumorphism-and-lighting` | Standard | `137 -> 69` | `2,381 -> 1,523` | `4,257` | `0` | **`6,775 -> 5,849`** (`-13.7%`) | `5,338 -> 4,668` (`-12.6%`) |
-| 7 | `ppt-data-charts-and-infographics` | Deep | `155 -> 73` | `2,398 -> 1,544` | `4,712` | `0` | **`7,265 -> 6,329`** (`-12.9%`) | `5,847 -> 5,156` (`-11.8%`) |
-| 8 | `ppt-simple-3d-motion-graphics` | Deep | `163 -> 65` | `2,094 -> 1,273` | `5,976` | `0` | **`8,233 -> 7,314`** (`-11.2%`) | `6,671 -> 6,009` (`-9.9%`) |
-| 9 | `ppt-morph-transition-mastery` | Deep | `144 -> 75` | `2,275 -> 1,409` | `4,830` | `0` | **`7,249 -> 6,314`** (`-12.9%`) | `5,529 -> 4,894` (`-11.5%`) |
-| 10 | `ppt-parallax-and-infinite-zoom` | Standard | `122 -> 67` | `1,961 -> 1,164` | `3,645` | `0` | **`5,728 -> 4,876`** (`-14.9%`) | `4,431 -> 3,811` (`-14.0%`) |
-| 11 | `ppt-motion-paths-and-looping-animations` | Standard | `154 -> 70` | `2,170 -> 1,316` | `4,261` | `0` | **`6,585 -> 5,647`** (`-14.2%`) | `5,280 -> 4,595` (`-13.0%`) |
-| 12 | `ppt-3d-showcase-deck-generator` | Scripted | `131 -> 71` | `2,520 -> 1,634` | `2,079` | `25,312` | **`30,042 -> 29,096`** (`-3.1%`) | `16,278 -> 15,575` (`-4.3%`) |
-| 13 | `ppt-creative-typography-and-kinetic-text` | Light | `157 -> 75` | `2,122 -> 1,468` | `2,657` | `0` | **`4,936 -> 4,200`** (`-14.9%`) | `3,923 -> 3,356` (`-14.5%`) |
-| 14 | `ppt-multimedia-video-and-mp4-export` | Light | `185 -> 70` | `2,150 -> 1,520` | `2,124` | `0` | **`4,459 -> 3,714`** (`-16.7%`) | `3,462 -> 2,899` (`-16.3%`) |
-| 15 | `ppt-slide-zoom-and-website-navigation` | Standard | `145 -> 70` | `2,581 -> 1,696` | `3,789` | `0` | **`6,515 -> 5,555`** (`-14.7%`) | `5,188 -> 4,463` (`-14.0%`) |
-| 16 | `ppt-interactive-quizzes-and-assessment` | Standard | `141 -> 76` | `2,536 -> 1,603` | `3,176` | `0` | **`5,853 -> 4,855`** (`-17.1%`) | `4,471 -> 3,726` (`-16.7%`) |
-| 17 | `ppt-spinning-wheel-and-3d-games` | Standard | `132 -> 68` | `2,482 -> 1,599` | `3,074` | `0` | **`5,688 -> 4,741`** (`-16.6%`) | `4,590 -> 3,861` (`-15.9%`) |
-| 18 | `ppt-ai-presentation-pipelines` | Standard | `227 -> 72` | `2,375 -> 1,523` | `4,132` | `0` | **`6,734 -> 5,727`** (`-15.0%`) | `5,229 -> 4,448` (`-14.9%`) |
-| 19 | `ppt-python-ooxml-and-vba-automation` | Standard | `151 -> 66` | `2,319 -> 1,453` | `3,794` | `0` | **`6,264 -> 5,313`** (`-15.2%`) | `3,926 -> 3,236` (`-17.6%`) |
-| 20 | `ppt-excel-linked-charts-and-batch-decks` | Light | `194 -> 78` | `2,004 -> 1,373` | `2,284` | `0` | **`4,482 -> 3,735`** (`-16.7%`) | `3,245 -> 2,680` (`-17.4%`) |
-| 21 | `ppt-presenter-delivery-and-speaker-notes` | Light | `173 -> 68` | `2,082 -> 1,512` | `2,023` | `0` | **`4,278 -> 3,603`** (`-15.8%`) | `3,398 -> 2,883` (`-15.2%`) |
-| 22 | `ppt-pitch-decks-and-company-profiles` | Light | `191 -> 70` | `1,874 -> 1,270` | `2,207` | `0` | **`4,272 -> 3,547`** (`-17.0%`) | `3,228 -> 2,672` (`-17.2%`) |
-| 23 | `ppt-mobile-tablet-and-web-decks` | Ultra-Light | `188 -> 67` | `1,753 -> 1,244` | `1,405` | `0` | **`3,346 -> 2,716`** (`-18.8%`) | `2,496 -> 2,039` (`-18.3%`) |
-| **Σ** | **All 23 Skills Total** | — | **`3,594 -> 1,615`** (`-55.1%`) | **`50,670 -> 32,494`** (`-35.9%`) | **`75,236`** | **`25,312`** | **`154,812 -> 134,657`** (`-13.0%`) | **`112,369 -> 97,449`** (`-13.3%`) |
-
-*(Column note: `references/` and `scripts/` were intentionally untouched to guarantee zero technique loss — `references/` = `75,236` `c/4` / `59,524` `w×1.33`, `scripts/` = `25,312` `c/4` / `13,028` `w×1.33`.)*
-
-### After-Optimization Tier Definitions (`chars / 4` Total)
-- **Ultra-Light:** `< 3,500` est. tokens (`2` skills)
-- **Light:** `3,500 – 4,499` est. tokens (`7` skills)
-- **Standard:** `4,500 – 5,999` est. tokens (`10` skills)
-- **Deep:** `6,000 – 9,000` est. tokens (`3` skills)
-- **Scripted:** `> 9,000` est. tokens due to bundled Python generator (`1` skill — markdown portion alone dropped `4,730 -> 3,784` est. tokens!)
+| # | Skill | Startup `fm` (v4 -> v5 -> **v7**) | Body (v4 -> v5 -> **v7**) | **Active `fm+body` (`w×1.33`)** | On-Demand `refs/` | Shell `scripts/` | MD Total |
+| :-: | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | `powerpoint-studio-orchestrator` | `126 -> 71 ->` **`39`** | `2,271 -> 1,191 ->` **`582`** | **`621`** (`352`) | `5,283` | `0` | `5,904` |
+| 2 | `ppt-ribbon-buttons-and-shortcuts` | `146 -> 68 ->` **`35`** | `2,052 -> 1,386 ->` **`389`** | **`424`** (`288`) | `5,217` | `0` | `5,641` |
+| 3 | `ppt-slide-master-and-brand-themes` | `139 -> 69 ->` **`38`** | `2,080 -> 1,281 ->` **`371`** | **`409`** (`261`) | `3,625` | `0` | `4,034` |
+| 4 | `ppt-consulting-slides-and-scqa` | `145 -> 67 ->` **`37`** | `2,034 -> 1,186 ->` **`352`** | **`389`** (`246`) | `3,316` | `0` | `3,705` |
+| 5 | `ppt-merge-shapes-and-image-masking` | `148 -> 70 ->` **`38`** | `2,156 -> 1,326 ->` **`366`** | **`404`** (`257`) | `3,866` | `0` | `4,270` |
+| 6 | `ppt-glassmorphism-neumorphism-and-lighting` | `137 -> 69 ->` **`39`** | `2,381 -> 1,523 ->` **`354`** | **`393`** (`257`) | `5,806` | `0` | `6,199` |
+| 7 | `ppt-data-charts-and-infographics` | `155 -> 73 ->` **`36`** | `2,398 -> 1,544 ->` **`374`** | **`410`** (`262`) | `6,282` | `0` | `6,692` |
+| 8 | `ppt-simple-3d-motion-graphics` | `163 -> 65 ->` **`34`** | `2,094 -> 1,273 ->` **`341`** | **`375`** (`261`) | `7,275` | `0` | `7,650` |
+| 9 | `ppt-morph-transition-mastery` | `144 -> 75 ->` **`38`** | `2,275 -> 1,409 ->` **`350`** | **`388`** (`241`) | `6,265` | `0` | `6,653` |
+| 10 | `ppt-parallax-and-infinite-zoom` | `122 -> 67 ->` **`37`** | `1,961 -> 1,164 ->` **`353`** | **`390`** (`254`) | `4,835` | `0` | `5,225` |
+| 11 | `ppt-motion-paths-and-looping-animations` | `154 -> 70 ->` **`39`** | `2,170 -> 1,316 ->` **`354`** | **`393`** (`259`) | `5,603` | `0` | `5,996` |
+| 12 | `ppt-3d-showcase-deck-generator` | `131 -> 71 ->` **`36`** | `2,520 -> 1,634 ->` **`383`** | **`419`** (`267`) | `3,739` | `25,312` | `4,158` |
+| 13 | `ppt-creative-typography-and-kinetic-text` | `157 -> 75 ->` **`41`** | `2,122 -> 1,468 ->` **`358`** | **`399`** (`252`) | `4,153` | `0` | `4,552` |
+| 14 | `ppt-multimedia-video-and-mp4-export` | `185 -> 70 ->` **`37`** | `2,150 -> 1,520 ->` **`350`** | **`387`** (`262`) | `3,672` | `0` | `4,059` |
+| 15 | `ppt-slide-zoom-and-website-navigation` | `145 -> 70 ->` **`38`** | `2,581 -> 1,696 ->` **`362`** | **`400`** (`267`) | `5,511` | `0` | `5,911` |
+| 16 | `ppt-interactive-quizzes-and-assessment` | `141 -> 76 ->` **`40`** | `2,536 -> 1,603 ->` **`365`** | **`405`** (`247`) | `4,805` | `0` | `5,210` |
+| 17 | `ppt-spinning-wheel-and-3d-games` | `132 -> 68 ->` **`35`** | `2,482 -> 1,599 ->` **`356`** | **`391`** (`275`) | `4,699` | `0` | `5,090` |
+| 18 | `ppt-ai-presentation-pipelines` | `227 -> 72 ->` **`36`** | `2,375 -> 1,523 ->` **`381`** | **`417`** (`254`) | `5,682` | `0` | `6,099` |
+| 19 | `ppt-python-ooxml-and-vba-automation` | `151 -> 66 ->` **`36`** | `2,319 -> 1,453 ->` **`339`** | **`375`** (`224`) | `5,273` | `0` | `5,648` |
+| 20 | `ppt-excel-linked-charts-and-batch-decks` | `194 -> 78 ->` **`41`** | `2,004 -> 1,373 ->` **`385`** | **`426`** (`273`) | `3,685` | `0` | `4,111` |
+| 21 | `ppt-presenter-delivery-and-speaker-notes` | `173 -> 68 ->` **`39`** | `2,082 -> 1,512 ->` **`347`** | **`386`** (`251`) | `3,562` | `0` | `3,948` |
+| 22 | `ppt-pitch-decks-and-company-profiles` | `191 -> 70 ->` **`39`** | `1,874 -> 1,270 ->` **`361`** | **`400`** (`249`) | `3,505` | `0` | `3,905` |
+| 23 | `ppt-mobile-tablet-and-web-decks` | `188 -> 67 ->` **`35`** | `1,753 -> 1,244 ->` **`323`** | **`358`** (`237`) | `2,676` | `0` | `3,034` |
+| **Σ** | **All 23 Skills Total** | `3,594 -> 1,615 ->` **`863`** | `50,670 -> 32,494 ->` **`8,496`** | **`9,359`** (`5,996`) | **`108,335`** | **`25,312`** | **`117,694`** |
 
 ---
 
@@ -89,8 +90,6 @@ for d in skills:
     fm, body = re.match(r"^(---\r?\n.*?\r?\n---\r?\n)(.*)$", sm, re.S).groups()
     refs = "".join(p.read_text(encoding="utf-8") for p in sorted((d / "references").rglob("*.md"))) if (d / "references").exists() else ""
     scr  = "".join(p.read_text(encoding="utf-8") for p in sorted((d / "scripts").rglob("*.py"))) if (d / "scripts").exists() else ""
-    vals = [math.ceil(len(x) / 4) for x in (fm, body, refs, scr)]
-    wvals = [math.ceil(len(x.split()) * 1.33) for x in (fm, body, refs, scr)]
-    print(f"{d.name:44s} c4={sum(vals):6d} (fm={vals[0]:3d} body={vals[1]:4d}) w133={sum(wvals):6d}")
+    c4 = [math.ceil(len(x) / 4) for x in (fm, body, refs, scr)]
+    print(f"{d.name:44s} fm={c4[0]:2d} body={c4[1]:3d} active={c4[0]+c4[1]:3d} refs={c4[2]:4d} scr={c4[3]:5d}")
 ```
-*(Swap `math.ceil(len(x) / 4)` for `len(tiktoken.get_encoding("cl100k_base").encode(x))` if `tiktoken` is installed locally.)*

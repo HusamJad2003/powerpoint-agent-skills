@@ -1,16 +1,24 @@
-<#
+﻿<#
 .SYNOPSIS
-    Install all 23 PowerPoint AI Agent Skills and the mandatory English Guide PDF.
+    Install PowerPoint AI Agent Skills (full 23-skill or -Lean single-orchestrator mode)
+    plus the mandatory English Guide PDF.
 
 .DESCRIPTION
-    Dynamically discovers every skill folder under ./skills/ (containing SKILL.md)
-    and installs them into the target agent skills directory (defaults to
-    ~/.gemini/config/skills). Always installs and validates the mandatory
-    PowerPoint_Agent_Skills_Complete_Guide_EN.pdf beside the installed skills
-    (copying locally if present, or downloading via HTTPS if absent).
+    Default mode installs all 23 ultra-lean skill folders (~863 startup est. tokens total)
+    into TargetDir.
+    With -Lean, installs ONLY powerpoint-studio-orchestrator (~39 startup est. tokens total)
+    and nests all 22 specialist folders under
+    <TargetDir>\powerpoint-studio-orchestrator\specialists\ so the orchestrator can load
+    them on demand — ideal for IDEs with tight skill-header token caps.
+    Always installs and validates PowerPoint_Agent_Skills_Complete_Guide_EN.pdf beside the
+    installed skills (copying locally if present, or downloading via HTTPS if absent).
 
 .PARAMETER TargetDir
     Destination skills directory. Defaults to ~/.gemini/config/skills.
+
+.PARAMETER Lean
+    Ultra-lean install: exposes only powerpoint-studio-orchestrator (~39 startup tokens)
+    at the top level, placing all 22 specialist folders inside its specialists\ subfolder.
 
 .PARAMETER DryRun
     Show what would be installed without modifying the filesystem.
@@ -22,12 +30,13 @@
     .\scripts\install-skills.ps1 -DryRun
 
 .EXAMPLE
-    .\scripts\install-skills.ps1 -TargetDir "$HOME\.claude\skills" -Force
+    .\scripts\install-skills.ps1 -Lean -TargetDir "$HOME\.claude\skills" -Force
 #>
 
 [CmdletBinding()]
 param(
     [string]$TargetDir = (Join-Path $HOME ".gemini\config\skills"),
+    [switch]$Lean,
     [switch]$DryRun,
     [switch]$Force
 )
@@ -35,6 +44,7 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
+$OrchestratorName = "powerpoint-studio-orchestrator"
 $PdfFileName = "PowerPoint_Agent_Skills_Complete_Guide_EN.pdf"
 $PdfDownloadUrl = "https://raw.githubusercontent.com/HusamJad2003/powerpoint-agent-skills/main/docs/$PdfFileName"
 $MinPdfBytes = 10240
@@ -83,11 +93,13 @@ if ($DiscoveredDirs.Count -eq 0) {
 
 $ResolvedTarget = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($TargetDir)
 $DstPdf = Join-Path $ResolvedTarget $PdfFileName
+$InstallProfile = if ($Lean) { "LEAN (1 orchestrator + 22 nested specialists; ~39 startup est. tokens)" } else { "FULL (all $($DiscoveredDirs.Count) skills; ~863 startup est. tokens)" }
 
 Write-Host "powerpoint-agent-skills Installer" -ForegroundColor Cyan
 Write-Host "  Source     : $SkillsSource"
 Write-Host "  Target     : $ResolvedTarget"
 Write-Host "  Discovered : $($DiscoveredDirs.Count) skill folders"
+Write-Host "  Profile    : $InstallProfile"
 Write-Host "  Guide PDF  : $PdfFileName (MANDATORY)"
 Write-Host "  Mode       : $(if ($DryRun) { 'DRY-RUN' } else { 'INSTALL' })"
 Write-Host ""
@@ -100,47 +112,122 @@ $Invalid = @()
 $InstalledCount = 0
 $SkippedCount = 0
 
-foreach ($Dir in $DiscoveredDirs) {
-    $Skill = $Dir.Name
-    $SrcPath = $Dir.FullName
-    $DstPath = Join-Path $ResolvedTarget $Skill
+if ($Lean) {
+    $OrchSrc = Join-Path $SkillsSource $OrchestratorName
+    $OrchDst = Join-Path $ResolvedTarget $OrchestratorName
+    $SpecialistsDst = Join-Path $OrchDst "specialists"
 
-    $SkillMd = Join-Path $SrcPath "SKILL.md"
-    if (-not (Test-Path -LiteralPath $SkillMd)) {
-        Write-Host "  [INVALID] $Skill (missing SKILL.md)" -ForegroundColor Red
-        $Invalid += $Skill
-        continue
+    if (-not (Test-Path -LiteralPath (Join-Path $OrchSrc "SKILL.md"))) {
+        throw "Orchestrator SKILL.md not found: $(Join-Path $OrchSrc 'SKILL.md')"
     }
 
-    $Exists = Test-Path -LiteralPath $DstPath
+    $OrchExists = Test-Path -LiteralPath $OrchDst
+    $OrchInstalled = $false
 
     if ($DryRun) {
-        if ($Exists -and -not $Force) {
-            Write-Host "  [DRY-RUN] Would skip existing: $Skill (use -Force to overwrite)" -ForegroundColor Yellow
+        if ($OrchExists -and -not $Force) {
+            Write-Host "  [DRY-RUN] Would skip existing orchestrator: $OrchestratorName (use -Force to overwrite)" -ForegroundColor Yellow
             $SkippedCount++
-        } elseif ($Exists -and $Force) {
-            Write-Host "  [DRY-RUN] Would overwrite: $Skill -> $DstPath" -ForegroundColor Green
+        } elseif ($OrchExists -and $Force) {
+            Write-Host "  [DRY-RUN] Would overwrite orchestrator: $OrchestratorName -> $OrchDst" -ForegroundColor Green
             $InstalledCount++
+            $OrchInstalled = $true
         } else {
-            Write-Host "  [DRY-RUN] Would install: $Skill -> $DstPath" -ForegroundColor Green
+            Write-Host "  [DRY-RUN] Would install orchestrator: $OrchestratorName -> $OrchDst" -ForegroundColor Green
             $InstalledCount++
+            $OrchInstalled = $true
         }
-        continue
+    } else {
+        if ($OrchExists -and -not $Force) {
+            Write-Host "  [SKIP] $OrchestratorName already exists at $OrchDst (use -Force to overwrite)" -ForegroundColor Yellow
+            $SkippedCount++
+        } else {
+            if ($OrchExists -and $Force) {
+                Remove-Item -LiteralPath $OrchDst -Recurse -Force
+            }
+            Copy-Item -LiteralPath $OrchSrc -Destination $OrchDst -Recurse -Force
+            New-Item -ItemType Directory -Path $SpecialistsDst -Force | Out-Null
+            Write-Host "  [OK] Installed orchestrator: $OrchestratorName -> $OrchDst" -ForegroundColor Green
+            $InstalledCount++
+            $OrchInstalled = $true
+        }
     }
 
-    if ($Exists -and -not $Force) {
-        Write-Host "  [SKIP] $Skill already exists at $DstPath (use -Force to overwrite)" -ForegroundColor Yellow
-        $SkippedCount++
-        continue
-    }
+    foreach ($Dir in $DiscoveredDirs) {
+        $Skill = $Dir.Name
+        if ($Skill -eq $OrchestratorName) { continue }
+        $SrcPath = $Dir.FullName
+        $DstPath = Join-Path $SpecialistsDst $Skill
 
-    if ($Exists -and $Force) {
-        Remove-Item -LiteralPath $DstPath -Recurse -Force
-    }
+        if (-not (Test-Path -LiteralPath (Join-Path $SrcPath "SKILL.md"))) {
+            Write-Host "  [INVALID] $Skill (missing SKILL.md)" -ForegroundColor Red
+            $Invalid += $Skill
+            continue
+        }
 
-    Copy-Item -LiteralPath $SrcPath -Destination $DstPath -Recurse -Force
-    Write-Host "  [OK] Installed $Skill -> $DstPath" -ForegroundColor Green
-    $InstalledCount++
+        if ($DryRun) {
+            if ($OrchInstalled) {
+                Write-Host "  [DRY-RUN] Would nest specialist: $Skill -> $DstPath" -ForegroundColor DarkCyan
+                $InstalledCount++
+            } else {
+                Write-Host "  [DRY-RUN] Would skip nested specialist (parent exists): $Skill" -ForegroundColor Yellow
+                $SkippedCount++
+            }
+            continue
+        }
+
+        if (-not $OrchInstalled) {
+            $SkippedCount++
+            continue
+        }
+
+        Copy-Item -LiteralPath $SrcPath -Destination $DstPath -Recurse -Force
+        Write-Host "  [OK] Nested specialist: $Skill -> $DstPath" -ForegroundColor DarkCyan
+        $InstalledCount++
+    }
+} else {
+    foreach ($Dir in $DiscoveredDirs) {
+        $Skill = $Dir.Name
+        $SrcPath = $Dir.FullName
+        $DstPath = Join-Path $ResolvedTarget $Skill
+
+        $SkillMd = Join-Path $SrcPath "SKILL.md"
+        if (-not (Test-Path -LiteralPath $SkillMd)) {
+            Write-Host "  [INVALID] $Skill (missing SKILL.md)" -ForegroundColor Red
+            $Invalid += $Skill
+            continue
+        }
+
+        $Exists = Test-Path -LiteralPath $DstPath
+
+        if ($DryRun) {
+            if ($Exists -and -not $Force) {
+                Write-Host "  [DRY-RUN] Would skip existing: $Skill (use -Force to overwrite)" -ForegroundColor Yellow
+                $SkippedCount++
+            } elseif ($Exists -and $Force) {
+                Write-Host "  [DRY-RUN] Would overwrite: $Skill -> $DstPath" -ForegroundColor Green
+                $InstalledCount++
+            } else {
+                Write-Host "  [DRY-RUN] Would install: $Skill -> $DstPath" -ForegroundColor Green
+                $InstalledCount++
+            }
+            continue
+        }
+
+        if ($Exists -and -not $Force) {
+            Write-Host "  [SKIP] $Skill already exists at $DstPath (use -Force to overwrite)" -ForegroundColor Yellow
+            $SkippedCount++
+            continue
+        }
+
+        if ($Exists -and $Force) {
+            Remove-Item -LiteralPath $DstPath -Recurse -Force
+        }
+
+        Copy-Item -LiteralPath $SrcPath -Destination $DstPath -Recurse -Force
+        Write-Host "  [OK] Installed $Skill -> $DstPath" -ForegroundColor Green
+        $InstalledCount++
+    }
 }
 
 Write-Host ""
@@ -202,7 +289,7 @@ if ($DryRun) {
 }
 
 Write-Host ""
-Write-Host "Summary: $InstalledCount $(if ($DryRun) { 'planned' } else { 'installed' }), $SkippedCount skipped, $($Invalid.Count) invalid (total discovered: $($DiscoveredDirs.Count)); Guide PDF: $PdfStatus." -ForegroundColor Cyan
+Write-Host "Summary: $InstalledCount $(if ($DryRun) { 'planned' } else { 'installed' }), $SkippedCount skipped, $($Invalid.Count) invalid (total discovered: $($DiscoveredDirs.Count)); Profile: $(if ($Lean) { 'LEAN' } else { 'FULL' }); Guide PDF: $PdfStatus." -ForegroundColor Cyan
 
 if ($Invalid.Count -gt 0) {
     Write-Error "Invalid skill folders (missing SKILL.md): $($Invalid -join ', ')"

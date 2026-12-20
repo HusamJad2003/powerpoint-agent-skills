@@ -2,13 +2,17 @@
 set -euo pipefail
 
 # powerpoint-agent-skills Installer (Bash)
-# Dynamically discovers and installs all 23 PowerPoint skill folders under ./skills/
-# AND always installs/validates the mandatory English Guide PDF beside them.
+# Default: installs all 23 ultra-lean skill folders (~863 startup est. tokens).
+# --lean:  installs ONLY powerpoint-studio-orchestrator (~39 startup est. tokens)
+#          with all 22 specialists nested inside specialists/.
+# Always installs and validates the mandatory English Guide PDF beside them.
 
 TARGET_DIR="${HOME}/.gemini/config/skills"
+LEAN=0
 DRY_RUN=0
 FORCE=0
 
+ORCHESTRATOR_NAME="powerpoint-studio-orchestrator"
 PDF_FILE_NAME="PowerPoint_Agent_Skills_Complete_Guide_EN.pdf"
 PDF_DOWNLOAD_URL="https://raw.githubusercontent.com/HusamJad2003/powerpoint-agent-skills/main/docs/${PDF_FILE_NAME}"
 MIN_PDF_BYTES=10240
@@ -17,18 +21,20 @@ usage() {
   cat <<EOF
 Usage: $(basename "$0") [OPTIONS]
 
-Installs all discovered PowerPoint skills AND the mandatory English Guide PDF
-(${PDF_FILE_NAME}) into the target directory.
+Installs all discovered PowerPoint skills (or --lean single-orchestrator mode)
+AND the mandatory English Guide PDF (${PDF_FILE_NAME}) into the target directory.
 
 Options:
   --target <dir>   Destination skills directory (default: ~/.gemini/config/skills)
+  --lean           Ultra-lean mode: expose only powerpoint-studio-orchestrator
+                   (~39 startup est. tokens) and nest 22 specialists inside specialists/
   --dry-run        Preview actions without modifying the filesystem
   --force          Overwrite existing skill directories
   -h, --help       Show this help message
 
 Examples:
   ./scripts/install-skills.sh --dry-run
-  ./scripts/install-skills.sh --target "\${HOME}/.claude/skills" --force
+  ./scripts/install-skills.sh --lean --target "\${HOME}/.claude/skills" --force
 EOF
 }
 
@@ -58,6 +64,10 @@ while [[ $# -gt 0 ]]; do
       ;;
     --target=*)
       TARGET_DIR="${1#*=}"
+      shift
+      ;;
+    --lean)
+      LEAN=1
       shift
       ;;
     --dry-run)
@@ -110,10 +120,18 @@ if [[ "${DRY_RUN}" -eq 1 ]]; then
   MODE="DRY-RUN"
 fi
 
+PROFILE="FULL (all ${#DISCOVERED_SKILLS[@]} skills; ~863 startup est. tokens)"
+PROFILE_TAG="FULL"
+if [[ "${LEAN}" -eq 1 ]]; then
+  PROFILE="LEAN (1 orchestrator + 22 nested specialists; ~39 startup est. tokens)"
+  PROFILE_TAG="LEAN"
+fi
+
 echo "powerpoint-agent-skills Installer"
 echo "  Source     : ${SKILLS_SOURCE}"
 echo "  Target     : ${TARGET_DIR}"
 echo "  Discovered : ${#DISCOVERED_SKILLS[@]} skill folders"
+echo "  Profile    : ${PROFILE}"
 echo "  Guide PDF  : ${PDF_FILE_NAME} (MANDATORY)"
 echo "  Mode       : ${MODE}"
 echo ""
@@ -126,44 +144,117 @@ INSTALLED=0
 SKIPPED=0
 INVALID=0
 
-for skill in "${DISCOVERED_SKILLS[@]}"; do
-  src="${SKILLS_SOURCE}/${skill}"
-  dst="${TARGET_DIR}/${skill}"
+if [[ "${LEAN}" -eq 1 ]]; then
+  ORCH_SRC="${SKILLS_SOURCE}/${ORCHESTRATOR_NAME}"
+  ORCH_DST="${TARGET_DIR}/${ORCHESTRATOR_NAME}"
+  SPEC_DST="${ORCH_DST}/specialists"
 
-  if [[ ! -f "${src}/SKILL.md" ]]; then
-    echo "  [INVALID] ${skill} (missing SKILL.md)"
-    INVALID=$((INVALID + 1))
-    continue
+  if [[ ! -f "${ORCH_SRC}/SKILL.md" ]]; then
+    echo "Error: Orchestrator SKILL.md not found: ${ORCH_SRC}/SKILL.md" >&2
+    exit 1
   fi
 
+  ORCH_ACTIVE=0
   if [[ "${DRY_RUN}" -eq 1 ]]; then
-    if [[ -e "${dst}" && "${FORCE}" -eq 0 ]]; then
-      echo "  [DRY-RUN] Would skip existing: ${skill} (use --force to overwrite)"
+    if [[ -e "${ORCH_DST}" && "${FORCE}" -eq 0 ]]; then
+      echo "  [DRY-RUN] Would skip existing orchestrator: ${ORCHESTRATOR_NAME} (use --force to overwrite)"
       SKIPPED=$((SKIPPED + 1))
-    elif [[ -e "${dst}" && "${FORCE}" -eq 1 ]]; then
-      echo "  [DRY-RUN] Would overwrite: ${skill} -> ${dst}"
+    elif [[ -e "${ORCH_DST}" && "${FORCE}" -eq 1 ]]; then
+      echo "  [DRY-RUN] Would overwrite orchestrator: ${ORCHESTRATOR_NAME} -> ${ORCH_DST}"
       INSTALLED=$((INSTALLED + 1))
+      ORCH_ACTIVE=1
     else
-      echo "  [DRY-RUN] Would install: ${skill} -> ${dst}"
+      echo "  [DRY-RUN] Would install orchestrator: ${ORCHESTRATOR_NAME} -> ${ORCH_DST}"
       INSTALLED=$((INSTALLED + 1))
+      ORCH_ACTIVE=1
     fi
-    continue
+  else
+    if [[ -e "${ORCH_DST}" && "${FORCE}" -eq 0 ]]; then
+      echo "  [SKIP] ${ORCHESTRATOR_NAME} already exists at ${ORCH_DST} (use --force to overwrite)"
+      SKIPPED=$((SKIPPED + 1))
+    else
+      if [[ -e "${ORCH_DST}" && "${FORCE}" -eq 1 ]]; then
+        rm -rf "${ORCH_DST}"
+      fi
+      cp -R "${ORCH_SRC}" "${ORCH_DST}"
+      mkdir -p "${SPEC_DST}"
+      echo "  [OK] Installed orchestrator: ${ORCHESTRATOR_NAME} -> ${ORCH_DST}"
+      INSTALLED=$((INSTALLED + 1))
+      ORCH_ACTIVE=1
+    fi
   fi
 
-  if [[ -e "${dst}" && "${FORCE}" -eq 0 ]]; then
-    echo "  [SKIP] ${skill} already exists at ${dst} (use --force to overwrite)"
-    SKIPPED=$((SKIPPED + 1))
-    continue
-  fi
+  for skill in "${DISCOVERED_SKILLS[@]}"; do
+    [[ "${skill}" == "${ORCHESTRATOR_NAME}" ]] && continue
+    src="${SKILLS_SOURCE}/${skill}"
+    dst="${SPEC_DST}/${skill}"
 
-  if [[ -e "${dst}" && "${FORCE}" -eq 1 ]]; then
-    rm -rf "${dst}"
-  fi
+    if [[ ! -f "${src}/SKILL.md" ]]; then
+      echo "  [INVALID] ${skill} (missing SKILL.md)"
+      INVALID=$((INVALID + 1))
+      continue
+    fi
 
-  cp -R "${src}" "${dst}"
-  echo "  [OK] Installed ${skill} -> ${dst}"
-  INSTALLED=$((INSTALLED + 1))
-done
+    if [[ "${DRY_RUN}" -eq 1 ]]; then
+      if [[ "${ORCH_ACTIVE}" -eq 1 ]]; then
+        echo "  [DRY-RUN] Would nest specialist: ${skill} -> ${dst}"
+        INSTALLED=$((INSTALLED + 1))
+      else
+        echo "  [DRY-RUN] Would skip nested specialist (parent exists): ${skill}"
+        SKIPPED=$((SKIPPED + 1))
+      fi
+      continue
+    fi
+
+    if [[ "${ORCH_ACTIVE}" -eq 0 ]]; then
+      SKIPPED=$((SKIPPED + 1))
+      continue
+    fi
+
+    cp -R "${src}" "${dst}"
+    echo "  [OK] Nested specialist: ${skill} -> ${dst}"
+    INSTALLED=$((INSTALLED + 1))
+  done
+else
+  for skill in "${DISCOVERED_SKILLS[@]}"; do
+    src="${SKILLS_SOURCE}/${skill}"
+    dst="${TARGET_DIR}/${skill}"
+
+    if [[ ! -f "${src}/SKILL.md" ]]; then
+      echo "  [INVALID] ${skill} (missing SKILL.md)"
+      INVALID=$((INVALID + 1))
+      continue
+    fi
+
+    if [[ "${DRY_RUN}" -eq 1 ]]; then
+      if [[ -e "${dst}" && "${FORCE}" -eq 0 ]]; then
+        echo "  [DRY-RUN] Would skip existing: ${skill} (use --force to overwrite)"
+        SKIPPED=$((SKIPPED + 1))
+      elif [[ -e "${dst}" && "${FORCE}" -eq 1 ]]; then
+        echo "  [DRY-RUN] Would overwrite: ${skill} -> ${dst}"
+        INSTALLED=$((INSTALLED + 1))
+      else
+        echo "  [DRY-RUN] Would install: ${skill} -> ${dst}"
+        INSTALLED=$((INSTALLED + 1))
+      fi
+      continue
+    fi
+
+    if [[ -e "${dst}" && "${FORCE}" -eq 0 ]]; then
+      echo "  [SKIP] ${skill} already exists at ${dst} (use --force to overwrite)"
+      SKIPPED=$((SKIPPED + 1))
+      continue
+    fi
+
+    if [[ -e "${dst}" && "${FORCE}" -eq 1 ]]; then
+      rm -rf "${dst}"
+    fi
+
+    cp -R "${src}" "${dst}"
+    echo "  [OK] Installed ${skill} -> ${dst}"
+    INSTALLED=$((INSTALLED + 1))
+  done
+fi
 
 echo ""
 # Mandatory English Guide PDF installation (no opt-out flag by default)
@@ -231,9 +322,9 @@ fi
 
 echo ""
 if [[ "${DRY_RUN}" -eq 1 ]]; then
-  echo "Summary: ${INSTALLED} planned, ${SKIPPED} skipped, ${INVALID} invalid (total discovered: ${#DISCOVERED_SKILLS[@]}); Guide PDF: ${PDF_STATUS}."
+  echo "Summary: ${INSTALLED} planned, ${SKIPPED} skipped, ${INVALID} invalid (total discovered: ${#DISCOVERED_SKILLS[@]}); Profile: ${PROFILE_TAG}; Guide PDF: ${PDF_STATUS}."
 else
-  echo "Summary: ${INSTALLED} installed, ${SKIPPED} skipped, ${INVALID} invalid (total discovered: ${#DISCOVERED_SKILLS[@]}); Guide PDF: ${PDF_STATUS}."
+  echo "Summary: ${INSTALLED} installed, ${SKIPPED} skipped, ${INVALID} invalid (total discovered: ${#DISCOVERED_SKILLS[@]}); Profile: ${PROFILE_TAG}; Guide PDF: ${PDF_STATUS}."
 fi
 
 if [[ "${INVALID}" -gt 0 ]]; then
