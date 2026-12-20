@@ -36,7 +36,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
 $PdfFileName = "PowerPoint_Agent_Skills_Complete_Guide_EN.pdf"
-$PdfDownloadUrl = "https://raw.githubusercontent.com/hossam2003gad-lgtm/powerpoint-agent-skills/main/docs/$PdfFileName"
+$PdfDownloadUrl = "https://raw.githubusercontent.com/HusamJad2003/powerpoint-agent-skills/main/docs/$PdfFileName"
 $MinPdfBytes = 10240
 
 function Test-ValidPdf {

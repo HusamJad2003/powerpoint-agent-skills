@@ -10,7 +10,7 @@ DRY_RUN=0
 FORCE=0
 
 PDF_FILE_NAME="PowerPoint_Agent_Skills_Complete_Guide_EN.pdf"
-PDF_DOWNLOAD_URL="https://raw.githubusercontent.com/hossam2003gad-lgtm/powerpoint-agent-skills/main/docs/${PDF_FILE_NAME}"
+PDF_DOWNLOAD_URL="https://raw.githubusercontent.com/HusamJad2003/powerpoint-agent-skills/main/docs/${PDF_FILE_NAME}"
 MIN_PDF_BYTES=10240
 
 usage() {

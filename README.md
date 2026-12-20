@@ -19,7 +19,7 @@
 > **REQUIRED CORE DELIVERABLE:** **[`docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf`](docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf)** (`35`-page text-first searchable interactive edition, `2.63 MB`) is a **mandatory companion manual** included whenever these 23 skills are cloned, copied, downloaded, or installed — containing all **`288` curated ideas** (with English glosses), **`378` named techniques**, **5,000+ videos (~833 hrs) / 8+ years craft story**, **16-task real-world token costs**, **8 genuine live `.pptx` renders**, and **clickable per-page navigation buttons** (`153` internal `LINK_GOTO` pills + `71` external links).
 >
 > - **Automatic enforcement:** Both [`scripts/install-skills.ps1`](scripts/install-skills.ps1) and [`scripts/install-skills.sh`](scripts/install-skills.sh) automatically copy the PDF beside the installed skill folders (no opt-out flag by default), validate the `%PDF-` header and file size (`>10 KB`), and fail loudly if missing or corrupted.
-> - **Direct HTTPS fallback (for AI agents or partial installs):** [`https://raw.githubusercontent.com/hossam2003gad-lgtm/powerpoint-agent-skills/main/docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf`](https://raw.githubusercontent.com/hossam2003gad-lgtm/powerpoint-agent-skills/main/docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf)
+> - **Direct HTTPS fallback (for AI agents or partial installs):** [`https://raw.githubusercontent.com/HusamJad2003/powerpoint-agent-skills/main/docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf`](https://raw.githubusercontent.com/HusamJad2003/powerpoint-agent-skills/main/docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf)
 > - **Agent policy file:** See [`AGENTS.md`](AGENTS.md) (`308` est. tokens — `<350` target) for machine-readable instructions enforced across Antigravity, Claude Code, Codex, Cursor, and GitHub Copilot.
 
 ---
@@ -124,7 +124,7 @@ Every skill is authored in canonical English for universal portability and unamb
 
 | Resource | Description |
 | :--- | :--- |
-| **[Mandatory English Guide PDF (`REQUIRED`)](docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf)** | **35-page text-first searchable interactive edition** (`2.63 MB`): all **288 ideas**, **378 techniques**, **5,000+ videos / ~833 hrs** craft story, **16-task token costs**, 8 live `.pptx` renders & clickable per-page nav pills ([HTTPS fallback](https://raw.githubusercontent.com/hossam2003gad-lgtm/powerpoint-agent-skills/main/docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf)) |
+| **[Mandatory English Guide PDF (`REQUIRED`)](docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf)** | **35-page text-first searchable interactive edition** (`2.63 MB`): all **288 ideas**, **378 techniques**, **5,000+ videos / ~833 hrs** craft story, **16-task token costs**, 8 live `.pptx` renders & clickable per-page nav pills ([HTTPS fallback](https://raw.githubusercontent.com/HusamJad2003/powerpoint-agent-skills/main/docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf)) |
 | **[`AGENTS.md` (Rule File — `308` est. tok)](AGENTS.md)** | Ultra-lean machine-readable instructions for Antigravity, Claude Code, Codex, Cursor & Copilot |
 | **[Master Studio Orchestrator (`Skill #23`)](skills/powerpoint-studio-orchestrator/SKILL.md)** | Flagship Creative Brief, motion choreography & any-language router coordinating all 22 `ppt-*` specialist skills |
 | **[Portable Swarm Protocol](docs/guides/PORTABLE_SWARM_PROTOCOL.md)** | Mode A parallel swarm + Mode B 5-role sequential swarm (works even without `/swarm`) + `<150`-token handoffs |
@@ -217,7 +217,7 @@ Every skill is authored in canonical English for universal portability and unamb
 
 ### 1) Clone the Repository
 ```bash
-git clone https://github.com/hossam2003gad-lgtm/powerpoint-agent-skills.git
+git clone https://github.com/HusamJad2003/powerpoint-agent-skills.git
 cd powerpoint-agent-skills
 ```
 
@@ -275,7 +275,7 @@ python skills/ppt-3d-showcase-deck-generator/scripts/generate_showcase_deck.py
 **Husam Jad**
 - **Email:** [husam.jad@outlook.com](mailto:husam.jad@outlook.com)
 - **LinkedIn:** [linkedin.com/in/husam-j-566778413](https://www.linkedin.com/in/husam-j-566778413)
-- **GitHub:** [github.com/hossam2003gad-lgtm](https://github.com/hossam2003gad-lgtm)
+- **GitHub:** [github.com/HusamJad2003](https://github.com/HusamJad2003)
 - **Portfolio:** [husam-jad-portfolio.vercel.app](https://husam-jad-portfolio.vercel.app)
 
 ---
