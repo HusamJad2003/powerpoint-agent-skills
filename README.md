@@ -1,4 +1,4 @@
-# PowerPoint Agent Skills (v8.2) — 29 AI Skills + 830-Idea Bank + 16-Scene Composer + Brand DNA & OOXML QA Toolkit
+# PowerPoint Agent Skills (v8.3) — 29 AI Skills + 830-Idea Bank + 16-Scene Composer + Brand DNA & OOXML QA Toolkit
 
 **An open-source, pure-English library of 29 standalone PowerPoint AI Agent Skills (`1` Master Studio Orchestrator + `28` Granular `ppt-*` Specialist Skills) across 5 domains plus `scripts/pptx_toolkit/`** — distilled from **over 8 years of hands-on PowerPoint learning, design, and production work**, backed by **`830` unique pure-PowerPoint ideas** (`753` verified YouTube video IDs, `222` canonical `IDEA-*` entries, `66` 2026 `EXP-*` entries), **`20` compound transitions**, **`16` executable Brand-DNA EN/RTL scenes**, **`75` 3D/spatial ideas**, and **`62` delivery/consulting/pitch ideas**.
 
@@ -68,7 +68,7 @@ Every skill encodes **exact official Microsoft 365 Ribbon click paths**, calibra
 
 ## Brand DNA, 830-Idea Bank, 16-Scene Composer & OOXML QA Toolkit (`scripts/pptx_toolkit/`)
 
-Updated in **v8.2**: adds **[`idea_bank.py`](scripts/pptx_toolkit/idea_bank.py)** (querying **[`data/powerpoint_ideas_bank.json`](data/powerpoint_ideas_bank.json)** — **`830` unique pure-PowerPoint ideas**, **`753` verified YouTube video IDs**, `829` RTL-safe entries) and **[`scene_composer.py`](scripts/pptx_toolkit/scene_composer.py)** (**`16` executable Brand-DNA-powered EN/RTL scenes**, `31` demo slides passing `validate.py`, `--audit-pptx --strict`, and `--check-placeholders` 16/16!) alongside **v8.1 [`brand_dna.py`](scripts/pptx_toolkit/brand_dna.py)** and the **v8.0** OOXML/XSD/RTL-Morph toolchain (adapted in part from Apache-2.0 components; see [`NOTICE`](NOTICE)).
+Updated in **v8.3**: adds **Complete Sequence Traversal Law** (`check_morph_sequence_completeness`), **Chart Axis Arabic Parentheses Guard** (`check_chart_bidi_parentheses`), **Run-Level `lang="en-US"`/`"ar-SA"` BiDi Rule**, and **Symbolic Parametric Financial Storytelling** — building on **v8.2** **[`idea_bank.py`](scripts/pptx_toolkit/idea_bank.py)** (**`830` unique pure-PowerPoint ideas**, **`753` verified YouTube video IDs**, `829` RTL-safe entries), **[`scene_composer.py`](scripts/pptx_toolkit/scene_composer.py)** (**`16` executable Brand-DNA-powered EN/RTL scenes**), **v8.1 [`brand_dna.py`](scripts/pptx_toolkit/brand_dna.py)**, and the **v8.0** OOXML/XSD/RTL-Morph toolchain (see [`NOTICE`](NOTICE)).
 
 | Command | What It Does |
 | :--- | :--- |

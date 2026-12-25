@@ -70,3 +70,18 @@ Operational engineering recipes for **`ppt-compound-scenes-and-choreography-bank
 10. **Live Demo Checkpoints:** Pre-record backup MP4 inside deck; verify `Return to Zoom` and click-proof overlay before stepping on stage.
 11. **Presenter View & Screen-Share Safety:** Test `Alt + F5`; on Zoom/Teams share *only* the Slide Show window, never Presenter View notes!
 12. **Speaker Coach & ARCS Rehearsal (`[JSdaLD77bts]`):** Rehearse aloud (`Rehearse Timings` → uncheck `Use Timings` before live talk!); run Speaker Coach for filler words (`um`/`ah`), pacing, and pitch variation (`EXP-046`).
+
+
+---
+
+## 4. `v8.3` Permanent Quality Laws (Learned from Production Decks)
+
+1. **Complete Sequence Traversal Law (`check_morph_sequence_completeness`):**
+   - Whenever a Morph sequence introduces a multi-node sibling family (`!!orbit_`, `!!lens_`, `!!tab_`, `!!drawer_`, `!!acc_`, `!!card_` with `>= 3` siblings), include **one Morph slide per sibling** so *every* item is traversed (e.g., 5 grants -> 5 orbit slides, 4 quarters -> 4 lens slides, 3 tracks -> 3 accordion slides, 4 drawer tabs -> 4 drawer slides).
+   - Never showcase a 5-item carousel or 4-drawer hub and stop halfway unless every omitted item has an explicit `ppaction://hlinksldjump` hyperlink.
+2. **Run-Level `lang="en-US"` vs `"ar-SA"` BiDi Rule:**
+   - Mixed Latin acronyms, negative/hyphenated codes (`TRK-A`, `P01-P12`, `G1-G5`, `$242,000`), or equations inside a `lang="ar-SA"` run can still visually flip inside PowerPoint even when `rtl="0"`! Split mixed paragraphs into separate runs: **`lang="en-US"`** for ASCII/digits/formulas/codes and **`lang="ar-SA"`** for Arabic prose.
+3. **Chart Axis Arabic Parentheses Guard (`check_chart_bidi_parentheses`):**
+   - Never mix Arabic text with ASCII parentheses `(...)` inside `<c:cat>/<c:pt><c:v>` chart axis category labels — PowerPoint renders them flipped as `((`. Replace with **` · `** or **` — `** (e.g., `"الربع الأول · ش1–3"`, `"أساسي · 100%"`).
+4. **Symbolic Parametric Financial Storytelling:**
+   - When exact unit prices, cohort sizes, or donor assumptions are not finalized, define clear symbolic variables (`R`, `N`, `K`, `H`, `C_tr`, `C_log`, `α`, `F`, `p`), display the governing equations (`B_cohort = R × N`, `Cost_cohort = H·C_tr + N·C_log`, `K_BE = ⌈F / CM_cohort⌉`), walk through **one concrete worked example**, and attach an **`R × N` 2-way sensitivity matrix**.

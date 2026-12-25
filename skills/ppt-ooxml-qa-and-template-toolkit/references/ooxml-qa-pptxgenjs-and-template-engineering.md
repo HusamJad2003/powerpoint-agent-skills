@@ -162,3 +162,20 @@ Key verified production recipes extracted from `PowerPoint_Part_01_of_07_265urls
 - **FATAL Error:** Arabic Presentation Forms (`U+FB50–U+FDFF`, `U+FE70–U+FEFF`) indicating reversed/pre-shaped text hacks. **Fix:** replace with logical Unicode Arabic + `<a:pPr rtl="1" algn="r"/>` + `<a:cs typeface="..."/>`.
 - **Warning** (fatal with `--strict`): `<p159:morph>` missing `<mc:Fallback><p:transition><p:fade/></p:transition></mc:Fallback>`.
 - **Warning** (fatal with `--strict`): Paragraph with `>= 50%` RTL letters missing `rtl="1"` on `<a:pPr>` or missing `<a:cs>` complex-script font binding.
+
+
+---
+
+## `v8.3` Automated Validator Guards (`pptx_rtl_morph.py`)
+
+`office/validate.py` now enforces two additional quality checks (warnings by default, fatal errors under `--strict`):
+
+1. **`check_morph_sequence_completeness(files)` — Complete Sequence Traversal Law:**
+   - Scans consecutive Morph slides for multi-node sibling families (`!!orbit_`, `!!lens_`, `!!tab_`, `!!drawer_`, `!!acc_`, `!!card_` with `>= 3` siblings).
+   - Warns/fails if the hero/active spotlight changes fewer times than the sibling count without `hlinksldjump` jump coverage. Fix: add one Morph slide per item so every part is traversed!
+2. **`check_chart_bidi_parentheses(files)` — Chart Axis Arabic Parentheses Guard:**
+   - Scans `ppt/charts/chart*.xml` `<c:cat>/<c:pt><c:v>` labels for Arabic Unicode (`\u0600-\u06FF`) combined with ASCII `(` or `)` (which PowerPoint flips to `((`).
+   - Fix: replace mixed parentheses in Arabic chart axis labels with **` · `** or **` — `** (e.g., `"الربع الثاني · ش4–6"`).
+3. **Run-Level BiDi Split & Parametric Financial Storytelling:**
+   - Always split mixed Arabic/Latin runs (`lang="ar-SA"` for Arabic vs `lang="en-US"` for codes, numbers, and equations) so hyphenated IDs never flip visually.
+   - When pricing assumptions are TBD, present symbolic variables (`R, N, K, H, C_tr, C_log, α, F, p`), governing equations, a worked numeric example, and a 2-way `R × N` sensitivity table.

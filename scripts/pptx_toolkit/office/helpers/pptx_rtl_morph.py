@@ -1,4 +1,4 @@
-"""RTL typography, Arabic shaping, and Morph transition safety checks for PowerPoint slides.
+"""RTL typography, Arabic shaping, Morph sequence completeness, and chart BiDi checks for PowerPoint.
 
 Errors (fatal):
   - Slide contains cursive RTL characters (Arabic/Persian/Urdu U+0600-U+06FF,
@@ -10,6 +10,10 @@ Warnings (non-fatal unless --strict):
   - <p159:morph> inside <mc:AlternateContent> without <mc:Fallback><p:fade/></mc:Fallback>.
   - Paragraph (<a:p>) with >= 50% RTL alphabetic characters missing rtl="1" on <a:pPr>
     or missing <a:cs> complex-script font binding.
+  - Multi-node Morph sibling family (!!orbit_, !!lens_, !!tab_, !!drawer_, !!acc_,
+    !!card_) traversed partially across consecutive Morph slides without covering all siblings.
+  - Chart category label (<c:cat>/<c:pt><c:v>) mixing Arabic Unicode with ASCII parentheses
+    '(' or ')', which PowerPoint flips visually to '((' in RTL charts.
 """
 
 from __future__ import annotations
@@ -31,7 +35,196 @@ except ImportError:
 _CURSIVE_RTL_RE = re.compile(r"[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]")
 _ANY_RTL_RE = re.compile(r"[\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]")
 _ARABIC_PRES_FORMS_RE = re.compile(r"[\uFB50-\uFDFF\uFE70-\uFEFF]")
-_SLIDE_PART_RE = re.compile(r"^ppt/slides/slide\d+\.xml$")
+_SLIDE_PART_RE = re.compile(r"^ppt/slides/slide(\d+)\.xml$")
+_CHART_PART_RE = re.compile(r"^ppt/charts/chart(\d+)\.xml$")
+_MORPH_FAMILY_RE = re.compile(
+    r"^!!(orbit|lens|tab|drawer|acc|card)_([A-Za-z0-9]+)(?:_[A-Za-z0-9]+)*$",
+    re.IGNORECASE,
+)
+
+
+def _slide_index(part: str) -> int:
+    m = _SLIDE_PART_RE.fullmatch(part)
+    return int(m.group(1)) if m else -1
+
+
+def _parse_slide_morph_info(xml_bytes: bytes) -> dict | None:
+    """Extract whether a slide has a Morph transition, internal jump links, and !! family geometry."""
+    try:
+        root = et_fromstring(xml_bytes)
+    except (ETParseError, DefusedXmlException, ValueError):
+        return None
+
+    has_morph = any(_local(e.tag) == "morph" for e in root.iter())
+    has_jump = any(
+        "hlinksldjump" in (e.get("action", "") or "").lower()
+        for e in root.iter()
+    )
+
+    families: dict[str, dict[str, tuple[int, int, int, int, int]]] = {}
+    for elem in root.iter():
+        tag = _local(elem.tag)
+        if tag not in ("sp", "grpSp", "pic"):
+            continue
+        nv = next((c for c in elem if _local(c.tag) in ("nvSpPr", "nvGrpSpPr", "nvPicPr")), None)
+        if nv is None:
+            continue
+        c_nv = next((c for c in nv if _local(c.tag) == "cNvPr"), None)
+        if c_nv is None:
+            continue
+        name = (c_nv.get("name") or "").strip()
+        fm = _MORPH_FAMILY_RE.match(name)
+        if not fm:
+            continue
+        prefix = f"!!{fm.group(1).lower()}_"
+        # Extract xfrm bounding box (x, y, cx, cy) and z-order index as hero proxy
+        sp_pr = next((c for c in elem if _local(c.tag) in ("spPr", "grpSpPr")), None)
+        x = y = cx = cy = 0
+        if sp_pr is not None:
+            xfrm = next((c for c in sp_pr if _local(c.tag) == "xfrm"), None)
+            if xfrm is not None:
+                off = next((c for c in xfrm if _local(c.tag) == "off"), None)
+                ext = next((c for c in xfrm if _local(c.tag) == "ext"), None)
+                if off is not None:
+                    try:
+                        x, y = int(off.get("x", "0")), int(off.get("y", "0"))
+                    except ValueError:
+                        pass
+                if ext is not None:
+                    try:
+                        cx, cy = int(ext.get("cx", "0")), int(ext.get("cy", "0"))
+                    except ValueError:
+                        pass
+        area = cx * cy
+        families.setdefault(prefix, {})[name.lower()] = (x, y, cx, cy, area)
+
+    return {"has_morph": has_morph, "has_jump": has_jump, "families": families}
+
+
+def check_morph_sequence_completeness(files: Mapping[str, bytes]) -> list[str]:
+    """Warn if a multi-node !! Morph family is only partially traversed across consecutive slides.
+
+    Flags sibling families (!!orbit_, !!lens_, !!tab_, !!drawer_, !!acc_, !!card_) with >=3
+    distinct siblings across >=2 consecutive slides where at least one Morph transition occurs
+    and the active/hero spotlight changes fewer times than the sibling count (unless covered
+    by internal hlinksldjump slide-jump links).
+    """
+    slide_parts = sorted(
+        (p for p in files if _SLIDE_PART_RE.fullmatch(p)),
+        key=_slide_index,
+    )
+    slide_info: list[tuple[str, int, dict]] = []
+    any_jump_deck = False
+    for p in slide_parts:
+        info = _parse_slide_morph_info(files[p])
+        if info is None:
+            continue
+        if info["has_jump"]:
+            any_jump_deck = True
+        slide_info.append((p, _slide_index(p), info))
+
+    warnings: list[str] = []
+    # Gather every family prefix across the deck
+    all_prefixes: set[str] = set()
+    for _, _, info in slide_info:
+        all_prefixes.update(info["families"].keys())
+
+    for prefix in sorted(all_prefixes):
+        # Find contiguous runs of slides containing this family
+        runs: list[list[tuple[str, int, dict]]] = []
+        cur: list[tuple[str, int, dict]] = []
+        for entry in slide_info:
+            if prefix in entry[2]["families"]:
+                if cur and entry[1] != cur[-1][1] + 1:
+                    runs.append(cur)
+                    cur = []
+                cur.append(entry)
+            else:
+                if cur:
+                    runs.append(cur)
+                    cur = []
+        if cur:
+            runs.append(cur)
+
+        for run in runs:
+            if len(run) < 2:
+                continue
+            # Must contain at least one Morph transition in the run (after the first slide)
+            has_morph_in_run = any(e[2]["has_morph"] for e in run[1:])
+            if not has_morph_in_run:
+                continue
+            # Skip if deck/run uses internal jump-link navigation explicitly
+            if any(e[2]["has_jump"] for e in run):
+                continue
+
+            # Count distinct sibling tokens (extract first token after prefix)
+            siblings: set[str] = set()
+            for _, _, info in run:
+                for full_name in info["families"][prefix]:
+                    fm = _MORPH_FAMILY_RE.match(full_name)
+                    if fm:
+                        siblings.add(fm.group(2).lower())
+            if len(siblings) < 3:
+                continue
+
+            # Determine active/hero node per slide by largest area (tie-break: lowest/rightmost y)
+            # OR by geometry state signature if all siblings have identical area (e.g. moving lens)
+            active_states: set[str] = set()
+            state_signatures: set[tuple] = set()
+            areas_vary = False
+            for _, _, info in run:
+                fam = info["families"][prefix]
+                area_vals = {v[4] for v in fam.values() if v[4] > 0}
+                if len(area_vals) > 1:
+                    areas_vary = True
+                    hero_name = max(fam.items(), key=lambda kv: (kv[1][4], kv[1][1]))[0]
+                    active_states.add(hero_name)
+                sig = tuple(sorted((k, v[0] // 50000, v[1] // 50000, v[2] // 50000, v[3] // 50000) for k, v in fam.items()))
+                state_signatures.add(sig)
+
+            traversed = len(active_states) if areas_vary else len(state_signatures)
+            if traversed < len(siblings) and len(run) < len(siblings):
+                s_lo, s_hi = run[0][1], run[-1][1]
+                # Only warn when the sequence clearly looks incomplete (not a deck-wide hub w/ jumps)
+                note = " (deck has jump links on other slides)" if any_jump_deck else ""
+                warnings.append(
+                    f"slides {s_lo}-{s_hi}: Morph sibling family '{prefix}*' has "
+                    f"{len(siblings)} siblings ({', '.join(sorted(siblings))}) but only "
+                    f"{traversed} state(s) traversed across {len(run)} consecutive slide(s){note}. "
+                    f"Fix: add one Morph slide per item so EVERY part is traversed!"
+                )
+    return warnings
+
+
+def check_chart_bidi_parentheses(files: Mapping[str, bytes]) -> list[str]:
+    """Warn if any chart category label mixes Arabic Unicode with ASCII parentheses '(' or ')'."""
+    warnings: list[str] = []
+    for part in sorted(n for n in files if _CHART_PART_RE.fullmatch(n)):
+        try:
+            root = et_fromstring(files[part])
+        except (ETParseError, DefusedXmlException, ValueError):
+            continue
+        flagged: set[str] = set()
+        for cat in root.iter():
+            if _local(cat.tag) != "cat":
+                continue
+            for pt in cat.iter():
+                if _local(pt.tag) != "pt":
+                    continue
+                for v in pt:
+                    if _local(v.tag) != "v" or not v.text:
+                        continue
+                    label = v.text.strip()
+                    if label in flagged:
+                        continue
+                    if _CURSIVE_RTL_RE.search(label) and ("(" in label or ")" in label):
+                        flagged.add(label)
+                        warnings.append(
+                            f"{part}: chart category label {label!r} mixes Arabic text with "
+                            f"ASCII parentheses '(' / ')', which PowerPoint flips to '((' in RTL charts. "
+                            f"Fix: replace mixed parentheses with ' · ' or ' — '."
+                        )
+    return warnings
 
 
 def _local(tag: str) -> str:
@@ -180,13 +373,15 @@ def check_rtl_and_morph_part(part: str, xml_bytes: bytes) -> tuple[list[str], li
 
 
 def find_rtl_morph_issues(files: Mapping[str, bytes]) -> tuple[list[str], list[str]]:
-    """Run RTL/Morph safety checks across all slide XML parts in a package map."""
+    """Run RTL/Morph, sequence completeness, and chart BiDi checks across a package map."""
     all_errors: list[str] = []
     all_warnings: list[str] = []
     for part in sorted(n for n in files if _SLIDE_PART_RE.fullmatch(n)):
         errs, warns = check_rtl_and_morph_part(part, files[part])
         all_errors.extend(errs)
         all_warnings.extend(warns)
+    all_warnings.extend(check_morph_sequence_completeness(files))
+    all_warnings.extend(check_chart_bidi_parentheses(files))
     return all_errors, all_warnings
 
 
@@ -213,7 +408,7 @@ def main() -> None:
             files = {
                 name: zf.read(name)
                 for name in zf.namelist()
-                if _SLIDE_PART_RE.fullmatch(name)
+                if _SLIDE_PART_RE.fullmatch(name) or _CHART_PART_RE.fullmatch(name)
             }
         errors, warnings = find_rtl_morph_issues(files)
     else:

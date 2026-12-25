@@ -5,7 +5,7 @@ description: Master PowerPoint Brand DNA studio, 830-idea recommender, 16-scene 
 
 # PowerPoint Studio Orchestrator
 
-**Brand DNA**, **830-idea bank**, and **16-scene composer** hub routing all **28 specialist skills** (`v8.2`, **29 total**) + [`scripts/pptx_toolkit/`](../../scripts/pptx_toolkit/).
+**Brand DNA**, **830-idea bank**, and **16-scene composer** hub routing all **28 specialist skills** (`v8.3`, **29 total**) + [`scripts/pptx_toolkit/`](../../scripts/pptx_toolkit/).
 
 > [`Protocol`](../../docs/guides/UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md) · [`Atlas`](../../docs/guides/COMPOUND_SCENES_AND_MOTION_ATLAS.md) · [`830 Ideas`](../../docs/guides/POWERPOINT_750_IDEAS_MASTER_CATALOG.md) · [`Guide PDF`](../../docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf)
 
@@ -19,7 +19,7 @@ description: Master PowerPoint Brand DNA studio, 830-idea recommender, 16-scene 
    - **D3 Interactive (3):** `slide-zoom`, `interactive-quizzes`, `spinning-wheel-and-3d-games`.
    - **D4 AI/Data/Code (5):** `excel-linked-charts`, `python-ooxml-vba`, `ai-presentation-pipelines`, `vba-macros` (#27), [`ooxml-qa-toolkit`](../ppt-ooxml-qa-and-template-toolkit/SKILL.md) (#28).
    - **D5 Delivery (3):** `pitch-decks`, `presenter-delivery`, `mobile-tablet-and-web-decks`.
-5. **Critique & QA:** `slide_text.py --check-placeholders`, `office/validate.py [--original]`, `brand_dna.py --audit-pptx`, `thumbnail.py`. Ban cursive RTL `byChar` Morph and stock Office blue/orange.
+5. **Critique & QA:** `slide_text.py --check-placeholders`, `office/validate.py --strict`, `brand_dna.py --audit-pptx`, `thumbnail.py`. Enforce **Complete Sequence Traversal** (never stop halfway in Orbit/Tabs/Drawers/Lens!), **run-level `lang="en-US"`/`"ar-SA"`** BiDi splits, **` · ` / ` — `** in Arabic chart axes (never `(...)`), and **symbolic formulas + worked example** when prices are TBD.
 
 ## References
 - [master-creative-brief-interview.md](./references/master-creative-brief-interview.md) — Brand DNA audit, 5 questions, 8 sectors & storyboard rubric.

@@ -3,7 +3,7 @@ name: ppt-compound-scenes-and-choreography-bank
 description: Orchestrates 20 compound transitions, 16 scene_composer scenes, 3D depth, kinetic loops, and delivery hooks.
 ---
 
-# ppt-compound-scenes-and-choreography-bank *(v8.2 — Skill #29)*
+# ppt-compound-scenes-and-choreography-bank *(v8.3 — Skill #29)*
 
 Master choreography skill pairing **multi-mechanic compound transitions**, **Brand-DNA 16-scene blueprints**, **native 3D spatial depth**, **kinetic loops**, and **stage delivery hooks**.
 
@@ -14,10 +14,11 @@ Master choreography skill pairing **multi-mechanic compound transitions**, **Bra
 4. **Enforce Arabic RTL & OOXML Safety:** Use ONLY `<p159:morph option="byObject"/>` or `byWord` with `<mc:Fallback><p:fade/></mc:Fallback>` — **NEVER `byChar`** on cursive Arabic/Persian/Urdu/Indic text! Mirror coordinates right-to-left (`x_rtl = W - x - w`), keep `!!` Morph names pure ASCII, and forbid Arabic Presentation Forms (`U+FB50–U+FDFF`, `U+FE70–U+FEFF`).
 5. **Pair Visuals with Stage Craft:** Match every hero reveal with a **5-Second Silence Hook**, scannable `3–5` word Speaker Notes cues, and `<N> + Enter` backup Q&A jumps.
 
-## Core Guardrails
-- Keep entrance durations **`0.45–1.50 s`** (except continuous `Turntable` / Audio Bookmark loops).
-- Never group (`Ctrl+G`) a 2D picture onto a 3D `.glb` model — PowerPoint strips 3D rotation!
-- Validate every generated deck with `office/validate.py -v` and `brand_dna.py --audit-pptx --strict`.
+## Core Guardrails (`v8.3`)
+- **Complete Sequence Traversal Law:** Traverse **every** sibling in `!!orbit_`, `!!lens_`, `!!tab_`, `!!drawer_`, `!!acc_`, or `!!card_` Morph families (e.g., 5 grants = 5 orbit slides!).
+- **BiDi & Chart Axes:** Split mixed Latin/codes to `lang="en-US"` runs; use **` · `** / **` — `** instead of `(...)` in Arabic chart `<c:cat>` labels; **zero `byChar` Morph** on cursive RTL.
+- **Parametric Financial Storytelling:** When unit prices are TBD, define symbolic variables (`R, N, K, H, C_tr, C_log, α, F, p`), governing equations, a worked example & `R × N` sensitivity grid.
+- Never group (`Ctrl+G`) a 2D picture onto a 3D `.glb`; keep entrances `0.45–1.50 s`; validate with `office/validate.py --strict` + `brand_dna.py --audit-pptx --strict`.
 
 ## References
 - [compound-transitions-and-scene-recipes.md](./references/compound-transitions-and-scene-recipes.md) — 20 compound transitions, 16 `scene_composer.py` blueprints & 12 delivery playbooks.
