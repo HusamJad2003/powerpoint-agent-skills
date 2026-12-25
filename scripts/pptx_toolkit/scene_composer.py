@@ -1808,7 +1808,390 @@ def scene_16_interactive_hub_closing(prs: Presentation, ctx: BrandCtx) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Scene Registry
+# Native OOXML <p:timing> Helpers (Canonical PowerPoint Zoom + Motion Path)
+# ---------------------------------------------------------------------------
+def inject_radial_bloom_timing(
+    slide,
+    target_specs: list[tuple[int, float, float, int]],
+) -> None:
+    """Attach canonical PowerPoint On-Click Zoom (0->100%) + Motion Path emerging from center circle.
+
+    target_specs: list of (spid, dx_frac, dy_frac, dur_ms)
+      where dx_frac = (cx_hub - cx_card) / SLIDE_W_IN and dy_frac = (cy_hub - cy_card) / SLIDE_H_IN.
+    """
+    sld_el = slide._element
+    old = sld_el.find(f"{{{P_NS}}}timing")
+    if old is not None:
+        sld_el.remove(old)
+
+    nid = [1]
+
+    def _nid() -> str:
+        val = str(nid[0])
+        nid[0] += 1
+        return val
+
+    timing = etree.SubElement(sld_el, f"{{{P_NS}}}timing")
+    tn_lst = etree.SubElement(timing, f"{{{P_NS}}}tnLst")
+    root_par = etree.SubElement(tn_lst, f"{{{P_NS}}}par")
+    root_ctn = etree.SubElement(
+        root_par, f"{{{P_NS}}}cTn", id=_nid(), dur="indefinite", restart="never", nodeType="tmRoot"
+    )
+    root_child = etree.SubElement(root_ctn, f"{{{P_NS}}}childTnLst")
+
+    seq = etree.SubElement(root_child, f"{{{P_NS}}}seq", concurrent="1", nextAc="seek")
+    seq_ctn = etree.SubElement(seq, f"{{{P_NS}}}cTn", id=_nid(), dur="indefinite", nodeType="mainSeq")
+    seq_child = etree.SubElement(seq_ctn, f"{{{P_NS}}}childTnLst")
+
+    for spid, dx, dy, dur_ms in target_specs:
+        p1 = etree.SubElement(seq_child, f"{{{P_NS}}}par")
+        c1 = etree.SubElement(p1, f"{{{P_NS}}}cTn", id=_nid(), fill="hold")
+        etree.SubElement(etree.SubElement(c1, f"{{{P_NS}}}stCondLst"), f"{{{P_NS}}}cond", delay="indefinite")
+        ch1 = etree.SubElement(c1, f"{{{P_NS}}}childTnLst")
+
+        p2 = etree.SubElement(ch1, f"{{{P_NS}}}par")
+        c2 = etree.SubElement(p2, f"{{{P_NS}}}cTn", id=_nid(), fill="hold")
+        etree.SubElement(etree.SubElement(c2, f"{{{P_NS}}}stCondLst"), f"{{{P_NS}}}cond", delay="0")
+        ch2 = etree.SubElement(c2, f"{{{P_NS}}}childTnLst")
+
+        p_ent = etree.SubElement(ch2, f"{{{P_NS}}}par")
+        c_ent = etree.SubElement(
+            p_ent, f"{{{P_NS}}}cTn", id=_nid(), presetID="23", presetClass="entr",
+            presetSubtype="16", fill="hold", nodeType="clickEffect",
+        )
+        etree.SubElement(etree.SubElement(c_ent, f"{{{P_NS}}}stCondLst"), f"{{{P_NS}}}cond", delay="0")
+        ch_e = etree.SubElement(c_ent, f"{{{P_NS}}}childTnLst")
+
+        p_set = etree.SubElement(ch_e, f"{{{P_NS}}}set")
+        cb_s = etree.SubElement(p_set, f"{{{P_NS}}}cBhvr")
+        ct_s = etree.SubElement(cb_s, f"{{{P_NS}}}cTn", id=_nid(), dur="1", fill="hold")
+        etree.SubElement(etree.SubElement(ct_s, f"{{{P_NS}}}stCondLst"), f"{{{P_NS}}}cond", delay="0")
+        etree.SubElement(etree.SubElement(cb_s, f"{{{P_NS}}}tgtEl"), f"{{{P_NS}}}spTgt", spid=str(spid))
+        etree.SubElement(etree.SubElement(cb_s, f"{{{P_NS}}}attrNameLst"), f"{{{P_NS}}}attrName").text = "style.visibility"
+        etree.SubElement(etree.SubElement(p_set, f"{{{P_NS}}}to"), f"{{{P_NS}}}strVal", val="visible")
+
+        zoom_dur = str(max(250, int(dur_ms * 0.85)))
+        for attr in ("ppt_w", "ppt_h"):
+            anim = etree.SubElement(ch_e, f"{{{P_NS}}}anim", calcmode="lin", valueType="num")
+            cb = etree.SubElement(anim, f"{{{P_NS}}}cBhvr")
+            etree.SubElement(cb, f"{{{P_NS}}}cTn", id=_nid(), dur=zoom_dur, fill="hold")
+            etree.SubElement(etree.SubElement(cb, f"{{{P_NS}}}tgtEl"), f"{{{P_NS}}}spTgt", spid=str(spid))
+            etree.SubElement(etree.SubElement(cb, f"{{{P_NS}}}attrNameLst"), f"{{{P_NS}}}attrName").text = attr
+            tav_lst = etree.SubElement(anim, f"{{{P_NS}}}tavLst")
+            t0 = etree.SubElement(tav_lst, f"{{{P_NS}}}tav", tm="0")
+            etree.SubElement(etree.SubElement(t0, f"{{{P_NS}}}val"), f"{{{P_NS}}}fltVal", val="0")
+            t1 = etree.SubElement(tav_lst, f"{{{P_NS}}}tav", tm="100000")
+            etree.SubElement(etree.SubElement(t1, f"{{{P_NS}}}val"), f"{{{P_NS}}}strVal", val=f"#{attr}")
+
+        p_mot = etree.SubElement(ch2, f"{{{P_NS}}}par")
+        c_mot = etree.SubElement(
+            p_mot, f"{{{P_NS}}}cTn", id=_nid(), presetID="51", presetClass="path",
+            presetSubtype="0", accel="15000", decel="85000", fill="hold", nodeType="withEffect",
+        )
+        etree.SubElement(etree.SubElement(c_mot, f"{{{P_NS}}}stCondLst"), f"{{{P_NS}}}cond", delay="0")
+        ch_m = etree.SubElement(c_mot, f"{{{P_NS}}}childTnLst")
+        a_mot = etree.SubElement(
+            ch_m, f"{{{P_NS}}}animMotion", origin="layout",
+            path=f"M {dx:.5f} {dy:.5f} L 0 0", pathEditMode="relative", ptsTypes="",
+        )
+        cb_m = etree.SubElement(a_mot, f"{{{P_NS}}}cBhvr")
+        etree.SubElement(cb_m, f"{{{P_NS}}}cTn", id=_nid(), dur=str(dur_ms), fill="hold")
+        etree.SubElement(etree.SubElement(cb_m, f"{{{P_NS}}}tgtEl"), f"{{{P_NS}}}spTgt", spid=str(spid))
+        an_m = etree.SubElement(cb_m, f"{{{P_NS}}}attrNameLst")
+        etree.SubElement(an_m, f"{{{P_NS}}}attrName").text = "ppt_x"
+        etree.SubElement(an_m, f"{{{P_NS}}}attrName").text = "ppt_y"
+
+    prev_lst = etree.SubElement(seq, f"{{{P_NS}}}prevCondLst")
+    pc = etree.SubElement(prev_lst, f"{{{P_NS}}}cond", evt="onPrev", delay="0")
+    etree.SubElement(etree.SubElement(pc, f"{{{P_NS}}}tgtEl"), f"{{{P_NS}}}sldTgt")
+    next_lst = etree.SubElement(seq, f"{{{P_NS}}}nextCondLst")
+    nc = etree.SubElement(next_lst, f"{{{P_NS}}}cond", evt="onNext", delay="0")
+    etree.SubElement(etree.SubElement(nc, f"{{{P_NS}}}tgtEl"), f"{{{P_NS}}}sldTgt")
+
+
+def inject_waterfall_timing(
+    slide,
+    spids: list[int],
+    stagger_ms: int = 110,
+    dur_ms: int = 450,
+    click_each: bool = False,
+) -> None:
+    """Attach executive calibrated Fade + gentle slide-in waterfall timing."""
+    sld_el = slide._element
+    old = sld_el.find(f"{{{P_NS}}}timing")
+    if old is not None:
+        sld_el.remove(old)
+
+    nid = [1]
+
+    def _nid() -> str:
+        val = str(nid[0])
+        nid[0] += 1
+        return val
+
+    timing = etree.SubElement(sld_el, f"{{{P_NS}}}timing")
+    tn_lst = etree.SubElement(timing, f"{{{P_NS}}}tnLst")
+    root_par = etree.SubElement(tn_lst, f"{{{P_NS}}}par")
+    root_ctn = etree.SubElement(
+        root_par, f"{{{P_NS}}}cTn", id=_nid(), dur="indefinite", restart="never", nodeType="tmRoot"
+    )
+    root_child = etree.SubElement(root_ctn, f"{{{P_NS}}}childTnLst")
+
+    seq = etree.SubElement(root_child, f"{{{P_NS}}}seq", concurrent="1", nextAc="seek")
+    seq_ctn = etree.SubElement(seq, f"{{{P_NS}}}cTn", id=_nid(), dur="indefinite", nodeType="mainSeq")
+    seq_child = etree.SubElement(seq_ctn, f"{{{P_NS}}}childTnLst")
+
+    if click_each:
+        for spid in spids:
+            p1 = etree.SubElement(seq_child, f"{{{P_NS}}}par")
+            c1 = etree.SubElement(p1, f"{{{P_NS}}}cTn", id=_nid(), fill="hold")
+            etree.SubElement(etree.SubElement(c1, f"{{{P_NS}}}stCondLst"), f"{{{P_NS}}}cond", delay="indefinite")
+            ch1 = etree.SubElement(c1, f"{{{P_NS}}}childTnLst")
+            p2 = etree.SubElement(ch1, f"{{{P_NS}}}par")
+            c2 = etree.SubElement(p2, f"{{{P_NS}}}cTn", id=_nid(), fill="hold")
+            etree.SubElement(etree.SubElement(c2, f"{{{P_NS}}}stCondLst"), f"{{{P_NS}}}cond", delay="0")
+            ch2 = etree.SubElement(c2, f"{{{P_NS}}}childTnLst")
+            p_e = etree.SubElement(ch2, f"{{{P_NS}}}par")
+            c_e = etree.SubElement(
+                p_e, f"{{{P_NS}}}cTn", id=_nid(), presetID="10", presetClass="entr",
+                presetSubtype="0", fill="hold", nodeType="clickEffect",
+            )
+            etree.SubElement(etree.SubElement(c_e, f"{{{P_NS}}}stCondLst"), f"{{{P_NS}}}cond", delay="0")
+            ch_e = etree.SubElement(c_e, f"{{{P_NS}}}childTnLst")
+            ps = etree.SubElement(ch_e, f"{{{P_NS}}}set")
+            cbs = etree.SubElement(ps, f"{{{P_NS}}}cBhvr")
+            cts = etree.SubElement(cbs, f"{{{P_NS}}}cTn", id=_nid(), dur="1", fill="hold")
+            etree.SubElement(etree.SubElement(cts, f"{{{P_NS}}}stCondLst"), f"{{{P_NS}}}cond", delay="0")
+            etree.SubElement(etree.SubElement(cbs, f"{{{P_NS}}}tgtEl"), f"{{{P_NS}}}spTgt", spid=str(spid))
+            etree.SubElement(etree.SubElement(cbs, f"{{{P_NS}}}attrNameLst"), f"{{{P_NS}}}attrName").text = "style.visibility"
+            etree.SubElement(etree.SubElement(ps, f"{{{P_NS}}}to"), f"{{{P_NS}}}strVal", val="visible")
+            ef = etree.SubElement(ch_e, f"{{{P_NS}}}animEffect", transition="in", filter="fade")
+            cbf = etree.SubElement(ef, f"{{{P_NS}}}cBhvr")
+            etree.SubElement(cbf, f"{{{P_NS}}}cTn", id=_nid(), dur=str(dur_ms))
+            etree.SubElement(etree.SubElement(cbf, f"{{{P_NS}}}tgtEl"), f"{{{P_NS}}}spTgt", spid=str(spid))
+    else:
+        p1 = etree.SubElement(seq_child, f"{{{P_NS}}}par")
+        c1 = etree.SubElement(p1, f"{{{P_NS}}}cTn", id=_nid(), fill="hold")
+        etree.SubElement(etree.SubElement(c1, f"{{{P_NS}}}stCondLst"), f"{{{P_NS}}}cond", delay="indefinite")
+        ch1 = etree.SubElement(c1, f"{{{P_NS}}}childTnLst")
+        p2 = etree.SubElement(ch1, f"{{{P_NS}}}par")
+        c2 = etree.SubElement(p2, f"{{{P_NS}}}cTn", id=_nid(), fill="hold")
+        etree.SubElement(etree.SubElement(c2, f"{{{P_NS}}}stCondLst"), f"{{{P_NS}}}cond", delay="0")
+        ch2 = etree.SubElement(c2, f"{{{P_NS}}}childTnLst")
+        for idx, spid in enumerate(spids):
+            p_e = etree.SubElement(ch2, f"{{{P_NS}}}par")
+            c_e = etree.SubElement(
+                p_e, f"{{{P_NS}}}cTn", id=_nid(), presetID="10", presetClass="entr",
+                presetSubtype="0", fill="hold", nodeType="clickEffect" if idx == 0 else "withEffect",
+            )
+            etree.SubElement(etree.SubElement(c_e, f"{{{P_NS}}}stCondLst"), f"{{{P_NS}}}cond", delay=str(idx * stagger_ms))
+            ch_e = etree.SubElement(c_e, f"{{{P_NS}}}childTnLst")
+            ps = etree.SubElement(ch_e, f"{{{P_NS}}}set")
+            cbs = etree.SubElement(ps, f"{{{P_NS}}}cBhvr")
+            cts = etree.SubElement(cbs, f"{{{P_NS}}}cTn", id=_nid(), dur="1", fill="hold")
+            etree.SubElement(etree.SubElement(cts, f"{{{P_NS}}}stCondLst"), f"{{{P_NS}}}cond", delay="0")
+            etree.SubElement(etree.SubElement(cbs, f"{{{P_NS}}}tgtEl"), f"{{{P_NS}}}spTgt", spid=str(spid))
+            etree.SubElement(etree.SubElement(cbs, f"{{{P_NS}}}attrNameLst"), f"{{{P_NS}}}attrName").text = "style.visibility"
+            etree.SubElement(etree.SubElement(ps, f"{{{P_NS}}}to"), f"{{{P_NS}}}strVal", val="visible")
+            ef = etree.SubElement(ch_e, f"{{{P_NS}}}animEffect", transition="in", filter="fade")
+            cbf = etree.SubElement(ef, f"{{{P_NS}}}cBhvr")
+            etree.SubElement(cbf, f"{{{P_NS}}}cTn", id=_nid(), dur=str(dur_ms))
+            etree.SubElement(etree.SubElement(cbf, f"{{{P_NS}}}tgtEl"), f"{{{P_NS}}}spTgt", spid=str(spid))
+
+    prev_lst = etree.SubElement(seq, f"{{{P_NS}}}prevCondLst")
+    pc = etree.SubElement(prev_lst, f"{{{P_NS}}}cond", evt="onPrev", delay="0")
+    etree.SubElement(etree.SubElement(pc, f"{{{P_NS}}}tgtEl"), f"{{{P_NS}}}sldTgt")
+    next_lst = etree.SubElement(seq, f"{{{P_NS}}}nextCondLst")
+    nc = etree.SubElement(next_lst, f"{{{P_NS}}}cond", evt="onNext", delay="0")
+    etree.SubElement(etree.SubElement(nc, f"{{{P_NS}}}tgtEl"), f"{{{P_NS}}}sldTgt")
+
+
+def scene_17_radial_bloom_onclick(prs: Presentation, ctx: BrandCtx) -> None:
+    """On-Click Radial Bloom: 4 grouped cards emerge one-by-one from behind the central circle (1 slide)."""
+    blank = prs.slide_layouts[6]
+    sl = prs.slides.add_slide(blank)
+    set_bg(sl, ctx.bg_tint)
+    add_label(sl, ctx, 0.70, 0.55, 11.9, 0.32,
+              ctx.tr("INTERACTIVE ON-CLICK RADIAL BLOOM", "انبثاق شعاعي تفاعلي عند النقر"),
+              size=10.5, hex_color=ctx.accent2, bg_hex_for_contrast=ctx.bg_tint, bold=True, mono=True, name="s17_kick")
+    add_label(sl, ctx, 0.70, 0.90, 11.9, 0.52,
+              ctx.tr("Click 1–4 to Bloom Each Satellite Pillar Out From the Core", "اضغط 1–4 لإخراج كل ركيزة تدريجياً من داخل الدائرة المركزية"),
+              size=24, hex_color=ctx.ink, bg_hex_for_contrast=ctx.bg_tint, bold=True, name="s17_title")
+
+    cx_h, cy_h = SLIDE_W_IN / 2.0, 4.15
+    nodes = [
+        (ctx.x(0.65, 3.95), 1.85, ctx.tr("01 · Gulf Alliances", "01 · الخليج العربي"), ctx.tr("Co-funding & youth funds", "تمويل مشترك ومنح شبابية"), ctx.accent1),
+        (ctx.x(8.73, 3.95), 1.85, ctx.tr("02 · Europe & UK", "02 · أوروبا وبريطانيا"), ctx.tr("CBVET & COIL consortia", "ائتلافات مهنية وتأهيل رقمي"), ctx.accent2),
+        (ctx.x(0.65, 3.95), 4.55, ctx.tr("03 · Canada", "03 · كندا"), ctx.tr("Flexible local grants & research", "منح محلية مرنة وأبحاث أثر"), ctx.accent3),
+        (ctx.x(8.73, 4.55), 4.55, ctx.tr("04 · United States", "04 · الولايات المتحدة"), ctx.tr("Digital bootcamps & subcontracting", "معسكرات رقمية وتعاقد فني"), ctx.accent4),
+    ]
+    specs: list[tuple[int, float, float, int]] = []
+    for i, (qx, qy, head, body, clr) in enumerate(nodes):
+        grp = sl.shapes.add_group_shape()
+        grp.name = f"s17_bloom_card_{i}"
+        bg_c = grp.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(qx), Inches(qy), Inches(3.95), Inches(1.75))
+        bg_c.fill.solid()
+        bg_c.fill.fore_color.rgb = _to_pptx_color(ctx.bg)
+        bg_c.line.color.rgb = _to_pptx_color(clr)
+        bg_c.line.width = Pt(1.5)
+        add_shadow(bg_c, blur_pt=10, dist_pt=3, alpha_pct=12)
+        hdr = grp.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(qx + 0.18), Inches(qy + 0.16), Inches(3.59), Inches(0.40))
+        hdr.fill.solid()
+        hdr.fill.fore_color.rgb = _to_pptx_color(clr)
+        hdr.line.fill.background()
+        _apply_run_style(hdr.text_frame.paragraphs[0], head, ctx, size=11, hex_color=_safe_ink(clr, "FFFFFF", 4.8), bold=True, align=PP_ALIGN.CENTER)
+        tb = grp.shapes.add_textbox(Inches(qx + 0.20), Inches(qy + 0.72), Inches(3.55), Inches(0.85))
+        tb.text_frame.word_wrap = True
+        _apply_run_style(tb.text_frame.paragraphs[0], body, ctx, size=11.5, hex_color=ctx.ink, align=ctx.align_lead())
+        dx = (cx_h - (qx + 1.975)) / SLIDE_W_IN
+        dy = (cy_h - (qy + 0.875)) / SLIDE_H_IN
+        specs.append((grp.shape_id, dx, dy, 680))
+
+    # Central Circle added LAST so all 4 satellite cards emerge cleanly FROM BEHIND it!
+    hub = sl.shapes.add_shape(MSO_SHAPE.OVAL, Inches(cx_h - 1.32), Inches(cy_h - 1.32), Inches(2.64), Inches(2.64))
+    hub.name = "s17_center_hub"
+    hub.fill.solid()
+    hub.fill.fore_color.rgb = _to_pptx_color(ctx.accent1)
+    hub.line.color.rgb = _to_pptx_color(ctx.accent3)
+    hub.line.width = Pt(3.0)
+    add_3d(hub, lat_deg=6, lon_deg=0, rev_deg=0, depth_pt=10, extrusion_hex=_darken(ctx.accent1, 0.25))
+    hub_tf = hub.text_frame
+    hub_tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+    _apply_run_style(
+        hub_tf.paragraphs[0],
+        ctx.tr("CORE HUB\n4 Clicks -> Bloom", "النواة المركزية\n4 نقرات للانبثاق"),
+        ctx, size=13, hex_color=_safe_ink(ctx.accent1, "FFFFFF", 4.8), bold=True, align=PP_ALIGN.CENTER,
+    )
+    inject_radial_bloom_timing(sl, specs)
+    inject_fade(sl, 450)
+
+
+def scene_18_split_crop_kinetic_hero(prs: Presentation, ctx: BrandCtx) -> None:
+    """Split-Curtain Kinetic Hero Reveal: diagonal split doors part open via Morph (2 slides)."""
+    blank = prs.slide_layouts[6]
+    sl1 = prs.slides.add_slide(blank)
+    set_bg(sl1, _darken(ctx.accent1, 0.18))
+    d1 = add_rect(sl1, ctx, 0.0, 0.0, 6.75, 7.5, MSO_SHAPE.RECTANGLE, fill_hex=ctx.accent1, name="!!split_door_a")
+    d2 = add_rect(sl1, ctx, 6.58, 0.0, 6.76, 7.5, MSO_SHAPE.RECTANGLE, fill_hex=_darken(ctx.accent1, 0.28), name="!!split_door_b")
+    add_rect(sl1, ctx, 6.60, 0.60, 0.14, 6.30, MSO_SHAPE.RECTANGLE, fill_hex=ctx.accent3, name="!!split_seam")
+    fg = _safe_ink(ctx.accent1, "FFFFFF", 4.8)
+    add_label(sl1, ctx, 1.2, 2.55, 10.9, 1.25,
+              ctx.tr("STRATEGIC TRANSFORMATION", "التحوّل الاستراتيجي 2026"),
+              size=42, hex_color=fg, bg_hex_for_contrast=ctx.accent1, bold=True, align=PP_ALIGN.CENTER, name="!!split_title")
+    inject_fade(sl1, 450)
+
+    sl2 = prs.slides.add_slide(blank)
+    set_bg(sl2, ctx.bg)
+    add_rect(sl2, ctx, -6.50, 0.0, 6.75, 7.5, MSO_SHAPE.RECTANGLE, fill_hex=ctx.accent1, name="!!split_door_a")
+    add_rect(sl2, ctx, 13.08, 0.0, 6.76, 7.5, MSO_SHAPE.RECTANGLE, fill_hex=_darken(ctx.accent1, 0.28), name="!!split_door_b")
+    add_rect(sl2, ctx, 0.70, 1.52, 11.93, 0.08, MSO_SHAPE.RECTANGLE, fill_hex=ctx.accent3, name="!!split_seam")
+    add_label(sl2, ctx, 0.70, 0.62, 11.93, 0.78,
+              ctx.tr("STRATEGIC TRANSFORMATION", "التحوّل الاستراتيجي 2026"),
+              size=28, hex_color=ctx.ink, bg_hex_for_contrast=ctx.bg, bold=True, align=ctx.align_lead(), name="!!split_title")
+    for i, (val, lbl, clr) in enumerate([
+        ("3.4×", ctx.tr("Throughput Lift", "نمو الطاقة التنفيذية"), ctx.accent1),
+        ("94%", ctx.tr("Completion Rate", "معدل الإتمام الميداني"), ctx.accent2),
+        ("$242K", ctx.tr("Year-1 Portfolio", "محفظة السنة الأولى"), ctx.accent3),
+    ]):
+        bx = 0.70 + i * 4.06
+        add_card_text(sl2, ctx, bx, 2.25, 3.80, 2.85, f"{val}\n{lbl}", fill_hex=ctx.card, text_hex=clr, size=24, bold=True, name=f"s18_k_{i}")
+    inject_morph(sl2, 1050)
+
+
+def scene_19_infinite_zoom_blueprint(prs: Presentation, ctx: BrandCtx) -> None:
+    """Infinite Nested Macro-to-Micro Zoom: glowing portal zooms full-screen via Morph (2 slides)."""
+    blank = prs.slide_layouts[6]
+    sl1 = prs.slides.add_slide(blank)
+    set_bg(sl1, ctx.bg_tint)
+    add_label(sl1, ctx, 0.70, 0.62, 11.9, 0.58,
+              ctx.tr("Master Parametric Blueprint — Zoom Into Worked Example", "المخطط البارامتري العام — تكبير فوري للمثال العملي"),
+              size=24, hex_color=ctx.ink, bg_hex_for_contrast=ctx.bg_tint, bold=True, name="s19_h1")
+    add_card_text(sl1, ctx, 0.70, 1.55, 7.20, 4.95,
+                  ctx.tr("Variables: R · N · K · H · α · F\nB_cohort = R × N", "المتغيرات: R · N · K · H · α · F\nميزانية الفوج = R × N"),
+                  fill_hex=ctx.bg, text_hex=ctx.ink, size=18, bold=True, name="!!iz_macro")
+    add_card_text(sl1, ctx, 8.30, 2.35, 4.30, 3.15,
+                  ctx.tr("ZOOM PORTAL ->\nWorked Example\nR=$440 · N=20", "بوابة التكبير ->\nمثال عملي حي\nR=$440 · N=20"),
+                  fill_hex=ctx.accent1, text_hex="FFFFFF", size=16, bold=True, name="!!iz_portal")
+    inject_fade(sl1, 450)
+
+    sl2 = prs.slides.add_slide(blank)
+    set_bg(sl2, ctx.bg)
+    add_card_text(sl2, ctx, -8.20, 1.55, 7.20, 4.95, "", fill_hex=ctx.bg, text_hex=ctx.ink, size=14, name="!!iz_macro")
+    add_rect(sl2, ctx, 0.55, 0.55, 12.23, 6.40, MSO_SHAPE.ROUNDED_RECTANGLE,
+             fill_hex=ctx.accent1, line_hex=ctx.accent3, line_pt=2.0, radius=0.05, name="!!iz_portal")
+    fg = _safe_ink(ctx.accent1, "FFFFFF", 4.8)
+    add_label(sl2, ctx, 0.95, 0.95, 11.4, 0.68,
+              ctx.tr("Zoomed Worked Example: $440 × 20 = $8,800 per Cohort", "المثال العملي المكبّر: 440$ × 20 = 8,800$ لكل فوج"),
+              size=24, hex_color=fg, bg_hex_for_contrast=ctx.accent1, bold=True, name="s19_h2")
+    inject_morph(sl2, 1100)
+
+
+def scene_20_mece_governance_waterfall(prs: Presentation, ctx: BrandCtx) -> None:
+    """MECE 4-Lane Governance Swimlanes + 90-Day Chevron Trajectory with <p:timing> waterfall (1 slide)."""
+    blank = prs.slide_layouts[6]
+    sl = prs.slides.add_slide(blank)
+    set_bg(sl, ctx.bg_tint)
+    add_label(sl, ctx, 0.70, 0.52, 11.9, 0.54,
+              ctx.tr("MECE Governance Architecture & 90-Day Impact Trajectory", "معمارية الحوكمة (MECE) ومسار قياس أثر الـ 90 يوماً"),
+              size=24, hex_color=ctx.ink, bg_hex_for_contrast=ctx.bg_tint, bold=True, name="s20_title")
+
+    lanes = [
+        ("01", ctx.tr("Executive Finance", "الإدارة والمالية"), ctx.tr("Segregated accounts & sanctions screening", "الفصل المحاسبي وفحص العقوبات"), "0 Audit Findings", ctx.accent1),
+        ("02", ctx.tr("Delivery Academy", "الأكاديمية والتدريب"), ctx.tr("24 vetted trainers & backup labs", "24 مدرباً موثقاً وقاعات بديلة"), "85%+ Completion", ctx.accent2),
+        ("03", ctx.tr("Independent MEAL", "وحدة قياس الأثر"), ctx.tr("Pre/post baselines & OECD DAC audits", "التقييم القبلي والبعدي ومعايير OECD"), "80%+ Tracking", ctx.accent3),
+        ("04", ctx.tr("Local Partners", "الشركاء المحليون"), ctx.tr("Safe outreach & safeguarding", "الاستقطاب الآمن والحماية والإتاحة"), "100% Access", ctx.accent4),
+    ]
+    spids: list[int] = []
+    for i, (num, unit, desc, kpi, clr) in enumerate(lanes):
+        ly = 1.28 + i * 0.96
+        grp = sl.shapes.add_group_shape()
+        grp.name = f"s20_lane_{i}"
+        lx = ctx.x(0.70, 11.93)
+        bar = grp.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(lx), Inches(ly), Inches(11.93), Inches(0.80))
+        bar.fill.solid()
+        bar.fill.fore_color.rgb = _to_pptx_color(ctx.bg)
+        bar.line.color.rgb = _to_pptx_color(clr)
+        bar.line.width = Pt(1.4)
+        pill_x = ctx.x(0.86, 2.70)
+        pill = grp.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(pill_x), Inches(ly + 0.14), Inches(2.70), Inches(0.52))
+        pill.fill.solid()
+        pill.fill.fore_color.rgb = _to_pptx_color(clr)
+        pill.line.fill.background()
+        _apply_run_style(pill.text_frame.paragraphs[0], f"{num} · {unit}", ctx, size=11, hex_color=_safe_ink(clr, "FFFFFF", 4.8), bold=True, align=PP_ALIGN.CENTER)
+        tb = grp.shapes.add_textbox(Inches(ctx.x(3.80, 6.20)), Inches(ly + 0.16), Inches(6.20), Inches(0.48))
+        _apply_run_style(tb.text_frame.paragraphs[0], desc, ctx, size=11.5, hex_color=ctx.ink, align=ctx.align_lead())
+        kb = grp.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(ctx.x(10.20, 2.25)), Inches(ly + 0.16), Inches(2.25), Inches(0.48))
+        kb.fill.solid()
+        kb.fill.fore_color.rgb = _to_pptx_color(ctx.card)
+        kb.line.color.rgb = _to_pptx_color(clr)
+        _apply_run_style(kb.text_frame.paragraphs[0], kpi, ctx, size=10, hex_color=clr, bold=True, align=PP_ALIGN.CENTER)
+        spids.append(grp.shape_id)
+
+    # Bottom 4-step 90-day chevron ribbon
+    for i, lbl in enumerate([
+        ctx.tr("Day 0 · Graduation", "اليوم 0 · الاختتام"),
+        ctx.tr("Day 30 · Portfolio", "اليوم 30 · التفعيل"),
+        ctx.tr("Day 60 · Contracts", "اليوم 60 · العقود"),
+        ctx.tr("Day 90 · Income", "اليوم 90 · الدخل"),
+    ]):
+        cx_ = ctx.x(0.70 + i * 3.04, 2.86)
+        chev = sl.shapes.add_shape(MSO_SHAPE.CHEVRON, Inches(cx_), Inches(5.45), Inches(2.86), Inches(1.15))
+        if ctx.rtl:
+            chev.rotation = 180
+        chev.fill.solid()
+        cfill = ctx.accent3 if i == 3 else ctx.accent1
+        chev.fill.fore_color.rgb = _to_pptx_color(cfill)
+        chev.line.fill.background()
+        add_label(sl, ctx, 0.70 + i * 3.04, 5.65, 2.86, 0.75, lbl,
+                  size=11.5, hex_color=_safe_ink(cfill, "FFFFFF", 4.8), bg_hex_for_contrast=cfill,
+                  bold=True, align=PP_ALIGN.CENTER, name=f"s20_ch_{i}")
+
+    inject_waterfall_timing(sl, spids, stagger_ms=110, dur_ms=420)
+    inject_fade(sl, 450)
+
+
+# ---------------------------------------------------------------------------
+# Scene Registry (20 Flagship Scenes)
 # ---------------------------------------------------------------------------
 @dataclass(frozen=True)
 class SceneSpec:
@@ -1836,6 +2219,10 @@ SCENE_REGISTRY: tuple[SceneSpec, ...] = (
     SceneSpec("newspaper_macro_zoom", 2, "Editorial macro zoom Morph", "Multi-column editorial spread zooming into 1 hero story", scene_14_newspaper_macro_zoom),
     SceneSpec("scqa_executive_decision", 2, "SCQA + native chart + Morph", "Action-Title + native PowerPoint chart + Recommendation card", scene_15_scqa_executive_decision),
     SceneSpec("interactive_hub_closing", 1, "Executive hub + CTA", "Multi-tile executive navigation hub and decision CTA closing scene", scene_16_interactive_hub_closing),
+    SceneSpec("radial_bloom_onclick", 1, "<p:timing> Zoom + MotionPath", "4 grouped cards tucked behind central circle bloom out one-by-one on click", scene_17_radial_bloom_onclick),
+    SceneSpec("split_crop_kinetic_hero", 2, "Split-Curtain Morph reveal", "Diagonal kinetic doors part open via Morph to reveal KPI summary", scene_18_split_crop_kinetic_hero),
+    SceneSpec("infinite_zoom_blueprint", 2, "Nested macro-to-micro Morph", "Inset blueprint portal zooms full-screen via Morph into worked example", scene_19_infinite_zoom_blueprint),
+    SceneSpec("mece_governance_waterfall", 1, "MECE lanes + <p:timing> waterfall", "4-lane horizontal MECE governance stack + 90-day chevron trajectory", scene_20_mece_governance_waterfall),
 )
 
 SCENE_MAP: dict[str, SceneSpec] = {s.scene_id: s for s in SCENE_REGISTRY}

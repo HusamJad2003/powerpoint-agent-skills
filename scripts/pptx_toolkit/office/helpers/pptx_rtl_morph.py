@@ -372,8 +372,132 @@ def check_rtl_and_morph_part(part: str, xml_bytes: bytes) -> tuple[list[str], li
     return errors, warnings
 
 
+def check_layout_repetition(files: Mapping[str, bytes]) -> list[str]:
+    """Warn when two unrelated non-Morph slides reuse the exact same static layout template.
+
+    Catches classic AI-deck repetition bugs such as reusing a static center-circle + 4-corner
+    hub-and-spoke layout or identical static 4-column card grids on two unrelated slides
+    instead of using distinct interactive/visual archetypes (On-Click Radial Bloom, Parallax,
+    SCQA/MECE, Asymmetric Bento, Infinite Zoom, 3D Flip, etc.).
+    """
+    slide_parts = sorted(
+        (p for p in files if _SLIDE_PART_RE.fullmatch(p)),
+        key=_slide_index,
+    )
+    EMU_IN = 914400.0
+    fingerprints: dict[tuple, list[int]] = {}
+    slide_families: dict[int, set[str]] = {}
+    slide_has_morph: dict[int, bool] = {}
+
+    for part in slide_parts:
+        s_idx = _slide_index(part)
+        try:
+            root = et_fromstring(files[part])
+        except (ETParseError, DefusedXmlException, ValueError):
+            continue
+
+        has_morph = any(_local(e.tag) == "morph" for e in root.iter())
+        has_timing = any(
+            _local(e.tag) in ("animMotion", "animEffect", "animScale", "anim")
+            for e in root.iter()
+        )
+        has_chart = any(_local(e.tag) == "graphicFrame" for e in root.iter())
+        slide_has_morph[s_idx] = has_morph
+
+        fams: set[str] = set()
+        for e in root.iter():
+            if _local(e.tag) == "cNvPr":
+                nm = (e.get("name") or "").strip()
+                if nm.startswith("!!"):
+                    fams.add(nm.split("_")[0].lower())
+        slide_families[s_idx] = fams
+
+        # Locate p:spTree direct children to fingerprint major visual containers
+        sp_tree = next((e for e in root.iter() if _local(e.tag) == "spTree"), None)
+        if sp_tree is None:
+            continue
+
+        boxes: list[tuple[str, int, int, int, int]] = []
+        has_center_oval = False
+        quad_count = 0
+        for child in sp_tree:
+            tag = _local(child.tag)
+            if tag not in ("sp", "grpSp"):
+                continue
+            sp_pr = next((c for c in child if _local(c.tag) in ("spPr", "grpSpPr")), None)
+            if sp_pr is None:
+                continue
+            xfrm = next((c for c in sp_pr if _local(c.tag) == "xfrm"), None)
+            if xfrm is None:
+                continue
+            off = next((c for c in xfrm if _local(c.tag) == "off"), None)
+            ext = next((c for c in xfrm if _local(c.tag) == "ext"), None)
+            if off is None or ext is None:
+                continue
+            try:
+                x = int(off.get("x", "0")) / EMU_IN
+                y = int(off.get("y", "0")) / EMU_IN
+                w = int(ext.get("cx", "0")) / EMU_IN
+                h = int(ext.get("cy", "0")) / EMU_IN
+            except ValueError:
+                continue
+
+            # Ignore header/footer chrome and tiny pills/icons
+            if y < 1.25 or y > 6.85 or w < 1.40 or h < 0.95:
+                continue
+            # Ignore full-bleed background panels
+            if w > 12.6 and h > 5.5:
+                continue
+
+            prst = ""
+            for g in sp_pr:
+                if _local(g.tag) == "prstGeom":
+                    prst = (g.get("prst") or "").lower()
+            kind = "oval" if prst == "ellipse" else ("grp" if tag == "grpSp" else "rect")
+
+            cx_mid = x + w / 2.0
+            cy_mid = y + h / 2.0
+            if kind == "oval" and 5.2 <= cx_mid <= 8.2 and 2.5 <= cy_mid <= 4.9 and w >= 1.7:
+                has_center_oval = True
+            elif (cx_mid < 5.2 or cx_mid > 8.2) and w >= 2.5 and h >= 1.1:
+                quad_count += 1
+
+            boxes.append((kind, round(x * 2), round(y * 2), round(w * 2), round(h * 2)))
+
+        if len(boxes) < 4 or has_chart or has_timing:
+            continue
+
+        if has_center_oval and quad_count >= 4:
+            sig: tuple = ("static_center_oval_quad_hub",)
+        else:
+            sig = ("static_grid", tuple(sorted(set(boxes))))
+        fingerprints.setdefault(sig, []).append(s_idx)
+
+    warnings: list[str] = []
+    for sig, idxs in sorted(fingerprints.items(), key=lambda kv: kv[1][0]):
+        if len(idxs) < 2:
+            continue
+        # Filter out slides belonging to the same consecutive Morph sequence or shared !! family
+        distinct_clusters: list[int] = [idxs[0]]
+        for nxt in idxs[1:]:
+            prev = distinct_clusters[-1]
+            same_morph_run = (nxt == prev + 1 and slide_has_morph.get(nxt, False))
+            shared_fam = bool(slide_families.get(prev, set()) & slide_families.get(nxt, set()))
+            if not same_morph_run and not shared_fam:
+                distinct_clusters.append(nxt)
+        if len(distinct_clusters) >= 2:
+            label = sig[0]
+            s_list = ", ".join(str(i) for i in distinct_clusters)
+            warnings.append(
+                f"slides [{s_list}]: reuse identical static layout archetype '{label}' across "
+                f"unrelated sections! Fix: differentiate with On-Click Radial Bloom (<p:timing>), "
+                f"3-Layer Parallax, SCQA/MECE, Infinite Zoom, Asymmetric Bento, or Waterfall Swimlanes."
+            )
+    return warnings
+
+
 def find_rtl_morph_issues(files: Mapping[str, bytes]) -> tuple[list[str], list[str]]:
-    """Run RTL/Morph, sequence completeness, and chart BiDi checks across a package map."""
+    """Run RTL/Morph, sequence completeness, chart BiDi, and anti-repetition checks across a package map."""
     all_errors: list[str] = []
     all_warnings: list[str] = []
     for part in sorted(n for n in files if _SLIDE_PART_RE.fullmatch(n)):
@@ -382,6 +506,7 @@ def find_rtl_morph_issues(files: Mapping[str, bytes]) -> tuple[list[str], list[s
         all_warnings.extend(warns)
     all_warnings.extend(check_morph_sequence_completeness(files))
     all_warnings.extend(check_chart_bidi_parentheses(files))
+    all_warnings.extend(check_layout_repetition(files))
     return all_errors, all_warnings
 
 
