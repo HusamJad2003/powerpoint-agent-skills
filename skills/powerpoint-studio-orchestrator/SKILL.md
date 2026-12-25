@@ -1,32 +1,26 @@
 ---
 name: powerpoint-studio-orchestrator
-description: Master PowerPoint creative brief, multilingual intake, and 25-skill router with Swarm support.
+description: Master PowerPoint Brand DNA studio, 830-idea recommender, 16-scene composer, and 28-specialist router.
 ---
 
 # PowerPoint Studio Orchestrator
 
-Intake, creative direction, and routing hub for all **25 specialist PowerPoint skills** (`powerpoint-agent-skills`).
+**Brand DNA**, **830-idea bank**, and **16-scene composer** hub routing all **28 specialist skills** (`v8.2`, **29 total**) + [`scripts/pptx_toolkit/`](../../scripts/pptx_toolkit/).
 
-> **Protocols:** [`UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md`](../../docs/guides/UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md) · [`PORTABLE_SWARM_PROTOCOL.md`](../../docs/guides/PORTABLE_SWARM_PROTOCOL.md) · Mandatory manual: [`PowerPoint_Agent_Skills_Complete_Guide_EN.pdf`](../../docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf)
+> [`Protocol`](../../docs/guides/UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md) · [`Atlas`](../../docs/guides/COMPOUND_SCENES_AND_MOTION_ATLAS.md) · [`830 Ideas`](../../docs/guides/POWERPOINT_750_IDEAS_MASTER_CATALOG.md) · [`Guide PDF`](../../docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf)
 
-## When to Use
-- Requests spanning multiple domains, broad creative goals, or scratch-built decks needing unified look, motion, and script rules.
-- Single-agent setups using **Mode B** sequential 5-role Swarm (`<150`-token handoffs).
-- `-Lean` installs storing the 25 specialists inside `./specialists/`.
-
-## Multi-Skill Route (1 → 25 Across 5 Domains)
-- **D1 Core Design (9):** `color-theory-and-palettes` → `typography-and-font-pairing` → `layout-grids-and-visual-hierarchy` → `consulting-slides` → `slide-master` → `glassmorphism` → `data-charts` (+ `merge-shapes`, `ribbon-buttons`).
-- **D2 Motion & Video:** `morph` → `simple-3d` → `motion-paths` → `parallax` → `3d-showcase-deck-generator` (+ `creative-typography`, `multimedia-video`).
-- **D3 Interactive & Games:** `slide-zoom` → `interactive-quizzes` / `spinning-wheel-and-3d-games`.
-- **D4 AI, Data & Code:** `excel-linked-charts` + `python-ooxml-vba` + `ai-presentation-pipelines` + `vba-macros-and-micro-interactions` *(v7.2 add-on #27)*.
-- **D5 Delivery & Pitch:** `pitch-decks` → `presenter-delivery` + `mobile-tablet-and-web-decks`.
-
-## Core Locks & Guards
-- **2-round max intake** (or Fast-Track skip on `"use recommended defaults"`): lock palette HEX, fonts (`latin`/`ea`/`cs`), ratio, motion (`Entry→Move→Rotate→Return`), and deliverables once — never let specialists re-ask.
-- **Craft floor:** `>= 30%` whitespace · `>= 2.0×` type scale · WCAG AA `>= 4.5:1` · zero dark-navy neon-box slop.
-- **Script safety:** NEVER use `Morph: Characters` (`byChar`) on cursive RTL (Arabic/Persian/Urdu) or Indic/Thai scripts.
-- **Verify:** OOXML ZIP/Morph + PNG inspection (`.pptx`), `< 3 MB` + frame deltas (`.gif`), intact RTL/BiDi shaping.
+## 5-Step Studio Workflow
+1. **Brand DNA:** Inspect logo (`read_file`) + `brand_dna.py <logo> --out-theme theme.json --out-dna brand_dna.json`.
+2. **5 Questions:** Auto-infer language/RTL/`16:9`/WCAG (1-line confirm). Ask decision/skeptic, vibe/cliché, room physics, real proof, and 1–2 climax slides.
+3. **Ideas + Scenes:** Run `idea_bank.py --recommend --sector <s> --mode <live|preread|kiosk> --slides N [--rtl]` (830 ideas), then `scene_composer.py --scenes <ids> --brand-dna brand_dna.json [--rtl] -o deck.pptx`.
+4. **Route (1 → 29 · Zero Consecutive Repeats):**
+   - **D1 Design (9):** `color-theory`, `typography`, `layout-grids`, `consulting-slides`, `slide-master`, `glassmorphism`, `data-charts`, `merge-shapes`, `ribbon-buttons`.
+   - **D2 Motion (8):** `morph`, `simple-3d`, `motion-paths`, `parallax`, `3d-showcase-deck-generator`, [`compound-scenes`](../ppt-compound-scenes-and-choreography-bank/SKILL.md) (#29), `creative-typography`, `multimedia-video`.
+   - **D3 Interactive (3):** `slide-zoom`, `interactive-quizzes`, `spinning-wheel-and-3d-games`.
+   - **D4 AI/Data/Code (5):** `excel-linked-charts`, `python-ooxml-vba`, `ai-presentation-pipelines`, `vba-macros` (#27), [`ooxml-qa-toolkit`](../ppt-ooxml-qa-and-template-toolkit/SKILL.md) (#28).
+   - **D5 Delivery (3):** `pitch-decks`, `presenter-delivery`, `mobile-tablet-and-web-decks`.
+5. **Critique & QA:** `slide_text.py --check-placeholders`, `office/validate.py [--original]`, `brand_dna.py --audit-pptx`, `thumbnail.py`. Ban cursive RTL `byChar` Morph and stock Office blue/orange.
 
 ## References
-- [master-creative-brief-interview.md](./references/master-creative-brief-interview.md) — 2-round intake bank, presets & full routing matrix.
+- [master-creative-brief-interview.md](./references/master-creative-brief-interview.md) — Brand DNA audit, 5 questions, 8 sectors & storyboard rubric.
 - [global-language-typography-matrix.md](./references/global-language-typography-matrix.md) — LTR/RTL/CJK/Indic font slots & locale rules.

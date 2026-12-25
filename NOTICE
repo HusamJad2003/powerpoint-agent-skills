@@ -1,0 +1,52 @@
+NOTICE — powerpoint-agent-skills
+================================
+
+Primary Repository License
+--------------------------
+Copyright (c) 2026 Husam Jad.
+Unless otherwise noted below, original skills, documentation, templates, and
+code in this repository are licensed under the MIT License (see LICENSE).
+
+Third-Party Attributions & Adapted Components
+---------------------------------------------
+1. Anthropic `pptx` Skill Scripts (Apache License, Version 2.0)
+   Certain executable OOXML toolkit components under `scripts/pptx_toolkit/`
+   were adapted and extended for cross-platform Windows/Linux support,
+   Python 3.14 compatibility (`xml_compat.py`), PowerPoint COM fallback,
+   and RTL/Morph safety validation (`pptx_rtl_morph.py`) from Anthropic's
+   `pptx` skill (`skills/pptx/scripts/`).
+
+   Licensed under the Apache License, Version 2.0 (the "License"); you may
+   not use those adapted files except in compliance with the License. A copy
+   of the License is available at:
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Files adapted from Apache-2.0 sources:
+   - scripts/pptx_toolkit/slide_text.py
+   - scripts/pptx_toolkit/add_slide.py
+   - scripts/pptx_toolkit/clean.py
+   - scripts/pptx_toolkit/apply_theme.js
+   - scripts/pptx_toolkit/thumbnail.py
+   - scripts/pptx_toolkit/office/soffice.py
+   - scripts/pptx_toolkit/office/validate.py
+   - scripts/pptx_toolkit/office/helpers/__init__.py
+   - scripts/pptx_toolkit/office/helpers/pptx_chart.py
+   - scripts/pptx_toolkit/office/helpers/pptx_slide.py
+   - scripts/pptx_toolkit/office/helpers/pptx_theme.py
+   - scripts/pptx_toolkit/office/validators/base.py
+   - scripts/pptx_toolkit/office/validators/pptx.py
+
+   Original additions in this repository (MIT License):
+   - scripts/pptx_toolkit/unpack.py
+   - scripts/pptx_toolkit/pack.py
+   - scripts/pptx_toolkit/office/helpers/xml_compat.py
+   - scripts/pptx_toolkit/office/helpers/pptx_rtl_morph.py
+   - Windows PowerPoint COM export fallback in soffice.py / thumbnail.py
+   - --check-placeholders mode in slide_text.py
+   - --strict RTL/Morph validation mode in office/validate.py
+
+2. OOXML XSD Schemas (`scripts/pptx_toolkit/office/schemas/`)
+   - ISO/IEC 29500-4:2016 Transitional Office Open XML XML Schema Definitions
+   - ECMA-376 Fourth Edition OPC XML Schema Definitions
+   - Microsoft Office Open XML extension schemas (2012/2016/2018)
+   Included strictly for offline schema validation against OOXML packages.

@@ -1,0 +1,305 @@
+"""Remove unreferenced files from an unpacked PPTX directory.
+
+Usage:
+    python scripts/pptx_toolkit/clean.py <unpacked_dir>
+
+Removes:
+  - Orphaned slides (not in <p:sldIdLst>) and their relationships
+  - [trash] directory
+  - Orphaned .rels files for deleted resources
+  - Unreferenced media, embeddings, charts, diagrams, tags, drawings, ink
+  - Unreferenced theme files and notes slides
+  - [Content_Types].xml Override entries for deleted parts
+"""
+
+from __future__ import annotations
+
+import posixpath
+import re
+import sys
+from pathlib import Path
+
+_SCRIPT_DIR = Path(__file__).resolve().parent
+if str(_SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPT_DIR))
+
+from office.helpers import SLIDE_REL_TYPE, opc_target, rels_source_part  # noqa: E402
+from office.helpers.xml_compat import parse_minidom  # noqa: E402
+
+
+def _slide_rids(pres_rels_path: Path, unpacked_dir: Path) -> dict[str, str]:
+    source_part = rels_source_part(pres_rels_path, unpacked_dir)
+    rels_dom = parse_minidom(pres_rels_path)
+
+    rids: dict[str, str] = {}
+    for rel in rels_dom.getElementsByTagName("Relationship"):
+        if rel.getAttribute("Type") != SLIDE_REL_TYPE:
+            continue
+        part = opc_target(
+            rel.getAttribute("Target"), source_part, rel.getAttribute("TargetMode")
+        )
+        if part is not None:
+            rids[rel.getAttribute("Id")] = part
+    return rids
+
+
+def get_slides_in_sldidlst(unpacked_dir: Path) -> set[str]:
+    pres_path = unpacked_dir / "ppt" / "presentation.xml"
+    pres_rels_path = unpacked_dir / "ppt" / "_rels" / "presentation.xml.rels"
+
+    if not pres_path.exists() or not pres_rels_path.exists():
+        return set()
+
+    rid_to_slide = _slide_rids(pres_rels_path, unpacked_dir)
+    pres_content = pres_path.read_text(encoding="utf-8")
+    referenced_rids = set(re.findall(r'<p:sldId[^>]*r:id="([^"]+)"', pres_content))
+
+    return {
+        posixpath.basename(rid_to_slide[rid])
+        for rid in referenced_rids
+        if rid in rid_to_slide
+    }
+
+
+class RefusedToClean(Exception):
+    """The package does not look the way a readable package should."""
+
+
+def remove_orphaned_slides(unpacked_dir: Path) -> list[str]:
+    slides_dir = unpacked_dir / "ppt" / "slides"
+    slides_rels_dir = slides_dir / "_rels"
+    pres_rels_path = unpacked_dir / "ppt" / "_rels" / "presentation.xml.rels"
+
+    if not slides_dir.exists():
+        return []
+
+    referenced_slides = get_slides_in_sldidlst(unpacked_dir)
+    on_disk = sorted(slides_dir.glob("slide*.xml"))
+
+    if on_disk and not any(s.name in referenced_slides for s in on_disk):
+        pres_path = unpacked_dir / "ppt" / "presentation.xml"
+        listed = re.findall(
+            r'<p:sldId[^>]*r:id="([^"]+)"',
+            pres_path.read_text(encoding="utf-8") if pres_path.exists() else "",
+        )
+        if listed:
+            raise RefusedToClean(
+                f"<p:sldIdLst> lists {len(listed)} slide(s) and none of the "
+                f"{len(on_disk)} slide(s) on disk match any of them. Refusing to "
+                f"delete them all — this is a parse failure, not an empty deck."
+            )
+
+    removed: list[str] = []
+
+    for slide_file in on_disk:
+        if slide_file.name not in referenced_slides:
+            rel_path = slide_file.relative_to(unpacked_dir).as_posix()
+            slide_file.unlink()
+            removed.append(rel_path)
+
+            rels_file = slides_rels_dir / f"{slide_file.name}.rels"
+            if rels_file.exists():
+                rels_file.unlink()
+                removed.append(rels_file.relative_to(unpacked_dir).as_posix())
+
+    if removed and pres_rels_path.exists():
+        rels_dom = parse_minidom(pres_rels_path)
+        source_part = rels_source_part(pres_rels_path, unpacked_dir)
+        changed = False
+
+        for rel in list(rels_dom.getElementsByTagName("Relationship")):
+            if rel.getAttribute("Type") != SLIDE_REL_TYPE:
+                continue
+            part = opc_target(
+                rel.getAttribute("Target"), source_part, rel.getAttribute("TargetMode")
+            )
+            if part is None:
+                continue
+            if posixpath.basename(part) not in referenced_slides:
+                if rel.parentNode:
+                    rel.parentNode.removeChild(rel)
+                    changed = True
+
+        if changed:
+            pres_rels_path.write_bytes(rels_dom.toxml(encoding="utf-8"))
+
+    return removed
+
+
+def remove_trash_directory(unpacked_dir: Path) -> list[str]:
+    trash_dir = unpacked_dir / "[trash]"
+    removed: list[str] = []
+
+    if trash_dir.exists() and trash_dir.is_dir():
+        for file_path in trash_dir.iterdir():
+            if file_path.is_file():
+                removed.append(file_path.relative_to(unpacked_dir).as_posix())
+                file_path.unlink()
+        trash_dir.rmdir()
+
+    return removed
+
+
+def _referenced_by(rels_files, unpacked_dir: Path) -> set[str]:
+    referenced: set[str] = set()
+
+    for rels_file in rels_files:
+        source_part = rels_source_part(rels_file, unpacked_dir)
+        dom = parse_minidom(rels_file)
+        for rel in dom.getElementsByTagName("Relationship"):
+            part = opc_target(
+                rel.getAttribute("Target"), source_part, rel.getAttribute("TargetMode")
+            )
+            if part is not None:
+                referenced.add(part)
+
+    return referenced
+
+
+def remove_orphaned_rels_files(unpacked_dir: Path) -> list[str]:
+    resource_dirs = ["charts", "diagrams", "drawings"]
+    removed: list[str] = []
+
+    for dir_name in resource_dirs:
+        rels_dir = unpacked_dir / "ppt" / dir_name / "_rels"
+        if not rels_dir.exists():
+            continue
+
+        for rels_file in rels_dir.glob("*.rels"):
+            resource_file = rels_dir.parent / rels_file.name.replace(".rels", "")
+            if not resource_file.exists():
+                rels_file.unlink()
+                removed.append(rels_file.relative_to(unpacked_dir).as_posix())
+
+    return removed
+
+
+def get_referenced_files(unpacked_dir: Path) -> set[str]:
+    return _referenced_by(sorted(unpacked_dir.rglob("*.rels")), unpacked_dir)
+
+
+def remove_orphaned_files(unpacked_dir: Path, referenced: set[str]) -> list[str]:
+    resource_dirs = ["media", "embeddings", "charts", "diagrams", "tags", "drawings", "ink"]
+    removed: list[str] = []
+
+    for dir_name in resource_dirs:
+        dir_path = unpacked_dir / "ppt" / dir_name
+        if not dir_path.exists():
+            continue
+
+        for file_path in dir_path.glob("*"):
+            if not file_path.is_file():
+                continue
+            rel_path = file_path.relative_to(unpacked_dir).as_posix()
+            if rel_path not in referenced:
+                file_path.unlink()
+                removed.append(rel_path)
+
+    theme_dir = unpacked_dir / "ppt" / "theme"
+    if theme_dir.exists():
+        for file_path in theme_dir.glob("theme*.xml"):
+            rel_path = file_path.relative_to(unpacked_dir).as_posix()
+            if rel_path not in referenced:
+                file_path.unlink()
+                removed.append(rel_path)
+                theme_rels = theme_dir / "_rels" / f"{file_path.name}.rels"
+                if theme_rels.exists():
+                    theme_rels.unlink()
+                    removed.append(theme_rels.relative_to(unpacked_dir).as_posix())
+
+    notes_dir = unpacked_dir / "ppt" / "notesSlides"
+    if notes_dir.exists():
+        for file_path in notes_dir.glob("*.xml"):
+            if not file_path.is_file():
+                continue
+            rel_path = file_path.relative_to(unpacked_dir).as_posix()
+            if rel_path not in referenced:
+                file_path.unlink()
+                removed.append(rel_path)
+
+        notes_rels_dir = notes_dir / "_rels"
+        if notes_rels_dir.exists():
+            for file_path in notes_rels_dir.glob("*.rels"):
+                notes_file = notes_dir / file_path.name.replace(".rels", "")
+                if not notes_file.exists():
+                    file_path.unlink()
+                    removed.append(file_path.relative_to(unpacked_dir).as_posix())
+
+    return removed
+
+
+def update_content_types(unpacked_dir: Path, removed_files: list[str]) -> None:
+    ct_path = unpacked_dir / "[Content_Types].xml"
+    if not ct_path.exists():
+        return
+
+    removed_set = {p.replace("\\", "/").lstrip("/") for p in removed_files}
+    dom = parse_minidom(ct_path)
+    changed = False
+
+    for override in list(dom.getElementsByTagName("Override")):
+        part_name = override.getAttribute("PartName").replace("\\", "/").lstrip("/")
+        if part_name in removed_set:
+            if override.parentNode:
+                override.parentNode.removeChild(override)
+                changed = True
+
+    if changed:
+        ct_path.write_bytes(dom.toxml(encoding="utf-8"))
+
+
+def clean_unused_files(unpacked_dir: Path) -> list[str]:
+    all_removed: list[str] = []
+
+    if list(unpacked_dir.rglob("*.rels")) and not get_referenced_files(unpacked_dir):
+        raise RefusedToClean(
+            "no relationship in this package names a part we can resolve. "
+            "Refusing to treat every file as unreferenced."
+        )
+
+    all_removed.extend(remove_orphaned_slides(unpacked_dir))
+    all_removed.extend(remove_trash_directory(unpacked_dir))
+
+    while True:
+        removed_rels = remove_orphaned_rels_files(unpacked_dir)
+        referenced = get_referenced_files(unpacked_dir)
+        removed_files = remove_orphaned_files(unpacked_dir, referenced)
+
+        total_removed = removed_rels + removed_files
+        if not total_removed:
+            break
+        all_removed.extend(total_removed)
+
+    if all_removed:
+        update_content_types(unpacked_dir, all_removed)
+
+    return all_removed
+
+
+def main() -> None:
+    if len(sys.argv) != 2:
+        print("Usage: python clean.py <unpacked_dir>", file=sys.stderr)
+        sys.exit(1)
+
+    unpacked_dir = Path(sys.argv[1])
+    if not unpacked_dir.exists():
+        print(f"Error: {unpacked_dir} not found", file=sys.stderr)
+        sys.exit(1)
+
+    try:
+        removed = clean_unused_files(unpacked_dir)
+    except (RefusedToClean, ValueError) as e:
+        print(f"Error: {e}", file=sys.stderr)
+        print("Nothing was deleted.", file=sys.stderr)
+        sys.exit(1)
+
+    if removed:
+        print(f"Removed {len(removed)} unreferenced files:")
+        for f in removed:
+            print(f"  {f}")
+    else:
+        print("No unreferenced files found")
+
+
+if __name__ == "__main__":
+    main()

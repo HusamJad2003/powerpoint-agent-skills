@@ -183,3 +183,27 @@ Follow [`UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md`](../../../docs/guides/UN
 - **Intake focus:** Confirm (1) format/audience/timing (`15-min talk + 5-min Q&A`), (2) existing slides vs. `5×5` restructuring, (3) opening hook (`5-Second Silence` + Question/Provocation/Stat/Story before self-intro), (4) Presenter View/single-screen Zoom/clicker/tablet/Gamma, (5) interaction (`ARCS`/polls/Group Work/Hot Seat), (6) spoken language/register/stage cues.
 - **Notes format:** Keep Notes conversational (never word-for-word essays) with short cues (`[PAUSE 5s]`, `[CLICK → Q3 BAR]`, `[ASK ROOM]`); isolate English acronyms and `<N>+Enter` jumps in BiDi notes.
 - **Verify:** Sum of slide timings `<=` slot (**`10–20%`** Q&A/pacing buffer), every note opens with a 1-line bridge + `2–4` punchy cues, Opening Hook `<= 25 words` after `[5s SILENCE]` and *before* self-intro, test `Slide Show > Use Presenter View` (or Zoom `Window` backup), ink-discard setting, and `<N>+Enter` jumps. Pair with [`ppt-consulting-slides-and-scqa`](../../ppt-consulting-slides-and-scqa/SKILL.md), [`ppt-pitch-decks-and-company-profiles`](../../ppt-pitch-decks-and-company-profiles/SKILL.md), or [`ppt-interactive-quizzes-and-assessment`](../../ppt-interactive-quizzes-and-assessment/SKILL.md).
+
+
+---
+
+## Wave 3 Addendum — Verified Consulting Storytelling & Stage Delivery Index (`v8.2`)
+
+Full **12 Delivery & Stage Presence Playbooks** live inside [`COMPOUND_SCENES_AND_MOTION_ATLAS.md`](../../../docs/guides/COMPOUND_SCENES_AND_MOTION_ATLAS.md) and `ppt-compound-scenes-and-choreography-bank` (Skill #29).
+
+| Verified Video ID | Creator | Consulting / Delivery Focus |
+| :--- | :--- | :--- |
+| `[CY1Y367KEko]` | Dan Galletta | Storytelling in PowerPoint: McKinsey's 3-Step Framework |
+| `[cAORw6XkjS4]` | Analyst Academy | Build Your Own McKinsey-Style Presentation |
+| `[MbwFt8wWilU]` | Firm Learning | Ex-McKinsey Consultant Builds a Slide Presentation |
+| `[5zw5HWXGFAE]` | Analyst Academy | Redesigning 3 McKinsey Slides (Before → After) |
+| `[YXQWfTPQoSg]` | Firm Learning | Consulting Presentation Tips from Former McKinsey |
+| `[C-cJj9S4e2c]` | Analyst Academy | How McKinsey Creates Executive Charts & Presentations |
+| `[Qe00Ldpq8wA]` | Alexander Lyon | Top 4 McKinsey Consulting Frameworks Explained |
+| `[ZXslsi3jK6Y]` | Analyst Academy | Consulting Slide Structure (McKinsey, Bain, BCG) |
+| `[Qv3mrOtFMzM]` | Firm Learning | How Consultants Make Slides (Dot-Dash & Insight) |
+| `[_me4DPQjwXw]` | — | Delivering a Talk Without Fear or Hesitation (AR) |
+| `[dGqHSvs9qpE]` | Leila Gharani | PowerPoint Slide Zoom for Prezi-Like Live Talks |
+| `[JSdaLD77bts]` | ClassPoint | Interactive Quiz Game + Live Audience Leaderboard |
+
+**Executable Shortcut:** Pair `python scripts/pptx_toolkit/idea_bank.py --recommend --sector board --mode live --slides 10` with `scene_composer.py --scenes scqa_executive_decision,interactive_hub_closing` so every Action Title aligns with your stage hook and `5×5` pacing.

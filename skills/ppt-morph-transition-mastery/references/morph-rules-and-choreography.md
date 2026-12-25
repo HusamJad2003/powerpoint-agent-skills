@@ -349,3 +349,27 @@ Follow [`UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md`](../../../docs/guides/UN
 - **Intake focus:** Confirm (1) pattern (Hero expand, Fly-In ladder, Crop-Expand, Liquid-Wave Sidebar, Accordion Tabs, Sliding Drawer, Timeline Wheel, Spotlight), (2) canvas/panel/1-accent HEX, (3) language/Morph mode, (4) slide count/staging (design final state first), (5) duration (`0.50–0.80 s` UI, `0.80–1.10 s` std, `1.00–1.50 s` wheel) + bidirectional reverse Morph, (6) Desktop `!!` map vs. OOXML `<mc:AlternateContent><p159:morph/>` + `<p:fade/>`.
 - **Script & RTL:** Keep `!!` IDs pure ASCII; **NEVER** use `byChar` on Arabic/Urdu/Persian or Indic conjuncts (use `byObject`/`byWord`; `byWord`/`byObject` for CJK). Mirror Sidebars to right, Tab spines right→left, Drawers inward from right, Wheels counter-clockwise.
 - **Verify:** Strict `1:1` unique `!!name` per slide, outgoing/incoming shapes parked off-canvas (not deleted), Morph enabled on reverse Q&A slides, wheels grouped (`Ctrl+G`), `!!lens` images moved without dragging crop handles, live `Shift+F5` test. Handoff via [`powerpoint-studio-orchestrator`](../../powerpoint-studio-orchestrator/SKILL.md).
+
+
+---
+
+## Wave 3 Addendum — Verified Compound Morph Anchors (`v8.2`)
+
+Cross-reference the full **20 Compound Transitions** and **16 `scene_composer.py` blueprints** inside [`COMPOUND_SCENES_AND_MOTION_ATLAS.md`](../../../docs/guides/COMPOUND_SCENES_AND_MOTION_ATLAS.md) and `ppt-compound-scenes-and-choreography-bank` (Skill #29).
+
+| Verified Video ID | Creator | Technique Highlight |
+| :--- | :--- | :--- |
+| `[i40XEuJR5ac]` | — | Animated PowerPoint Morph Timeline (panoramic strip shift) |
+| `[m7iQF8NofvE]` | Presentation Tutor | Cinematic 3D Plane Reveal Effect (continuous hero Morph) |
+| `[0eas9rkqFC0]` | PRTN Slides | Netflix-Inspired PowerPoint (Morph + Slide Zoom UI) |
+| `[_zfLowf97o8]` | — | Step-by-Step 3D Morph Transition Choreography |
+| `[rd6IIUy_mUI]` | Gemo Edits | Morph Carousel Effect Animation |
+| `[RJDpRUKwaNo]` | Slides by Sander | 5 Best Morph Transitions (2025 Edition) |
+| `[d3M4vx-iFkM]` | Dream Liu | Cinematic Morph Camera Trick |
+| `[R7OEfXxjd_0]` | Tiny Skills | Seamless Dark Morph + Group–Copy–Ungroup Stagger Trick |
+| `[Uxv3HTHG1JQ]` | Mix Slides | Epic Newspaper Presentation with Morph |
+| `[aQlTPUvVH5E]` | Luis Urrutia | Cinematic `3/4` Crop-Pan & Timeline `Morph → Zoom` |
+| `[QZq3iaq7Q_8]` | decktator | Clickless Mouse-Over Pill Nav + Auto-Reset *(use `byObject`, never `byChar`, for Arabic!)* |
+| `[NZWyn-APYRU]` | One Skill PPT | Click-Proof Looping Video BG + Section Zoom → Morph Handoff |
+
+**Executable Shortcut:** Run `python scripts/pptx_toolkit/idea_bank.py --search "morph"` and `python scripts/pptx_toolkit/scene_composer.py --scenes cinematic_title_cutout,panoramic_morph_timeline,bento_morph_drilldown`.

@@ -2,9 +2,9 @@
 set -euo pipefail
 
 # powerpoint-agent-skills Installer (Bash)
-# Default: installs all 26 ultra-lean skill folders (~984 startup est. tokens).
+# Default: installs all 29 ultra-lean skill folders (~1,046 startup est. tokens).
 # --lean:  installs ONLY powerpoint-studio-orchestrator (~39 startup est. tokens)
-#          with all 25 specialists nested inside specialists/.
+#          with all 28 specialists nested inside specialists/.
 # Always installs and validates the mandatory English Guide PDF beside them.
 
 TARGET_DIR="${HOME}/.gemini/config/skills"
@@ -27,7 +27,7 @@ AND the mandatory English Guide PDF (${PDF_FILE_NAME}) into the target directory
 Options:
   --target <dir>   Destination skills directory (default: ~/.gemini/config/skills)
   --lean           Ultra-lean mode: expose only powerpoint-studio-orchestrator
-                   (~39 startup est. tokens) and nest 25 specialists inside specialists/
+                   (~39 startup est. tokens) and nest 28 specialists inside specialists/
   --dry-run        Preview actions without modifying the filesystem
   --force          Overwrite existing skill directories
   -h, --help       Show this help message

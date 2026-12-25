@@ -1,6 +1,6 @@
 # Universal Multilingual Execution, Interactive Intake & Craft Protocol
 
-Engineering specification governing all **23 PowerPoint AI Agent Skills** in **`powerpoint-agent-skills`** (`1` Master Studio Orchestrator + `22` Granular `ppt-*` Specialist Skills).
+Engineering specification governing all **28 PowerPoint AI Agent Skills** in **`powerpoint-agent-skills` v8.1** (`1` Master Studio Orchestrator + `27` Granular `ppt-*` Specialist Skills + executable `scripts/pptx_toolkit/`).
 
 This protocol establishes three non-negotiable guarantees across every presentation, 3D motion graphic, Morph choreography, interactive deck, game, and OOXML/VBA automation script:
 
@@ -59,92 +59,84 @@ Every skill pairs **canonical English Microsoft PowerPoint UI click paths** (una
 
 ---
 
-## 2. Mandatory Interactive Discovery Interview Methodology
+## 2. Brand DNA Inspection & 5 High-Impact Discovery Questions
 
-No skill should jump straight into building a blind, generic template when critical creative or technical decisions are unspecified. **Ask first, build second.**
+No skill should jump straight into building a blind, generic template or offer cookie-cutter color preset menus when a client brand exists. **Inspect Brand DNA first, ask 5 high-impact questions second, build third.**
 
-### 2.1 The 2-Round Maximum Rule
+### 2.1 Step 0 (Silent Auto-Inference) + Step 1 (Brand DNA Forensic Inspection)
 
-To respect the user's time while capturing studio-level precision:
+- **Silent Auto-Inference (1-line confirmation, zero wasted questions):** Silently infer output language, script direction (`LTR`/`RTL`/`CJK`/`Indic`/`BiDi`), `16:9` widescreen canvas, WCAG 2.2 AA contrast (`>= 4.5:1`), and QA-safe font slots from the prompt. Confirm them in one line.
+- **Forensic Brand DNA Inspection (Mandatory when brand assets exist):** Inspect logos/reference slides visually via `read_file` **and** run:
+  ```powershell
+  python scripts/pptx_toolkit/brand_dna.py path/to/logo.png --name "Brand" --out-theme theme.json --out-dna brand_dna.json
+  ```
+  Lock all 6 Logo Visual Language Traits: (1) Geometry & corners (`sharp_architectural` `0–2 pt`, `balanced_corporate` `6 pt`, `organic_rounded` `12–16 pt`), (2) Stroke grammar, (3) Derived hue-tinted surfaces (`4%` canvas, `8%` card, `14%` border), (4) Polarity, clearspace & RTL anchor, (5) One logo-derived quiet motif, (6) Typography personality match.
 
-- **Round 1 (Always Run When Ambiguous):** Ask **5–6 focused, PowerPoint-tailored questions** grouped cleanly in a single scannable message — **one line per choice**, each paired with a **marked smart recommended default**.
-- **Round 2 (Conditional Follow-Up Only):** Ask **at most 2–4 targeted clarifying questions** only if Round 1 reveals a conflict, complex multi-slide motion choreography, or missing inputs (e.g., exact slide-by-slide reveal sequence, brand hex codes, or chart datasheet values).
-- **Zero Interrogation Loops:** Never exceed 2 rounds. Fill minor remaining details with tasteful recommended defaults, declare every assumption in the Pre-Build Confirmation Brief, and begin building.
+### 2.2 The 5 High-Impact Consultant / Art-Director Questions (2-Round Max)
 
-### 2.2 The 8 Discovery Dimensions
+Ask all 5 questions together in one scannable message (skip immediately on *"use recommended defaults"* / Fast-Track):
 
-The Master Studio Orchestrator covers all 8 dimensions; individual `ppt-*` specialist skills select the 5–6 dimensions most relevant to their craft:
+1. **Final-5-Minute Decision & Toughest Skeptic:** What decision or feeling must land in the final 5 minutes, and what #1 skeptic objection must the deck kill?
+2. **Logo / Brand Asset / Reference Vibe (+ Hated Cliché):** Share logo/assets/references for Brand DNA extraction, plus name 1 cliché to ban.
+3. **Room Physics & Reading Mode:** Live spoken, silent pre-read, or unattended booth/kiosk loop?
+4. **Real Proof & Data Assets:** Which real sheets, metrics, photos, or case studies exist? (Zero invented metrics.)
+5. **1–2 Climax / Hero Moments:** Which 1–2 slides deserve showstopping Morph/3D/visual craft while the rest stay calm?
 
-1. **Purpose, Audience & Tone** — Executive boardroom, investor pitch, client proposal, academic defense, classroom workshop, product launch, kiosk loop, or training deck.
-2. **Language, Script & Locale** — Output language, script direction (LTR/RTL/CJK/Indic/BiDi), numeral system, date/currency format, and PowerPoint UI language.
-3. **Visual Aesthetic & Surface Style** — Editorial Swiss print, Architectural warm-minimal, Vibrant studio-lit, Dual-shadow soft Neumorphism (`#ECEFF1`), Frosted Glassmorphism, Clean Corporate Consulting, or Dark Obsidian (explicitly chosen, never defaulted blindly).
-4. **Color System & Brand Tokens** — Exact hex codes, brand kit, dominant canvas tone + neutral surfaces + 1–2 focal accent colors + accessible contrast target (WCAG AA `4.5:1` minimum for body copy).
-5. **Typography & Hierarchy** — Exact font families per script slot (`<a:latin>`, `<a:ea>`, `<a:cs>`), headline-to-body scale, weight contrast, and density limit (words per slide).
-6. **Layout Grid & Aspect Ratio** — `16:9` widescreen (`13.333" × 7.5"`), `16:10`, `4:3`, custom print/social dimensions, sidebar placement (mirrored for RTL), and column rhythm.
-7. **Motion, Depth & 3D Choreography** — For animated/interactive decks:
-   - *Mechanism:* Morph (`byObject` / `byWord` / `byChar` for LTR only), Motion Paths, 3D `<a:scene3d>` / `.glb`, Parallax, Zoom, or static print-ready.
-   - *Sequence:* **Entry -> Active Move / Orbit / Fill -> Rotation / Flip -> Return / Reset** state.
-   - *Physics & Timing:* Duration (`0.60s–1.20s` Morph sweet spot), delay/stagger waterfall, easing (Smooth Start/End, Bounce End, linear loop), auto-advance (`advTm`) vs. click-triggered.
-8. **Interactivity & Deliverables** — Triggers, hyperlinks, Zoom hubs, quizzes/leaderboards, spinning wheels, target file formats (`.pptx`, `.ppsx`, `.gif`, `.png`, `.bas` VBA, Python generator script), and verification checks.
+If unresolved technical details remain (e.g., exact Morph sequence or chart datasheet), ask at most **2–4 targeted Round 2 follow-ups** — never exceed 2 rounds. Adapt narrative arc, density, polarity, and motion to the real **Sector / Context** (see the 8-sector matrix in [`master-creative-brief-interview.md`](../../skills/powerpoint-studio-orchestrator/references/master-creative-brief-interview.md)).
 
 ### 2.3 Fast-Track Skip Rule
 
-If the user explicitly signals speed — for example:
+If the user signals speed (*"use recommended defaults"*, *"surprise me"*, *"skip questions"*), skip the interview, emit the compact Pre-Build Brief + Storyboard once (declaring Brand DNA extraction or sensible fallback defaults), and build immediately.
 
-> *"use recommended defaults"*, *"surprise me"*, *"just build it with your best judgment"*, or *"skip questions"*
-
-then **skip the interview immediately**, state the exact chosen defaults in a compact 6–8 line Pre-Build Summary (aesthetic, palette, typography, language/script, layout, motion, deliverables), and execute right away.
-
-### 2.4 Pre-Build Confirmation Brief Template
-
-Before generating final deliverables (especially multi-slide animated decks or Python/OOXML automation scripts), output a concise Confirmation Brief:
+### 2.4 Pre-Build Confirmation Brief & Storyboard Template
 
 ```markdown
-### Pre-Build Creative & Technical Brief
-- **Deliverable & Audience:** <deck type, slide count, audience, core objective>
-- **Language / Script / Locale:** <language · LTR/RTL/CJK · numerals · date/currency>
-- **Visual Aesthetic & Surface:** <named art direction + surface technique>
-- **Color Palette:** Canvas `#______` · Surface `#______` · Primary `#______` · Accent `#______` · Text `#______`
+### Pre-Build Brand DNA & Creative Brief
+- **Brand DNA & 6 Logo Traits:** `<logo inspected>` · Corners `<Npt>` · Stroke `<Npt>` · Polarity `<light/dark>` · Surfaces `<#4%/#8%/#14%>` · Motif `<cue>`
+- **Auto-Inferred Baseline:** `<language · LTR/RTL/CJK · 16:9 · WCAG AA >= 4.5:1 · digits>`
+- **Decision, Skeptic & Room Physics:** `<final-5-min goal · #1 objection · live/pre-read/kiosk · sector>`
+- **Proof & Climax Slides:** `<real data sources · 1–2 hero slides>`
+- **Color Palette (`theme.json`):** `dk1/lt1/dk2/lt2/accent1..6/hlink/folHlink` (WCAG AA checked)
 - **Typography:** Display `<font>` · Body `<font>` · Script slots (`latin`/`ea`/`cs`)
-- **Layout & Density:** <ratio · grid · sidebar side · whitespace rule>
-- **Motion / 3D / Interactivity:** <entry -> move -> rotate -> return · duration/easing · triggers>
-- **Tooling & Verification:** <python-pptx / OOXML / VBA · PNG/GIF/ZIP integrity checks>
-- **Active Skill Route:** <orchestrator + exact ppt-* specialist skill sequence>
+- **Zero-Consecutive-Repeat Storyboard:** `<Slide # -> Action Title -> Unique Layout -> Visual -> Motion>`
+- **Tooling & Verification:** `scripts/pptx_toolkit/` (`apply_theme.js`, `slide_text.py`, `validate.py`, `brand_dna.py --audit-pptx`, `thumbnail.py`)
+- **Active Skill Route:** `<orchestrator + exact ppt-* specialist skill sequence>`
 ```
 
-Ask for a crisp `"Approved — build"` (or adjustments) before heavy generation unless the user already gave Fast-Track approval.
+Ask for a crisp `"Approved — build"` (or adjustments) before heavy generation unless Fast-Track was requested.
 
 ---
 
-## 3. Anti-AI-Slop Craft Contract
+## 3. Anti-AI-Slop Craft Contract & 5-Stage Art-Director Critique
 
 Every skill in this library enforces an explicit quality floor to prevent generic, template-looking AI slides.
 
 ### 3.1 Explicitly Banned Anti-Patterns
 
-- **Banned Default Look:** Generic dark-navy/black background covered in glowing neon cyan/purple bordered rectangles filled with walls of identical bullet lists.
-- **Banned Typography Slop:** All-same-weight text, undersized body copy (`< 12 pt` on slides except footers), unadjusted CJK/Indic line-height, or broken cursive RTL shaping from `Morph: Characters`.
-- **Banned Motion Slop:** Random unrelated entrance animations (Swivel, Checkerboard, Spiral) on every bullet; unlinked shapes snapping instead of gliding; zero return state in multi-slide demos.
-- **Banned Visual Density:** Jamming more than 1 core message per consulting slide, burying KPIs inside decorative frames, or clipping labels across edges.
+- **Banned Default Look:** Generic dark-navy/black background covered in glowing neon cyan/purple bordered rectangles, **title accent underlines**, **decorative edge bars / single-side card stripes**, or **rogue stock Office blue/orange (`4472C4`, `ED7D31`, `5B9BD5`, `A5A5A5`)**.
+- **Banned Typography Slop:** All-same-weight text, undersized body copy (`< 12 pt` except footers), unadjusted CJK/Indic line-height, broken cursive RTL shaping from `Morph: Characters`, or reversed Arabic Presentation Forms (`\uFB50-\uFEFF`).
+- **Banned Motion Slop:** Random unrelated entrance animations on every bullet; unlinked shapes snapping instead of gliding; zero return state in multi-slide demos.
+- **Banned Visual Density:** Consecutive identical slide layouts, jamming more than 1 core message per consulting slide, burying KPIs inside decorative frames, or clipping labels across edges.
 - **Banned Broken Morph Mechanics:** Duplicate `!!` names on the same slide, missing Z-order masking behind sliding drawers, or unnormalized rotation angles (`< 0` or `>= 21600000` OOXML units).
 
 ### 3.2 Required Studio Craft Standards
 
-- **Intentional Art Direction:** Every deck commits to one named, cohesive aesthetic suited to its subject (warm editorial paper, Swiss grid, tactile `#ECEFF1` Neumorphism, studio-lit liquid color wash, clean consulting Gray-plus-One-Accent).
+- **Logo-Derived Art Direction:** Every deck commits to one Brand DNA–derived or sector-appropriate aesthetic (clinical white, architectural blueprint, editorial paper, tactile `#ECEFF1` Neumorphism, consulting Gray-plus-One-Accent).
 - **Physical Depth & Surface Restraint:** Shadows, blurs, reflections, and 3D camera tilts serve visual hierarchy and physical realism — never random glow noise.
 - **Mechanical Motion Honesty:** Multi-slide Morph sequences respect exact `1:1` `!!` object naming, consistent Z-order masking, normalized `[0 .. 21600000)` OOXML angles, and intentional **Move Out -> Hold -> Return** arcs.
-- **Typography & Contrast Discipline:** Clear display-to-body ratio (`>= 2.0x`), WCAG AA contrast (`>= 4.5:1` for body text), generous whitespace (`>= 30%` breathing room on executive slides).
-- **One Insight per Slide:** Action titles state the conclusion ("So What?"), highlighted charts isolate the focal series in one accent color while pushing comparisons to neutral gray.
+- **Typography & Contrast Discipline:** Clear display-to-body ratio (`>= 2.0x`), WCAG 2.2 AA contrast (`>= 4.5:1` body, `>= 3.0:1` large text), generous whitespace (`>= 30%`).
+- **One Insight per Slide:** Action titles state the conclusion ("So What?"), highlighted charts isolate the focal series in brand accent while pushing comparisons to neutral gray.
 
-### 3.3 Mandatory Post-Build Verification Gate
+### 3.3 Mandatory 5-Stage Critique & Post-Build Verification Gate
 
-Before declaring any deliverable complete, run the verification checks matching the artifact type:
+Run (1) Story/Insight audit, (2) Zero-consecutive-repeat layout rhythm audit, (3) Brand DNA audit, (4) OOXML/Placeholder/RTL-Morph check, and (5) Cold-eye visual render critique:
 
 | Artifact Type | Mandatory Verification Gate |
 | :--- | :--- |
-| **PowerPoint (`.pptx`)** | Valid ZIP/XML integrity (`testzip() is None`), verified `<p159:morph>` count & XML placement, normalized OOXML angles, zero `!!` name collisions per slide, **and visual inspection** of exported PNG keyframes for clipping/overlap/contrast |
+| **Brand & Contrast (`.pptx`)** | `python scripts/pptx_toolkit/brand_dna.py --audit-pptx out.pptx --brand-dna brand_dna.json --strict` — zero rogue stock Office colors, zero theme drift, WCAG AA verified |
+| **PowerPoint (`.pptx`)** | `slide_text.py --check-placeholders`, `office/validate.py [--original] --strict -v` (XSD, charts, `<p:timing>`, tags, themes, **RTL/Morph**), **and** visual PNG critique (`thumbnail.py` / `soffice.py` / PowerPoint COM) |
 | **Animated GIFs (`.gif`)** | Two-pass `palettegen`/`paletteuse`, lightweight `< 3 MB` size, smooth frame-to-frame pixel delta verification (moving Morph steps present, zero single-frame glitch spikes), zero leftover temporary export files |
-| **RTL / Multilingual Decks** | Verify `rtl="1"` / `algn="r"`, populated `<a:cs>`/`<a:ea>` font slots, mirrored navigation/arrows, zero `byChar` Morph on cursive/Indic scripts, intact BiDi tokens & numerals |
+| **RTL / Multilingual Decks** | Verify `rtl="1"` / `algn="r"`, populated `<a:cs>`/`<a:ea>` font slots, mirrored navigation/arrows, zero `byChar` Morph on cursive/Indic scripts, zero Presentation Forms hacks |
 | **Interactive Decks & Games** | Verify every hyperlink, Action button, Zoom target, Trigger click path, and Kiosk setting prevents dead-end slides |
 | **Python / OOXML / VBA Scripts** | Syntax check, dry-run validation, strict schema-valid OOXML namespaces (`p159:morph`, `a:scene3d`), zero hardcoded secrets or user-specific paths |
 
@@ -152,6 +144,6 @@ Before declaring any deliverable complete, run the verification checks matching 
 
 ## 4. Cross-Skill Routing Contract
 
-- **Single focused request?** Activate the single matching `ppt-*` specialist skill directly; it runs its own compact 5–6 question intake and Craft Gate.
-- **Multi-domain or ambiguous creative request?** Route first through **[`powerpoint-studio-orchestrator`](../../skills/powerpoint-studio-orchestrator/SKILL.md)** (Skill #23). It conducts the Master Creative Brief interview once, locks a unified visual, language, and motion contract, and passes that confirmed brief to each specialist skill so none re-ask duplicate questions.
-- See the **[23-Skill Architecture Matrix](SKILLS_ARCHITECTURE_MATRIX.md)** for the full routing table across all 5 PowerPoint domains.
+- **Single focused request?** Activate the single matching `ppt-*` specialist skill directly; it inherits Brand DNA and runs its domain Craft Gate.
+- **Multi-domain or ambiguous creative request?** Route first through **[`powerpoint-studio-orchestrator`](../../skills/powerpoint-studio-orchestrator/SKILL.md)** (Skill #23). It inspects Brand DNA, runs the 5 high-impact questions once, locks the Storyboard, and passes the confirmed brief to each specialist so none re-ask duplicate questions.
+- See the **[28-Skill Architecture Matrix](SKILLS_ARCHITECTURE_MATRIX.md)** and [`README.md`](../../README.md) for the full routing table across all 5 PowerPoint domains.

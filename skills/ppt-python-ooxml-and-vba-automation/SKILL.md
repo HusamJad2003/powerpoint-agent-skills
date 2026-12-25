@@ -16,7 +16,7 @@ Code-driven `.pptx` engineering via **`python-pptx` + `lxml`**, raw OOXML Morph/
 ## Hard Engineering & Multilingual Guards
 - **OOXML multilingual rules:** Explicit `encoding="utf-8"`, BCP-47 `lang` per run, populate **all 3 slots** (`<a:latin>`, `<a:ea>`, `<a:cs>`), single `is_rtl` flag driving `<a:pPr rtl="1" algn="r"/>` + mirroring, `Babel`/`Intl` locale formats, pure ASCII `!!` & VBA IDs.
 - **NEVER** reverse strings (`text[::-1]`), emit `byChar` Morph on cursive scripts, or ship `.pptm` macros unintentionally.
-- **Verify:** Valid ZIP + slide XML + `lxml` namespaces + `[Content_Types].xml`, Windows COM inside `try/finally` (zero orphaned `POWERPNT.EXE`), and PNG visual inspection of every slide.
+- **Verify:** Use Skill #28 ([`ppt-ooxml-qa-and-template-toolkit`](../ppt-ooxml-qa-and-template-toolkit/SKILL.md)) and [`scripts/pptx_toolkit/`](../../scripts/pptx_toolkit/) (`slide_text.py --check-placeholders`, `office/validate.py`, `thumbnail.py`) for XSD, chart, `<p:timing>`, RTL/Morph, and visual checks. Keep Windows COM inside `try/finally` (zero orphaned `POWERPNT.EXE`).
 
 ## Full Reference
 - [python-pptx-ooxml-vba.md](./references/python-pptx-ooxml-vba.md) — XML templates, VBA macros, PptxGenJS, skill patterns & archived skill guide.

@@ -1,6 +1,6 @@
-# 26-Skill PowerPoint Architecture Matrix
+# 29-Skill PowerPoint Architecture Matrix (`v8.2`)
 
-Complete map of all **26 standalone PowerPoint AI Agent Skills** — **`1` Master Studio Orchestrator + `25` Granular `ppt-*` Specialist Skills** across **5 PowerPoint domains** — connecting every presentation deliverable to the right intake brief, script/locale adaptation, and execution workflow.
+Complete map of all **29 standalone PowerPoint AI Agent Skills** — **`1` Master Studio Orchestrator + `28` Granular `ppt-*` Specialist Skills** across **5 PowerPoint domains** — connecting every presentation deliverable to **Brand DNA extraction (`brand_dna.py`)**, **830 pure-PowerPoint ideas (`idea_bank.py`)**, **16 executable EN/RTL scenes (`scene_composer.py`)**, and **automated OOXML/XSD/RTL-Morph QA (`scripts/pptx_toolkit/`)**.
 
 > **Universal Protocol:** Every skill follows [`UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md`](UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md): **works natively in any human language** (LTR / RTL / CJK / Indic / BiDi), runs a **mandatory 2-round max interactive discovery interview** before building (with a fast-track *"use recommended defaults"* option), and enforces an **Anti-AI-Slop Craft & Verification Gate**.
 
@@ -62,7 +62,7 @@ flowchart TB
 | **25** | [`ppt-typography-and-font-pairing`](../../skills/ppt-typography-and-font-pairing/SKILL.md) | 12 LTR/Arabic-RTL/CJK/Indic pairings, 4 modular `16:9` `pt` scales, leading/tracking/measure, embedding & `<a:latin>/<a:ea>/<a:cs>` XML (static editorial vs kinetic titles) | Crisp readable body & display type across scripts and devices |
 | **26** | [`ppt-layout-grids-and-visual-hierarchy`](../../skills/ppt-layout-grids-and-visual-hierarchy/SKILL.md) | Exact `16:9` 12/6/4/3-col `cm`/`in` grids, Golden Ratio/Thirds, 8 Bento layouts, `>=30–40%` whitespace, 5 hierarchy levers, RTL-mirrored F/Z flow & 10-pt clutter audit | Structuring balanced editorial/Bento slides with zero clutter |
 
-### Domain 2 — 3D Motion, Typography & Multimedia (`7 Skills`)
+### Domain 2 — 3D Motion, Typography & Multimedia (`8 Skills`)
 | # | Skill Name (`skills/<name>/`) | Core Capability | Real-World Tasks / Use When |
 | :-: | :--- | :--- | :--- |
 | **7** | [`ppt-simple-3d-motion-graphics`](../../skills/ppt-simple-3d-motion-graphics/SKILL.md) | `.glb`/`.fbx` models, Vectary 3D laptop + `7-Zip` glare fix, window doors, page flips, photo cubes, glowing pedestals & Turntable | Product showcases, floating 3D cards, 3D liquid charts without Blender |
@@ -72,6 +72,7 @@ flowchart TB
 | **11** | [`ppt-3d-showcase-deck-generator`](../../skills/ppt-3d-showcase-deck-generator/SKILL.md) | End-to-end Python generator (`scripts/generate_showcase_deck.py`) building the 22-slide animated showcase deck with 13 `p159:morph` transitions & 8 live GIFs | Programmatic animated showcase decks & live motion previews |
 | **12** | [`ppt-creative-typography-and-kinetic-text`](../../skills/ppt-creative-typography-and-kinetic-text/SKILL.md) | Typewriter (`0.03 s`), Cyber `Swivel`, Neon Glow, Arcade flicker, Glitch fill+outline, multi-column kerning, Split-Crop & pencil-tip pivots | Motion-graphic cover slides, glowing intros, precision typography |
 | **13** | [`ppt-multimedia-video-and-mp4-export`](../../skills/ppt-multimedia-video-and-mp4-export/SKILL.md) | Video-in-Text cutouts, letterbox intros, Video Trim, `Lordicon` GIFs, JPEG-to-PNG logos, `Ensure Fit` A4 resize & `MP4`/`PPSX` export | Video openers, narrated MP4 exports, clean transparent PNG assets |
+| **29** | [`ppt-compound-scenes-and-choreography-bank`](../../skills/ppt-compound-scenes-and-choreography-bank/SKILL.md) | 20 compound transitions, 16 executable `scene_composer.py` blueprints, 12 delivery playbooks & `idea_bank.py --recommend` routing | Multi-slide cinematic choreography & non-repeating EN/RTL scene decks |
 
 ### Domain 3 — Interactive Decks & Games (`3 Skills`)
 | # | Skill Name (`skills/<name>/`) | Core Capability | Real-World Tasks / Use When |
@@ -80,12 +81,14 @@ flowchart TB
 | **15** | [`ppt-interactive-quizzes-and-assessment`](../../skills/ppt-interactive-quizzes-and-assessment/SKILL.md) | Trigger feedback, 4-door Zoom & Treasure Island games, `-100%` silhouette reveals, `Last Slide Viewed` branching & ClassPoint CSV leaderboards | Live training assessments, self-guided branching quizzes |
 | **16** | [`ppt-spinning-wheel-and-3d-games`](../../skills/ppt-spinning-wheel-and-3d-games/SKILL.md) | Pie & `4.5"` fragmented wheels, `Value From Cells`, 8-slice menus, 6-layer 3D dice, flashlight reveal games & AhaSlides/ClassPoint pickers | Classroom/workshop icebreakers, fair random participant pickers |
 
-### Domain 4 — AI, Linked Data & Code Automation (`3 Skills`)
+### Domain 4 — AI, Linked Data & Code Automation (`5 Skills`)
 | # | Skill Name (`skills/<name>/`) | Core Capability | Real-World Tasks / Use When |
 | :-: | :--- | :--- | :--- |
 | **17** | [`ppt-ai-presentation-pipelines`](../../skills/ppt-ai-presentation-pipelines/SKILL.md) | Deep Research + LLM + Gamma 3.0/5, Copilot Brand Kits, Claude `Sonnet 4.6` + Higgsfield MCP, GLM 4.7, Perceptis, Decki, Skywork, Kimi K2, Napkin & Julius AI | Drafting structured decks fast, turning prose/sketches into editable slides |
 | **18** | [`ppt-python-ooxml-and-vba-automation`](../../skills/ppt-python-ooxml-and-vba-automation/SKILL.md) | `python-pptx`, raw OOXML Morph/3D injection, `marimo` decks, `7-Zip` `.glb` fix, RTL/CJK/Indic shaping, Grok/ChatGPT VBA & agent-skill patterns | Recurring automated reporting decks, batch export & styling |
 | **19** | [`ppt-excel-linked-charts-and-batch-decks`](../../skills/ppt-excel-linked-charts-and-batch-decks/SKILL.md) | Live-linked Excel charts, Top-3 `By Series` helper series, Bar Gantt / Milestone Line charts, Speedometer scrolling digits, Copilot cloud Excel & `140+` batch `python-pptx` | Refreshable KPI decks, survey batch chart decks |
+| **27** | [`ppt-vba-macros-and-micro-interactions`](../../skills/ppt-vba-macros-and-micro-interactions/SKILL.md) | `.pptm`/`.ppam`, `customUI14.xml`, `WithEvents`, Arabic `ChrW$`/`ADODB.Stream`, `90%` press, live RTL progress bars & `modQuizEngine` | Interactive macro-driven decks, timers & live leaderboards |
+| **28** | [`ppt-ooxml-qa-and-template-toolkit`](../../skills/ppt-ooxml-qa-and-template-toolkit/SKILL.md) | PptxGenJS structured decks + `apply_theme.js`, `unpack`/`add_slide`/`clean`/`pack`, XSD + `pptx_rtl_morph.py`, `brand_dna.py --audit-pptx` & COM fallback | Automated deck creation, safe template edits & production QA gates |
 
 ### Domain 5 — Delivery, Strategy Decks & Mobile (`3 Skills`)
 | # | Skill Name (`skills/<name>/`) | Core Capability | Real-World Tasks / Use When |

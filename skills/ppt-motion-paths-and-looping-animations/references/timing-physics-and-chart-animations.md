@@ -297,3 +297,27 @@ Follow [`UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md`](../../../docs/guides/UN
 - **Intake focus:** Confirm (1) objective (waterfall, bouncy card, float loop, `360 × %` donut, Audio Bookmark loop, 3D ellipse, rolling-wheel rig, chart reveal), (2) canvas/neutral/1-accent HEX, (3) language/RTL & object count `i`, (4) path/duration/stagger (`0.08 s` rapid / `0.12 s` smooth) + easing (`Smooth End: 0.25–0.50 s` vs. `Bounce End: 0.25–0.40 s`), (5) `On Click`/`With Previous`/`Auto-reverse`/Audio Bookmark `Loop until Stopped`, (6) native chart vs. shapes, Desktop 365/print fallback.
 - **RTL & typography:** Mirror horizontal Motion Paths, waterfall delays, road scroll, masked line splits, and `By Category` wipes right→left; pad masked text for Arabic/Indic diacritics & CJK height; never use `byChar` on cursive scripts.
 - **Verify:** `Smooth start + Smooth/Bounce end <= Duration` (never combine `Smooth end` + `Bounce end`), stack via `Add Animation` with `Appear (With Previous)` pre-hide, move only the **red endpoint dot** when reversing paths, use Audio Bookmark Hack (not unsynced `Repeat`), set `Smooth Start/End = 0` on `v = π·D / T` road rigs, test `Shift+F5`. Handoff via [`powerpoint-studio-orchestrator`](../../powerpoint-studio-orchestrator/SKILL.md).
+
+
+---
+
+## Wave 3 Addendum — Verified Motion Loops & Kinetic Type Index (`v8.2`)
+
+Cross-reference all **15 Motion Graphics, Loops & Kinetic Type Recipes** inside [`COMPOUND_SCENES_AND_MOTION_ATLAS.md`](../../../docs/guides/COMPOUND_SCENES_AND_MOTION_ATLAS.md) and `ppt-compound-scenes-and-choreography-bank` (Skill #29).
+
+| Verified Video ID | Creator | Motion / Loop / Kinetic Technique |
+| :--- | :--- | :--- |
+| `[4jlAjHT06Eg]` | PowerPoint School | Motion Graphics & Kinetic Typography |
+| `[0Rz4iRjk33I]` | Abhinav Rawal | Flat Minimalist Kinetic Typography Titles |
+| `[-hmbycbiVNc]` | Dr. Saeed Faal | Overlapped Editorial Text Effect in PowerPoint |
+| `[riZEeXvjknA]` | — | Best Ways to Create Seamless Looping Animations |
+| `[aALLMMBXJaY]` | PowerPoint World | Whiteboard Hand-Writing Stroke Animation |
+| `[i68a6M5FFBc]` | Wienot Films | Whiteboard Explainer Presentation Animation |
+| `[HIvWVFZK5m8]` | PowerPoint World | Character Motion-Design Staging |
+| `[t5Kb5f_Fldg]` | — | Rotating Wheel Effects in PowerPoint |
+| `[4JQ_YHcn4m8]` | — | Animated Wheel Mechanics (AR) |
+| `[1J1E8QRMffY]` | One Skill PPT | Animated Roadmap Infographics |
+| `[ZtQTMWVTFMw]` | One Skill PPT | Animated Image Brush Mask Reveal |
+| `[MoidpS7oop0]` | PowerPoint World | Quad-Hub Triggers + `90%` Auto-Reverse Button Press |
+
+**Executable Shortcut:** Run `python scripts/pptx_toolkit/scene_composer.py --scenes radial_orbit_carousel,counterweight_kpi_gauges,parallax_depth_scroll` — pairs directly with `brand_dna.py` hues and WCAG `>= 4.5:1` contrast.

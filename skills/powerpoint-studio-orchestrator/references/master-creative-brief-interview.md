@@ -1,164 +1,118 @@
-# Master Creative Brief & Motion Choreography Interview
+# Brand DNA Audit, High-Impact Discovery & Context-Adaptive Storyboard Guide
 
-Reference guide for **`powerpoint-studio-orchestrator`**. Conduct this structured intake **in the user's own language** before invoking specialist PowerPoint skills.
+Reference guide for **`powerpoint-studio-orchestrator` (v8.1)**. Replaces generic A–G preset questionnaires with **forensic Brand DNA inspection**, **5 high-impact art-director questions**, **8 context-adaptive sector architectures**, and a **5-stage pro critique rubric**. Conduct this flow **in the user's own language** before routing to specialist skills.
 
 ---
 
-## 1. Round 1 — Compact Studio Intake (6 Questions)
+## Step 0 — Silent Auto-Inference (Confirm in 1 Line, Never Waste Questions)
 
-Send all 6 questions together in **one clean, scannable message**. Keep each question concise, offer concrete options, and clearly mark one **`(Recommended)`** default so users can reply in seconds (e.g., *"1B, 2 default, 3C, 4 #0F766E, 5 Morph 1.2s, 6 PPTX + GIF"*).
+Before asking anything, silently infer safe baseline defaults from the prompt and assets:
+- **Language & Script Direction:** Match the user's prompt language (`LTR`, `RTL`, `CJK`, `Indic`, or `BiDi`).
+- **Canvas Ratio & Typography Safety:** `16:9` widescreen (`13.333" × 7.5"` / `LAYOUT_WIDE`) and script-appropriate font slots (`<a:latin>`, `<a:ea>`, `<a:cs>`).
+- **Accessibility Floor:** WCAG 2.2 AA (`>= 4.5:1` body text, `>= 3.0:1` large text/UI), Western digits `0–9` unless localized requested.
+
+Confirm in **one compact line** above your questions:
+> *Auto-inferred defaults: [Arabic RTL / English LTR] · 16:9 widescreen · WCAG AA >= 4.5:1 · QA-safe font pairing · zero stock Office blue/orange. Correct me if any differ.*
+
+---
+
+## Step 1 — Logo & Brand Visual Language Audit (Vision + `brand_dna.py`)
+
+**Never offer blind color presets when a brand asset, logo, website, or existing deck is provided.**
+
+1. **Inspect visually** using `read_file` (image vision) on the logo and any reference slides/photos.
+2. **Run deterministic extraction:**
+   ```powershell
+   python scripts/pptx_toolkit/brand_dna.py path/to/logo.png --name "Client Name" --out-theme theme.json --out-dna brand_dna.json
+   ```
+   *(Direct output `theme.json` plugs straight into `node scripts/pptx_toolkit/apply_theme.js deck.pptx theme.json`.)*
+3. **Lock all 6 Logo Visual Language Traits** into the Creative Brief:
+
+| # | Logo Visual Language Trait | How to Read & Translate Into Slide Design |
+| :-: | :--- | :--- |
+| **1** | **Geometry & Corners** | Combine vision inspection + `brand_dna.json -> geometry_hints` (`vision_inspection_required: true`). Match card/button corner radius to logo silhouette: **`sharp_architectural`** (`0–2 pt` crisp frames), **`balanced_corporate`** (`6 pt`), or **`organic_rounded`** (`12–16 pt` soft pills). |
+| **2** | **Stroke Grammar** | Match icon/divider weight to logo strokes (`1.0 pt` hairline editorial, `1.25 pt` crisp corporate, `1.5–2.0 pt` geometric expressive). Keep uniform across the deck. |
+| **3** | **Derived Hue-Tinted Color Architecture** | Never slap raw `#FFFFFF` + loud saturated logo bars. Use `brand_dna.json -> hue_tinted_surfaces` (`canvas_tint_4pct`, `card_surface_8pct`, `subtle_border_14pct`), 12-slot `theme.colors`, and `colorblind_safe_chart_ramp` for charts. |
+| **4** | **Polarity, Clearspace & RTL Anchor** | Read `logo_metrics` (`is_dark_logo`, `recommended_canvas_polarity`, `aspect_ratio`, `placement_ltr`, `placement_rtl`). Dark logos live on light canvases; light/inverted logos live on dark canvases. Never stretch, squeeze, or mirror the logo itself. Respect `min_clearspace_in`. |
+| **5** | **Logo-Derived Visual Motif** | Extract **one** subtle geometric fragment/angle/arc/shape cue from the logo mark to echo quietly on section dividers and watermarks (`Transparency 80–92%`) — **never** generic decorative edge stripes or title underlines. |
+| **6** | **Typography Personality Match** | Pair display font personality with logo tone (editorial serif for heritage/luxury/clinical authority; geometric neo-grotesk for engineering/SaaS; calm humanist sans for education/NGO; proper `<a:cs>` Arabic pairing like `Cairo`/`IBM Plex Sans Arabic`). |
+
+---
+
+## Step 2 — 5 High-Impact Consultant / Art-Director Questions
+
+Send **only these 5 questions** in one scannable message (skip immediately on *"use recommended defaults"* / Fast-Track):
+
+1. **Final-5-Minute Decision & Toughest Skeptic:** *What exact decision, action, or feeling must happen in the final 5 minutes — and what is the toughest skeptic's #1 objection this deck must kill?*
+2. **Logo / Brand Asset / Reference Vibe (+ Hated Cliché):** *Share your logo, brand guide, or 1–2 visual references (so I extract Brand DNA rather than guessing). Plus name **1 cliché** you hate and want banned from this deck.*
+3. **Room Physics & Reading Mode:** *How will this deck actually be consumed? **Live spoken** (sparse headlines + big visuals), **silent pre-read** (self-contained executive argument), or **unattended booth/kiosk loop** (auto-advance Morph)?*
+4. **Real Proof & Data Assets:** *What real numbers, Excel sheets, charts, photos, or case studies do we have? (Zero invented metrics — missing figures get marked clearly as `[data needed]`.)*
+5. **1–2 Climax / Hero Moments:** *Which 1–2 slides deserve showstopping craft (3D/Morph reveal, dramatic before/after chart, interactive Zoom hub, or full-bleed hero frame) while the rest stay calm and scannable?*
+
+---
+
+## Step 3 — Context & Sector Adaptation Matrix (8 Real Contexts)
+
+Adapt **narrative arc, visual language, density, motion physics, and banned clichés** to the domain — never reuse one cookie-cutter deck skeleton across industries:
+
+| Sector / Context | Narrative Arc | Visual Language & Polarity | Density / Slide | Motion Physics | Banned Clichés |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **1. Healthcare / Clinical** | Problem → Evidence → Safety/Efficacy → Protocol → Outcomes | Crisp clinical white (`+4%` cool tint), generous air, clean tabular numbers, serif/humanist authority | Low–Med (1 finding, clear CI/error bars) | Calm `Fade` / subtle `0.6s` `byObject` Morph | Blood-red alarmism, stock stethoscope clip art, busy drop shadows |
+| **2. Engineering / EPC / Construction** | Scope → Constraints → Architecture/BOM → Schedule → Risk/QA | Sharp architectural (`0–2 pt` corners), blueprint hairline grids, isometric/CAD diagrams, Gantt bands | Med (structured specs + clean callouts) | Crisp linear glide / `byObject` `0.8s` technical pan | Cartoon hard-hats, rounded pastel toy cards, fake neon blueprints |
+| **3. FinTech / SaaS Pitch** | Hook → Pain → Product Magic → Traction → Unit Econ → Ask | Bold product contrast (light content + dark climax), crisp UI mockups, sharp focal accent on metrics | Low (hero KPI + proof chart per slide) | Tight `0.5–0.7s` UI reveal / drawer Morph | Glowing purple AI brains, stock rocket ships, walls of buzzwords |
+| **4. Corporate / Board Strategy** | **SCQA** → Executive Answer → 3 MECE Pillars → Options → Roadmap | Consulting white + Brand DNA tinted surfaces + Gray-plus-1-Accent charts, 14-word Action Titles | Med (pre-read friendly, tight data ink) | Restrained `Fade` or subtle `0.6s` chart build | Rainbow pie charts, decorative edge bars, title underlines |
+| **5. Real Estate / Luxury / Hospitality** | Vision → Location/Context → Architecture → Amenity Experience → Yield | Warm stone/editorial light or intentional Obsidian dark, wide full-bleed photography, delicate serif display | Very Low (photo-led, generous margin) | Slow cinematic `1.0–1.4s` parallax/crossfade | Cluttered bullet grids over photos, loud primary badges, Arial boxes |
+| **6. Education / Academic** | Context → Research Question → Method → Results → Discussion → Takeaways | High-legibility daylight paper, clear step progressions, annotated figures, APA/IEEE citations | Med–High (scannable hierarchy, exact labels) | Simple progressive `Appear` / `byObject` steps | Spinning/bouncing text, tiny 8pt footnote dumps, low-contrast pastel |
+| **7. Government / NGO / Grant** | Mandate → Need Data → Theory of Change → Implementation → Impact/Budget | Accessible high-contrast light (WCAG AAA target), transparent KPIs, multilingual/RTL parity, auditability | Med (clarity over flash, source footnotes) | Minimal/static (print/PDF-ready) | Flashy gimmicks, unattributed stats, inaccessible color-only status |
+| **8. Product / E-Commerce** | Desire Hook → Feature Stories → Social Proof → Comparison → Pricing/CTA | Vibrant product photography, clean bento cards, sharp pricing hierarchy, crisp icon rows | Low (visual hero + 3 crisp proof points) | Snappy `0.7–1.0s` 3D tilt/flip & product Morph | Cheap starburst badges, crowded multi-font flyers, stretched JPEGs |
+
+---
+
+## Step 4 — Pre-Build Slide-by-Slide Storyboard Blueprint
+
+Before generating code or XML, lock a **Slide-by-Slide Storyboard** enforcing the **Zero-Consecutive-Repeat Rule** (no two adjacent slides may share the same layout skeleton unless intentionally forming a single Morph sequence):
 
 ```markdown
-Before I start building, let's lock the creative and technical direction (reply with short choices, or say **"use recommended defaults"** to fast-track):
+### Confirmed Brand DNA & Creative Brief
+- **Brand & Source Assets:** [name · logo file inspected via read_file · `theme.json` + `brand_dna.json` generated]
+- **6 Logo Traits:** Corners `[sharp/balanced/organic · Npt]` · Stroke `[Npt]` · Polarity `[light/dark]` · Surfaces `[#4% / #8% / #14%]` · Motif `[cue]` · Type Match `[display + body + ea/cs]`
+- **Auto-Inferred Baseline:** [language · LTR/RTL · 16:9 · WCAG AA >= 4.5:1 · digits]
+- **Decision & Skeptic:** [final-5-min outcome · #1 objection killed]
+- **Room Physics & Sector:** [live / pre-read / kiosk · sector archetype · banned cliché]
+- **Proof & Climax Slides:** [real data sources · 1–2 hero/climax slides]
+- **Routed Skill Sequence:** [exact ordered ppt-* specialists + Skill #28 toolkit QA]
 
-1. **Goal & Audience:** What PowerPoint deck are we building, who is it for, and what is the desired outcome?
-   - Options: Board/Executive Deck · Client Pitch · 3D Motion Showcase · Interactive Zoom Hub · Quiz or Spinning Wheel Game · Automated `.pptx` Pipeline
-   - *(Recommended: state best guess from the user's request)*
-
-2. **Language, Script & Locale:** Which output language, script direction (LTR / RTL / CJK / Indic / BiDi), numeral style, date/currency format, and fiscal year start should I use?
-   - *(Recommended: match your prompt language, Western digits `0-9`, ISO/local date format, Jan FY start)*
-
-3. **Visual Aesthetic & Surface Style:** Choose one signature art direction:
-   - **A.** Editorial Swiss Print (crisp grid, high-contrast typography, light paper canvas)
-   - **B.** Consulting Gray-plus-One-Accent (clean executive white/neutral canvas + 1 focal accent)
-   - **C.** Vibrant Studio Color-Wash (bold full-bleed color chapters, editorial hero motion)
-   - **D.** Soft-UI Neumorphism (`#ECEFF1` dual opposite outer/inner shadows)
-   - **E.** Frosted Glassmorphism (`Slide background fill` + blur + subtle specular edge)
-   - **F.** Architectural Warm-Minimal (stone/sand/charcoal refined palette)
-   - **G.** Intentional Dark Obsidian (rich dark surface, warm/metallic accent — never neon borders)
-   - *(Recommended: B for executive/board decks, C for showcases, A for editorial storytelling)*
-
-4. **Color Palette & Typography:** Do you have exact brand hex codes and font families to lock?
-   - *(Recommended: curated accessible WCAG AA `>= 4.5:1` palette + script-safe font pairing for your chosen language)*
-
-5. **Layout, Motion & 3D Choreography:** Slide aspect ratio (`16:9`, `16:10`, `4:3`, `A4`) and motion preference?
-   - Static / Print-ready · Subtle Editorial Morph · Full 3D Motion Showcase (orbit, gauges, flip cards, glass tubes) · Parallax / Infinite Zoom · Click-triggered Drawers
-   - *(If animated, specify any preferred **Entry → Move → Rotate/Flip → Return** behavior, duration, and easing — Recommended: `byObject` Morph, `1.0–1.4s`, Smooth Start/End)*
-
-6. **Interactivity, Charts & Deliverables:** Source files/data available, interactive features needed (Slide Zoom hubs, triggers, quizzes, spinning wheels, native charts, VBA/Python automation), and final output format(s)?
-   - Formats: `.pptx` · `.potx` template · Looping `.gif` · Keyframe `.png` · `.pdf` handout
+| # | Action Title / Insight | Layout Archetype (No Consecutive Repeat!) | Visual / Data Element | Motion / Role |
+| :-: | :--- | :--- | :--- | :--- |
+| 1 | [Cover title] | Full-bleed dark/light brand hero | Logo + subtle motif | Calm intro |
+| 2 | [Conclusion-first summary] | Asymmetric 40/60 split + 3 KPI anchors | Derived-tint tiles | Climax / Anchor |
+| 3 | [Proof point 1] | Native chart left + 2-line takeaway right | Brand chart ramp | Highlighted series |
+| 4 | [Mechanism / flow] | Horizontal process / timeline ribbon | Vector nodes | Morph `byObject` |
 ```
 
 ---
 
-## 2. Round 2 — Conditional Deep-Dive Banks (Max 3 Questions)
+## Step 5 — 5-Stage Pro Transformation & Cold-Eye Art-Director Critique
 
-Trigger **only** the single block that matches unresolved details from Round 1:
+Execute these 5 stages before declaring any presentation complete:
 
-### A. Motion & 3D Choreography Spec Sheet
-1. **Per-Slide Choreography:** For each hero sequence, confirm:
-   - **Entry state:** off-canvas left/right/bottom, scaled down, inset shadow, or folded spine?
-   - **Active move:** slide-out drawer, Bezier wave glide, 3D ellipse orbit, needle sweep, liquid fill, or Zoom pan?
-   - **Rotation / Depth:** flat 2D, isometric tilt, `<a:scene3d>` X/Y card flip, or `.glb` Turntable?
-   - **Return / Reset:** stay open, retract to collapsed rail, return to hub, or loop seamlessly?
-2. **Timing & Playback:** Auto-advance (`advTm="1200..1800"` for kiosks/GIFs) or click-to-advance for live presenting? Waterfall stagger delay (`0.1–0.2s`)?
-3. **Export Specs:** Need automated PowerPoint COM export to hero PNGs (`1920×1080`) or two-pass palette looping GIFs (`800px`, `12 fps`, `< 2.5 MB`)?
-
-### B. Storyline, Charts & Slide Master Spec Sheet
-1. **Narrative Framework:** McKinsey `SCQA`, Minto Pyramid Action Titles, or visual product keynote?
-2. **Chart Strategy:** Native embedded PowerPoint charts (via the built-in Chart Data Editor), highlighted neutral-gray-plus-accent helper series, or animated shape-based KPI donuts and ratio gauges?
-3. **Master Inheritance:** Existing corporate `.pptx`/`.potx` template supplied, or build a fresh Slide Master with custom child layouts and picture placeholders?
-
-### C. Interactive Deck & Automation Spec Sheet
-1. **Interaction Model:** Summary/Section/Slide Zoom hub, website-style sliding sidebar, native Trigger quiz, or flattened Pie Chart wheel + 3D dice?
-2. **Code / Pipeline Target:** Manual desktop guide (Ribbon click paths), `python-pptx` + `lxml` OOXML script, `PptxGenJS`, or PowerPoint VBA macro?
-3. **Audience & Pacing:** Self-paced click-through, kiosk auto-loop, or live presenter-led session?
-
-### D. Multilingual / Dual-Language Spec Sheet
-1. **Single vs. Bilingual Deck:** Monolingual output, side-by-side bilingual layout, or separate mirrored LTR/RTL files?
-2. **Localized UI Hints:** Does the user's PowerPoint Desktop interface run in a non-English language (so we should show localized menu names alongside canonical English paths)?
-3. **Regional Conventions:** Eastern vs. Western numerals, dual calendar requirement, and localized currency formatting?
+1. **Structural & Story Audit:** Does every slide serve one clear insight? Are Action Titles conclusion-first (no trailing periods)? Does the deck kill the skeptic's #1 objection?
+2. **Layout Rhythm Audit:** Confirm **zero consecutive identical layouts** (except continuous Morph pairs), `>= 30%` whitespace, `>= 0.5"` margins, and proper RTL mirroring where applicable.
+3. **Brand DNA & Contrast Audit:** Run:
+   ```powershell
+   python scripts/pptx_toolkit/brand_dna.py --audit-pptx out.pptx --brand-dna brand_dna.json --strict
+   ```
+   Eliminate all rogue stock Office blue/orange (`4472C4`, `ED7D31`, `5B9BD5`, `A5A5A5`), theme drift, and `< 4.5:1` / `< 3.0:1` text-on-solid-fill defects.
+4. **OOXML, Placeholder & RTL/Morph Audit:** Run:
+   ```powershell
+   python scripts/pptx_toolkit/slide_text.py out.pptx --check-placeholders
+   python scripts/pptx_toolkit/office/validate.py out.pptx [--original src.pptx] --strict -v
+   ```
+5. **Cold-Eye Visual Render Critique:** Export thumbnails/keyframes via `thumbnail.py` (or `soffice.py` + `pdftoppm` / PowerPoint COM) and inspect every slide fresh as an external art director — checking clipping, wrap breaks, alignment drift, contrast, and cliché creep (no title accent lines, no decorative edge bars). Fix defects once and re-verify only modified slides.
 
 ---
 
-## 3. Curated Studio Aesthetic Presets (Non-Generic, Anti-AI-Slop)
+## Downstream Handoff Instruction
 
-| Preset | Canvas | Surface | Primary | Focal Accent | Text | Best For |
-| --- | --- | --- | --- | --- | --- | --- |
-| **Editorial Swiss Print** | `#FAF9F6` | `#FFFFFF` | `#18181B` | `#C2410C` | `#18181B` | Research decks, executive narratives, keynote reviews |
-| **Consulting Gray + Accent** | `#FFFFFF` | `#F4F5F7` | `#1E293B` | `#0F766E` | `#0F172A` | Boardroom SCQA decks, KPI slides, strategy reviews |
-| **Studio Color-Wash** | `#D8256A` → `#FAD05A` → `#0F766E` | `#FFFFFF` | `#111827` | `#FAD05A` | `#FFFFFF` / `#111827` | Live Morph showcases, liquid sidebars, accordion tabs |
-| **Soft-UI Neumorphism** | `#ECEFF1` | `#ECEFF1` | `#37474F` | `#0284C7` | `#1E293B` | Product feature cards, tactile toggles, modern KPI panels |
-| **Architectural Warm Minimal** | `#F5F2EB` | `#EAE4D7` | `#2C2A29` | `#9A5B32` | `#2C2A29` | Real estate, luxury, strategy, keynote storytelling |
-| **Refined Obsidian (Explicit Only)** | `#141619` | `#1F2329` | `#F4F4F5` | `#D4AF37` | `#F8FAFC` | Hardware launches, evening keynotes (no neon glow borders!) |
-
----
-
-## 4. Locked Pre-Build Confirmation Brief Template
-
-Fill every line before calling specialist PowerPoint skills. When Fast-Track is invoked, emit this filled block once and immediately proceed.
-
-```markdown
-### Confirmed Creative & Technical Brief
-- **Deliverable & Audience:** [deck type, target audience, primary goal]
-- **Language / Script / Locale:** [language · LTR/RTL/CJK/Indic · numerals · date/currency · FY start]
-- **Visual Aesthetic:** [named preset or custom direction]
-- **Color Tokens:** Canvas `#______` · Surface `#______` · Primary `#______` · Accent `#______` · Text `#______` (WCAG AA checked)
-- **Typography:** Display `[font]` · Body `[font]` · OOXML Slots: `latin`=`[font]`, `ea`=`[font]`, `cs`=`[font]`
-- **Layout & Density:** [aspect ratio · column grid · sidebar edge · max words/KPIs per slide]
-- **Motion / 3D Choreography:** [technique · entry → move → rotate/flip → return · duration · easing · advTm/click]
-- **Interactivity / Charts / Automation:** [triggers · zoom hubs · native chart type · python-pptx/VBA/manual]
-- **Outputs & Verification:** [files to generate + exact verification checks]
-- **Routed Skill Sequence:**
-  1. `[ppt-skill-1]` — [scope, inherits locked brief]
-  2. `[ppt-skill-2]` — [scope, inherits locked brief]
-```
-
----
-
-## 5. Downstream Handoff Instruction
-
-When invoking any specialist skill after brief approval, attach the Confirmed Brief and state:
-> *"The Master Creative & Technical Brief is confirmed above. Skip duplicate discovery questions already answered here; ask only if a strictly missing technical parameter blocks your step, and enforce your Craft & Verification Gate."*
-
----
-
-<!-- ARCHIVED_FULL_SKILL_DETAILS_V7 -->
-## Quick Reference Appendix (Archived Verbatim from `SKILL.md`)
-
-# PowerPoint Studio Orchestrator
-
-The flagship **intake, creative direction, and routing hub** for all **25 granular specialist PowerPoint skills** in **PowerPoint Agent Skills** (`powerpoint-agent-skills`).
-
-Use this skill first whenever a request spans **multiple PowerPoint skills**, starts with a **broad or vague creative goal**, requires **unified visual + motion + language direction**, or needs an executive deck, 3D Morph showcase, interactive hub, or automated `.pptx` pipeline engineered from scratch.
-
-> Grounded in [`UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md`](../../../docs/guides/UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md) and the [`26-Skill Architecture Matrix`](../../../docs/guides/SKILLS_ARCHITECTURE_MATRIX.md).
-> **Portable Swarm Mode:** Works with or without native `/swarm` via [`PORTABLE_SWARM_PROTOCOL.md`](../../../docs/guides/PORTABLE_SWARM_PROTOCOL.md) (Mode A parallel / Mode B 5-role sequential pipeline).
-> **Mandatory Manual:** Always keep [`PowerPoint_Agent_Skills_Complete_Guide_EN.pdf`](../../../docs/PowerPoint_Agent_Skills_Complete_Guide_EN.pdf) bundled beside installed skills.
-
----
-
-## Included References
-
-| File | Purpose |
-| --- | --- |
-| [master-creative-brief-interview.md](./master-creative-brief-interview.md) | Full 2-round agency intake bank, motion/3D choreography spec sheet, aesthetic presets, and Pre-Build Confirmation Brief template |
-| [global-language-typography-matrix.md](./global-language-typography-matrix.md) | Global writing-system matrix (LTR, RTL Arabic/Hebrew/Persian/Urdu, CJK, Indic/Thai), OOXML `<a:latin>`/`<a:ea>`/`<a:cs>` font slots, BiDi rules, and locale formatting |
-
----
-
-## Multi-Skill Routing Matrix (1 Orchestrator → 25 Specialists Across 5 Domains)
-
-| Domain | Deliverable Archetype | Primary Specialist Sequence |
-| --- | --- | --- |
-| **1. Core Design & Craft (9)** | Visual Foundations (Color, Type & Grids) | `ppt-color-theory-and-palettes` → `ppt-typography-and-font-pairing` → `ppt-layout-grids-and-visual-hierarchy` |
-| **1. Core Design & Craft (9)** | Executive / Board Presentation | `ppt-consulting-slides-and-scqa` → `ppt-slide-master-and-brand-themes` → `ppt-glassmorphism-neumorphism-and-lighting` → `ppt-data-charts-and-infographics` |
-| **1. Core Design & Craft (9)** | Custom Cutouts & UI Click-Paths | `ppt-merge-shapes-and-image-masking` + `ppt-ribbon-buttons-and-shortcuts` |
-| **2. 3D Motion, Typography & Multimedia** | Live Morph & 3D Showcase | `ppt-morph-transition-mastery` → `ppt-simple-3d-motion-graphics` → `ppt-motion-paths-and-looping-animations` → `ppt-parallax-and-infinite-zoom` → `ppt-3d-showcase-deck-generator` |
-| **2. 3D Motion, Typography & Multimedia** | Kinetic Titles, Video-in-Text & MP4 | `ppt-creative-typography-and-kinetic-text` + `ppt-multimedia-video-and-mp4-export` |
-| **3. Interactive Decks & Games** | Interactive Hub, Quiz or Game | `ppt-slide-zoom-and-website-navigation` → `ppt-interactive-quizzes-and-assessment` and/or `ppt-spinning-wheel-and-3d-games` |
-| **4. AI, Linked Data & Code Automation** | Programmatic, Linked Charts & AI Deck | `ppt-excel-linked-charts-and-batch-decks` + `ppt-python-ooxml-and-vba-automation` + `ppt-ai-presentation-pipelines` (+ `ppt-ribbon-buttons-and-shortcuts` for manual desktop polish) |
-| **5. Delivery, Strategy Decks & Mobile** | Pitch Deck, Company Profile, Live Talk & Mobile | `ppt-pitch-decks-and-company-profiles` → `ppt-presenter-delivery-and-speaker-notes` + `ppt-mobile-tablet-and-web-decks` |
-
-> **Full 25-Skill Rule:** Pass the confirmed brief verbatim to each routed skill and instruct it to skip duplicate intake questions while still enforcing its domain Craft & Verification Gate.
-
-
----
-
-## Protocol & Verification Gate
-
-Follow [`UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md`](../../../docs/guides/UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md) for any-language execution (LTR/RTL/CJK/Indic/BiDi, canonical English syntax), 2-round intake (Fast-Track skip + Pre-Build Brief), and Anti-AI-Slop standards.
-
-- **Intake focus (use [master-creative-brief-interview.md](./master-creative-brief-interview.md)):** Round 1 covers (1) goal/audience/type, (2) language/locale/fiscal year, (3) named aesthetic (`#ECEFF1` Neumorphism, Glassmorphism, Swiss, Warm Minimal, Color-Wash, Gray+1-Accent, Dark Obsidian), (4) brand hexes/fonts (`WCAG AA >= 4.5:1`), (5) ratio/motion (`byObject`, `.glb`, Entry→Move→Rotate→Return), (6) interactivity/charts/outputs (`.pptx`, `.potx`, `.gif`, `.png`, `.pdf`); Round 2 max 3 follow-ups.
-- **Orchestration lock:** Emit one Creative & Technical Brief and pass it verbatim downstream so specialists never re-ask answered questions; never mix disconnected slide styles or apply `byChar` Morph to cursive/Indic/Thai scripts.
-- **Verify:** OOXML ZIP/Morph check + PNG inspection (`.pptx`), frame deltas + `< 3 MB` (`.gif`), Slide Master inheritance, native chart datasheets, and intact RTL/CJK/Indic shaping + BiDi order.
+When invoking any specialist skill after brief approval, attach the Confirmed Brand DNA Brief and Storyboard and state:
+> *"The Brand DNA Brief, 6 Logo Visual Language Traits, and Storyboard are locked above. Skip duplicate discovery questions; inherit `theme.json` and `brand_dna.json` verbatim, enforce zero consecutive layout repeats, and pass the 5-Stage Critique & QA Gate."*

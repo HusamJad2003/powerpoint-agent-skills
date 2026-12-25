@@ -364,3 +364,31 @@ Follow [`UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md`](../../../docs/guides/UN
 - **Intake focus:** Confirm (1) asset (`.glb`, beveled isometric shapes, 3D flip cards, glass cylinders, globe/orbit), (2) matte/metallic/editorial/dark + Three-Point `30°–45°` lighting, (3) language/RTL flip copy, (4) views (`Isometric Top Up`), bevel `6×4 pt`, depth `12–36 pt`, `Bring to Front`, (5) native 3D anim / `1.0–1.5 s` orbit / clockwise vs. CCW / two-way return Morph, (6) Office 365/2021/2019 & `< 5–15 MB` `.glb` cap.
 - **RTL & extruded text:** Mirror flip layouts, pedestal numbering, callouts, and model offset (model left, `rtl="1"` copy right) — never mirror branded `.glb` geometry blindly; keep cursive Arabic/Urdu and dense CJK flat-faced (subtle bevel only) so lighting keeps strokes crisp; zero `byChar` on cursive scripts.
 - **Verify:** `.glb` `< 5–15 MB` (no restricted `.fbx`), same instance Morph-paired & `Bring to Front` across slides, no scrim over PBR models, stacked effects via `Add Animation`, bidirectional Morph on both flip slides, 60 FPS `Shift+F5` playback. Handoff via [`powerpoint-studio-orchestrator`](../../powerpoint-studio-orchestrator/SKILL.md).
+
+
+---
+
+## Wave 3 Addendum — Verified 3D & Spatial Depth Video Index (`v8.2`)
+
+Full 15-technique spatial depth catalog lives in [`COMPOUND_SCENES_AND_MOTION_ATLAS.md`](../../../docs/guides/COMPOUND_SCENES_AND_MOTION_ATLAS.md) and `ppt-compound-scenes-and-choreography-bank` (Skill #29).
+
+| Verified Video ID | Creator | 3D / Spatial Technique |
+| :--- | :--- | :--- |
+| `[I6_kG4lNyck]` | — | Animated 3D Models (`.glb`) in PowerPoint (AR) |
+| `[2-9g6fVL7uQ]` | — | 3D Models & Native 3D Animations walkthrough |
+| `[3Qo_Hx21KUc]` | — | Engaging 3D Morph Slide Design |
+| `[_st411AugqM]` | — | 3D Porsche Animation + Morph Basics |
+| `[2LQDTWyuPq8]` | — | TOYOTA-Inspired 3D Morph Presentation |
+| `[71ehsOb5uZc]` | — | Custom-Screen 3D Laptop (`Vectary` Emission `.glb`) |
+| `[z8ROEiIM_gQ]` | — | Illuminated 3D glowing chart/diagram (AR) |
+| `[aS3LnmPia6s]` | Alex Onepoint | 3D Morph World Map Animation |
+| `[4Iy2sR97xrs]` | Time Machine | 3D Solar System Presentation |
+| `[AVtUrgN2g_U]` | Luis Urrutia | Planets Morph Transition Step-by-Step |
+| `[pWPgb6Bssgs]` | Knowledge for Future | 3D Cube with Auto-Changing Picture Animation |
+| `[9lJ7dYeCuvw]` | PowerPoint World | 3D Animated Flipping Book Infographic |
+| `[Avz9TJjC3K0]` | Infology | Flipping-Book Animated Infographic (AR) |
+| `[dFP4FQQzRm8]` | PowerPoint World | 3D Mouse-Tracking Interactive Model |
+| `[433sysIc1AY]` | decktator | 3D Layers of the Earth Exploded Assembly |
+| `[cpJHJoen1uQ]` | Presentation Tutor | 3D Moon Z-Order Morph & Outlined Type |
+
+**Executable Shortcut:** Run `python scripts/pptx_toolkit/scene_composer.py --scenes 3d_perspective_flip,3d_exploded_layers,3d_glass_liquid_tubes` (uses genuine `<a:scene3d>` + `<a:sp3d>` OOXML validated against XSD).

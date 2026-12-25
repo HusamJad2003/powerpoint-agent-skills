@@ -16,7 +16,8 @@ Precision **12-column / `1.5 cm` grids**, Bento cards, **`>= 30%` whitespace**, 
 
 ## Core Rules & Guards
 - **Grid lock:** `16:9` (`33.867 × 19.05 cm`), `1.5 cm` (`0.59"`) margin, `0.5 cm` gutter → `2.114 cm` × 12 cols; never eyeball placement.
-- **Whitespace:** Protect **`>= 30–40%`** empty canvas, **`<= 1`** message, **`<= 60`** prose words; vary layouts every 1–2 slides.
+- **Whitespace & rhythm:** Protect **`>= 30–40%`** empty canvas, **`<= 1`** message, **`<= 60`** prose words; **zero consecutive identical layouts** (except continuous Morph pairs).
+- **Logo geometry match:** Read `brand_dna.json -> geometry_hints` (`sharp_architectural` `0–2 pt`, `balanced_corporate` `6 pt`, `organic_rounded` `12–16 pt`) + polarity/clearspace (`placement_ltr`/`placement_rtl`).
 - **5-lever hierarchy:** Size (`>= 2.0×`), Weight, Contrast, Proximity (Gestalt), Isolation — skip boxes around plain bullets.
 - **RTL mirror:** Flip F/Z entry points horizontally (top-right first, bottom-left exit) for Arabic/Hebrew; keep clocks/logos unmirrored.
 - **Verify:** Optical check on play icons/pills, `Smart Guides` snap, 10-pt Clutter Audit.

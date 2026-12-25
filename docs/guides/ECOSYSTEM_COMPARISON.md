@@ -1,6 +1,6 @@
 # PowerPoint AI Agent Skills — Objective Ecosystem Comparison
 
-An honest, grounded comparison between **`powerpoint-agent-skills`** (this **23-skill** library) and notable public PowerPoint skill repositories on GitHub.
+An honest, grounded comparison between **`powerpoint-agent-skills` v8.2** (this **29-skill** library + **830-idea bank** + **16-scene composer** + **Brand DNA Engine** + executable OOXML/PptxGenJS/XSD/RTL-Morph QA toolkit) and notable public PowerPoint skill repositories on GitHub.
 
 > **Verification Policy:** Descriptions below reflect **only** verified public repo scopes documented in our ecosystem notes — zero fabricated star counts, benchmark scores, or speculative feature claims.
 
@@ -10,8 +10,8 @@ An honest, grounded comparison between **`powerpoint-agent-skills`** (this **23-
 
 | Repository / Skill | Skill Count | Primary Strength & Verified Scope | Ideal Use Case |
 | :--- | :---: | :--- | :--- |
-| **`powerpoint-agent-skills` (This Repo)** | **23** (`1` Orchestrator + `22` Specialists) | **Full-spectrum pure PowerPoint library across 5 domains:** Slide Master, consulting SCQA & 1,000-slide benchmarks, Merge Shapes, Glass/Neumorphism, 3D/Morph/Parallax/Kinetic Text, Video-in-Text & MP4 export, Zoom/Quizzes/Wheels, AI pipelines, linked Excel charts + batch `python-pptx`, Speaker Notes/Delivery, Pitch Decks/Company Profiles & Mobile/Web. Ships **8 real PowerPoint Morph GIFs**, **22-slide `.pptx`**, **378-technique encyclopedia**, **multilingual LTR/RTL/CJK/BiDi protocol**, **2-round discovery interview**, and **exact token budgets**. | Complete PowerPoint studio workflows across any language, team, or `SKILL.md` agent |
-| **`anthropics/skills` (`skills/pptx`)** | **1** | Official single `.pptx` creation, reading, and XML-editing skill leveraging `PptxGenJS` and `markitdown`. | Lean, official single-skill baseline for programmatic `.pptx` I/O and edits |
+| **`powerpoint-agent-skills` v8.2 (This Repo)** | **29** (`1` Orchestrator + `28` Specialists) | **Full-spectrum pure PowerPoint library across 5 domains + `scripts/pptx_toolkit/`:** **830 unique pure-PowerPoint ideas** (`753` verified video IDs), **`idea_bank.py`**, **`scene_composer.py` (16 executable Brand-DNA EN/RTL scenes, 31 demo slides)**, **`brand_dna.py`**, **20 compound transitions**, Slide Master, SCQA, Merge Shapes, Glass/Neumorphism, 3D/Morph/Parallax/Kinetic Type, Video-in-Text & MP4 export, Zoom/Quizzes/Wheels, AI pipelines, linked Excel charts + batch `python-pptx`, VBA (#27), **PptxGenJS + `apply_theme.js` + XSD & RTL/Morph validator (#28)**, **Compound Scenes Bank (#29)**, Delivery, Pitch Decks & Mobile/Web. | Complete PowerPoint studio design, code generation **and** automated production QA across Windows, Linux, and macOS |
+| **`anthropics/skills` (`skills/pptx`)** | **1** | Official single `.pptx` creation, reading, and XML-edit skill leveraging `PptxGenJS`, `apply_theme.js`, OOXML XSD validation, and LibreOffice QA scripts. | Lean, official single-skill baseline for programmatic `.pptx` I/O and XSD checks (Apache-2.0 components adapted with credit in `NOTICE`) |
 | **`iOfficeAI/OfficeCLI` (`morph-ppt`, `morph-ppt-3d`)** | **2** | Two specialized skills focused tightly on `!!` Morph ghosting mechanics and `.glb` 3D camera paths. | Laser-focused Morph + `.glb` automation inside an OfficeCLI workflow |
 | **`hugohe3/ppt-master`** | **1** | Single AI workflow skill for generating and reconstructing editable `.pptx` decks. | Streamlined single-prompt editable deck generation |
 | **`jiandong01/pptx-skills`** | **3** | Three modular Markdown-to-PPTX skills (`extract-template`, `extract-charts`, `build-slides`). | Template-extract → Markdown → build pipelines |
@@ -21,23 +21,19 @@ An honest, grounded comparison between **`powerpoint-agent-skills`** (this **23-
 
 ---
 
-## 2. How to Pick the Right Tool (Fair Credit Where Due)
+## 2. How `powerpoint-agent-skills` v8.0 Extends Anthropic's `pptx` Baseline
 
-- **Pick `anthropics/skills` (`skills/pptx`)** if you want the **smallest official single-file footprint** for reading/editing `.pptx` XML with `PptxGenJS` or `markitdown`.
-- **Pick `Brusdeylins/ppt-skill`** if you specifically want a **deterministic schema-validated CLI (`pptc`)**.
-- **Pick `scientific-agent-skills` (`pptx-posters`)** if you only ever build **macro-free academic conference posters**.
-- **Pick `jiandong01/pptx-skills`** for a minimal 3-step **`extract-template` → `extract-charts` → `build-slides`** Markdown loop.
-- **Pick `iOfficeAI/OfficeCLI`** when already embedded in OfficeCLI for `!!` Morph ghosting & `.glb` camera paths.
-- **Pick `hugohe3/ppt-master`** or **`geekfujiwara/powerpoint-agent-skills`** if you prefer a single/compact generation workflow or theme-management mode.
-- **Pick `powerpoint-agent-skills` (this 23-skill library)** when you want:
-  1. **8+ years of hands-on PowerPoint craft** distilled into 23 crisp, single-responsibility skills across **5 full domains**.
-  2. **Only ~3,594 est. startup tokens** (`chars/4`) via progressive disclosure — load one specialist (`~4.3–8.2K`) instead of bloating context!
-  3. **Real Proof, Not Just Prompts:** 8 looping GIFs + MP4 reel + 22-slide `templates/PowerPoint_3D_Motion_Showcase.pptx` with genuine `<p159:morph option="byObject"/>` transitions.
-  4. **Global Multilingual Reliability:** Explicit **LTR / RTL / CJK / Indic / BiDi** typography, font slots (`latin`/`ea`/`cs`), layout mirroring, and cursive Morph/typewriter safety rules.
-  5. **Structured Agency Intake:** 2-round max interactive discovery interview + Pre-Build Confirmation Brief + Anti-AI-Slop Craft Gate (with fast-track *"use recommended defaults"*).
-  6. **Encyclopedic Technique Coverage:** Every single one of the **`222` canonical entries / `378` named techniques** cataloged and routed in [`POWERPOINT_IDEAS_ENCYCLOPEDIA.md`](POWERPOINT_IDEAS_ENCYCLOPEDIA.md).
+| Capability | Anthropic `pptx` Skill | `powerpoint-agent-skills` v8.0 |
+| :--- | :--- | :--- |
+| **Design, Motion, 3D, Charts & Delivery Skills** | Single general `SKILL.md` | **28 modular ultra-lean skills** across 5 domains (progressive disclosure) |
+| **Cross-Platform Packing (`pack.py` / `unpack.py`)** | Inline Python extract + bash `zip -XrDy` | Dedicated Windows + Linux/macOS `unpack.py` (`safe_extract`) & atomic `pack.py` (strips folder entries, `ZIP_STORED` `[Content_Types].xml`) |
+| **Python 3.14 Compatibility** | Hard requires `defusedxml` | `xml_compat.py` uses `defusedxml` when installed and safely falls back to stdlib XML blocking `<!DOCTYPE`/`<!ENTITY` |
+| **Placeholder Gate** | Manual `slide_text.py \| grep -iE ...` | Built-in `slide_text.py --check-placeholders` (cross-platform, non-zero exit) |
+| **Arabic / RTL & Morph Safety Validator** | Not checked | **`pptx_rtl_morph.py`** wired into `validate.py`: flags cursive RTL `byChar` Morph errors, Arabic Presentation Forms hacks, missing `<mc:Fallback><p:fade/>`, and missing `rtl="1"`/`<a:cs>` (plus `--strict`) |
+| **Windows Rendering Fallback** | Requires LibreOffice + `pdftoppm` | Auto-discovers `soffice` on PATH or `Program Files`, plus Windows **PowerPoint COM fallback** (`try/finally` cleanup) |
+| **Visual Proof & Templates** | None bundled | 22-slide animated `.pptx` showcase, 8 live GIFs, MP4 reel, Google Slides `SlidesFromSheets.gs` bridge, and 72-page illustrated EN Guide PDF |
 
 ---
 
 ## 3. Complementary Pairing Tip
-You do **not** have to choose exclusively: `powerpoint-agent-skills` follows the open **`SKILL.md`** standard, so you can pair its design/motion/storytelling skills directly alongside deterministic CLI tools like `pptc` or programmatic pipelines like `python-pptx` / `PptxGenJS` / `marimo`.
+You do **not** have to choose exclusively: `powerpoint-agent-skills` follows the open **`SKILL.md`** standard, so you can pair its design/motion/storytelling skills and `scripts/pptx_toolkit/` directly alongside tools like `pptc`, `python-pptx`, `PptxGenJS`, or `marimo`.
