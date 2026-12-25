@@ -1,6 +1,6 @@
-# Visual Results Explained — 8 Live Morph & 3D Motion Demos
+# Visual Results Explained — 8 Live Morph & 3D Motion Demos (Reference Only)
 
-Every sequence below is rendered directly from **`templates/PowerPoint_3D_Motion_Showcase.pptx`** (22 slides, 16:9 widescreen, pure English `Segoe UI` LTR, 13 genuine `<p159:morph option="byObject"/>` transitions, `advTm="1400"` auto-advance).
+> **REFERENCE DEMO ONLY — NEVER CLONE AS A PROJECT TEMPLATE (`v9.0`):** Every sequence below is rendered from the read-only reference artifact **`templates/PowerPoint_3D_Motion_Showcase.pptx`** (22 slides, 16:9 widescreen, pure English `Segoe UI` LTR, 13 genuine `<p159:morph option="byObject"/>` transitions, `advTm="1400"` auto-advance) purely to document OOXML construction mechanics and test COM export. For any real presentation, **never** clone this file — start from a blank 16:9 canvas via `idea_bank.py --synthesize` → `blueprint.json` (`blueprint_gate.py`) → `ooxml_primitives.py` → `anti_template_gate.py` + `office/validate.py --strict`.
 
 ---
 
@@ -113,9 +113,9 @@ Every sequence below is rendered directly from **`templates/PowerPoint_3D_Motion
 <!-- ARCHIVED_FULL_SKILL_DETAILS_V7 -->
 ## Quick Reference Appendix (Archived Verbatim from `SKILL.md`)
 
-# 3D Motion Showcase Deck Generator
+# 3D Motion Showcase Deck Generator (Reference Demo Only)
 
-Build a **22-slide 16:9 PowerPoint showcase deck** in crisp English LTR (`Segoe UI` / `Segoe UI Semibold`) containing **8 live multi-slide Morph and 3D motion sequences** — ready to open in PowerPoint or export as lightweight looping animated GIFs and hero keyframe PNGs.
+Build a **22-slide 16:9 PowerPoint mechanical reference demo** in crisp English LTR (`Segoe UI` / `Segoe UI Semibold`) containing **8 live multi-slide Morph and 3D motion sequences** — for inspecting OOXML mechanics and verifying PowerPoint COM GIF/PNG export only. **Never clone this demo as a project template**; production decks must be synthesized from scratch via `blueprint.json` + `ooxml_primitives.py`.
 
 ---
 

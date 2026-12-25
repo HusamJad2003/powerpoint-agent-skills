@@ -57,9 +57,9 @@ Creates a magazine-editorial welcome or section slide where bold hollow letterfo
 
 ---
 
-## 4. Custom-Shaped Image Placeholders in Slide Master
+## 4. Custom-Shaped Image Masking (On-Slide Default; Slide Master Only for User-Supplied Legacy Decks)
 
-Eliminates repetitive manual cropping for team bios, portfolios, and product catalogs.
+> **v9.0 Zero-Template Default:** For new bespoke decks, prefer **on-slide** custom shapes (`Shape Fill > Picture` or `Merge Shapes > Intersect` / programmatic `<a:custGeom>` + `<a:blipFill>`) so each slide has unique content-born geometry. Use the Slide Master placeholder procedure below **only** when maintaining a user-supplied existing `.pptx`/`.potx` file.
 
 ### Step-by-Step Recipe
 1. On a normal slide, draw and align your desired silhouette shapes (e.g., hexagon cluster, rounded vertical trio, arched grid), select all, and copy (`Ctrl+C`).

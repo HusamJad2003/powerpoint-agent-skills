@@ -31,10 +31,18 @@ class PPTXSchemaValidator(BaseSchemaValidator):
     }
 
     def __init__(
-        self, unpacked_dir, original_file=None, verbose=False, strict_rtl_morph=False
+        self,
+        unpacked_dir,
+        original_file=None,
+        verbose=False,
+        strict_rtl_morph=False,
+        allow_edit_existing=False,
+        blueprint_path=None,
     ):
         super().__init__(unpacked_dir, original_file, verbose=verbose)
         self.strict_rtl_morph = strict_rtl_morph
+        self.allow_edit_existing = allow_edit_existing
+        self.blueprint_path = blueprint_path
 
     def validate(self):
         if not self.validate_xml():
@@ -86,16 +94,22 @@ class PPTXSchemaValidator(BaseSchemaValidator):
         if not self.validate_rtl_and_morph():
             all_valid = False
 
+        if not self.validate_anti_template():
+            all_valid = False
+
         return all_valid
 
     def _package_map(self) -> dict[str, bytes]:
         wanted = []
         wanted += list(self.unpacked_dir.glob("[[]Content_Types[]].xml"))
+        wanted += list(self.unpacked_dir.glob("docProps/app.xml"))
         wanted += list(self.unpacked_dir.glob("ppt/presentation.xml"))
         wanted += list(self.unpacked_dir.glob("ppt/theme/*.xml"))
         wanted += list(self.unpacked_dir.glob("ppt/theme/_rels/*.rels"))
         wanted += list(self.unpacked_dir.glob("ppt/charts/chart*.xml"))
         wanted += list(self.unpacked_dir.glob("ppt/slides/slide*.xml"))
+        wanted += list(self.unpacked_dir.glob("ppt/slides/_rels/*.rels"))
+        wanted += list(self.unpacked_dir.glob("ppt/slideLayouts/*.xml"))
         for group in ("slideMasters", "notesMasters", "handoutMasters"):
             wanted += list(self.unpacked_dir.glob(f"ppt/{group}/*.xml"))
             wanted += list(self.unpacked_dir.glob(f"ppt/{group}/_rels/*.rels"))
@@ -156,6 +170,51 @@ class PPTXSchemaValidator(BaseSchemaValidator):
         if self.verbose:
             print(
                 f"PASSED - RTL/Morph safety check (0 errors, {len(warnings)} warning(s))"
+            )
+        return True
+
+    def validate_anti_template(self) -> bool:
+        """Run v9.0 Anti-Template & Visual-Diversity Gates (enforced as errors in --strict)."""
+        import json
+        from anti_template_gate import audit_anti_template
+
+        bp = None
+        if self.blueprint_path and Path(self.blueprint_path).is_file():
+            bp = json.loads(Path(self.blueprint_path).read_text(encoding="utf-8"))
+
+        report = audit_anti_template(
+            self._package_map(),
+            blueprint=bp,
+            allow_edit_existing=self.allow_edit_existing,
+        )
+        errors = report["errors"]
+        warnings = report["warnings"]
+
+        if warnings:
+            print(f"WARNING - Found {len(warnings)} Anti-Template warning(s):")
+            for w in warnings:
+                self._print_line(f"  {w}", 500)
+
+        if errors:
+            if self.strict_rtl_morph:
+                print(f"FAILED - Found {len(errors)} Anti-Template error(s) (--strict):")
+                for e in errors:
+                    self._print_line(f"  {e}", 500)
+                return False
+            else:
+                print(f"WARNING - Found {len(errors)} Anti-Template issue(s) (pass --strict to enforce):")
+                for e in errors:
+                    self._print_line(f"  {e}", 500)
+
+        if self.strict_rtl_morph and warnings:
+            print("FAILED - Treating Anti-Template warning(s) as errors (--strict)")
+            return False
+
+        if self.verbose:
+            m = report["metrics"]
+            print(
+                f"PASSED - Anti-Template & Visual-Diversity check "
+                f"(modalities={m.get('modalities', [])}, 0 errors, {len(warnings)} warning(s))"
             )
         return True
 

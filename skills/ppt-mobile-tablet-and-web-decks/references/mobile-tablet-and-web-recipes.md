@@ -8,7 +8,7 @@
 
 Based on PowerPoint Mobile's desktop-parity feature set (*Mohamed Daoud*):
 
-1. **Create / Open Cleanly:** Launch PowerPoint Mobile → choose `Blank` or a lightweight cloud template (`OneDrive` sync keeps desktop + phone in lockstep).
+1. **Create / Open Cleanly:** Launch PowerPoint Mobile → choose **`Blank`** (`16:9`) and apply Brand DNA tokens only — never start from mobile or cloud templates (`OneDrive` sync keeps desktop + phone in lockstep).
 2. **Build Core Slide Elements:** Use the mobile bottom toolbar to insert:
    - **Images** (crop cleanly to `16:9` ratio before positioning)
    - **Tables** & **Charts** (keep rows compact for phone-screen legibility)

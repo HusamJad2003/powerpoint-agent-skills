@@ -206,4 +206,4 @@ Full **12 Delivery & Stage Presence Playbooks** live inside [`COMPOUND_SCENES_AN
 | `[dGqHSvs9qpE]` | Leila Gharani | PowerPoint Slide Zoom for Prezi-Like Live Talks |
 | `[JSdaLD77bts]` | ClassPoint | Interactive Quiz Game + Live Audience Leaderboard |
 
-**Executable Shortcut:** Pair `python scripts/pptx_toolkit/idea_bank.py --recommend --sector board --mode live --slides 10` with `scene_composer.py --scenes scqa_executive_decision,interactive_hub_closing` so every Action Title aligns with your stage hook and `5×5` pacing.
+**Bespoke Blueprint Pacing (`v9.0`):** Run `python scripts/pptx_toolkit/idea_bank.py --synthesize --topic "<topic>" --mode live --slides 10 --exclude-history` to compose unique A1–A6 primitives into `blueprint.json` (`blueprint_gate.py`), build from a blank 16:9 canvas via `ooxml_primitives.py`, and verify with `anti_template_gate.py` + `office/validate.py --strict` so every Action Title aligns with your stage hook and `5×5` pacing without canned `scene_composer.py` presets.

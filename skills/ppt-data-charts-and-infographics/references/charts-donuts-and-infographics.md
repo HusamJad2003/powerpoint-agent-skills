@@ -247,7 +247,7 @@ Replace cluttered bullet lists and overwhelming static graphs with **story-focus
 
 ## Reference Guide
 - [Charts, 270° Donut Counters, Ratio Gauges, Glass Tubes & Infographic Recipes](./charts-donuts-and-infographics.md) — Step-by-step embedded chart datasheet highlighting, 3 chart animation methods, exact `360 × %` donut math, Ratio Counter segmented arc + hidden mirror counterweight needle pivot trick, 3D Glass Tube liquid fill chart, `0.85 cm` 10% Morph bar grid, masked Fly-In bars, 3D folded ribbons, SmartArt cycle ungrouping, 3D staircase pie charts, and timeline timing tables.
-- [Gamma-Style Visual Cards & Smart Diagrams](../../../docs/guides/GAMMA_STYLE_DIAGRAMS.md) — Fluid `12–16 pt` rounded card grids, split `40/60`, pastel KPI tiles, Bento mosaics, 6 editable vector diagrams, and Arabic RTL mirroring.
+- [Editable Vector Diagram Geometry Reference](../../../docs/guides/GAMMA_STYLE_DIAGRAMS.md) — Reference for custom editable vector diagrams and Arabic RTL mirroring only (**Zero-Template Rule (`v9.0`):** never copy uniform rounded card grids or repeated Bento card templates; compose bespoke A5/A2 native `<c:chart>` and custom infographics on a blank 16:9 canvas via `ooxml_primitives.py`).
 
 ---
 

@@ -391,4 +391,4 @@ Full 15-technique spatial depth catalog lives in [`COMPOUND_SCENES_AND_MOTION_AT
 | `[433sysIc1AY]` | decktator | 3D Layers of the Earth Exploded Assembly |
 | `[cpJHJoen1uQ]` | Presentation Tutor | 3D Moon Z-Order Morph & Outlined Type |
 
-**Executable Shortcut:** Run `python scripts/pptx_toolkit/scene_composer.py --scenes 3d_perspective_flip,3d_exploded_layers,3d_glass_liquid_tubes` (uses genuine `<a:scene3d>` + `<a:sp3d>` OOXML validated against XSD).
+**Bespoke `v9.0` Workflow:** Run `python scripts/pptx_toolkit/idea_bank.py --synthesize --topic "<topic>" --slides N` to pull from the 60 3D-mapped bank ideas, validate `blueprint.json` (`blueprint_gate.py`), author genuine `<a:scene3d>` + `<a:sp3d>` OOXML from scratch via `scripts/pptx_toolkit/ooxml_primitives.py`, and pass `anti_template_gate.py` + `office/validate.py --strict`. *(Never call deprecated `scene_composer.py` presets.)*

@@ -355,7 +355,7 @@ Follow [`UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md`](../../../docs/guides/UN
 
 ## Wave 3 Addendum — Verified Compound Morph Anchors (`v8.2`)
 
-Cross-reference the full **20 Compound Transitions** and **16 `scene_composer.py` blueprints** inside [`COMPOUND_SCENES_AND_MOTION_ATLAS.md`](../../../docs/guides/COMPOUND_SCENES_AND_MOTION_ATLAS.md) and `ppt-compound-scenes-and-choreography-bank` (Skill #29).
+Cross-reference the full **20 Compound Transitions** and bespoke **A1–A6 Composition Primitives** inside [`COMPOUND_SCENES_AND_MOTION_ATLAS.md`](../../../docs/guides/COMPOUND_SCENES_AND_MOTION_ATLAS.md) and `ppt-compound-scenes-and-choreography-bank` (Skill #29).
 
 | Verified Video ID | Creator | Technique Highlight |
 | :--- | :--- | :--- |
@@ -372,4 +372,4 @@ Cross-reference the full **20 Compound Transitions** and **16 `scene_composer.py
 | `[QZq3iaq7Q_8]` | decktator | Clickless Mouse-Over Pill Nav + Auto-Reset *(use `byObject`, never `byChar`, for Arabic!)* |
 | `[NZWyn-APYRU]` | One Skill PPT | Click-Proof Looping Video BG + Section Zoom → Morph Handoff |
 
-**Executable Shortcut:** Run `python scripts/pptx_toolkit/idea_bank.py --search "morph"` and `python scripts/pptx_toolkit/scene_composer.py --scenes cinematic_title_cutout,panoramic_morph_timeline,bento_morph_drilldown`.
+**Bespoke `v9.0` Workflow:** Run `python scripts/pptx_toolkit/idea_bank.py --synthesize --topic "<topic>" --slides N` to pull from the 45 Morph-mapped bank ideas, declare `morph_group_id` in `blueprint.json` (`blueprint_gate.py`), build `<p159:morph>` transitions from scratch via `scripts/pptx_toolkit/ooxml_primitives.py`, and validate with `anti_template_gate.py` + `office/validate.py --strict`. *(Never call deprecated `scene_composer.py` presets.)*

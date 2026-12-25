@@ -41,7 +41,7 @@ Best for e-learning, classroom games, and interactive exported PDFs.
    - Wrong choices → `Ctrl + K` → **Wrong Slide**.
    - `Continue` button → next **Question Slide**.
 5. **Universal Back Link:** On *every* Wrong Slide, link **`Try Again`** via **`Insert > Action > Mouse Click > Hyperlink to: Last Slide Viewed`**. *(Automatically returns players to whichever question sent them there!)*
-- **Expected Visual Result:** A bulletproof non-linear quiz loop where stray clicks never reveal answers and a single Wrong template serves the entire deck.
+- **Expected Visual Result:** A bulletproof non-linear quiz loop where stray clicks never reveal answers and a single bespoke hidden Wrong feedback slide serves the entire deck.
 
 ### Architecture C: 2-Slide Game-Show Hexagon Reveal
 Best for live presenter-led workshops, webinars, and town halls.
@@ -127,7 +127,7 @@ Turn any image, term, or KPI card into a clickable reveal/hide flashcard.
 
 ---
 
-## 6. Signature Gamified Quiz Patterns & Classroom Templates
+## 6. Signature Bespoke Gamified Quiz Patterns (Zero-Template Builds)
 
 - **"Choose Your Door" 4-Door `Slide Zoom` Game (*SAHL*):**
   1. **Build sub-slides FIRST** (`Blank`, `Format Background > Apply to All`, open-door image, Eyedropper-matched bevel rounded-rect answers, `Selection Pane` names: `Correct Answer` / `Wrong Answer`).
@@ -139,7 +139,7 @@ Turn any image, term, or KPI card into a clickable reveal/hide flashcard.
   - Overlay `No Fill / No Outline` trigger zones over signs, animate **`Font Color`** (Green/Red) + custom audio, add **`Exit > Disappear/Fade` (`After Previous`)** on character + **`Add Animation`** revealing a celebratory GIF reward + dedicated `Next` arrow button!
 - **3D Treasure Island Map-Piece Quiz (`Engez PPT` Pattern):** Leave locked intro slides (`1–3`) untouched; customize questions (`5–7`); bind wrong-answer **`Random Bars`** + sound trigger; to expand, **duplicate Slide 7** (not earlier slides!) and increment the map-piece counter (`3` → `4`).
 - **Hide Shape on Click (Self-Trigger):** Apply `Exit > Fade/Disappear` → **`Trigger > On Click of: [Same Shape Name]`** — instant reveal tiles without extra layers.
-- **External Free Game Packs (`Enable Editing`):** Always click **`Enable Editing`** out of Protected View before replacing template placeholder questions, and test 1 full question flow in `Shift+F5`!
+- **Zero External Game Template Packs (`v9.0`):** Never download or swap copy inside external "Classroom Templates" or free `.pptx` game packs. Synthesize custom interactive mechanics from the 23 quiz-mapped bank ideas (`idea_bank.py --synthesize`), author triggers from scratch via `ooxml_primitives.py`, and test 1 full question flow in `Shift+F5`!
 
 ---
 

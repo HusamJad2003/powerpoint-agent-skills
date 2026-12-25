@@ -1,6 +1,6 @@
-# Brand DNA Audit, High-Impact Discovery & Context-Adaptive Storyboard Guide
+# Brand DNA Audit, High-Impact Discovery & `v9.0` Zero-Template Blueprint Guide
 
-Reference guide for **`powerpoint-studio-orchestrator` (v8.1)**. Replaces generic A–G preset questionnaires with **forensic Brand DNA inspection**, **5 high-impact art-director questions**, **8 context-adaptive sector architectures**, and a **5-stage pro critique rubric**. Conduct this flow **in the user's own language** before routing to specialist skills.
+Reference guide for **`powerpoint-studio-orchestrator` (`v9.0`)**. Replaces generic preset questionnaires and template cloning with **forensic Brand DNA inspection**, **5 high-impact art-director questions**, **8 context-adaptive sector architectures**, **`blueprint.json` A1–A6 bespoke synthesis**, and a **5-stage pro critique rubric**. Conduct this flow **in the user's own language** before routing to specialist skills.
 
 ---
 
@@ -68,26 +68,30 @@ Adapt **narrative arc, visual language, density, motion physics, and banned clic
 
 ---
 
-## Step 4 — Pre-Build Slide-by-Slide Storyboard Blueprint
+## Step 4 — Pre-Build Bespoke `blueprint.json` & Storyboard Gate (`v9.0`)
 
-Before generating code or XML, lock a **Slide-by-Slide Storyboard** enforcing the **Zero-Consecutive-Repeat Rule** (no two adjacent slides may share the same layout skeleton unless intentionally forming a single Morph sequence):
+Before generating any slide code or XML, run `idea_bank.py --synthesize --topic "<q>" --slides N --mode <live|preread|kiosk> [--rtl] [--exclude-history]` and lock a **bespoke `blueprint.json`** validated by `python scripts/pptx_toolkit/blueprint_gate.py blueprint.json`:
+- **Zero Template Cloning / Zero Stamped Chrome:** Start from a bare `16:9` (`13.333" × 7.5"`) blank canvas with Brand DNA tokens only — NEVER clone `.pptx`/`.potx` templates, NEVER call `scene_composer.py` presets, and NEVER stamp an identical `add_chrome()` header/pill/footer wrapper onto every slide.
+- **6 Orthogonal Primitive Axes (A1–A6):** Assign each slide bespoke `{A1 Spatial Topology, A2 Visual Focal Device, A3 Motion/OOXML, A4 Typography, A5 Data Form, A6 Surface/Lighting}`. **No two unrelated slides may share `(A1, A2)`**, no single primitive may appear `>2×` per 10 slides, and `synthesized_idea_ids` (2–3/slide) must span **`>=4` of the 7 creative categories**.
+- **Unswappable Geometry & Morph Continuity:** Every slide must declare a concrete `content_metaphor` (never `"3 cards"`), a 1-sentence `unswappable_rationale`, and optional `morph_group_id` for deliberate multi-frame Morph pairs.
 
 ```markdown
-### Confirmed Brand DNA & Creative Brief
+### Confirmed Brand DNA & `blueprint.json` Brief
 - **Brand & Source Assets:** [name · logo file inspected via read_file · `theme.json` + `brand_dna.json` generated]
 - **6 Logo Traits:** Corners `[sharp/balanced/organic · Npt]` · Stroke `[Npt]` · Polarity `[light/dark]` · Surfaces `[#4% / #8% / #14%]` · Motif `[cue]` · Type Match `[display + body + ea/cs]`
 - **Auto-Inferred Baseline:** [language · LTR/RTL · 16:9 · WCAG AA >= 4.5:1 · digits]
 - **Decision & Skeptic:** [final-5-min outcome · #1 objection killed]
 - **Room Physics & Sector:** [live / pre-read / kiosk · sector archetype · banned cliché]
 - **Proof & Climax Slides:** [real data sources · 1–2 hero/climax slides]
-- **Routed Skill Sequence:** [exact ordered ppt-* specialists + Skill #28 toolkit QA]
+- **Blueprint Gate:** `blueprint.json` validated via `blueprint_gate.py` (unique `(A1, A2)`, `>=4` idea categories, `.ppt_history.jsonl` checked)
+- **Routed Skill Sequence:** [exact ordered ppt-* specialists + `ooxml_primitives.py` + Skill #28 toolkit QA]
 
-| # | Action Title / Insight | Layout Archetype (No Consecutive Repeat!) | Visual / Data Element | Motion / Role |
+| # | Action Title / Insight | A1 Topology + A2 Focal Device (Unique!) | Idea IDs | A3 Motion / Morph Group |
 | :-: | :--- | :--- | :--- | :--- |
-| 1 | [Cover title] | Full-bleed dark/light brand hero | Logo + subtle motif | Calm intro |
-| 2 | [Conclusion-first summary] | Asymmetric 40/60 split + 3 KPI anchors | Derived-tint tiles | Climax / Anchor |
-| 3 | [Proof point 1] | Native chart left + 2-line takeaway right | Brand chart ramp | Highlighted series |
-| 4 | [Mechanism / flow] | Horizontal process / timeline ribbon | Vector nodes | Morph `byObject` |
+| 1 | [Cover title] | Full-Bleed Cutout + Text/Video-in-Mask | `ID-x, ID-y` | Calm intro |
+| 2 | [Conclusion-first summary] | Asymmetric Editorial Split (30/70) + Monumental Stat | `ID-a, ID-b` | Climax / Anchor |
+| 3 | [Proof point 1] | Architectural Band + Native Spotlight Chart | `ID-c, ID-d` | By-Series build |
+| 4 | [Mechanism / flow] | Off-Canvas Panoramic Strip + Sculpted Vector | `ID-e, ID-f` | `morph_group_id: g1` |
 ```
 
 ---
@@ -97,7 +101,11 @@ Before generating code or XML, lock a **Slide-by-Slide Storyboard** enforcing th
 Execute these 5 stages before declaring any presentation complete:
 
 1. **Structural & Story Audit:** Does every slide serve one clear insight? Are Action Titles conclusion-first (no trailing periods)? Does the deck kill the skeptic's #1 objection?
-2. **Layout Rhythm Audit:** Confirm **zero consecutive identical layouts** (except continuous Morph pairs), `>= 30%` whitespace, `>= 0.5"` margins, and proper RTL mirroring where applicable.
+2. **Anti-Template & Layout Rhythm Audit:** Run:
+   ```powershell
+   python scripts/pptx_toolkit/anti_template_gate.py out.pptx --blueprint blueprint.json --record-history
+   ```
+   Confirm Spatial Jaccard/IoU `< 0.55` across unrelated slides, max `1` uniform N-card grid per deck, Bento `max_area/min_area >= 1.8`, zero stamped `add_chrome()` header/pill/footer repetition, intentional canvas polarity shifts, and `< 30%` cross-project history overlap.
 3. **Brand DNA & Contrast Audit:** Run:
    ```powershell
    python scripts/pptx_toolkit/brand_dna.py --audit-pptx out.pptx --brand-dna brand_dna.json --strict
@@ -108,11 +116,11 @@ Execute these 5 stages before declaring any presentation complete:
    python scripts/pptx_toolkit/slide_text.py out.pptx --check-placeholders
    python scripts/pptx_toolkit/office/validate.py out.pptx [--original src.pptx] --strict -v
    ```
-5. **Cold-Eye Visual Render Critique:** Export thumbnails/keyframes via `thumbnail.py` (or `soffice.py` + `pdftoppm` / PowerPoint COM) and inspect every slide fresh as an external art director — checking clipping, wrap breaks, alignment drift, contrast, and cliché creep (no title accent lines, no decorative edge bars). Fix defects once and re-verify only modified slides.
+5. **Cold-Eye Visual Render Critique:** Export thumbnails/keyframes via `thumbnail.py` (or `soffice.py` + `pdftoppm` / PowerPoint COM) and inspect every slide fresh as an external art director — checking clipping, wrap breaks, alignment drift, contrast, and cliché creep (no title accent lines, no decorative edge bars, no uniform rounded-rect card slop). Fix defects once and re-verify only modified slides.
 
 ---
 
 ## Downstream Handoff Instruction
 
-When invoking any specialist skill after brief approval, attach the Confirmed Brand DNA Brief and Storyboard and state:
-> *"The Brand DNA Brief, 6 Logo Visual Language Traits, and Storyboard are locked above. Skip duplicate discovery questions; inherit `theme.json` and `brand_dna.json` verbatim, enforce zero consecutive layout repeats, and pass the 5-Stage Critique & QA Gate."*
+When invoking any specialist skill after brief approval, attach the Confirmed Brand DNA Brief and `blueprint.json` and state:
+> *"The Brand DNA Brief, 6 Logo Visual Language Traits, and validated `blueprint.json` are locked above. Skip duplicate discovery questions; inherit `theme.json` and `brand_dna.json` verbatim, build from a blank 16:9 canvas with `ooxml_primitives.py` (zero template cloning or `scene_composer.py` presets), and pass `anti_template_gate.py` + `office/validate.py --strict`."*

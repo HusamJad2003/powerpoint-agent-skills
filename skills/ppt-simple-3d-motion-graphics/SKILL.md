@@ -5,13 +5,18 @@ description: "Native PowerPoint 3D: .glb models, 5 animations, bevels, flip card
 
 # Simple 3D Motion Graphics in PowerPoint
 
-Native 3D depth without Blender: `.glb`/`.fbx` models, 5 native animations, beveled isometric shapes, and **3D camera orbits**.
+Bespoke native 3D depth without Blender: `.glb` models, 5 native animations, extruded `<a:scene3d>` / `<a:sp3d>` geometry, and **3D camera orbits** authored from scratch via `ooxml_primitives.py`.
 
 > **Protocol:** [`UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md`](../../docs/guides/UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md)
+> **Zero-Template Mandate (`v9.0`):** Never clone `.pptx`/`.potx` templates, never call `scene_composer.py` presets, and never repeat a card/column skeleton across slides or projects. Every deck starts from a blank 16:9 canvas with Brand DNA tokens only, synthesizes bespoke A1–A6 primitives from the 830-idea bank (`idea_bank.py --synthesize`) into a validated `blueprint.json` (`blueprint_gate.py`), builds from scratch with `ooxml_primitives.py`, and must pass `anti_template_gate.py` + `office/validate.py --strict`.
+
+## Bespoke 3D Synthesis & Idea-DNA (60 Bank Ideas)
+- **Idea Bank Link (`60` mapped ideas):** Synthesize bespoke 3D focal devices and camera choreography from `data/powerpoint_ideas_bank.json` via `python scripts/pptx_toolkit/idea_bank.py --synthesize --topic "<topic>" --slides N` (maps to **A1**: Exploded Isometric Z-Stack, Radial/Orbital Field; **A2**: 3D `.glb`/Perspective Object, Sculpted Vector/Liquid Tube; **A3**: `<a:scene3d>` Flip/Explode).
+- **Programmatic `<a:scene3d>` / `.glb` Builds:** Emit `<a:scene3d>` cameras and `<a:sp3d>` bevel/extrusion XML from scratch via `scripts/pptx_toolkit/ooxml_primitives.py` (with `morph_group_id` in `blueprint.json` for multi-slide orbits/flips) — never call `scene_composer.py` canned 3D scenes.
 
 ## When to Use
-- Product spins (`Arrive`, `Turntable`, `Swing`, `Jump & Turn`, `Leave`), 3D flipping photo cards, glass cylinders, or camera orbit Morph decks.
-- Extruding 2D shapes into isometric pedestals/cards using `3-D Format`.
+- Bespoke product spins (`Arrive`, `Turntable`, `Swing`, `Jump & Turn`, `Leave`), 3D flipping editorial objects, sculpted glass cylinders, or camera orbit Morph sequences.
+- Extruding custom 2D vector geometry into isometric pedestals/layers using `<a:scene3d>` + `<a:sp3d>` (`3-D Format`).
 
 ## Core Parameters & Guards
 - **Assets:** Keep `.glb` **`< 5–15 MB`** (avoid restricted `.fbx`); keep model `Bring to Front` on every Morph-paired slide — never slap scrims *over* PBR models.

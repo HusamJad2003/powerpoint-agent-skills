@@ -103,7 +103,7 @@ Auth: OAuth2 bearer token scope **`https://www.googleapis.com/auth/presentations
 
 Ready-to-paste Apps Script container-bound to Google Sheets:
 - **`onOpen()`** adds a custom **`Slides Bridge`** menu (`Generate Decks`, `Refresh Linked Charts`).
-- **`generateDecksFromSheet()`** reads config IDs from **`PropertiesService.getScriptProperties()`** (`TEMPLATE_PRES_ID`, `OUTPUT_FOLDER_ID` — **zero hardcoded IDs or tokens!**), copies the Slides template per row, replaces every `{{ColumnHeader}}` token, refreshes linked Sheets charts (`chart.refresh()`), optionally exports a companion PDF to Drive, and writes back `SlidesUrl` + `PdfUrl`!
+- **`generateDecksFromSheet()`** *(for user-supplied existing Google Slides mail-merge files only — new bespoke decks start from a blank 16:9 canvas)* reads config IDs from **`PropertiesService.getScriptProperties()`** (`TEMPLATE_PRES_ID`, `OUTPUT_FOLDER_ID` — **zero hardcoded IDs or tokens!**), copies the user-supplied Slides file per row, replaces every `{{ColumnHeader}}` token, refreshes linked Sheets charts (`chart.refresh()`), optionally exports a companion PDF to Drive, and writes back `SlidesUrl` + `PdfUrl`!
 - **`refreshAllLinkedChartsInDeck(presentationId)`** refreshes every `SheetsChart` across all slides safely.
 - **`exportPresentationToPdf(presentationId, folderId, fileName)`** exports clean PDF via Drive MIME conversion.
 

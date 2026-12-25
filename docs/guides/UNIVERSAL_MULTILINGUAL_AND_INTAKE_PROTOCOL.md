@@ -1,12 +1,12 @@
-# Universal Multilingual Execution, Interactive Intake & Craft Protocol
+# Universal Multilingual Execution, Interactive Intake & Zero-Template Craft Protocol (`v9.0`)
 
-Engineering specification governing all **28 PowerPoint AI Agent Skills** in **`powerpoint-agent-skills` v8.1** (`1` Master Studio Orchestrator + `27` Granular `ppt-*` Specialist Skills + executable `scripts/pptx_toolkit/`).
+Engineering specification governing all **29 PowerPoint AI Agent Skills** in **`powerpoint-agent-skills` `v9.0`** (`1` Master Studio Orchestrator + `28` Granular `ppt-*` Specialist Skills + executable `scripts/pptx_toolkit/`).
 
 This protocol establishes three non-negotiable guarantees across every presentation, 3D motion graphic, Morph choreography, interactive deck, game, and OOXML/VBA automation script:
 
 1. **Universal Any-Language Execution** — Native operation in any human language, script, and regional locale worldwide (LTR, RTL, CJK, Indic, BiDi) inside Microsoft PowerPoint.
-2. **Mandatory Interactive Discovery Interview** — Structured 2-round maximum intake before building, capturing exact visual aesthetics, palette, typography, script direction, motion choreography, interactivity, and deliverables.
-3. **Anti-AI-Slop Craft Contract** — Studio-grade visual, mechanical, and verification standards that eliminate generic AI-generated slide templates.
+2. **Mandatory Interactive Discovery Interview + Pre-Build `blueprint.json` Gate** — Structured 2-round maximum intake followed by multi-axis 830-idea synthesis (`idea_bank.py --synthesize`) and validated bespoke `blueprint.json` (`blueprint_gate.py`).
+3. **Zero-Template & Anti-AI-Slop Craft Contract (`v9.0`)** — Hard programmatic gates (`anti_template_gate.py` + `office/validate.py --strict`) that abolish template cloning, canned `scene_composer.py` presets, stamped `add_chrome()` headers/footers, and uniform rounded-rect card slop.
 
 ---
 
@@ -88,18 +88,18 @@ If unresolved technical details remain (e.g., exact Morph sequence or chart data
 
 If the user signals speed (*"use recommended defaults"*, *"surprise me"*, *"skip questions"*), skip the interview, emit the compact Pre-Build Brief + Storyboard once (declaring Brand DNA extraction or sensible fallback defaults), and build immediately.
 
-### 2.4 Pre-Build Confirmation Brief & Storyboard Template
+### 2.4 Pre-Build Confirmation Brief & `blueprint.json` Contract (`v9.0`)
 
 ```markdown
-### Pre-Build Brand DNA & Creative Brief
+### Pre-Build Brand DNA & Bespoke Blueprint Brief
 - **Brand DNA & 6 Logo Traits:** `<logo inspected>` · Corners `<Npt>` · Stroke `<Npt>` · Polarity `<light/dark>` · Surfaces `<#4%/#8%/#14%>` · Motif `<cue>`
 - **Auto-Inferred Baseline:** `<language · LTR/RTL/CJK · 16:9 · WCAG AA >= 4.5:1 · digits>`
 - **Decision, Skeptic & Room Physics:** `<final-5-min goal · #1 objection · live/pre-read/kiosk · sector>`
 - **Proof & Climax Slides:** `<real data sources · 1–2 hero slides>`
-- **Color Palette (`theme.json`):** `dk1/lt1/dk2/lt2/accent1..6/hlink/folHlink` (WCAG AA checked)
+- **Color Palette (`theme.json`):** `dk1/lt1/dk2/lt2/accent1..6/hlink/folHlink` (WCAG AA checked; intentional polarity shifts planned)
 - **Typography:** Display `<font>` · Body `<font>` · Script slots (`latin`/`ea`/`cs`)
-- **Zero-Consecutive-Repeat Storyboard:** `<Slide # -> Action Title -> Unique Layout -> Visual -> Motion>`
-- **Tooling & Verification:** `scripts/pptx_toolkit/` (`apply_theme.js`, `slide_text.py`, `validate.py`, `brand_dna.py --audit-pptx`, `thumbnail.py`)
+- **Validated `blueprint.json`:** Generated via `idea_bank.py --synthesize` (2–3 ideas/slide across `>=4` categories, unique `(A1, A2)` pairs, `content_metaphor`, `unswappable_rationale`, `morph_group_id`) and verified by `blueprint_gate.py`
+- **Tooling & Verification:** `scripts/pptx_toolkit/` (`ooxml_primitives.py`, `apply_theme.js`, `slide_text.py`, `anti_template_gate.py`, `office/validate.py --strict`, `brand_dna.py --audit-pptx --strict`, `thumbnail.py`)
 - **Active Skill Route:** `<orchestrator + exact ppt-* specialist skill sequence>`
 ```
 
@@ -107,16 +107,18 @@ Ask for a crisp `"Approved — build"` (or adjustments) before heavy generation 
 
 ---
 
-## 3. Anti-AI-Slop Craft Contract & 5-Stage Art-Director Critique
+## 3. Zero-Template & Anti-AI-Slop Craft Contract (`v9.0`)
 
-Every skill in this library enforces an explicit quality floor to prevent generic, template-looking AI slides.
+Every skill in this library enforces a hard **Zero-Template Mandate**: never clone `.pptx`/`.potx` templates, never call `scene_composer.py` presets (deprecated / reference-only), never stamp repeated `add_chrome()` header/pill/footer frames across slides, and never repeat uniform N-card/column grids across slides or projects. Every new deck starts from a bare 16:9 (`13.333" × 7.5"`) blank canvas with Brand DNA tokens only and builds bespoke geometry with `ooxml_primitives.py`.
 
 ### 3.1 Explicitly Banned Anti-Patterns
 
+- **Banned Template Cloning & Canned Presets:** Starting new decks from `.pptx`/`.potx` templates, "Template OS" kits, `unpack.py`/`add_slide.py` template cloning, or `scene_composer.py` canned scenes.
+- **Banned Stamped Chrome & Card Slop:** Calling a global `add_chrome()` wrapper that stamps identical logo boxes, top-right pills, title bands, and footers onto every slide; wrapping `>1` slide per deck in uniform N-card rounded-rectangle rows; Bento grids with `max_area / min_area < 1.8`; monochromatic canvas stagnation.
 - **Banned Default Look:** Generic dark-navy/black background covered in glowing neon cyan/purple bordered rectangles, **title accent underlines**, **decorative edge bars / single-side card stripes**, or **rogue stock Office blue/orange (`4472C4`, `ED7D31`, `5B9BD5`, `A5A5A5`)**.
 - **Banned Typography Slop:** All-same-weight text, undersized body copy (`< 12 pt` except footers), unadjusted CJK/Indic line-height, broken cursive RTL shaping from `Morph: Characters`, or reversed Arabic Presentation Forms (`\uFB50-\uFEFF`).
 - **Banned Motion Slop:** Random unrelated entrance animations on every bullet; unlinked shapes snapping instead of gliding; zero return state in multi-slide demos.
-- **Banned Visual Density:** Consecutive identical slide layouts, jamming more than 1 core message per consulting slide, burying KPIs inside decorative frames, or clipping labels across edges.
+- **Banned Visual Density:** Unrelated slides with Spatial Jaccard/IoU `>= 0.55`, jamming more than 1 core message per consulting slide, burying KPIs inside decorative frames, or clipping labels across edges.
 - **Banned Broken Morph Mechanics:** Duplicate `!!` names on the same slide, missing Z-order masking behind sliding drawers, or unnormalized rotation angles (`< 0` or `>= 21600000` OOXML units).
 
 ### 3.2 Required Studio Craft Standards
@@ -134,7 +136,8 @@ Run (1) Story/Insight audit, (2) Zero-consecutive-repeat layout rhythm audit, (3
 | Artifact Type | Mandatory Verification Gate |
 | :--- | :--- |
 | **Brand & Contrast (`.pptx`)** | `python scripts/pptx_toolkit/brand_dna.py --audit-pptx out.pptx --brand-dna brand_dna.json --strict` — zero rogue stock Office colors, zero theme drift, WCAG AA verified |
-| **PowerPoint (`.pptx`)** | `slide_text.py --check-placeholders`, `office/validate.py [--original] --strict -v` (XSD, charts, `<p:timing>`, tags, themes, **RTL/Morph**), **and** visual PNG critique (`thumbnail.py` / `soffice.py` / PowerPoint COM) |
+| **Pre-Build Blueprint (`blueprint.json`)** | `python scripts/pptx_toolkit/blueprint_gate.py blueprint.json` — unique `(A1, A2)` pairs, valid 830-bank IDs across `>=4` categories, `content_metaphor`, `unswappable_rationale`, `.ppt_history.jsonl` check |
+| **PowerPoint (`.pptx`)** | `slide_text.py --check-placeholders`, `anti_template_gate.py out.pptx --blueprint blueprint.json --record-history`, `office/validate.py [--original] --strict -v` (XSD, charts, `<p:timing>`, tags, themes, **RTL/Morph**, **anti-template**), **and** visual PNG critique (`thumbnail.py` / `soffice.py` / PowerPoint COM) |
 | **Animated GIFs (`.gif`)** | Two-pass `palettegen`/`paletteuse`, lightweight `< 3 MB` size, smooth frame-to-frame pixel delta verification (moving Morph steps present, zero single-frame glitch spikes), zero leftover temporary export files |
 | **RTL / Multilingual Decks** | Verify `rtl="1"` / `algn="r"`, populated `<a:cs>`/`<a:ea>` font slots, mirrored navigation/arrows, zero `byChar` Morph on cursive/Indic scripts, zero Presentation Forms hacks |
 | **Interactive Decks & Games** | Verify every hyperlink, Action button, Zoom target, Trigger click path, and Kiosk setting prevents dead-end slides |

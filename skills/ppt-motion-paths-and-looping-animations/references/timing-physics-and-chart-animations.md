@@ -320,4 +320,4 @@ Cross-reference all **15 Motion Graphics, Loops & Kinetic Type Recipes** inside 
 | `[ZtQTMWVTFMw]` | One Skill PPT | Animated Image Brush Mask Reveal |
 | `[MoidpS7oop0]` | PowerPoint World | Quad-Hub Triggers + `90%` Auto-Reverse Button Press |
 
-**Executable Shortcut:** Run `python scripts/pptx_toolkit/scene_composer.py --scenes radial_orbit_carousel,counterweight_kpi_gauges,parallax_depth_scroll` — pairs directly with `brand_dna.py` hues and WCAG `>= 4.5:1` contrast.
+**Bespoke `v9.0` Workflow:** Run `python scripts/pptx_toolkit/idea_bank.py --synthesize --topic "<topic>" --slides N` to pull from the 71 motion/loop bank ideas, validate `blueprint.json` (`blueprint_gate.py`), author `<p:timing>` paths and triggers from scratch with `scripts/pptx_toolkit/ooxml_primitives.py` (using Brand DNA tokens and WCAG `>= 4.5:1` contrast), and pass `anti_template_gate.py` + `office/validate.py --strict`. *(Never call deprecated `scene_composer.py` presets.)*

@@ -50,7 +50,7 @@ Requires **PowerPoint 2019, 2021, or Microsoft 365**.
 ### Essential `Zoom` Contextual Tab Settings
 Select any inserted Zoom thumbnail to open **`Zoom`**:
 1. **`Return to Zoom`:**
-   - **CHECK** for hub-and-spoke Q&A decks so clicking at the end of a slide/section zooms smoothly *back* to your hub.
+   - **CHECK** for bespoke interactive Q&A portals so clicking at the end of a slide/section zooms smoothly *back* to your custom hub. *(Zero-Template Rule: never reuse a generic static center-oval quad-hub or identical 4-tile grid template across projects — design the hub spatial topology from the deck's `content_metaphor` in `blueprint.json`.)*
    - **UNCHECK** if a section flows linearly into subsequent chapters—and add a corner Return button (`Hyperlink to: First Slide`).
 2. **`Zoom Border > No Outline`:** Always remove the default gray frame.
 3. **`Zoom Effects > Reflection > None`:** Remove dated default reflections.

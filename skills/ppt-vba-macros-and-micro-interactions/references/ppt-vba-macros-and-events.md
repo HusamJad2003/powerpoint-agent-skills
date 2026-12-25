@@ -170,7 +170,7 @@ End Sub
 
 ---
 
-## 5. Error-Safe Template & Dynamic Shape / Tag Automation
+## 5. Error-Safe Blank-Canvas & Dynamic Shape / Tag Automation
 
 PowerPoint lacks Excel's `Application.ScreenUpdating`, and calling `MsgBox` inside automated loops breaks headless runners. Use **`On Error GoTo`**, defensive type checks, and **`Shape.Tags`** (invisible key/value metadata that survives localization & Arabic UI text!).
 
@@ -284,22 +284,26 @@ ErrHandler:
 End Sub
 ```
 
-### Direction B: Excel Pushes Chart/Range into Branded PowerPoint Template
-*(Run from Excel — keeps one click inside the finance/reporting workbook!)*
+### Direction B: Excel Builds a Blank-Canvas 16:9 PowerPoint Deck Programmatically
+*(Run from Excel — creates a fresh 16:9 blank canvas with Brand DNA tokens instead of cloning a `templatePath` file! Open an existing `.pptx` ONLY when the user explicitly supplies one to update.)*
 ```vba
 Option Explicit
 
-Public Sub ExportRangeToPpt(ByVal templatePath As String, ByVal outPptxPath As String, _
-                            ByVal rngAddress As String)
+Public Sub ExportRangeToBlankPpt(ByVal outPptxPath As String, ByVal rngAddress As String, _
+                                 Optional ByVal bgRgb As Long = 16317691) ' #F8FAF8 Brand DNA token
     Dim ppt As Object, pres As Object, sld As Object
     Dim pasted As Object
 
     On Error GoTo ErrHandler
     Set ppt = CreateObject("PowerPoint.Application")
-    ' Note: modern desktop PPT often requires Visible=True or WithWindow:=False
-    Set pres = ppt.Presentations.Open(Filename:=templatePath, ReadOnly:=True, _
-                                      Untitled:=True, WithWindow:=False)
-    Set sld = pres.Slides(1)
+    ' Blank 16:9 canvas (960 x 540 pt = 13.333" x 7.5") — zero template cloning
+    Set pres = ppt.Presentations.Add(WithWindow:=0)  ' msoFalse
+    pres.PageSetup.SlideWidth = 960
+    pres.PageSetup.SlideHeight = 540
+    Set sld = pres.Slides.Add(1, 12)                 ' 12 = ppLayoutBlank
+    sld.FollowMasterBackground = 0                   ' msoFalse
+    sld.Background.Fill.Solid
+    sld.Background.Fill.ForeColor.RGB = bgRgb
 
     ActiveSheet.Range(rngAddress).CopyPicture Appearance:=1, Format:=2  ' xlScreen, xlPicture
     Set pasted = sld.Shapes.Paste(1)
@@ -315,7 +319,7 @@ CleanExit:
     Set pasted = Nothing: Set sld = Nothing: Set pres = Nothing: Set ppt = Nothing
     Exit Sub
 ErrHandler:
-    Debug.Print "ExportRangeToPpt Error " & Err.Number & ": " & Err.Description
+    Debug.Print "ExportRangeToBlankPpt Error " & Err.Number & ": " & Err.Description
     Resume CleanExit
 End Sub
 ```

@@ -1,37 +1,22 @@
-# Master Layouts, 12-Slot Theme Color Tokens & Typography
+# Brand DNA Theme Tokens, Tri-Slot Fonts & Slide Master Hygiene (`v9.0`)
 
 > Every PowerPoint path follows official English Microsoft 365 Desktop commands (`Tab > Group > Command`) with its **Expected Visual Result**.
+>
+> **Zero-Template Mandate (`v9.0`):** Slide Master is strictly a **Brand DNA Token Container** (12-slot Theme Colors, tri-slot `<a:latin>/<a:ea>/<a:cs>` Theme Fonts, `16:9` slide dimensions, and optional subtle page number). **NEVER** build rigid `.potx` corporate templates with pre-baked 2/3-column card boxes, header bars, or repeated `add_chrome()` frames that force every slide into the same skeleton! Every slide's spatial layout is composed bespoke from a blank `16:9` canvas via `blueprint.json` + `ooxml_primitives.py`.
 
 ---
 
-## 1. Parent vs. Child Slide Master Hierarchy
+## 1. Lightweight Slide Master Setup (Tokens ONLY, Zero Layout Locks)
 
 - **Click Path:** `View > Slide Master`
 - **Fast Shortcut:** Hold **`Shift`** + click the **`Normal View`** icon at the bottom-right status bar.
-- **Hierarchy Structure:**
-  - **Top Parent Slide (Theme Slide Master):** One large thumbnail at the very top. Controls global fonts, theme colors, repeating logos, background bands, slide numbers, and legal footers across **all** child layouts.
-  - **Child Layout Masters:** Indented thumbnails underneath (Title Slide, Section Header, Content + 2 Columns, Title Only, Blank, Custom). Control layout-specific placeholder positions.
+- **Token-Only Architecture:**
+  - **Top Parent Slide (Theme Slide Master):** Controls global **Theme Colors (12 slots)**, **Theme Fonts (`+Headings` / `+Body` across Latin/EA/CS)**, and optional subtle slide number.
+  - **Blank Child Layout (Default for All New Bespoke Slides):** Keep a clean **Blank** layout with **zero** pre-baked header bars, logo boxes, card placeholders, or decorative stripes so every slide starts fresh from `blueprint.json` A1–A6 primitives.
+  - **Suppress Background Graphics on Full-Bleed / Hero Slides:** Check `Slide Master > Background > Hide Background Graphics` whenever a slide uses full-bleed photography, dark climax polarity, or custom canvas geometry.
+  - **Lock Clean Defaults:** Format a borderless default text box with your `+Body` theme font and right-click → **`Set as Default Text Box`** (avoid locking heavy colored card rectangles as default shapes).
 
-### Step-by-Step Corporate Template Setup
-1. Select the **top parent thumbnail**.
-2. Open `Slide Master > Master Layout` and verify all **5 core placeholders** remain enabled: **Title**, **Text**, **Date**, **Slide Number**, and **Footer**.
-   - *Why:* Deleting Date/Footer on the parent master breaks font inheritance and triggers layout conflicts when merging decks.
-3. Insert your brand logo, subtle header accent line, or repeating background texture on the parent slide, then right-click → **`Send to Back`**.
-4. Insert dynamic slide numbers & disclaimers via `Insert > Slide Number` → check **`Footer`** and **`Slide number`** → `Apply to All`.
-5. **Suppress Global Graphics on Cover / Divider Slides:** Select the Title Slide child layout and check:
-   `Slide Master > Background > Hide Background Graphics`
-   *(Tip: If a master Home button disappears on a specific layout, uncheck this box.)*
-6. **Lock Brand Defaults:**
-   - Draw a rectangle → apply Accent 1 fill + `Shape Outline > No Outline` → right-click → **`Set as Default Shape`**.
-   - Format a text box with your body font, size, and color → right-click → **`Set as Default Text Box`**.
-7. **Create Reusable Child Layouts:**
-   - Right-click a layout → **`Duplicate Layout`** → **`Rename Layout`** (e.g., `Executive Action + 2 Charts`).
-   - Add editable slots via `Slide Master > Insert Placeholder` (`Content`, `Text`, `Picture`, `Chart`, `Table`).
-   - **Impact Display Title Formula:** For hero/divider layouts, set title placeholders to `60–96 pt`, `Line Spacing: Multiple 0.8`, and **`Align Text > Bottom`** so multi-line titles expand upward cleanly without colliding with body blocks.
-   - Delete unused default layouts so teammates only see approved options.
-8. **Exit & Reset:** Click `Slide Master > Close Master View`. On normal slides, apply layouts via `Home > Layout` or repair shifted boxes via `Home > Reset`.
-
-- **Expected Visual Result:** Consistent pixel-locked brand framing, crisp placeholders that accept text/photos in one click, and lightweight file size even in 60-slide decks.
+- **Expected Visual Result:** Updating a single Theme Color or Theme Font token cascades across every bespoke slide, chart, and vector shape — while every slide retains total geometric freedom (zero repetitive template look).
 
 ---
 
@@ -67,95 +52,29 @@
 
 ---
 
-## 4. Template Reuse, Slide Sorter & External Import Hygiene
+## 4. Legacy Deck Cleanup, Slide Sorter & External Import Hygiene
 
-1. **Structural Cleanup:** Switch to **`View > Slide Sorter`** to view the entire deck at once—delete filler slides and drag sections into clean narrative flow, then return to `View > Normal`.
-2. **Replacing Photos in Templates:** Drag images directly onto Picture Placeholders (or click the center icon). Fine-tune framing with `Picture Format > Crop`.
-3. **Importing Slides Safely:** When pasting slides copied from an external deck, right-click the thumbnail pane and pick:
-   - **`Use Destination Theme`** *(Preferred)*: Automatically maps incoming colors/fonts to your master and prevents duplicate Slide Masters.
-   - **`Keep Source Formatting`** *(Avoid unless necessary)*: Spawns an extra Slide Master inside your file, bloating size and polluting color pickers.
-4. **Built-In Icon Libraries:** Check template tail slides for cohesive icon packs—recolor imported SVG icons to a single neutral/white tone for instant harmony.
-5. **Convert Existing Slide to Master Template:** Strip sample text off a reference slide first → `Ctrl+A` → `Ctrl+C` → open `View > Slide Master` → select **top parent Master Slide** → **Paste** shapes/backgrounds globally before adding clean `Insert Placeholder` zones.
-6. **Deleting In-Use Default Layouts:** PowerPoint blocks deleting any layout currently used by a slide — close Master View, switch or delete the slide using it, return to `View > Slide Master`, then delete unneeded layouts. Disable Slide Numbers on Cover/Blank layouts via `Insert > Header & Footer` (uncheck `Slide number` → `Apply` to that layout).
+*(Use ONLY when cleaning or re-skinning a user-supplied existing `.pptx` — never to clone external template packs for a new project.)*
+
+1. **Structural Cleanup:** Switch to **`View > Slide Sorter`** to audit narrative flow and prune bloated slides, then return to `View > Normal`.
+2. **Importing Legacy Slides Safely:** When pulling an exhibit from a user-supplied legacy deck, right-click the thumbnail pane and pick **`Use Destination Theme`** (prevents orphaned duplicate Slide Masters; avoid `Keep Source Formatting`).
+3. **Purging Orphaned Masters:** Open `View > Slide Master` and delete any unused duplicate Masters left behind by legacy files.
 
 ---
 
-## 5. Advanced Governance: Template OS, Grid Systems & Master Motion
+## 5. Brand Governance, Grid Guides & Global Token Hygiene (`v9.0`)
 
-- **Template OS Architecture (`.pptx` / `.pptm`):** Organize master production files into 3 PowerPoint **Sections** (`Home > Section > Add Section`):
-  - **`Tools`** — precision layout grids, safe-margin overlays, color swatches, utility macros.
-  - **`Components`** — pre-built cards, KPI strips, panel layouts, icon banks.
-  - **`Animation Library`** — reusable `Animation Painter` donors for batch-applying waterfall delays.
-- **Precision Margin & Column Grid:** Use **`1.5 cm` outer safe margins** with **`12` vertical columns** (e.g., via `View > Guides` or the **`BrightSlide`** add-in). Set **`0 cm`** internal text box margins (`Format Shape > Text Options > Text Box`) for exact guide snapping.
-- **Slide-Master-Embedded Animations:** Apply transitions (`Transitions > Fade > Apply to All`) and subtle placeholder animations (e.g., `Fly In` on a Picture Placeholder border, or **bullet dimming**: `Fade (By 1st Level Paragraphs)` + **`After Animation`: light gray**) directly on child layouts so every new slide inherits motion automatically.
-- **Corporate Design Audit Add-in (`Slideroom`):** Run **`Corporate Design Check`** → **`Replace Color`** / **`Replace Text`** to enforce approved brand tokens (e.g., `Space Grotesk`) across legacy decks.
-- **Global Font Swap (Native):** `Home > Replace > Replace Fonts` replaces outdated font families across all slides in one click.
-- **Additional Curated Font Pairings:** `Bahnschrift` / `Franklin Gothic Medium Condensed` (compact Action Titles) · `Tucson MT Rockwell` / `Rockwell` · `Constantia` / `Franklin Gothic Book` · `Space Grotesk`.
-- **Palette Sourcing:** Build harmonious palettes via **Adobe Color** (Split Complementary), **`coolors.co`**, **`colorhunt.co`**, or **Pinterest** (`"presentation design [topic]"`) — paste swatch screenshot off-canvas for fast `Eyedropper` sampling. Use **`duotone.shapefactory.co`** for unified brand-tinted photography.
-- **Arabic / RTL Placeholder Fix:** Default English template placeholders occasionally misalign in RTL decks — delete misaligned default boxes and insert fresh text boxes/shapes with explicit `rtl="1"` / right align.
-- **Security & Distribution:** Encrypt sensitive master templates via `File > Info > Protect Presentation > Encrypt with Password`, or save playback-only decks as **`.ppsx`**.
+- **Precision Visual Guides (Not Rigid Templates):** Use **`1.5 cm` outer safe margins** with **`12` vertical guide columns** (`View > Guides`) as an invisible optical alignment reference while varying A1 spatial topologies slide-by-slide. Set **`0 cm`** internal text box margins (`Format Shape > Text Options > Text Box`) for exact snapping.
+- **Global Font Swap (Native):** `Home > Replace > Replace Fonts` replaces outdated font families across legacy decks in one click.
+- **Brand Palette & Photography Harmony:** Extract exact tokens via `brand_dna.py <logo>` (or refine via Adobe Color / `coolors.co`). Use **`duotone.shapefactory.co`** for unified brand-tinted photography.
+- **Arabic / RTL Hygiene:** Set explicit `rtl="1"` / `algn="r"` and `<a:cs>` complex-script fonts on bespoke text boxes; never inherit misaligned LTR default placeholders.
+- **Security & Distribution:** Encrypt sensitive decks via `File > Info > Protect Presentation > Encrypt with Password`, or save playback-only decks as **`.ppsx`**.
+- **830-Idea Bank Integration:** Query this skill's **166 mapped ideas** via `python scripts/pptx_toolkit/idea_bank.py --synthesize` to drive bespoke themes, polarity shifts, and brand-authentic craft.
 
 ---
 
-<!-- ARCHIVED_FULL_SKILL_DETAILS_V7 -->
-## Quick Reference Appendix (Archived Verbatim from `SKILL.md`)
+## 6. Verification Gate (`v9.0`)
 
-# PowerPoint Slide Master & Brand Themes
-
-Build reusable, brand-locked `.pptx` / `.potx` foundations where updating a color, font, logo, or layout **once** cascades automatically across every slide in the deck.
-
----
-
-## When to Use This Skill
-- Setting up a new corporate, client, or recurring presentation template from scratch.
-- Rebranding an existing presentation in minutes using custom **12-slot Theme Colors** and **Theme Fonts**.
-- Locking logos, legal disclaimers, slide numbers, and Home buttons across all layouts without bloating file size.
-- Designing custom content and picture placeholder layouts for non-designers on your team.
-- Importing slides from external templates safely without spawning duplicate Slide Masters.
-
----
-
-## Reference Guide
-- [Master Layouts, Theme Color Tokens & Typography Reference](./master-layouts-and-tokens.md) — Step-by-step parent vs. child master workflow, 12-slot theme color architecture, Hyperlink color lock, corporate font pairings, bold display placeholder math, Slide Sorter cleanup, and `Use Destination Theme` rules.
-
----
-
-## Core Execution Workflow
-1. **Open Slide Master:** `View > Slide Master` (Shortcut: **`Shift + Normal View icon`** in bottom-right status bar).
-2. **Edit the Top Parent Master First:** Select the largest top thumbnail (Theme Slide Master) to apply global fonts, colors, logo, footer, and disclaimers—keeping all **5 core placeholders** intact (`Title`, `Text`, `Date`, `Footer`, `Slide Number`).
-3. **Define 12-Slot Theme Colors:** `Slide Master > Colors > Customize Colors` → lock 4 Light/Dark base slots, populate `Accent 1–6` with brand HEX values, and copy `Hyperlink` HEX into `Followed Hyperlink`.
-4. **Define Theme Fonts:** `Slide Master > Fonts > Customize Fonts` → bind `+Headings` and `+Body` (e.g., `Segoe UI` / `Poppins` / `Arial` for clean corporate decks, or `Dubai` for multi-script decks).
-5. **Build Clean Child Layouts:** Duplicate layouts, add editable **`Insert Placeholder`** boxes (never static shapes!), check `Hide Background Graphics` on cover/divider layouts, rename clearly, and delete unused defaults.
-6. **Lock Defaults & Apply:** Set `Set as Default Shape` and `Set as Default Text Box`, click `Close Master View`, and apply layouts via `Home > Layout` + `Home > Reset`.
-
----
-
-## Expected Visual Result
-Every slide shares pixel-identical margins, logo placement, slide numbers, and cohesive brand colors. Switching a single Theme Color or Font instantly re-skins shapes, charts, tables, and headers across the entire deck with zero manual reformatting.
-
----
-
-## ALWAYS DO / NEVER DO
-
-### ALWAYS DO
-- **ALWAYS** apply global logos, footers, fonts, and colors on the **top-most parent Slide Master**, not on individual child layouts.
-- **ALWAYS** preserve all 5 core placeholders (`Title`, `Text/Content`, `Date`, `Footer`, `Slide Number`) on the parent master to protect inheritance when merging decks.
-- **ALWAYS** select colors from the **Theme Colors** top row (never `Recent Colors` / hardcoded RGB) so global theme switching cascades automatically.
-- **ALWAYS** set `Hyperlink` and `Followed Hyperlink` to the same HEX code so clicked navigation buttons never turn purple.
-- **ALWAYS** paste external slides using **`Use Destination Theme`** to avoid duplicate Slide Masters and bloated files.
-
-### NEVER DO
-- **NEVER** draw regular shapes (`Insert > Shapes`) or static pictures on a child layout expecting collaborators to type or drop photos inside them—use **`Insert Placeholder`**.
-- **NEVER** paste company logos manually onto every individual slide (bloats file size and breaks alignment).
-- **NEVER** override fonts manually slide-by-slide instead of editing **Theme Fonts**.
-- **NEVER** leave unused clutter layouts in a shared corporate `.potx` template.
-
----
-
-## Protocol & Verification Gate
-
-Follow [`UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md`](../../../docs/guides/UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md) for multilingual execution, 2-round intake (Fast-Track skip + Pre-Build Brief), and Anti-AI-Slop rules.
-
-- **Intake focus:** Confirm (1) brand tone, (2) 12-slot palette HEX + locked `Hyperlink`, (3) language/bilingual/RTL/CJK fonts, (4) child layout inventory (`8` core: Cover, Divider, Title+Content, 2/3-Col, Chart+Insight, KPI, Photo Grid, Quote, Closing), (5) logo/legal/date/footer/slide #/Home button, (6) `.potx`/`.pptx`/`python-pptx`, ratio (`16:9`/`4:3`/A4), B&W print.
-- **Tri-slot & RTL master:** Bind `a:latin`, `a:cs`, `a:ea` (`1.15–1.35×` line spacing for diacritics/CJK); mirror title/logo/footer/slide #/nav rail horizontally for RTL with default `rtl="1"` + `algn="r"` placeholders; default templates to `Objects`/`Words` Morph (never `byChar` on cursive).
-- **Verify:** All 5 parent placeholders intact (`Title`, `Text`, `Date`, `Footer`, `Slide Number`), Theme Color slots only (zero rogue RGBs), `Hyperlink == Followed Hyperlink`, real `Insert Placeholder` boxes, zero duplicate Masters, `Home > Reset` snaps cleanly, WCAG AA `>= 4.5:1` + `View > Grayscale`. Handoff via [`powerpoint-studio-orchestrator`](../../powerpoint-studio-orchestrator/SKILL.md).
+Follow [`UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md`](../../../docs/guides/UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md):
+- **Tokens Only:** Confirm Slide Master defines 12-slot Theme Colors (`Hyperlink == Followed Hyperlink`), tri-slot fonts (`<a:latin>`, `<a:cs>`, `<a:ea>`), and zero pre-baked card/column/chrome boilerplate.
+- **QA Gates:** Run `brand_dna.py --audit-pptx out.pptx --brand-dna brand_dna.json --strict`, `anti_template_gate.py out.pptx --blueprint blueprint.json`, and `office/validate.py out.pptx --strict -v`. Handoff via [`powerpoint-studio-orchestrator`](../../powerpoint-studio-orchestrator/SKILL.md).

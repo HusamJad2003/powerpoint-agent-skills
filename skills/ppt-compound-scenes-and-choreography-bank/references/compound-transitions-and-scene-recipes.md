@@ -1,6 +1,8 @@
-# Compound Transitions, 16 Executable Scene Blueprints & 12 Delivery Playbooks (`v8.2`)
+# Compound Transitions, A1–A6 Bespoke Choreography Primitives & 12 Delivery Playbooks (`v9.0`)
 
 Operational engineering recipes for **`ppt-compound-scenes-and-choreography-bank` (Skill #29)**. Every cited video ID comes strictly from `all_powerpoint_673_urls.csv` or `NEW_IDEAS_EXPANSION_2026.md`.
+
+> **Zero-Template Mandate (`v9.0`):** `scene_composer.py` is **DEPRECATED / REFERENCE-ONLY** — NEVER invoke it to generate project slides. Instead, synthesize bespoke A1–A6 primitives from all 830 ideas via `idea_bank.py --synthesize`, validate `blueprint.json` with `blueprint_gate.py`, and compose slides from scratch on a blank 16:9 canvas using `ooxml_primitives.py`.
 
 ---
 
@@ -33,26 +35,20 @@ Operational engineering recipes for **`ppt-compound-scenes-and-choreography-bank
 
 ---
 
-## 2. All 16 `scene_composer.py` Executable Scene Blueprints
+## 2. Six Orthogonal A1–A6 Composition Axes (Replacing Canned `scene_composer.py` Presets)
 
-| # | Exact Scene ID | Slides | Primary Motion & XML Contract | Brand DNA Hook | RTL Mirror Behavior |
-| :-: | :--- | :---: | :--- | :--- | :--- |
-| 1 | `cinematic_title_cutout` | 2 | Cutout hero mask → zoom-in `byObject` Morph | Primary banner + `geometry_hints` radius | Title right-aligned, hero cutout left |
-| 2 | `panoramic_morph_timeline` | 2 | Off-canvas camera track shifting milestone strip | Tinted lane + primary stroke line | Milestones flow right→left |
-| 3 | `bento_morph_drilldown` | 2 | 6-card Bento → 1 card expands, 5 dim | Hue-tinted `8%` cards + `14%` border | Columns reversed right→left |
-| 4 | `3d_perspective_flip` | 2 | `<a:scene3d>` + `<a:sp3d>` tilt showcase → flip | Primary solid card + bevel depth | Copy `rtl="1"` right-aligned |
-| 5 | `3d_exploded_layers` | 2 | Stacked 3D layers → vertical explosion + specs | Layered primary/secondary/accent ramp | Callouts anchored left side |
-| 6 | `parallax_depth_scroll` | 2 | 3-layer differential scale (`bg`/`mid`/`fg`) | Hue-tinted depth planes | Parallax shifts right→left |
-| 7 | `liquid_glass_lens` | 2 | Frosted glass lens gliding across KPI track | Translucent brand tint + specular edge | Lens glides right→left |
-| 8 | `split_before_after` | 2 | `50/50` → `22/78` contrast reveal | Neutral slate vs brand accent hero | Problem `22%` right, Solution `78%` left |
-| 9 | `radial_orbit_carousel` | 2 | 5-node 3D ellipse orbit spotlight rotation | Active node accent + muted rear nodes | Active index advances CCW |
-| 10 | `counterweight_kpi_gauges` | 2 | Segmented gauge + counterweight needle sweep | Brand ramp + colorblind-safe status | Labels mirrored R→L |
-| 11 | `3d_glass_liquid_tubes` | 2 | Translucent cylinders + rising liquid columns | Primary/secondary/accent liquid gradients | Column labels R→L |
-| 12 | `accordion_workspace_tabs` | 2 | Full-height spines sliding open active panel | Stacked brand tint spines | Spine rail docked on right edge |
-| 13 | `interlocking_drawers` | 2 | Z-order masked drawers sliding out of anchor | Anchor dark/primary + crisp drawer | Drawer slides leftward |
-| 14 | `newspaper_macro_zoom` | 2 | Multi-column editorial spread → hero zoom | Editorial muted bg + accent highlight | Top-right column prioritized |
-| 15 | `scqa_executive_decision` | 1–2 | Action Title + native chart + recommendation | Zero stock Office blue; WCAG `>=4.5:1` | Chart & summary card mirrored |
-| 16 | `interactive_hub_closing` | 1 | Multi-tile navigation hub + crisp CTA | Brand banner + clear contrast tiles | Tile grid reads R→L |
+Instead of calling fixed-coordinate `scene_composer.py` blueprints (deprecated), compose every slide uniquely in `blueprint.json` by combining **6 orthogonal primitive axes** drawn from `idea_bank.py --synthesize`:
+
+| Axis | Name | Bespoke Vocabulary (Mix Fresh Per Slide — Never Repeat `(A1, A2)`!) |
+| :-: | :--- | :--- |
+| **A1** | **Spatial Topology** | Asymmetric Editorial Split (`30/70`, `62/38`), Full-Bleed Cutout, Diagonal Tension, Radial/Orbital Field, Exploded Isometric Z-Stack, Off-Canvas Panoramic Strip, Macro-Zoom Editorial Spread, Interlocking Drawer/Spine, Monumental Centerpiece, Multi-Plane Parallax Stage, Broken-Grid Collage, Architectural Band |
+| **A2** | **Visual Focal Device** | Text/Video-in-Mask, Cutout Z-Overlap, 3D `.glb`/Perspective Object, Sculpted Vector/Liquid Tube, Counterweight Gauge, Book/Paper Curl, Single Frosted Glass Lens, Native Spotlight Chart, Typographic Sculpture, Interactive Zoom Portal |
+| **A3** | **Motion & OOXML Mechanic** | `!!` Morph Camera Pan/Zoom, 3-Layer Differential Parallax, `<a:scene3d>` Flip/Explode, `<p:timing>` Radial Bloom, Audio-Bookmark Loop, Split-Crop Curtain, On-Click Trigger Drawer/Quiz, Kinetic Type Waterfall/Swivel (Latin only), By-Series Chart Build, Slide-Zoom Hub, Deliberate Static Stillness (Pre-read) |
+| **A4** | **Typography Treatment** | Monumental Stat (`96–160 pt`), Split-Crop Action Headline, Vertical Spine Label, Outlined Z-Depth Type, Editorial Pull-Quote + Hairline, Bilingual Run-Split Caption |
+| **A5** | **Data / Narrative Form** | SCQA Answer-First Chart, MECE Waterfall/Bridge, Direct-Label Trend, Before→After State Shift, Journey/Process Rig, Spatial/Map Pin, Paradox Split, Evidence Dossier |
+| **A6** | **Surface & Lighting Layer** | Editorial Matte + `>=40%` Whitespace, Dark Cinematic Spotlight + Specular Rim, Single Focal Liquid-Glass Lens, Soft Neumorphic Relief, Editorial Paper Grain, High-Contrast Monochrome + 1 Accent |
+
+- **Implementation:** Build directly on a bare `13.333" × 7.5"` blank canvas using layout-agnostic helpers in `scripts/pptx_toolkit/ooxml_primitives.py`. Group intentional multi-frame Morph choreography under `morph_group_id` in `blueprint.json` so `anti_template_gate.py` exempts deliberate continuity frames.
 
 ---
 

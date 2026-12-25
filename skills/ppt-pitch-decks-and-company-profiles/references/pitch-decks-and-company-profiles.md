@@ -1,6 +1,6 @@
-# Pitch Decks, Company Profile Assembly, MBB Benchmarks & Template Sourcing
+# Bespoke Pitch Decks, Company Profiles & MBB Empirical Benchmarks (`v9.0`)
 
-> Empirical benchmarks, consulting Panel Slide rules, Template OS architecture, and rapid company-profile assembly workflows.
+> Empirical MBB benchmarks, consulting Panel Slide rules, bespoke blank-canvas narrative architecture, and connected Section Zoom hubs — **zero external template cloning or "Template OS"**.
 
 ---
 
@@ -45,113 +45,50 @@ When one Action Title requires 2–3 distinct proof charts side by side:
 
 ---
 
-## 3. Company Profile Rapid Customization Workflow
+## 3. Bespoke Blank-Canvas Company Profile & Pitch Workflow (`v9.0`)
 
-Turn an external `.pptx` template into a cohesive, bloat-free Company Profile in minutes:
+Build every Investor Pitch Deck and Company Profile **from scratch on a bare 16:9 blank canvas** — never by downloading or cloning external `.pptx` packs:
 
-1. **Extract & Vet First:** Unzip the `.zip` archive completely to disk (never edit inside an archive!), open `.pptx`, and click **`Enable Editing`**. Note whether downloads ship **with sample photos** vs. **placeholder-only** variants.
-2. **Prune & Reorder in `View > Slide Sorter`:** Delete irrelevant slides immediately and drag remaining slides into your exact narrative arc *before* touching body copy.
-3. **Audit Icon Library Slide:** Check the **last 2–4 slides** of downloaded templates — pros bundle matching SVG/vector icon sets there. Copy needed icons and recolor uniformly to white or brand accent.
-4. **Paste Hygiene When Combining Packs:** Right-click when pasting external slides → choose **`Use Destination Theme`** (maps automatically to your brand palette/fonts!). Only use `Keep Source Formatting` when preserving an isolated bespoke diagram, then delete orphaned duplicate Masters inside `View > Slide Master`.
-5. **Swap Content Cleanly:** Switch to `View > Normal`, replace text using **`Paste > Keep Text Only`** (prevents external font leaks), drag images straight onto **Picture Placeholders**, and recolor shapes/series strictly via **`Theme Colors`** row (`Shape Format > Shape Fill`, `Chart Design > Format Data Series`).
-6. **Arabic / RTL Template Check:** Default English placeholders sometimes misalign in RTL profiles — delete misbehaving default text boxes, insert clean fresh text boxes/shapes with `rtl="1"` / right align, and mirror arrow directions.
+1. **Draft Word / Dot-Dash Storyline First:** Lock the 10–12 conclusion-first Action Titles before opening PowerPoint or writing code. Verify **Horizontal Flow** (reading titles 1→N tells the entire investment thesis).
+2. **Extract Brand DNA & Synthesize `blueprint.json`:** Run `brand_dna.py <logo>` + `idea_bank.py --synthesize --topic "<pitch/profile>" --slides N --mode live --exclude-history` and validate `blueprint.json` via `blueprint_gate.py`.
+3. **Assign Unswappable Visual Metaphors Per Beat:** Give Problem, Market, Product, Traction, Team, and The Ask **distinct A1 spatial topologies and visual modalities** (e.g., full-bleed photo hero → monumental stat spread → native spotlight chart → asymmetric product mockup → custom timeline/process rig → dark climax Ask). Never recycle identical 3-card or 2-column frames across sections.
+4. **Build via `ooxml_primitives.py` & Enforce Hard QA:** Use Brand DNA Theme Color slots (`dk1/lt1/accent1`), lock one currency deck-wide, and pass `anti_template_gate.py` + `office/validate.py --strict`.
 
 ---
 
-## 4. Investor Pitch Deck Signature PowerPoint Patterns
+## 4. Investor Pitch Deck Signature Bespoke Patterns
 
-### Pattern A: Full-Screen Photo Placeholder Layout
-1. `View > Slide Master` → duplicate blank layout → rename `Full Screen Photo`.
-2. `Slide Master > Insert Placeholder > Picture` covering the full `16:9` canvas (`33.87 × 19.05 cm`).
-3. Every high-res hero image dropped into this layout auto-crops and aligns edge-to-edge without manual resizing.
+### Pattern A: Full-Bleed Editorial Hero Photo Frame
+1. Start from a bare `16:9` (`33.87 × 19.05 cm`) blank canvas (`Hide Background Graphics`).
+2. Insert high-res hero photography cropped edge-to-edge with a calibrated directional contrast scrim (`40%→100%`, mirrored right→left for RTL) and oversized typographic Action Title (`48–72 pt`).
 
 ### Pattern B: Connected `Section Zoom` Investor Hub
-1. Build 2-slide sections (`Market`, `Solution`, `Business Model`, `Traction`, `Ask`).
+1. Build 2-slide bespoke sections (`Market`, `Solution`, `Business Model`, `Traction`, `Ask`).
 2. Add a full-bleed background photo on Home Slide with **`Animations > Grow/Shrink` (`110%`, `Smooth Start/End`, `Auto-Reverse`, `With Previous`)** for calm cinematic depth.
 3. `Insert > Zoom > Section Zoom` → enable **`Zoom Background`** (transparent), **`Zoom Border > No Outline`**, and **`Return to Zoom`**.
 4. Connect bubbles with **White `7 pt` dashed lines** — set **`Cap type: Round`**, **`Join type: Round`**, **`Dash type: Dashed`** (forms crisp pill-shaped dots!).
 5. Optional invisible custom-icon Zoom trigger: export a transparent slide-sized rectangle as `.png` → select Zoom object → **`Zoom Tools > Change Image`**.
 
-### Pattern C: Production **Template OS** (`.pptx` / `.pptm`)
-For agencies or recurring pitch teams, organize a master file using **PowerPoint Slide Sections** (`Home > Section > Add Section`):
-- **`Tools` Section:** Layout grid guides (`1.5 cm` safe margins, `12` columns), color swatch chips, aspect-ratio testers, placeholder utilities.
-- **`Components` Section:** Pre-built battle-tested cards, KPI strips, Panel Slide skeletons, team grids, pricing tables, icon library.
-- **`Animation Library` Section:** Stored reusable animation recipes (`Animation Painter` donor shapes) for batch-applying waterfall delays and smooth curves in 1 click.
-
 ---
 
-## 5. Vetted Free Template & Palette Sourcing Directory
+## 5. Vetted Palette, Photography & Vector Asset Sources (Zero Template Cloning!)
 
 | Resource | Best Use | Practical Caution |
 | :--- | :--- | :--- |
-| **Microsoft Built-in (`"Bright Business Presentation"`)** | Fast corporate data/finance layout base | Customize theme colors & fonts in `Slide Master` |
-| **SlidesCarnival** | `35–40` slide packs, unlimited, ad-free, no signup | Replace stock icons/photos with real brand assets |
-| **SlidesGo** | Massive modern & education library (+ AI Maker) | Free tier requires attribution or watermark cleanup |
-| **FPPT / PowerPointify** | `7,000+` categorized free business/tech templates | Extract `.zip` before opening |
-| **Showeet** | Clean diagrams, infographics, charts, maps | Check aspect ratio (`16:9` vs `4:3`) |
-| **Envato** | Premium cohesive Company Profile packs | Prune extra Masters via `Use Destination Theme` |
-| **Presentation Magazine** | Legacy free deck catalog | Check user comments — previews are often limited |
-| **ColorHunt (`colorhunt.co`) / Coolors (`coolors.co`)** | Curated 4-color & 5-color palettes | Sample onto off-canvas swatch strip via `Eyedropper` |
-| **Pinterest** | Visual style reference (`"presentation design [topic]"`) | Paste screenshot off-canvas to sample harmonious palette |
-| **Unsplash / Pexels / Freepik** | Free high-res stock photography | Verify license/attribution & crop to `16:9` |
-| **`duotone.shapefactory.co`** | Consistent brand-tinted duotone photos | Great for matching mixed team/product photography |
+| **ColorHunt (`colorhunt.co`) / Coolors (`coolors.co`)** | Curated 4-color & 5-color palettes (when no logo exists) | Sample onto Brand DNA `theme.json`; enforce WCAG AA `>= 4.5:1` |
+| **Pinterest** | Visual art-direction inspiration (`"editorial design [topic]"`) | Extract mood/typography cues — never copy generic card templates |
+| **Unsplash / Pexels / Freepik** | Free high-res editorial photography | Verify license/attribution & crop cleanly to `16:9` |
+| **`duotone.shapefactory.co`** | Consistent brand-tinted duotone photos | Great for unifying mixed team/product photography |
 | **`vectorlogo.com`** | Clean SVG corporate/brand logos | `Graphics Format > Convert to Shape` to remove white backing |
 
 *(Reminder: Use `1` **dominant color** + `1` **contrast accent** + neutral grays — never assign a random rainbow hue to every column or pillar!)*
 
 ---
 
-<!-- ARCHIVED_FULL_SKILL_DETAILS_V7 -->
-## Quick Reference Appendix (Archived Verbatim from `SKILL.md`)
+## 6. Quick Archetype Arcs & `v9.0` Verification Gate
 
-# PowerPoint Pitch Decks & Company Profiles
-
-Combine **consulting-grade structural rigor** (empirical MBB benchmarks, Panel Slides, Action Titles) with **fast, spotless template & company-profile assembly** so investor decks, business plans, and corporate profiles ship sharp and bloat-free.
-
----
-
-## When to Use This Skill
-- Building a **startup / investor pitch deck** (Problem → Solution → Market → Business Model → Traction → Ask) or **executive business plan**.
-- Turning a downloaded template pack into a clean, branded **Company Profile** in minutes without breaking Slide Masters.
-- Structuring **multi-panel consulting slides** (mixed chart types unified by strict color encoding).
-- Setting up a **Template OS** (`.pptx` / `.pptm` organized into `Tools`, `Components`, and `Animation Library` Sections).
-- Vetting **free template libraries** and avoiding `.zip` / `Keep Source Formatting` master bloat.
-
----
-
-## Progressive Disclosure Reference
-- [Pitch Deck Structure, Company Profile Assembly, MBB Benchmarks & Template Sourcing](./pitch-decks-and-company-profiles.md) — Empirical 1,000 McKinsey slide stats, Top 5 consulting layouts, McKinsey/Bain/Oliver Wyman Action Title synthesis table, Panel Slides rules, Company Profile `Slide Sorter` workflow, connected `Section Zoom` investor roadmap (`7 pt` round-cap dashes), Template OS blueprint, and vetted free template/palette directory.
-
----
-
-## Quick Archetype Blueprints
 - **12-Slide Investor Pitch Arc:** Cover → Hook / One-Liner → Problem (Complication) → Solution / Product → Why Now → Market Size (TAM/SAM/SOM) → Business Model → Traction & KPIs → Competition / Moat → Go-To-Market → Team → The Ask & Roadmap (+ Q&A Appendix).
-- **10-Slide Company Profile Arc:** Cover → Who We Are (Mission/Vision) → By-the-Numbers KPI Strip → Core Services / Capabilities → Methodology / Process → Flagship Case Studies → Client Logos & Testimonials → Leadership Team → Milestones Timeline → Contact & Next Steps.
-
----
-
-## ALWAYS DO / NEVER DO
-
-### ALWAYS DO
-- **ALWAYS** draft your storyline in **Word / plain-text Dot-Dash** form and align with stakeholders on a **5-minute paper sketch** before designing slides in PowerPoint.
-- **ALWAYS** prune and reorder template decks inside **`View > Slide Sorter`** *before* editing individual slide contents.
-- **ALWAYS** paste external slides using **`Use Destination Theme`** when building a unified corporate profile (unless preserving one intentionally distinct exhibit).
-- **ALWAYS** check the **final slides of downloaded templates** for bundled icon libraries you can copy and recolor for instant visual consistency.
-- **ALWAYS** extract downloaded `.zip` template archives completely before opening the `.pptx` (and click `Enable Editing`).
-
-### NEVER DO
-- **NEVER** leave `Keep Source Formatting` unchecked across 5 mixed template packs — it multiplies duplicate Slide Masters, bloats `.pptx` file size, and breaks theme colors.
-- **NEVER** put raw multi-row spreadsheets or pie charts on live investor traction slides — use clean bars, lines, waterfalls, and 1-sentence Action Titles.
-- **NEVER** stretch photos into non-matching slots — drop them into `Slide Master > Insert Placeholder > Picture` (full-screen or shaped).
-- **NEVER** invent fake traction numbers, client logos, or citations in an investor pitch deck.
-- **NEVER** delete `Date` / `Footer` / `Slide Number` placeholders from the top Master Slide when adapting a company profile template.
-
----
-
-## Protocol & Verification Gate
-
-Follow [`UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md`](../../../docs/guides/UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md) for multilingual execution, 2-round intake (Fast-Track skip + Pre-Build Brief), and Anti-AI-Slop rules.
-
-- **Intake focus:** Confirm (1) archetype (Pre-Seed/Seed/Series A pitch, 10-slide Company Profile, Proposal, Business Plan, Template OS), (2) live (`5×5`) vs. read-ahead PDF vs. Zoom hub, (3) blank Master vs. existing `.pptx`/external pack + brand kit, (4) real metrics (TAM/SAM/SOM, ARR/MRR, YoY, team, ask) or `[PLACEHOLDER]`, (5) language/bilingual/RTL + locked currency (`$`/`€`/`£`/`SAR`/`AED`), (6) linear vs. Section Zoom + clickable `.pdf` + appendix.
-- **RTL & financials:** Mirror timelines, traction ramps, and Section Zoom maps right→left; BiDi-isolate tickers/amounts (`$2.5M Seed`) and URLs; lock one currency/grouping/fiscal calendar deck-wide.
-- **Verify:** Horizontal Flow (titles 1→N standalone thesis), `View > Slide Master` zero duplicate Masters after imports, uniform icon family + undistorted `Picture Placeholder` crops, period/unit/source footnotes (`9–10 pt` muted gray), zero fabricated traction, clickable links surviving PDF export. Pair with [`ppt-consulting-slides-and-scqa`](../../ppt-consulting-slides-and-scqa/SKILL.md), [`ppt-merge-shapes-and-image-masking`](../../ppt-merge-shapes-and-image-masking/SKILL.md), [`ppt-slide-zoom-and-website-navigation`](../../ppt-slide-zoom-and-website-navigation/SKILL.md), or [`ppt-presenter-delivery-and-speaker-notes`](../../ppt-presenter-delivery-and-speaker-notes/SKILL.md).
+- **10-Slide Company Profile Arc:** Cover → Who We Are (Mission/Vision) → By-the-Numbers Monumental KPI Spread → Core Capabilities → Methodology / Process → Flagship Case Studies → Client Proof & Testimonials → Leadership → Milestones Timeline → Contact & Next Steps.
+- **ALWAYS DO:** Draft Dot-Dash storyline first; build every slide bespoke from `blueprint.json` + `ooxml_primitives.py`; use native bars/lines/waterfalls for traction; lock one currency (`$`/`€`/`£`/`SAR`/`AED`); mirror RTL flows right→left.
+- **NEVER DO:** Clone external `.pptx`/`.potx` template packs or "Template OS" kits; stamp identical `add_chrome()` headers/footers across every slide; fabricate traction metrics or client logos; dump raw spreadsheets or rainbow pie charts on investor slides.
+- **Verify:** Horizontal Flow (titles 1→N standalone thesis), `blueprint_gate.py`, `anti_template_gate.py`, `office/validate.py --strict`, `brand_dna.py --audit-pptx --strict`, and clickable links surviving PDF export. Pair with [`ppt-consulting-slides-and-scqa`](../../ppt-consulting-slides-and-scqa/SKILL.md), [`ppt-merge-shapes-and-image-masking`](../../ppt-merge-shapes-and-image-masking/SKILL.md), [`ppt-slide-zoom-and-website-navigation`](../../ppt-slide-zoom-and-website-navigation/SKILL.md), or [`ppt-presenter-delivery-and-speaker-notes`](../../ppt-presenter-delivery-and-speaker-notes/SKILL.md).

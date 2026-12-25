@@ -88,35 +88,23 @@ Whenever using a linked Pie Chart for equal-slice visuals (e.g., 10–12 segment
 
 ---
 
-## 6. Bulk `140+` Chart Slide Generation in `~3 Seconds` (`python-pptx` + `pandas`)
+## 6. Bulk `140+` Chart Slide Generation in `~3 Seconds` (`python-pptx` + `pandas` — Blank-Canvas Default)
 
-When producing dozens/hundreds of standardized survey or KPI chart slides (*Analythical by Stephen Tracy*), **always inspect hidden template indices FIRST**.
+When producing dozens/hundreds of standardized survey or KPI chart slides (*Analythical by Stephen Tracy*), **default to a blank 16:9 programmatic canvas (`Presentation()` + `ooxml_primitives.py` Brand DNA tokens)**. Load an existing `.pptx` file and run `PPT Debug` **ONLY** when the user explicitly supplies an existing deck to populate (`--allow-edit-existing`).
 
-### Step 1: Structure `data.xlsx` (Recommended 6 Columns)
-| `Question ID` | `Slide Title` | `Chart Type` | `Chart Layout` (idx) | `Category` | `Value` |
-| :--- | :--- | :--- | :---: | :--- | ---: |
-| `Q01` | `NPS jumped 14 pts in Q4` | `COLUMN_CLUSTERED` | `2` | `EMEA` | `68` |
+### Step 1: Structure `data.xlsx` (Recommended 5 Columns)
+| `Question ID` | `Slide Title` | `Chart Type` | `Category` | `Value` |
+| :--- | :--- | :--- | :--- | ---: |
+| `Q01` | `NPS jumped 14 pts in Q4` | `COLUMN_CLUSTERED` | `EMEA` | `68` |
 
-### Step 2: `PPT Debug` Placeholder-Index Inspector (Run First!)
-```python
-from pptx import Presentation
-
-prs = Presentation("template.pptx")
-for layout_idx, layout in enumerate(prs.slide_layouts):
-    print(f"=== Layout [{layout_idx}]: {layout.name} ===")
-    for ph in layout.placeholders:
-        print(f"   placeholder idx={ph.placeholder_format.idx} | "
-              f"type={ph.placeholder_format.type} | name='{ph.name}'")
-```
-*(Run in VS Code/terminal — PowerPoint's UI never displays these zero-based integers!)*
-
-### Step 3: Batch Generate Native Editable Charts
+### Step 2 (Default): Blank-Canvas Batch Generate Native Editable Charts (`ooxml_primitives.py`)
 ```python
 import pandas as pd
 from pptx import Presentation
 from pptx.chart.data import CategoryChartData
 from pptx.enum.chart import XL_CHART_TYPE
-from pptx.util import Inches
+from pptx.util import Inches, Pt
+# Import Brand DNA / native chart helpers from scripts/pptx_toolkit/ooxml_primitives.py
 
 CHART_MAP = {
     "COLUMN_CLUSTERED": XL_CHART_TYPE.COLUMN_CLUSTERED,
@@ -125,15 +113,21 @@ CHART_MAP = {
 }
 
 df = pd.read_excel("data.xlsx")
-prs = Presentation("template.pptx")  # Branded Slide Master, 0 blank slides needed
+prs = Presentation()
+prs.slide_width = Inches(13.333)
+prs.slide_height = Inches(7.5)
+blank_layout = prs.slide_layouts[6]  # Blank 16:9 canvas — zero template cloning
 
 for qid, grp in df.groupby("Question ID", sort=False):
-    layout_idx = int(grp["Chart Layout"].iloc[0])      # From PPT Debug output
     chart_key = str(grp["Chart Type"].iloc[0]).strip()
     title_text = str(grp["Slide Title"].iloc[0])
 
-    slide = prs.slides.add_slide(prs.slide_layouts[layout_idx])
-    slide.shapes.title.text = title_text
+    slide = prs.slides.add_slide(blank_layout)
+    tb = slide.shapes.add_textbox(Inches(0.75), Inches(0.45), Inches(11.8), Inches(0.75))
+    tf = tb.text_frame
+    tf.text = title_text
+    tf.paragraphs[0].font.size = Pt(24)
+    tf.paragraphs[0].font.bold = True
 
     data = CategoryChartData()
     data.categories = grp["Category"].astype(str).tolist()
@@ -141,12 +135,26 @@ for qid, grp in df.groupby("Question ID", sort=False):
 
     slide.shapes.add_chart(
         CHART_MAP[chart_key],
-        Inches(0.9), Inches(1.8), Inches(11.5), Inches(4.8), data
+        Inches(0.9), Inches(1.6), Inches(11.5), Inches(5.1), data
     )
 
 prs.save("output_presentation.pptx")
 ```
-- **Caveat:** Do **not** mix batch `python-pptx` generation with bespoke narrative slides — reserve it for standardized recurring report sections, then append custom cover/executive summary slides manually or via a separate template master.
+
+### Step 3 (Opt-In Only): `PPT Debug` Placeholder-Index Inspector for User-Supplied Existing Decks
+*Use this ONLY when the user explicitly provides an existing `.pptx` file to populate (`--allow-edit-existing`):*
+```python
+from pptx import Presentation
+
+prs = Presentation("user_supplied_deck.pptx")  # User-supplied file ONLY
+for layout_idx, layout in enumerate(prs.slide_layouts):
+    print(f"=== Layout [{layout_idx}]: {layout.name} ===")
+    for ph in layout.placeholders:
+        print(f"   placeholder idx={ph.placeholder_format.idx} | "
+              f"type={ph.placeholder_format.type} | name='{ph.name}'")
+```
+*(Run in VS Code/terminal — PowerPoint's UI never displays these zero-based integers!)*
+- **Caveat:** Do **not** mix batch `python-pptx` generation with bespoke narrative slides — reserve batch loops for standardized recurring appendix/survey sections, and synthesize bespoke executive cover/summary slides via `idea_bank.py --synthesize` → `blueprint.json` + `ooxml_primitives.py`.
 - **Note on Grouped Shapes:** `python-pptx` does **not** expose text inside grouped shapes (`shape.has_text_frame` skips `GroupShape` children) unless you recursively inspect `group.shapes`.
 
 ---
@@ -166,7 +174,7 @@ Keep recurring business, board, and survey decks **100% synced and refreshable**
 - Building maintainable **data-driven Bar Gantt Timelines** and **Milestone Line Charts** inside PowerPoint's linked chart sheet.
 - Constructing the **Full HD (`67.73 × 38.10 cm`) animated Speedometer Gauge** with **scrolling tens/ones digit strips**.
 - Using **Microsoft Copilot `@PowerPoint` + `/` cloud Excel attachment** or **`@create interactive slide`** for instant filterable financial slides.
-- Generating **140+ pre-formatted chart slides in ~3 seconds** from `data.xlsx` into a custom `Slide Master` template via **`python-pptx` + `pandas` + `PPT Debug`**.
+- Generating **140+ native chart slides in ~3 seconds** from `data.xlsx` onto a blank 16:9 canvas via **`Presentation()` + `ooxml_primitives.py` + `pandas`** (using `PPT Debug` only when populating a user-supplied existing `.pptx` file).
 
 ---
 
@@ -209,5 +217,5 @@ Keep recurring business, board, and survey decks **100% synced and refreshable**
 
 Follow [`UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md`](../../../docs/guides/UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md) for multilingual execution, 2-round intake (Fast-Track skip + Pre-Build Brief), and Anti-AI-Slop rules.
 
-- **Intake focus:** Confirm (1) live link (`1–10` slides), Gantt/Milestone, Speedometer, Copilot `@create`, or `python-pptx` batch (`20–200+`), (2) local/OneDrive `.xlsx`, embedded datasheet, or `data.xlsx`, (3) Gray+Top-N highlight (`Overlap: 100%`), (4) `Slide Master` template (`Use Destination Theme & Link Data`), (5) language/RTL (`Categories in reverse order`) + matching Excel decimal/currency locale, (6) stay linked internally vs. break/embed externally.
+- **Intake focus:** Confirm (1) live link (`1–10` slides), Gantt/Milestone, Speedometer, Copilot `@create`, or `python-pptx` blank-canvas batch (`20–200+`), (2) local/OneDrive `.xlsx`, embedded datasheet, or `data.xlsx`, (3) Gray+Top-N highlight (`Overlap: 100%`), (4) Brand DNA tokens (or user-supplied existing `.pptx` for `--allow-edit-existing` population only), (5) language/RTL (`Categories in reverse order`) + matching Excel decimal/currency locale, (6) stay linked internally vs. break/embed externally.
 - **Verify:** Check `File > Info > Edit Links to Files` or `Chart Design > Edit Data` (never paste as static Picture when animating/refreshing); run **`PPT Debug`** first for real `layout_idx`/`placeholder_idx` in Python; inspect first/middle/last slides for truncation and missing `data.xlsx` columns. Pair with [`ppt-consulting-slides-and-scqa`](../../ppt-consulting-slides-and-scqa/SKILL.md), [`ppt-data-charts-and-infographics`](../../ppt-data-charts-and-infographics/SKILL.md), or [`ppt-python-ooxml-and-vba-automation`](../../ppt-python-ooxml-and-vba-automation/SKILL.md).

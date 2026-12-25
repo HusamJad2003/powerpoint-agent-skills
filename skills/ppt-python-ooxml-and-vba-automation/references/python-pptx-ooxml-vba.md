@@ -4,12 +4,14 @@
 
 ---
 
-## 1. Template-First `python-pptx` Architecture
+## 1. Blank-Canvas Bespoke `python-pptx` Architecture (`v9.0`)
 
 Install dependencies:
 ```bash
 pip install python-pptx lxml
 ```
+
+> **Zero-Template Mandate (`v9.0`):** Always instantiate a **bare `13.333" × 7.5"` blank canvas** (`Presentation()`, Blank layout `[6]`) + Brand DNA tokens via `scripts/pptx_toolkit/ooxml_primitives.py` driven by a validated `blueprint.json`. **NEVER** start new projects from `Presentation("template.pptx")`, **NEVER** write reusable `add_chrome()` header/pill/footer wrappers, and **NEVER** stamp uniform `add_card_grid()` boilerplate across slides!
 
 ```python
 from pptx import Presentation
@@ -19,29 +21,28 @@ from pptx.enum.shapes import MSO_SHAPE
 from pptx.chart.data import CategoryChartData
 from pptx.enum.chart import XL_CHART_TYPE
 
-# Prefer loading a branded Slide Master template:
-# prs = Presentation("template.pptx")
+# Always start from a bare 16:9 blank canvas (zero template cloning!):
 prs = Presentation()
 prs.slide_width = Inches(13.333)   # Modern widescreen 16:9
 prs.slide_height = Inches(7.5)
 
-slide = prs.slides.add_slide(prs.slide_layouts[6])  # Blank layout
+slide = prs.slides.add_slide(prs.slide_layouts[6])  # Blank layout (0 content placeholders)
 
-# Solid dark background
+# Bespoke canvas polarity (vary across slides per blueprint.json A6)
 fill = slide.background.fill
 fill.solid()
 fill.fore_color.rgb = RGBColor(0x0B, 0x12, 0x20)
 
-# Styled card with explicit Morph matching name (!!)
-card = slide.shapes.add_shape(
+# Bespoke focal element with explicit Morph matching name (!!)
+focal = slide.shapes.add_shape(
     MSO_SHAPE.ROUNDED_RECTANGLE,
     Inches(0.8), Inches(1.5), Inches(5.6), Inches(4.2)
 )
-card.fill.solid()
-card.fill.fore_color.rgb = RGBColor(0x13, 0x1E, 0x33)
-card.line.color.rgb = RGBColor(0x38, 0xBD, 0xF8)
-card.line.width = Pt(1.25)
-card.name = "!!hero_card"  # Shown in PowerPoint Selection Pane (Alt+F10)
+focal.fill.solid()
+focal.fill.fore_color.rgb = RGBColor(0x13, 0x1E, 0x33)
+focal.line.color.rgb = RGBColor(0x38, 0xBD, 0xF8)
+focal.line.width = Pt(1.25)
+focal.name = "!!hero_focal"  # Shown in PowerPoint Selection Pane (Alt+F10)
 
 # Native editable embedded chart
 chart_data = CategoryChartData()
@@ -252,9 +253,9 @@ End Sub
 
 ## 5B. Bulk Data-Driven Chart Decks, `marimo`, `7-Zip` `.glb` Fix & HTML Dashboards
 
-- **Bulk `140+` Chart Slides in `~3 Seconds` (`python-pptx` + `pandas`):** Run a **`PPT Debug`** script first to print hidden zero-based `layout_idx` and `placeholder_idx` values from `template.pptx`, then populate charts from a 6-column `data.xlsx`! *(Full runnable scripts in [`ppt-excel-linked-charts-and-batch-decks`](../../ppt-excel-linked-charts-and-batch-decks/SKILL.md).)*
+- **Bulk `140+` Chart Slides in `~3 Seconds` (`python-pptx` + `pandas`):** Instantiate a clean `13.333" × 7.5"` blank canvas with `ooxml_primitives.py` Brand DNA tokens (only run `PPT Debug` on an existing file when the user explicitly supplies a legacy corporate deck to populate). *(Full runnable scripts in [`ppt-excel-linked-charts-and-batch-decks`](../../ppt-excel-linked-charts-and-batch-decks/SKILL.md).)*
 - **Grouped Shapes Gotcha (`python-pptx`):** `shape.has_text_frame` skips text nested inside **`GroupShape`** containers — recursively walk `shape.shapes` whenever auditing/updating grouped slides!
-- **Database/API-to-Deck Pattern:** Pull structured records (e.g., CSV, SQL, or scientific APIs like UniProt IDs), generate high-DPI plots, and inject directly into a branded `Presentation("template.pptx")` Slide Master (keep normal slides empty in `template.pptx`!).
+- **Database/API-to-Deck Pattern:** Pull structured records (e.g., CSV, SQL, or scientific APIs like UniProt IDs), generate high-DPI plots, and compose directly onto a bare `16:9` `Presentation()` canvas styled with `theme.json` Brand DNA tokens!
 - **Interactive Python + SQL Slide Mode (`marimo`):** Replace static STEM/data decks with **`marimo` notebooks** running live Python/SQL cells, interactive sliders, searchable DataFrame widgets, minimap, and built-in speaker notes.
 - **Gamma API Pipelines:** Use Gamma's **API** / **Agent Mode** when automating recurring research-to-styled-deck workflows outside Python OOXML.
 - **`Plotly.js` Offline HTML Dashboard Deck Rule:** When prompting an LLM to emit a standalone interactive `Plotly.js` HTML presentation/dashboard, paste **ONLY 1 sample JSON row** to define schema — **never** paste thousands of raw CSV/JSON rows!
@@ -299,10 +300,10 @@ Canonical layout distilled from leading open-source presentation skills:
 <skill-name>/
 ├── SKILL.md       # YAML frontmatter (kebab-case name + trigger description), concise router (<250 lines)
 ├── references/    # Deep playbooks, OOXML recipes, ribbon catalogs
-├── scripts/       # Generators, XML validators, thumbnail/PNG exporters
-└── templates/     # Branded .pptx / .potx masters or brand.tokens.json
+├── scripts/       # Generators, ooxml_primitives.py, blueprint_gate.py, anti_template_gate.py, XML validators
+└── data/          # 830-idea bank (schema v2.0) & brand.tokens.json (zero starter .pptx templates!)
 ```
-- **Task-to-Approach Routing:** Explicitly map *Create* (`python-pptx`/`PptxGenJS`) vs. *Edit Template* (unpack → patch XML → repack → validate) vs. *Audit* (extract text + render PNG thumbnails).
+- **Task-to-Approach Routing:** Explicitly map *Create* (blank-canvas `python-pptx` + `ooxml_primitives.py` / `PptxGenJS` `LAYOUT_WIDE` driven by `blueprint.json`) vs. *Edit User-Supplied Legacy File* (`unpack` → patch XML → `pack` → `validate` with `--allow-edit-existing`) vs. *Audit* (`anti_template_gate.py` + `validate.py --strict` + PNG thumbnails).
 - **Design Token Decoupling:** Store colors, typography, and spacing in a centralized JSON/dict injected into `ppt/theme/theme1.xml` instead of scattering magic hex values across code.
 
 ### Verified Ecosystem & Official References
@@ -343,42 +344,44 @@ Generate standardized, bilingual (**Arabic RTL + English**), **Morph-enabled**, 
 | Need | Best Tool | Key Advantage |
 | :--- | :--- | :--- |
 | Zero-Python office automation / batch export | **PowerPoint VBA** (`Alt + F11`) | Runs natively inside desktop PowerPoint; full access to live shapes & exports |
-| Data-driven backend / CI deck generation | **`python-pptx` + `lxml`** | Template-first Slide Master inheritance, native editable charts, OOXML patching |
+| Data-driven backend / CI deck generation | **`python-pptx` + `lxml` + `ooxml_primitives.py`** | Blank-canvas bespoke composition, native editable charts, OOXML patching |
 | Serverless / Node / React web `.pptx` export | **`PptxGenJS`** (`LAYOUT_WIDE`) | Runs directly in browser or Node.js/TypeScript |
 | Custom Morph / 3D / Complex Script XML | **`lxml` OOXML Patching** | Unlocks `<p159:morph>`, `<a:scene3d>`, `<a:sp3d>`, and `<a:cs>` tags |
-| Reusable agent automation playbook | **GitHub `SKILL.md` Pattern** | Progressive disclosure (`SKILL.md` + `references/` + `scripts/` + `templates/`) |
+| Reusable agent automation playbook | **GitHub `SKILL.md` Pattern** | Progressive disclosure (`SKILL.md` + `references/` + `scripts/` + `data/`) |
 
 ---
 
 ## Verification Loop (Mandatory Before Shipping)
-1. **Structural ZIP/OOXML Audit:** Verify the output opens cleanly as a ZIP archive, check slide XML count, and confirm expected `<p159:morph>` tags.
-2. **Render to PNG:** Use Windows **PowerPoint COM** inside `try/finally` (exact native fonts, Arabic BiDi, 3D rendering) or **LibreOffice + `pdftoppm`** on Linux/CI.
-3. **Visual Inspection:** Inspect rendered PNGs for text overflow, clipped Arabic diacritics, font fallbacks, low contrast, and overlapping cards. XML validity alone *never* catches layout bugs.
+1. **Pre-Build Blueprint Gate:** Validate `blueprint.json` with `python scripts/pptx_toolkit/blueprint_gate.py blueprint.json`.
+2. **Anti-Template & Structural OOXML Audit:** Run `anti_template_gate.py out.pptx --blueprint blueprint.json --record-history` and `office/validate.py out.pptx --strict -v`.
+3. **Render to PNG:** Use Windows **PowerPoint COM** inside `try/finally` (exact native fonts, Arabic BiDi, 3D rendering) or **LibreOffice + `pdftoppm`** on Linux/CI.
+4. **Visual Inspection:** Inspect rendered PNGs for text overflow, clipped Arabic diacritics, font fallbacks, low contrast, and overlapping elements. XML validity alone *never* catches layout bugs.
 
 ---
 
 ## ALWAYS DO / NEVER DO
 
 ### ALWAYS DO
-- **ALWAYS** start `python-pptx` decks from a branded **`template.pptx`** (Slide Master) or explicit `13.333" × 7.5"` widescreen `16:9` dimensions.
+- **ALWAYS** start new `python-pptx` decks from a bare **`13.333" × 7.5"` blank canvas** (`Presentation()`, Blank layout `[6]`) + `ooxml_primitives.py` + Brand DNA tokens driven by `blueprint.json`.
 - **ALWAYS** set **`<a:pPr rtl="1" algn="r"/>`**, **`lang="ar-SA"`**, and **`<a:cs typeface="Dubai"/>`** on Arabic runs so PowerPoint renders proper RTL shaping and punctuation.
 - **ALWAYS** wrap **`<p159:morph>`** inside **`<mc:AlternateContent>`** with a **`<p:fade/>`** fallback so older viewers never throw repair dialogs.
 - **ALWAYS** verify **`Sub ... End Sub`** completeness when pasting AI-generated VBA macros, and strip macros by saving final deliverables as `.pptx` (not `.pptm`).
 - **ALWAYS** release PowerPoint COM objects inside **`try/finally`** (`Close`, `Quit`, `ReleaseComObject`) to avoid orphan background `POWERPNT.EXE` processes.
 
 ### NEVER DO
+- **NEVER** clone `.pptx`/`.potx` starter templates, call `scene_composer.py` presets, or stamp repeated `add_chrome()` / `add_card_grid()` helpers across slides.
 - **NEVER** manually reverse Arabic strings (`text[::-1]`) or bake pre-shaped glyphs via `arabic_reshaper`—breaks copy/paste, screen readers, and PowerPoint's native BiDi engine.
 - **NEVER** assign **`text_frame.text = "..."`** when modifying styled runs (it wipes formatting and resets RTL); edit `run.text` instead.
 - **NEVER** pass raw `.svg` or `.emf` files to `python-pptx`'s `add_picture()` (raises `UnidentifiedImageError`)—convert to high-DPI PNG first.
 - **NEVER** use `LAYOUT_16x9` (`10" × 5.625"`) in `PptxGenJS` expecting modern wide slides—use **`LAYOUT_WIDE`** (`13.333" × 7.5"`), and never include `#` prefixes in hex colors.
-- **NEVER** ship generated `.pptx` files without visually inspecting rendered slide PNGs.
+- **NEVER** ship generated `.pptx` files without passing `anti_template_gate.py` + visually inspecting rendered slide PNGs.
 
 ---
 
 ## Protocol & Verification Gate
 
-Follow [`UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md`](../../../docs/guides/UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md) for multilingual execution, 2-round intake (Fast-Track skip + Pre-Build Brief), and Anti-AI-Slop rules.
+Follow [`UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md`](../../../docs/guides/UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md) for multilingual execution, 2-round intake (Fast-Track skip + Pre-Build Brief), and `v9.0` Zero-Template Anti-AI-Slop rules.
 
-- **Intake focus:** Confirm (1) runtime (`python-pptx`+`lxml`, `PptxGenJS`, VBA, OOXML patcher, `SKILL.md`), (2) CSV/JSON/API + `template.pptx` volume, (3) aesthetic/hex palette, (4) static vs. `<mc:AlternateContent><p159:morph option="byObject"/>` + `<p:fade/>`, `advTm`, `<a:scene3d>`/`<a:sp3d>`, (5) BCP-47 locale/`is_rtl`/tri-slot fonts, (6) COM vs. LibreOffice+`pdftoppm`, macro-stripping, CI limits.
+- **Intake focus:** Confirm (1) runtime (`python-pptx`+`lxml`+`ooxml_primitives.py`, `PptxGenJS`, VBA, OOXML patcher), (2) CSV/JSON/API data volume + `idea_bank.py --synthesize` (**6 mapped ideas** + cross-domain synthesis), (3) Brand DNA `theme.json`, (4) static vs. `<mc:AlternateContent><p159:morph option="byObject"/>` + `<p:fade/>`, `advTm`, `<a:scene3d>`/`<a:sp3d>`, (5) BCP-47 locale/`is_rtl`/tri-slot fonts, (6) COM vs. LibreOffice+`pdftoppm`, macro-stripping, CI limits.
 - **OOXML multilingual rules:** Set explicit `lang` on every run, populate `<a:latin>`, `<a:ea>`, `<a:cs>`, set `<a:pPr rtl="1" algn="r"/>` driven by one `is_rtl` flag, force `encoding="utf-8"`, format numbers via `Babel`/`Intl`, keep `!!` & VBA IDs ASCII, **NEVER** reverse strings (`text[::-1]`), never emit `byChar` on cursive scripts.
-- **Verify:** Valid ZIP + slide XML count + `lxml` namespaces + `[Content_Types].xml` (`.glb`), tri-slot fonts + stripped `.pptm` macros, Windows COM inside `try/finally` (zero orphaned `POWERPNT.EXE`), and visual PNG inspection of every slide (clipping, diacritics, fallbacks, BiDi, contrast). Handoff via [`powerpoint-studio-orchestrator`](../../powerpoint-studio-orchestrator/SKILL.md).
+- **Verify:** `blueprint_gate.py`, `anti_template_gate.py`, `office/validate.py --strict`, `brand_dna.py --audit-pptx --strict`, tri-slot fonts + stripped `.pptm` macros, Windows COM inside `try/finally` (zero orphaned `POWERPNT.EXE`), and visual PNG inspection of every slide. Handoff via [`powerpoint-studio-orchestrator`](../../powerpoint-studio-orchestrator/SKILL.md).

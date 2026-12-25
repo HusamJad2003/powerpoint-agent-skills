@@ -5,12 +5,17 @@ description: PowerPoint parallax cutout reveals, Split-Crop titles, Newspaper an
 
 # Parallax Reveals, Split-Crop & Infinite Zoom
 
-After Effects-style multi-layer depth, broadcast **Split-Crop** laser titles, Newspaper Zoom, and chained **Infinite Zoom** Morph slides.
+Bespoke multi-layer depth, broadcast **Split-Crop** laser titles, Newspaper Zoom, and chained **Infinite Zoom** Morph sequences synthesized from scratch on a blank 16:9 canvas.
 
 > **Protocol:** [`UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md`](../../docs/guides/UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md)
+> **Zero-Template Mandate (`v9.0`):** Never clone `.pptx`/`.potx` templates, never call `scene_composer.py` presets, and never repeat a card/column skeleton across slides or projects. Every deck starts from a blank 16:9 canvas with Brand DNA tokens only, synthesizes bespoke A1–A6 primitives from the 830-idea bank (`idea_bank.py --synthesize`) into a validated `blueprint.json` (`blueprint_gate.py`), builds from scratch with `ooxml_primitives.py`, and must pass `anti_template_gate.py` + `office/validate.py --strict`.
+
+## Bespoke Multi-Layer Parallax & Zoom Synthesis (15 Bank Ideas)
+- **Idea Bank Link (`15` mapped ideas):** Synthesize bespoke depth-plane and zoom choreography from `data/powerpoint_ideas_bank.json` via `python scripts/pptx_toolkit/idea_bank.py --synthesize --topic "<topic>" --slides N`.
+- **A1 / A3 Primitive Mapping:** Map every parallax or zoom sequence in `blueprint.json` to **A1 Spatial Topology** (`Multi-Plane Parallax Stage`, `Full-Bleed Cutout`, `Macro-Zoom Editorial Spread`) and **A3 Motion & OOXML Mechanic** (`3-Layer Differential Parallax`, `Split-Crop Curtain`, `!!` Morph Camera Pan/Zoom). Group multi-slide parallax/zoom chains under a shared `morph_group_id` and build `<p159:morph>` + Z-ordered layers via `scripts/pptx_toolkit/ooxml_primitives.py`.
 
 ## When to Use
-- 3-layer cutout parallax (text rising behind mountain/building peak + drifting cloud PNGs) or editorial scrolling parallax.
+- Bespoke 3-layer cutout parallax (text rising behind mountain/building peak + drifting cloud PNGs) or editorial scrolling parallax.
 - Split-Crop broadcast title reveals (`Paste as Picture + Crop`) and Earth→Clouds→Postcard Infinite Zoom chains.
 
 ## Core Parameters & Guards

@@ -1,17 +1,10 @@
 #!/usr/bin/env python3
-"""Brand-DNA-powered 16-scene PowerPoint composer (LTR + Arabic RTL + Morph + 3D).
+"""[DEPRECATED — REFERENCE ONLY, NEVER USE AS PROJECT TEMPLATE]
 
-Generates schema-valid, 16:9 widescreen (13.333" x 7.5") multi-slide PowerPoint decks
-using native OOXML geometry, <p159:morph option="byObject"/> with <mc:Fallback><p:fade/></mc:Fallback>,
-genuine <a:scene3d>/<a:sp3d> 3D perspective & extrusions, native editable charts,
-Brand DNA color/geometry injection, and clean ZIP packing (0 dir entries, ZIP_STORED
-[Content_Types].xml).
-
-Usage:
-    python scripts/pptx_toolkit/scene_composer.py --list-scenes [--json]
-    python scripts/pptx_toolkit/scene_composer.py --demo --brand-dna dna.json -o out_en.pptx
-    python scripts/pptx_toolkit/scene_composer.py --demo --brand-dna dna.json --rtl -o out_ar.pptx
-    python scripts/pptx_toolkit/scene_composer.py --scenes bento_morph_drilldown,scqa_executive_decision -o sel.pptx
+Legacy 20-scene demo composer. In v9.0 (Zero-Template Bespoke Composition Architecture):
+  - NEVER call scene_composer.py to build user decks or clone its hardcoded slide layouts.
+  - Use `scripts/pptx_toolkit/ooxml_primitives.py` for pure layout-agnostic OOXML/WCAG/Morph/3D/RTL helpers.
+  - Synthesize bespoke slides from scratch via `idea_bank.py --synthesize` -> `blueprint_gate.py` -> `anti_template_gate.py`.
 """
 
 from __future__ import annotations
@@ -2261,8 +2254,13 @@ def compose_deck(
 
 
 def main(argv: list[str] | None = None) -> int:
+    print(
+        "[DEPRECATED — REFERENCE ONLY, NEVER USE AS PROJECT TEMPLATE] "
+        "Build bespoke decks from scratch with ooxml_primitives.py + idea_bank.py --synthesize.",
+        file=sys.stderr,
+    )
     parser = argparse.ArgumentParser(
-        description="Compose Brand-DNA-powered 16-scene PowerPoint decks (LTR + Arabic RTL)."
+        description="[DEPRECATED — REFERENCE ONLY, NEVER USE AS PROJECT TEMPLATE] Legacy scene composer demo."
     )
     parser.add_argument("--list-scenes", action="store_true", help="List all 16 scene IDs and exit.")
     parser.add_argument("--json", action="store_true", help="Emit JSON output (for --list-scenes).")

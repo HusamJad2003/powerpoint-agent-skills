@@ -1,8 +1,10 @@
-# OOXML QA, PptxGenJS Structured Decks & Template Engineering
+# OOXML QA, Blank-Canvas Bespoke Engineering & Legacy File Surgery (`v9.0`)
 
 Complete engineering reference for **Skill #28 (`ppt-ooxml-qa-and-template-toolkit`)** and the cross-platform executable toolchain in `scripts/pptx_toolkit/`.
 
-> **License Note:** Certain toolkit scripts under `scripts/pptx_toolkit/` are adapted from Apache-2.0 components (see root `NOTICE`) alongside ISO/IEC 29500-4:2016 XSD schemas. Original toolkit additions (`unpack.py`, `pack.py`, `xml_compat.py`, `pptx_rtl_morph.py`, `--check-placeholders`, `--strict`, and PowerPoint COM fallback) are MIT licensed.
+> **Zero-Template Mandate (`v9.0`):** Every new presentation starts from a bare 16:9 (`13.333" × 7.5"`) blank canvas with Brand DNA tokens only, synthesized via `idea_bank.py --synthesize` → `blueprint_gate.py` → `ooxml_primitives.py` → `anti_template_gate.py`. Reserve `unpack.py` / `add_slide.py` / `pack.py` strictly for editing **user-supplied existing `.pptx` files** (with `--allow-edit-existing`) or intentional `!!` Morph continuity frames — **never** clone starter templates for new projects.
+
+> **License Note:** Certain toolkit scripts under `scripts/pptx_toolkit/` are adapted from Apache-2.0 components (see root `NOTICE`) alongside ISO/IEC 29500-4:2016 XSD schemas. Original toolkit additions (`unpack.py`, `pack.py`, `xml_compat.py`, `pptx_rtl_morph.py`, `ooxml_primitives.py`, `blueprint_gate.py`, `anti_template_gate.py`, `--check-placeholders`, `--strict`, and PowerPoint COM fallback) are MIT licensed.
 
 ---
 
@@ -10,17 +12,21 @@ Complete engineering reference for **Skill #28 (`ppt-ooxml-qa-and-template-toolk
 
 | Script | Purpose | Key Flags / Modes |
 | :--- | :--- | :--- |
-| `unpack.py` | Safe ZIP extraction blocking Zip Slip, anchored paths, and symlinks. Supports `.pptx`, `.potx`, `.pptm`, `.ppsx`. | `unpack.py deck.pptx [out_dir]` |
+| `idea_bank.py` | Multi-axis 830-idea synthesizer (Schema `v2.0` A1–A6 primitives across 7 categories). | `--synthesize --topic "<q>" --slides N --mode <live|preread|kiosk> [--rtl] [--exclude-history]` |
+| `blueprint_gate.py` | Pre-build validator for `blueprint.json` (unique `(A1, A2)`, valid idea IDs across `>=4` categories, `content_metaphor`, `unswappable_rationale`, `.ppt_history.jsonl` check, `morph_group_id` exemption). | `blueprint_gate.py blueprint.json` |
+| `ooxml_primitives.py` | Pure layout-agnostic OOXML/WCAG/Morph/3D/Chart/RTL primitives for blank-canvas bespoke builders (replaces deprecated `scene_composer.py`). | Imported as Python module |
+| `anti_template_gate.py` | 6-gate anti-template & anti-slop detector (Spatial Jaccard `< 0.55`, uniform N-card/rounded-rect slop, stamped `add_chrome()` headers, polarity stagnation, `.ppt_history.jsonl`, zero-template-cloning, visual modality variety). | `anti_template_gate.py out.pptx --blueprint blueprint.json [--allow-edit-existing] [--record-history]` |
+| `unpack.py` | Safe ZIP extraction for **user-supplied legacy file surgery ONLY** (blocks Zip Slip, anchored paths, symlinks). | `unpack.py existing.pptx [out_dir]` |
 | `pack.py` | Atomic rezip stripping ZIP folder entries, storing `[Content_Types].xml` uncompressed (`ZIP_STORED`), POSIX `/` paths. Replaces `zip -XrDy`. | `pack.py unpacked_dir out.pptx` |
 | `slide_text.py` | Markdown extractor (titles, text, tables, charts, picture alt text, speaker notes). | `--check-placeholders` (exits `1` on hits) |
-| `add_slide.py` | Duplicate `slideN.xml` or instantiate `slideLayoutN.xml` with full `[Content_Types].xml`, `.rels`, `<p:sldIdLst>`, `app.xml`, notes detachment, and per-slide `tags` cloning. | `--after slideN.xml`, `-o out.pptx` |
+| `add_slide.py` | Duplicate `slideN.xml` strictly for **user-supplied legacy edits or intentional `!!` Morph continuity frames**. | `--after slideN.xml`, `-o out.pptx` |
 | `clean.py` | Delete orphaned slides, media, embeddings, charts, diagrams, drawings, ink, themes, notes, `[trash]`, `.rels`, and `[Content_Types]` overrides with refusal safety guards. | `clean.py unpacked_dir` |
 | `apply_theme.js` | Node.js module + CLI injecting 12-slot `THEME` colors & XML-escaped theme/fontScheme name, fixing `<c:crossesAt val="autoZero"/>`, validating `<a:srgbClr>`/`<a:prstDash>`, stripping ZIP dirs. | `node apply_theme.js deck.pptx theme.json [out.pptx]` |
 | `thumbnail.py` | Labeled slide thumbnail grids (LibreOffice + `pdftoppm`, or Windows PowerPoint COM fallback). Always pass a unique prefix! | `thumbnail.py deck.pptx prefix --cols 4` |
 | `office/soffice.py` | LibreOffice wrapper auto-discovering PATH or `C:\Program Files\LibreOffice\program\soffice.exe`, sanitizing external `.rels`, Linux `LD_PRELOAD` shim, plus Windows PowerPoint COM fallback. | `soffice.py --headless --convert-to pdf deck.pptx` |
-| `office/validate.py` | XSD + namespace + unique ID + relationship + content-type + chart + slide + **RTL/Morph** validator. | `--original src.pptx`, `-v`, `--auto-repair`, `--strict` |
+| `office/validate.py` | XSD + namespace + unique ID + relationship + content-type + chart + slide + **RTL/Morph** + **anti-template** validator. | `--original src.pptx`, `-v`, `--auto-repair`, `--strict` |
 | `office/helpers/xml_compat.py` | Uses `defusedxml` when installed; safely falls back to stdlib XML blocking `<!DOCTYPE` and `<!ENTITY` (Python 3.14 portable). | Library module |
-| `office/helpers/pptx_rtl_morph.py` | Catches Arabic/Persian/Urdu `byChar` Morph errors, Arabic Presentation Forms (`\uFB50-\uFDFF`, `\uFE70-\uFEFF`) errors, missing `<mc:Fallback><p:fade/>`, and missing `rtl="1"`/`<a:cs>`. | Standalone CLI or via `validate.py` |
+| `office/helpers/pptx_rtl_morph.py` | Catches Arabic/Persian/Urdu `byChar` Morph errors, Arabic Presentation Forms (`\uFB50-\uFDFF`, `\uFE70-\uFEFF`), missing `<mc:Fallback><p:fade/>`, missing `rtl="1"`/`<a:cs>`, incomplete Morph sequences, Arabic chart parentheses, and layout repetition. | Standalone CLI or via `validate.py` |
 
 ### Python & Node Dependencies
 ```bash
@@ -35,58 +41,52 @@ pip install -r scripts/pptx_toolkit/requirements.txt
 
 ### Windows PowerShell 5.1 (No `&&` or `||` chaining)
 ```powershell
-# 1) Extract markdown & check leftover placeholders
-python scripts/pptx_toolkit/slide_text.py out.pptx
-python scripts/pptx_toolkit/slide_text.py out.pptx --check-placeholders
+# 1) Synthesize Idea-DNA & validate pre-build blueprint.json
+python scripts/pptx_toolkit/idea_bank.py --synthesize --topic "Your topic" --slides 10 --mode live --exclude-history
+python scripts/pptx_toolkit/blueprint_gate.py blueprint.json
 
-# 2) Unpack -> add slide -> clean -> pack (template surgery)
-python scripts/pptx_toolkit/unpack.py template.pptx work_unpacked
-python scripts/pptx_toolkit/add_slide.py work_unpacked slide2.xml --after slide2.xml
-python scripts/pptx_toolkit/clean.py work_unpacked
-python scripts/pptx_toolkit/pack.py work_unpacked out.pptx
-
-# 3) Apply 12-slot theme to a PptxGenJS-generated deck
+# 2) Apply 12-slot Brand DNA theme to a blank-canvas PptxGenJS deck
 node scripts/pptx_toolkit/apply_theme.js out.pptx theme.json
 
-# 4) Validate (pass --original for template-derived decks; --strict promotes RTL/Morph warnings)
-python scripts/pptx_toolkit/office/validate.py out.pptx -v
-python scripts/pptx_toolkit/office/validate.py out.pptx --original template.pptx -v
+# 3) Run v9.0 Hard QA Gates (placeholders + anti-template + XSD/RTL/Morph + Brand DNA)
+python scripts/pptx_toolkit/slide_text.py out.pptx --check-placeholders
+python scripts/pptx_toolkit/anti_template_gate.py out.pptx --blueprint blueprint.json --record-history
 python scripts/pptx_toolkit/office/validate.py out.pptx --strict -v
+python scripts/pptx_toolkit/brand_dna.py --audit-pptx out.pptx --brand-dna brand_dna.json --strict
 
-# 5) Visual QA thumbnail grid (always pass a unique prefix!)
+# 4) Visual QA thumbnail grid (always pass a unique prefix!)
 python scripts/pptx_toolkit/thumbnail.py out.pptx mydeck-thumbs --cols 4
 
-# 6) Standalone RTL/Morph audit on a deck or single slide XML
-python scripts/pptx_toolkit/office/helpers/pptx_rtl_morph.py out.pptx --strict
+# 5) ONLY when editing a user-supplied existing .pptx (never for new decks!)
+python scripts/pptx_toolkit/unpack.py user_existing.pptx work_unpacked
+python scripts/pptx_toolkit/clean.py work_unpacked
+python scripts/pptx_toolkit/pack.py work_unpacked out.pptx
+python scripts/pptx_toolkit/anti_template_gate.py out.pptx --allow-edit-existing
 ```
 
 ### Linux / macOS Bash
 ```bash
-python3 scripts/pptx_toolkit/slide_text.py out.pptx --check-placeholders
-python3 scripts/pptx_toolkit/unpack.py template.pptx work_unpacked
-python3 scripts/pptx_toolkit/add_slide.py work_unpacked slide2.xml --after slide2.xml
-python3 scripts/pptx_toolkit/clean.py work_unpacked
-python3 scripts/pptx_toolkit/pack.py work_unpacked out.pptx
+python3 scripts/pptx_toolkit/idea_bank.py --synthesize --topic "Your topic" --slides 10 --mode live --exclude-history
+python3 scripts/pptx_toolkit/blueprint_gate.py blueprint.json
 node scripts/pptx_toolkit/apply_theme.js out.pptx theme.json
-python3 scripts/pptx_toolkit/office/validate.py out.pptx --original template.pptx -v
+python3 scripts/pptx_toolkit/slide_text.py out.pptx --check-placeholders
+python3 scripts/pptx_toolkit/anti_template_gate.py out.pptx --blueprint blueprint.json --record-history
+python3 scripts/pptx_toolkit/office/validate.py out.pptx --strict -v
 python3 scripts/pptx_toolkit/office/soffice.py --headless --convert-to pdf out.pptx
 pdftoppm -jpeg -r 150 out.pdf slide
 ```
 
 ---
 
-## 3. PptxGenJS Structured Decks & All Footguns
+## 3. PptxGenJS Blank-Canvas Bespoke Decks & All Footguns
 
-### Structured Deck Architecture (7-Step Pattern)
-1. **Theme first:** Define `THEME = { name, headFontFace, bodyFontFace, colors: { dk1, lt1, dk2, lt2, accent1..accent6, hlink, folHlink } }` using 6-digit hex (no `#`). `pres.theme` only sets the two font faces; chart text defaults to Arial unless you pass `"+mn-lt"` (body) or `"+mj-lt"` (heading) in `*FontFace`.
+### Blank-Canvas Architecture (6-Step Zero-Template Pattern)
+1. **Theme first:** Define `THEME = { name, headFontFace, bodyFontFace, colors: { dk1, lt1, dk2, lt2, accent1..accent6, hlink, folHlink } }` using 6-digit hex (no `#`) from `brand_dna.py`. `pres.theme` only sets the two font faces; chart text defaults to Arial unless you pass `"+mn-lt"` (body) or `"+mj-lt"` (heading) in `*FontFace`.
 2. **Use `const C = pres.SchemeColor`** for slide elements (`C.text1`/`C.text2` = `dk1`/`dk2`, `C.background1`/`C.background2` = `lt1`/`lt2`). **Hex-only options** (pass `THEME.colors.*`, NOT `SchemeColor`): `valGridLine.color`, `catGridLine.color`, `shadow.color`, and `invertedColors` or multi-color `chartColors` on a one-series bar chart (otherwise PptxGenJS silently emits `<a:srgbClr val="bg2"/>`).
-3. **Sections:** Call `pres.addSection({ title })` immediately before that section's first slide, then pass `sectionTitle` on every `addSlide()` (including table auto-paged continuations) to avoid stray `"Default-N"` sections.
-4. **Layouts (`defineSlideMaster()`):** One layout per frame (title, section divider, title-only, chart+commentary, table; dark/light variants). Give chart, image, and table placeholders a `color` too. Put footer, logo, and `slideNumber` on the layout — never repeated per slide.
-5. **Fill by name:** `addSlide({ masterName, sectionTitle })`, then `addText("...", { placeholder: "title" })`. Remember:
-   - `addImage({ placeholder })` inherits `x`/`y` only — always pass `w` and `h`.
-   - `addTable({ placeholder })` inherits `x`/`y` only — always pass `w`; when auto-paging, also pass `x`, `y`, and `autoPageSlideStartY` matching `y`, and fill continuation titles via `slide.newAutoPagedSlides`.
-6. **Compose inside the frame:** Add cards, icons, stat callouts, and charts per slide with meaningful `objectName` values.
-7. **Write, then apply theme:** `await pres.writeFile({ fileName: "deck.pptx" })`, then `await applyTheme("deck.pptx", THEME)`. `apply_theme.js` resolves `jszip` from either standalone `jszip` or bundled inside `pptxgenjs`.
+3. **Sections:** Call `pres.addSection({ title })` immediately before that section's first slide, then pass `sectionTitle` on every `addSlide()` to avoid stray `"Default-N"` sections.
+4. **Blank Canvas Only (`LAYOUT_WIDE`):** Start every slide from a bare `13.333" × 7.5"` blank canvas (`pres.layout = "LAYOUT_WIDE"`). Do **NOT** stamp identical header bars, logo badges, pill tags, or pre-baked card placeholders across every slide via `defineSlideMaster()` — reserve optional minimal `slideNumber` only when requested.
+5. **Compose Bespoke Geometry Per `blueprint.json`:** Build each slide's unique A1–A6 topology (asymmetric editorial splits, full-bleed cutouts, native spotlight charts, custom vector/SVG art, monumental typography) with meaningful ASCII `objectName` values (`!!name` for Morph pairs).
+6. **Write, then apply theme:** `await pres.writeFile({ fileName: "deck.pptx" })`, then `await applyTheme("deck.pptx", THEME)`. `apply_theme.js` resolves `jszip` from either standalone `jszip` or bundled inside `pptxgenjs`.
 
 ### Critical PptxGenJS Footguns Checklist
 - **Canvas dimensions:** Default `LAYOUT_16x9` is **`10" × 5.625"`** (NOT `13.3"`). Out-of-bounds shapes are silently written off-canvas. Use `LAYOUT_WIDE` for `13.333" × 7.5"`.
@@ -111,7 +111,9 @@ pdftoppm -jpeg -r 150 out.pdf slide
 
 ---
 
-## 4. Template XML Editing Rules
+## 4. Legacy User-File XML Surgery Rules (Existing Decks ONLY)
+
+*(Apply ONLY when modifying a user-supplied existing `.pptx` — pass `--allow-edit-existing` to `anti_template_gate.py`. Never use `unpack.py`/`add_slide.py` to clone a starter template for a new presentation.)*
 
 - **Structure before content:** Perform all `add_slide.py`, reordering in `<p:sldIdLst>`, and `clean.py` calls **before** editing slide text — `add_slide.py` copies verbatim and `clean.py` deletes any unlisted slide.
 - **Preserve namespaces:** Parse OOXML with `xml_compat.parse_minidom` (or `defusedxml.minidom`), never `xml.etree.ElementTree` serialization (rewrites namespace prefixes and corrupts decks).
@@ -126,17 +128,19 @@ pdftoppm -jpeg -r 150 out.pdf slide
 
 ## 5. Typography Reliability & Anti-AI-Slop Rules
 
-### QA Preview Font Reliability (LibreOffice Substitution)
-- **QA-safe fonts** (true-to-width in preview AND ship with Office): **Arial, Calibri, Cambria, Times New Roman, Courier New, Bookman Old Style, Century Schoolbook**. Pair Cambria/Bookman/Century headers with Calibri/Arial body for personality at zero overflow risk.
-- **QA-unreliable fonts** (substitute widths differ — leave ~10% container slack): Georgia, Trebuchet MS, Impact, Arial Black, Garamond, Consolas, Palatino Linotype, Calibri Light.
-- **Avoid defaulting to Aptos:** Missing from older Office installs and lacks metric-compatible substitutes in headless QA renderers.
+### Brand DNA Typography & Headless QA Font Reliability
+- **Brand DNA First (Aligned with `ppt-typography-and-font-pairing`):** Always honor the Brand DNA editorial pairing (`Inter`, `IBM Plex Sans`, `Cairo`, `IBM Plex Sans Arabic`, `Dubai`, `Noto Sans`, `Cambria`, `Segoe UI`) rather than downgrading a deck to generic Arial/Calibri. Embed licensed/open fonts or leave `~10%` container slack for LibreOffice headless previews (and prefer Windows PowerPoint COM for exact native font/RTL rendering).
+- **Zero-substitution fallback fonts** (when embedding is unavailable and LibreOffice metric parity is required): **Cambria, Bookman Old Style, Century Schoolbook, Calibri, Arial, Times New Roman, Courier New**.
+- **Fonts requiring ~10% slack in headless Linux QA:** Georgia, Trebuchet MS, Impact, Arial Black, Garamond, Consolas, Palatino Linotype, Calibri Light.
+- **Avoid defaulting to Aptos** without embedding (missing from older Office installs and headless renderers).
 
-### Anti-AI-Slop Design Gate
+### Anti-AI-Slop & Anti-Template Design Gate (`v9.0`)
+- **NEVER** stamp repeated `add_chrome()` header/pill/footer frames or uniform N-card rounded-rectangle grids across slides (`anti_template_gate.py` rejects `>1` uniform card grid per deck and Spatial Jaccard `>= 0.55`).
 - **NEVER** draw accent lines/underlines beneath slide titles — use whitespace or background contrast.
-- **NEVER** add decorative color bars or edge stripes (full-width header/footer stripes, vertical sidebar bars, single-side card borders). Separate cards via subtle background tint, soft shadow, or icon circles.
-- **Never** default to cream/beige (`F5F5DC`, `FAF0E6`, `FAEBD7`, `FFF8E1`) when no brand palette is requested — use crisp white (`FFFFFF`) or a content-informed 60-30-10 palette.
+- **NEVER** add decorative color bars or edge stripes (full-width header/footer stripes, vertical sidebar bars, single-side card borders).
+- **Never** default to cream/beige (`F5F5DC`, `FAF0E6`, `FAEBD7`, `FFF8E1`) when no brand palette is requested — use crisp white (`FFFFFF`) or a content-informed 60-30-10 palette with intentional polarity shifts across the deck.
 - **Minimum floors:** `>= 0.5"` margins, `0.3–0.5"` gutters, body text `>= 14pt`, captions `>= 10pt`, title `>= 36pt` bold (no trailing period on titles).
-- **Every slide needs a visual** — image, native chart, icon circle, or diagram.
+- **Visual modality variety:** Mix native charts, photography/cutouts, typographic spreads, custom vector diagrams, and 3D/Morph sequences — never wrap every slide in rounded-rect cards.
 
 ---
 

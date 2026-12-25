@@ -34,13 +34,13 @@ Deep craft reference for **`ppt-layout-grids-and-visual-hierarchy`**. Exact geom
 | **Asymmetric `40 / 60`** | **`12.35 cm`** (`4.86"`) · **`18.52 cm`** (`7.29"`) | ~5-col / 7-col | Punchy key-takeaway rail + wide visual/data canvas |
 | **Asymmetric `33 / 67`** | **`10.29 cm`** (`4.05"`) · **`20.58 cm`** (`8.10"`) | 4-col / 8-col | Executive sidebar + large chart or product mockup |
 
-> **Why Asymmetric Beats Symmetric:** Equal `50/50` splits can feel static on consecutive slides. Alternating `33/67`, `100%` chart, and 3-column cards sustains viewer attention across a 15-slide deck.
+> **Why Asymmetric Beats Symmetric (`v9.0` Guard):** Equal `50/50` splits and uniform 3-/4-column card grids feel templated immediately. Cap uniform N-card rows at **`<= 1` per entire deck** (`anti_template_gate.py` Gate 2) and alternate A1 topologies (`30/70` editorial split, full-bleed cutout, diagonal tension, broken-grid collage, monumental centerpiece, architectural band).
 
 ---
 
-## 3. Eight Modern Bento & Editorial Slide Layouts (Exact `cm` Coordinates)
+## 3. Starting Grid Reference Coordinates (`cm` Math — Never Copy as Fixed Templates)
 
-All coordinates sit inside `M = 1.50 cm`, `G = 0.50 cm` (header band `y = 1.50..3.60 cm`, body band `y = 4.10..17.05 cm`, height **`12.95 cm`**; footer `y = 17.55..18.25 cm`).
+> **v9.0 Anti-Template Rule:** Treat the coordinates below strictly as **proportion math references** inside `M = 1.50 cm`, `G = 0.50 cm` — never as copy-paste templates or stamped header/footer chrome across slides. Bento compositions must satisfy **`max_area / min_area >= 1.8`**; omit container boxes whenever whitespace and typography carry the hierarchy.
 
 | # | Layout Archetype | Exact Box Coordinates (`x, y, w, h` in `cm`) | Best Content Fit |
 | :-: | :--- | :--- | :--- |

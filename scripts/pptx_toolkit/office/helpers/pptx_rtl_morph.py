@@ -474,6 +474,22 @@ def check_layout_repetition(files: Mapping[str, bytes]) -> list[str]:
         fingerprints.setdefault(sig, []).append(s_idx)
 
     warnings: list[str] = []
+    # v9.0 upgrade: delegate layout repetition, uniform card slop, stamped chrome,
+    # and visual-modality checks to anti_template_gate.py when available.
+    try:
+        toolkit_dir = Path(__file__).resolve().parent.parent.parent
+        if str(toolkit_dir) not in sys.path:
+            sys.path.insert(0, str(toolkit_dir))
+        from anti_template_gate import audit_anti_template
+
+        report = audit_anti_template(files, allow_edit_existing=True)
+        for msg in report["errors"] + report["warnings"]:
+            if not msg.startswith("Gate 4 "):
+                warnings.append(msg)
+        return warnings
+    except Exception:
+        pass
+
     for sig, idxs in sorted(fingerprints.items(), key=lambda kv: kv[1][0]):
         if len(idxs) < 2:
             continue

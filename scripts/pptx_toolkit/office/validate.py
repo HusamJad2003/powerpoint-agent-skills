@@ -67,7 +67,18 @@ def main():
     parser.add_argument(
         "--strict",
         action="store_true",
-        help="Treat RTL/Morph warnings (missing <mc:Fallback><p:fade/>, missing rtl='1'/<a:cs>) as errors.",
+        help="Treat RTL/Morph and Anti-Template warnings as errors.",
+    )
+    parser.add_argument(
+        "--allow-edit-existing",
+        action="store_true",
+        help="Skip Gate 5 template-cloning check (only when editing user-supplied existing decks).",
+    )
+    parser.add_argument(
+        "--blueprint",
+        required=False,
+        default=None,
+        help="Optional blueprint.json for Gate 6 Blueprint-to-XML reality check and morph_group_id.",
     )
     args = parser.parse_args()
 
@@ -119,6 +130,8 @@ def main():
         original_file,
         verbose=args.verbose,
         strict_rtl_morph=args.strict,
+        allow_edit_existing=args.allow_edit_existing or (original_file is not None),
+        blueprint_path=Path(args.blueprint) if args.blueprint else None,
     )
 
     folders = folder_entries(packed_file) if packed_file is not None else []

@@ -7,10 +7,10 @@
 ## 1. The 3-Step AI Presentation Pipeline
 
 ```text
-[1. Deep Research & Sources]     [2. Structured Storyline]        [3. Visualization Layer]
- Gemini / ChatGPT Deep Research   Claude / ChatGPT using           Gamma.app / Copilot / Kimi /
- or verified PDFs & CSV data -> SCQA / Pyramid + Guardrails   -> Napkin AI (.pptx) / Corporate
- (Zero fabricated stats)          (1 Action Title + 2-4 bullets)   Slide Master Template
+[1. Deep Research & Sources]     [2. Storyline + Blueprint]       [3. Bespoke Blank-Canvas Build]
+ Gemini / ChatGPT Deep Research   Claude / ChatGPT (SCQA) +        Blank 16:9 Canvas + Brand DNA +
+ or verified PDFs & CSV data ->   idea_bank.py --synthesize   ->   ooxml_primitives.py + QA Gates
+ (Zero fabricated stats)          -> blueprint.json + gate         (anti_template_gate + validate)
 ```
 
 - **Expected Result:** Executive-grade strategic depth combined with fast, cohesive visual polish—avoiding generic AI filler slides.
@@ -21,12 +21,12 @@
 
 1. Go to **`Create > Generate`** (or **`Paste in text`** for a pre-approved Claude/ChatGPT outline, or **`Import file / URL`** for manuals and PDFs).
 2. Choose **`Presentation`**, set card count (free tier max: **`10` cards**), pick language (EN or AR), and set **Text Density: `Brief`** *(never pick Detailed on first pass)*.
-3. **Import Brand Theme:** Go to **`Home > Import > Import a theme`** to pull exact colors and fonts from an existing `.pptx` or Google Slides template.
+3. **Extract Brand DNA Tokens Only:** Go to **`Home > Import > Import a theme`** to pull exact brand palette/font tokens only — never clone repeated card-grid layouts into final executive decks.
 4. Review and drag-reorder outline cards (click `Try again` if weak). Choose **AI Images**, Stock, Web, or Placeholders + color mood, then click **`Generate`**.
 5. Refine using **`Edit with AI`** (swap themes, insert Smart Diagrams, expand selected cards).
 6. **Remove Free-Tier Watermark:** Click **`Slide menu > Edit Theme`** and toggle off the badge/watermark.
 7. Present directly (`Ctrl + Enter`, `Esc` to exit) or export to `.pptx` / `.pdf`.
-- **Expected Visual Result:** A balanced, color-coordinated card deck in under 60 seconds. *(Caveat: verify charts after `.pptx` export—Gamma charts frequently rasterize or convert to non-native objects.)*
+- **Expected Visual Result:** A fast exploratory draft in under 60 seconds. *(Zero-Template Caveat: never ship raw Gamma card-grid templates or rasterized charts as a final deck — rebuild bespoke slides from a blank 16:9 canvas via `blueprint.json` + `ooxml_primitives.py` so every slide passes `anti_template_gate.py`.)*
 
 ---
 
@@ -71,12 +71,12 @@
    - **Context:** Verified source data and storyline structure (SCQA / Pyramid).
    - **Guardrails:** Explicit slide constraints — *"Start with a visual overview; 1 concept per slide; short Action Title + 2–4 concise bullets max per slide."*
 3. **Direct Gamma Handoff:** Once satisfied with the outline, prompt **`"Create with Gamma"`**.
-4. **Template-Aware Editing & Consulting `.md` Guides:**
-   - Open your corporate `.pptx` template first and instruct Claude to *reuse existing Slide Master layouts*—never build from a blank slide.
-   - Attach a `.md` consulting style-guide file specifying whitespace, alignment, and action-title rules to enforce McKinsey/BCG discipline.
+4. **Bespoke Blank-Canvas Synthesis (`v9.0`) & Consulting `.md` Guides:**
+   - Start every new deck on a **blank 16:9 canvas** with Brand DNA tokens only — run `idea_bank.py --synthesize` to compose bespoke A1–A6 primitives into a validated `blueprint.json` (`blueprint_gate.py`), then build native `.pptx` slides via `ooxml_primitives.py` and verify with `anti_template_gate.py` + `office/validate.py --strict`.
+   - Attach a `.md` consulting style-guide file specifying whitespace, alignment, and action-title rules to enforce McKinsey/BCG discipline without cloning templates.
 5. **Standalone Interactive HTML Slides & Dashboards:**
    - Prompt Claude for a single `.html` deck/dashboard incorporating brand design tokens, animated radar/ticker charts, a **`Light/Dark Mode` toggle**, and a **`CSV file upload`** button *(remind users: replacement CSVs must preserve identical column names!)*.
-- **Expected Visual Result:** Rigorous executive narrative structure with option to ship either native template-compliant `.pptx` decks or zero-PowerPoint interactive web decks.
+- **Expected Visual Result:** Rigorous executive narrative structure shipping either bespoke blank-canvas `.pptx` decks (zero template cloning) or zero-PowerPoint interactive web decks.
 
 ---
 
@@ -132,7 +132,6 @@
 | Workflow / Tool | Exact Steps | Key Tip / Gotcha |
 | :--- | :--- | :--- |
 | **Kimi Slides (Free Native Arabic RTL)** | Enter Arabic/EN prompt → pick **`Adaptive Mode`** → **`Download > PPT`** → toggle **ON** **`Slide Transitions`** + **`Embedded Fonts`** | Never pick `Preset Mode` when rich layouts are needed; always embed fonts so Arabic renders cleanly across PCs. |
-| **SlidesGo Free Arabic Workaround** | Set Language: **`Auto`** → download **PDF** (free tier) → convert via **iLovePDF (`PDF to PPTX`)** → open in PowerPoint | If Arabic letters scramble after conversion, select all text boxes and change font to **`Dubai`**, **`Arial`**, or **`Tajawal`**. |
 | **Julius AI (1.2 Max)** | Upload academic papers or CSV data tables → specify slide count & visual tone → export **`.pptx`** | Strong choice for **fully editable native charts** and zero watermarks. |
 | **AnyGen** | Prompt research topic → auto-searches live web stats + generates visuals → exports **`.pptx` + source citation sheet** | Always spot-check cited source URLs in the bundled citation sheet before publishing. |
 | **Google Gemini Canvas** | Draft outline → enable **Canvas** → preview interactive browser slides | Exports **HTML only** (use for live web demos, not native `.pptx` delivery). |
@@ -158,7 +157,6 @@
 | **ChatGPT Add-in + Canvas** | `Insert > Add-ins > ChatGPT for PowerPoint` (`Topic / Text / YouTube / File`, **`Build / Update / Understand / Polish`**); Web **`Canvas` + Web Search** → *"Export as PowerPoint"* | **Native `.pptx`** shapes | Older desktop Office blocking add-in? Run **free in PowerPoint Online**! |
 | **PopAI** | **`7–255` slides**, density (`Bullet/Normal/Detailed`), roles (`Teacher/Student/Business`), `Standard` / `GPT-4`, Chrome ext | Web / `.pptx` / `.pdf` | Pair with uploaded reference deck for accuracy |
 | **NotebookLM (2026 Notes)** | `Discover sources` + **Style-DNA 2-Prompt Pipeline** (`Conversational Goal`); ask explicitly for code-generated editable PPTX | Static image PPTX (default) w/ watermark | When patching Arabic text over static exports, **`GE SS Text Light`** often matches NotebookLM's rendered font |
-| **SlidesGo Free Arabic** | Leave Language on **`Auto`** (up to `14` slides free) → **`Templates > Apply remaining pages`** to extend free | Web / PDF → `iLovePDF` `.pptx` | **Write `Text to Image` prompts in English ONLY** (Arabic rejected!) |
 | **Sendsteps / Plus AI / Tome** | Sendsteps (live classroom Q&A), Plus AI (existing Slides/PPT), Tome (web-hosted story) | Mixed | Pick per audience interactivity vs `.pptx` mandate |
 
 ### 2026 Benchmark: 3 Academic Papers → 12-Slide Deck (*Gurru Tech Solutions*)
@@ -192,7 +190,7 @@ Never expect strategic depth from a 1-line prompt inside a slide generator:
 
 ## Progressive Disclosure Reference
 - [AI Presentation Workflows & Tool Comparison Matrix](./ai-deck-workflows.md) — Step-by-step workflows for Gamma, Claude, ChatGPT, Copilot, Canva Magic Design, Kimi Slides, PopAI, Napkin AI, Nano Banana 2, Julius AI, AnyGen, Word-to-PPT, and Arabic RTL recovery fixes.
-- [Gamma-Style Visual Cards & Smart Diagrams](../../../docs/guides/GAMMA_STYLE_DIAGRAMS.md) — Rebuild AI-exported slides as native editable rounded cards, KPI tiles, Bento grids, and RTL-mirrored vector diagrams.
+- [Editable Vector Diagram Geometry Reference](../../../docs/guides/GAMMA_STYLE_DIAGRAMS.md) — Reference for custom editable vector diagrams and RTL-mirrored geometry (**Zero-Template Rule (`v9.0`):** never rebuild decks as uniform rounded card grids or repeated Bento templates).
 
 ---
 
@@ -200,7 +198,7 @@ Never expect strategic depth from a 1-line prompt inside a slide generator:
 | Goal | Recommended Tool | Export Editability | Arabic RTL |
 | :--- | :--- | :--- | :--- |
 | Fastest styled pitch / card deck | **Gamma.app** (`Brief` density) | `.pptx` / `.pdf` (charts often static) | Excellent |
-| Consulting storyline + Connectors / HTML | **Claude** (`Outline + Context + Guardrails`) | `.pptx` (template-aware) or `.html` | Excellent |
+| Consulting storyline + Bespoke Build / HTML | **Claude** (`Outline + Context + Guardrails` + `blueprint.json`) | Bespoke blank-canvas `.pptx` (`ooxml_primitives.py`) or `.html` | Excellent |
 | Native M365 Docs/Data → Slides | **Microsoft Copilot** (`@PowerPoint` + `/file`) | Native `.pptx` (preserves Slide Master) | Good |
 | In-app build/polish + live classroom quiz | **ChatGPT Add-in + AIPRM + ClassPoint** | Native editable `.pptx` shapes/text | Strong |
 | Branded visual drafts & social decks | **Canva Magic Design** (`Magic Write`) | Canva / `.pptx` (verify fonts) | Strong |
@@ -228,7 +226,7 @@ Never expect strategic depth from a 1-line prompt inside a slide generator:
 - **ALWAYS** keep Gamma text density set to **`Brief`** during generation and expand only specific cards afterward.
 - **ALWAYS** export **Napkin AI** diagrams as **`.pptx`** (never `.png`) when you want to edit or animate individual shapes sequentially.
 - **ALWAYS** select **`Adaptive Mode`** and enable **`Embedded Fonts`** when exporting Arabic `.pptx` decks from **Kimi Slides**.
-- **ALWAYS** instruct **Claude** inside PowerPoint to reuse an existing **Slide Master** layout—never generate from a blank unstyled slide.
+- **ALWAYS** synthesize new decks from a **blank 16:9 canvas** with Brand DNA tokens via `idea_bank.py --synthesize` → `blueprint.json` (`blueprint_gate.py`) → `ooxml_primitives.py` and verify with `anti_template_gate.py` + `office/validate.py --strict` — never clone `.pptx`/`.potx` or SlidesGo templates.
 - **ALWAYS** verify every AI-generated statistic, citation, chart axis, and Arabic glyph before executive delivery.
 
 ### NEVER DO
@@ -244,6 +242,6 @@ Never expect strategic depth from a 1-line prompt inside a slide generator:
 
 Follow [`UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md`](../../../docs/guides/UNIVERSAL_MULTILINGUAL_AND_INTAKE_PROTOCOL.md) for multilingual execution, 2-round intake (Fast-Track skip + Pre-Build Brief), and Anti-AI-Slop rules.
 
-- **Intake focus:** Confirm (1) sources & confidentiality (bar consumer cloud tools for confidential data), (2) audience/slide count (`8–12` SCQA), (3) AI stack & editability, (4) Slide Master/palette/`Brief` density, (5) language/script/font embedding, (6) post-export finish (`.pptx`/PDF/quiz add-in).
-- **Script routing:** RTL -> **Kimi Slides** (`Adaptive Mode` + `Embedded Fonts`) or Claude/Gamma -> Slide Master (`rtl="1"`); CJK/Indic/Cyrillic -> verify embedded fonts; never let raster AI draw dense non-Latin copy (use 2-pass empty-BG + native overlay).
-- **Verify:** Approve outline before generating; inspect `.pptx` in desktop PowerPoint for Slide Master alignment, font embedding, chart editability, RTL/BiDi shaping, stripped free-tier watermarks, regrouped Copilot animations, and source-checked numbers/units. Handoff polish via [`powerpoint-studio-orchestrator`](../../powerpoint-studio-orchestrator/SKILL.md).
+- **Intake focus:** Confirm (1) sources & confidentiality (bar consumer cloud tools for confidential data), (2) audience/slide count (`8–12` SCQA), (3) AI stack & editability, (4) Brand DNA tokens + bespoke `blueprint.json` (`idea_bank.py --synthesize`), (5) language/script/font embedding, (6) post-export finish (`.pptx`/PDF/quiz add-in).
+- **Script routing:** RTL -> **Kimi Slides** (`Adaptive Mode` + `Embedded Fonts`) or blank-canvas `ooxml_primitives.py` (`rtl="1"`); CJK/Indic/Cyrillic -> verify embedded fonts; never let raster AI draw dense non-Latin copy (use 2-pass empty-BG + native overlay).
+- **Verify:** Approve outline and `blueprint.json` (`blueprint_gate.py`) before generating; inspect `.pptx` in desktop PowerPoint and run `anti_template_gate.py` + `office/validate.py --strict` for font embedding, chart editability, RTL/BiDi shaping, stripped free-tier watermarks, regrouped Copilot animations, and source-checked numbers/units. Handoff polish via [`powerpoint-studio-orchestrator`](../../powerpoint-studio-orchestrator/SKILL.md).

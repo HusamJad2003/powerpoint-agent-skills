@@ -118,7 +118,7 @@ From analyzing **1,000 real McKinsey slides** (*Analyst Academy*):
 - **AI-Assisted SCR Check:** You may draft an initial SCR storyline with an LLM by specifying each section's exact content — always audit every causal link and verify derived math manually before building slides.
 - **Rapid Grid Shortcut:** Use **`Ctrl + Shift + Drag`** + **`F4`** (repeat last action) to lay out aligned multi-column consulting grids in seconds.
 
-> For investor pitch arcs, company profiles, and Template OS setup, see [`ppt-pitch-decks-and-company-profiles`](../../ppt-pitch-decks-and-company-profiles/SKILL.md).
+> For bespoke investor pitch arcs and company profile storytelling (zero templates), see [`ppt-pitch-decks-and-company-profiles`](../../ppt-pitch-decks-and-company-profiles/SKILL.md).
 
 ---
 
